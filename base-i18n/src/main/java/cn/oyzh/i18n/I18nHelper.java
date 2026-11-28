@@ -983,6 +983,8 @@ public class I18nHelper {
 
     public static final String ABOUT = "base.about";
 
+    public static final String driver = "base.driver";
+
     public static final String chat = "base.chat";
 
     public static final String COLLAPSE = "base.collapse";
@@ -4546,6 +4548,15 @@ public class I18nHelper {
      */
     public static String about() {
         return I18nResourceBundle.i18nString(ABOUT);
+    }
+
+    /**
+     * 获取国际化文本：驱动
+     *
+     * @return 驱动
+     */
+    public static String driver() {
+        return I18nResourceBundle.i18nString(driver);
     }
 
     /**
