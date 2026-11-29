@@ -42,6 +42,20 @@ public class LexicalSqlSplitter implements SqlSplitter {
             SqlToken token = tokens.get(index);
             int lineStart = lineStart(sql, token.start());
             boolean firstTokenOnLine = isBlank(sql.substring(lineStart, token.start()));
+            if (firstTokenOnLine && profile.isClpTerminatorDirective()
+                    && token.type() == SqlTokenType.COMMENT
+                    && isClpTerminatorDirective(sql, lineStart)) {
+                DelimiterDirective directive = parseClpTerminatorDirective(sql, lineStart);
+                if (directive != null) {
+                    addStatement(statements, sql, currentStart, lineStart);
+                    delimiter = directive.delimiter();
+                    blockTracker.reset();
+                    parenthesisDepth = 0;
+                    currentStart = directive.nextLineStart();
+                    index = skipLine(tokens, index, directive.nextLineStart());
+                    continue;
+                }
+            }
             if (firstTokenOnLine && profile.isDelimiterDirective()
                     && isDelimiterDirective(sql, lineStart)) {
                 DelimiterDirective directive = parseDelimiterDirective(sql, lineStart);
@@ -90,6 +104,7 @@ public class LexicalSqlSplitter implements SqlSplitter {
                     || (profile.isSlashTerminator() && blockTracker.isRoutineStatement());
             boolean delimiterCandidate = token.type() == SqlTokenType.WORD
                     || token.type() == SqlTokenType.PUNCTUATION
+                    || token.type() == SqlTokenType.PARAMETER
                     || token.type() == SqlTokenType.OTHER;
             int delimiterPosition = delimiterCandidate
                     ? delimiterPosition(sql, token, delimiter)
@@ -256,6 +271,19 @@ public class LexicalSqlSplitter implements SqlSplitter {
     }
 
     /**
+     * 判断某行是否为DB2 CLP的TERMINATOR指令
+     *
+     * @param sql       SQL脚本
+     * @param lineStart 行起始位置
+     * @return 结果
+     */
+    private static boolean isClpTerminatorDirective(String sql, int lineStart) {
+        String line = sql.substring(lineStart, lineEnd(sql, lineStart)).stripLeading();
+        return line.regionMatches(true, 0, "--#SET TERMINATOR", 0, 17)
+                && (line.length() == 17 || Character.isWhitespace(line.charAt(17)));
+    }
+
+    /**
      * 判断某行是否为GO批处理标记，支持GO、GO n及后跟注释的形式
      *
      * @param sql      SQL脚本
@@ -313,6 +341,37 @@ public class LexicalSqlSplitter implements SqlSplitter {
             return null;
         }
         return new DelimiterDirective(value, nextLineStart(sql, lineEnd));
+    }
+
+    /**
+     * 解析DB2 CLP的TERMINATOR指令。
+     *
+     * @param sql      SQL脚本
+     * @param position 行起始位置
+     * @return 结束符信息，解析失败返回null
+     */
+    private static DelimiterDirective parseClpTerminatorDirective(String sql, int position) {
+        int lineEnd = lineEnd(sql, position);
+        String line = sql.substring(position, lineEnd).strip();
+        String prefix = "--#SET TERMINATOR";
+        if (!line.regionMatches(true, 0, prefix, 0, prefix.length())) {
+            return null;
+        }
+        String value = line.substring(prefix.length()).strip();
+        if (value.isEmpty()) {
+            return null;
+        }
+        int whitespace = -1;
+        for (int index = 0; index < value.length(); index++) {
+            if (Character.isWhitespace(value.charAt(index))) {
+                whitespace = index;
+                break;
+            }
+        }
+        if (whitespace >= 0) {
+            value = value.substring(0, whitespace);
+        }
+        return value.isEmpty() ? null : new DelimiterDirective(value, nextLineStart(sql, lineEnd));
     }
 
     /**

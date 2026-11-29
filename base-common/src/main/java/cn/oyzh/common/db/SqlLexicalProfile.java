@@ -21,7 +21,9 @@ public enum SqlLexicalProfile {
     /** SQLite */
     SQLITE,
     /** 达梦数据库 */
-    DM;
+    DM,
+    /** IBM Db2 */
+    DB2;
 
     /**
      * 是否使用反斜杠转义
@@ -111,5 +113,14 @@ public enum SqlLexicalProfile {
      */
     public boolean isNestedBlockComment() {
         return this == POSTGRESQL || this == ORACLE || this == DM;
+    }
+
+    /**
+     * 是否支持DB2 CLP的TERMINATOR指令
+     *
+     * @return 结果
+     */
+    public boolean isClpTerminatorDirective() {
+        return this == DB2;
     }
 }

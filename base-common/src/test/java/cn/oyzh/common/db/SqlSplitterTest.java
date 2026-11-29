@@ -225,6 +225,34 @@ public class SqlSplitterTest {
         assertEquals("SELECT 1", statements.get(1));
     }
 
+    /**
+     * DB2 CLP 脚本可用 TERMINATOR 指令保护复合语句，且不启用 MySQL 反斜杠/反引号规则。
+     */
+    @Test
+    public void supportsDb2ClpTerminatorAndCompositeStatements() {
+        String sql = """
+                --#SET TERMINATOR @
+                CREATE PROCEDURE DEMO.P_TEST(IN P_ID INTEGER)
+                LANGUAGE SQL
+                BEGIN ATOMIC
+                    INSERT INTO DEMO.T("ID", "NOTE") VALUES (P_ID, 'a;b');
+                    UPDATE DEMO.T SET "NOTE" = 'it''s; ok' WHERE "ID" = P_ID;
+                END@
+                --#SET TERMINATOR ;
+                SELECT "ID", "NOTE" FROM DEMO.T WHERE "NOTE" = 'done; yes';
+                """;
+
+        List<String> statements = SqlUtil.split(sql, SqlDatabase.DB2);
+
+        assertEquals(2, statements.size());
+        assertTrue(statements.get(0).startsWith("CREATE PROCEDURE"));
+        assertTrue(statements.get(0).contains("BEGIN ATOMIC"));
+        assertTrue(statements.get(0).contains("'a;b'"));
+        assertTrue(statements.get(0).endsWith("END"));
+        assertEquals("SELECT \"ID\", \"NOTE\" FROM DEMO.T WHERE \"NOTE\" = 'done; yes'",
+                statements.get(1));
+    }
+
     @Test
     public void supportsSqliteTransactionAndTriggerBodies() {
         String transactionSql = """

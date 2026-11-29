@@ -91,4 +91,15 @@ public class SqlFormatterTest {
         assertTrue(formatted.contains("END;\n\nSELECT"));
         assertFalse(formatted.contains("END;;"));
     }
+
+    @Test
+    public void formatsDb2StatementsWithQuotedIdentifiers() {
+        String formatted = SqlUtil.format(
+                "select \"ID\", \"NAME\" from \"DEMO\".\"EMP\" where \"ID\"=1", SqlDatabase.DB2);
+
+        assertTrue(formatted.startsWith("SELECT \"ID\","));
+        assertTrue(formatted.contains("\"NAME\""));
+        assertTrue(formatted.contains("\nFROM \"DEMO\".\"EMP\""));
+        assertTrue(formatted.contains("\nWHERE \"ID\" = 1"));
+    }
 }

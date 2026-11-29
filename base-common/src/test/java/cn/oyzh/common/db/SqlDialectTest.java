@@ -19,6 +19,9 @@ public class SqlDialectTest {
         assertEquals(SqlDatabase.POSTGRESQL, SqlDialects.parse("Postgres"));
         assertEquals(SqlDatabase.SQL_SERVER, SqlDialects.parse("sql_server"));
         assertEquals(SqlDatabase.DM, SqlDialects.parse("达梦"));
+        assertEquals(SqlDatabase.DB2, SqlDialects.parse("Db2"));
+        assertEquals(SqlDatabase.DB2, SqlDialects.parse("DB2LUW"));
+        assertEquals(SqlDatabase.DB2, SqlDialects.parse("IBM DB2"));
         assertEquals(SqlDatabase.ANSI, SqlDialects.parse(null));
     }
 

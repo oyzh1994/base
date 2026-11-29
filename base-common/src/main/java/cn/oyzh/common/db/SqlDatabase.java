@@ -25,5 +25,7 @@ public enum SqlDatabase {
     /** H2数据库 */
     H2,
     /** 达梦数据库 */
-    DM
+    DM,
+    /** IBM Db2 */
+    DB2
 }
