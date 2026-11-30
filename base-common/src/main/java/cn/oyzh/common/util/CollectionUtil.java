@@ -205,6 +205,28 @@ public class CollectionUtil {
     }
 
     /**
+     * 判断集合是否包含指定元素
+     *
+     * @param map 集合
+     * @param t   目标元素
+     * @return 包含返回true，否则返回false
+     */
+    public static boolean containsKey(Map<?, ?> map, Object t) {
+        return map != null && map.containsKey(t);
+    }
+
+    /**
+     * 判断集合是否包含指定元素
+     *
+     * @param map 集合
+     * @param t   目标元素
+     * @return 包含返回true，否则返回false
+     */
+    public static boolean containsValue(Map<?, ?> map, Object t) {
+        return map != null && map.containsValue(t);
+    }
+
+    /**
      * 获取首个元素
      *
      * @param list 集合
@@ -370,5 +392,27 @@ public class CollectionUtil {
      */
     public static List<?> of(Object[] objects) {
         return new ArrayList<>(Arrays.asList(objects));
+    }
+
+    /**
+     * 清空集合
+     *
+     * @param collection 集合
+     */
+    public static void clear(Collection<?> collection) {
+        if (collection != null) {
+            collection.clear();
+        }
+    }
+
+    /**
+     * 清空集合
+     *
+     * @param collection 集合
+     */
+    public static void clear(Map<?, ?> collection) {
+        if (collection != null) {
+            collection.clear();
+        }
     }
 }
