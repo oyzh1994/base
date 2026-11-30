@@ -253,6 +253,41 @@ public class SqlSplitterTest {
                 statements.get(1));
     }
 
+    /**
+     * DB2 导出脚本用独占一行的 / 结束函数、过程、触发器，拆分器必须识别并重置复合语句状态。
+     */
+    @Test
+    public void supportsDb2SlashTerminatorForRoutines() {
+        String sql = """
+                DROP FUNCTION "F_EMP_LEVEL";
+                CREATE FUNCTION F_EMP_LEVEL (P_SALARY DECIMAL(12,2))
+                RETURNS VARCHAR(16)
+                LANGUAGE SQL
+                DETERMINISTIC
+                BEGIN ATOMIC
+                    DECLARE V_LEVEL VARCHAR(16);
+                    IF P_SALARY >= 30000 THEN
+                        SET V_LEVEL = 'SENIOR';
+                    ELSE
+                        SET V_LEVEL = 'JUNIOR';
+                    END IF;
+                    RETURN V_LEVEL;
+                END
+                /
+                SELECT 1 FROM SYSIBM.SYSDUMMY1;
+                """;
+
+        List<String> statements = SqlUtil.split(sql, SqlDatabase.DB2);
+
+        assertEquals(3, statements.size());
+        assertEquals("DROP FUNCTION \"F_EMP_LEVEL\"", statements.get(0));
+        assertTrue(statements.get(1).startsWith("CREATE FUNCTION"));
+        assertTrue(statements.get(1).contains("BEGIN ATOMIC"));
+        assertTrue(statements.get(1).endsWith("END"));
+        assertFalse(statements.get(1).contains("/"));
+        assertEquals("SELECT 1 FROM SYSIBM.SYSDUMMY1", statements.get(2));
+    }
+
     @Test
     public void supportsSqliteTransactionAndTriggerBodies() {
         String transactionSql = """

@@ -85,7 +85,9 @@ public enum SqlLexicalProfile {
      * @return 结果
      */
     public boolean isSlashTerminator() {
-        return this == ORACLE || this == DM;
+        // DB2 导出的脚本用独占一行的 / 结束函数、过程、触发器等复合语句；
+        // 拆分器据此重置 routineMode，否则后续 DROP/CREATE 会被错误合并为一条语句。
+        return this == ORACLE || this == DM || this == DB2;
     }
 
     /**
