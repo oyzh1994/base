@@ -1,9 +1,13 @@
 package cn.oyzh.common.util;
 
 
+import java.lang.reflect.AccessibleObject;
+import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -384,6 +388,268 @@ public class ReflectUtil {
             }
         }
         return null;
+    }
+
+    /**
+     * 使方法可访问
+     *
+     * @param member 成员
+     */
+    public static void makeAccessible(AccessibleObject member) {
+        try {
+            member.setAccessible(true);
+        } catch (RuntimeException ignored) {
+            // 模块化环境可能拒绝授权，仍按原访问权限调用
+        }
+    }
+
+    /**
+     * 加载类，依次尝试指定类加载器、线程上下文类加载器、当前类加载器和启动类加载器。
+     *
+     * @param className   类名
+     * @param classLoader 优先使用的类加载器，可为null
+     * @return 类
+     * @throws ClassNotFoundException 所有加载器都找不到时抛出
+     */
+    public static Class<?> loadClass(String className, ClassLoader classLoader) throws ClassNotFoundException {
+        return loadClass(className, classLoader, false);
+    }
+
+    /**
+     * 加载类，依次尝试指定类加载器、线程上下文类加载器、当前类加载器和启动类加载器。
+     *
+     * @param className   类名
+     * @param classLoader 优先使用的类加载器，可为null
+     * @param initialize  是否执行静态初始化
+     * @return 类
+     * @throws ClassNotFoundException 所有加载器都找不到时抛出
+     */
+    public static Class<?> loadClass(String className, ClassLoader classLoader, boolean initialize)
+            throws ClassNotFoundException {
+        if (StringUtil.isBlank(className)) {
+            throw new ClassNotFoundException(String.valueOf(className));
+        }
+        List<ClassLoader> loaders = new ArrayList<>(3);
+        if (classLoader != null) {
+            loaders.add(classLoader);
+        }
+        ClassLoader contextLoader = Thread.currentThread().getContextClassLoader();
+        if (contextLoader != null) {
+            loaders.add(contextLoader);
+        }
+        ClassLoader ownLoader = ReflectUtil.class.getClassLoader();
+        if (ownLoader != null) {
+            loaders.add(ownLoader);
+        }
+        for (ClassLoader loader : loaders) {
+            try {
+                return Class.forName(className, initialize, loader);
+            } catch (ClassNotFoundException ignored) {
+                // 继续尝试下一个类加载器
+            }
+        }
+        return Class.forName(className, initialize, null);
+    }
+
+    /**
+     * 创建类实例，自动为非public构造器授权，并还原InvocationTargetException的原始异常。
+     *
+     * @param type           类型
+     * @param parameterTypes 构造参数类型
+     * @param arguments      构造参数
+     * @return 实例
+     * @throws ReflectiveOperationException 反射调用失败
+     */
+    public static Object newInstance(Class<?> type, Class<?>[] parameterTypes, Object... arguments)
+            throws ReflectiveOperationException {
+        if (type == null) {
+            throw new NullPointerException("type");
+        }
+        Class<?>[] types = parameterTypes == null ? new Class<?>[0] : parameterTypes;
+        Object[] values = arguments == null ? new Object[0] : arguments;
+        Constructor<?> constructor;
+        try {
+            constructor = type.getConstructor(types);
+        } catch (NoSuchMethodException ignored) {
+            constructor = type.getDeclaredConstructor(types);
+        }
+        makeAccessible(constructor);
+        try {
+            return constructor.newInstance(values);
+        } catch (InvocationTargetException ex) {
+            throw unwrapInvocation(ex);
+        }
+    }
+
+    /**
+     * 按类名创建类实例，类由{@link #loadClass(String, ClassLoader, boolean)}加载。
+     *
+     * @param className      类名
+     * @param classLoader    优先使用的类加载器，可为null
+     * @param parameterTypes 构造参数类型
+     * @param arguments      构造参数
+     * @return 实例
+     * @throws ReflectiveOperationException 反射调用失败
+     */
+    public static Object newInstance(String className, ClassLoader classLoader,
+                                     Class<?>[] parameterTypes, Object... arguments)
+            throws ReflectiveOperationException {
+        Class<?> type = loadClass(className, classLoader, true);
+        return newInstance(type, parameterTypes, arguments);
+    }
+
+    /**
+     * 按方法名调用方法，自动匹配参数类型、为非public方法授权，并还原InvocationTargetException的原始异常。
+     *
+     * @param target    目标对象，为null时返回null
+     * @param methodName 方法名
+     * @param arguments  方法参数
+     * @return 方法返回值
+     * @throws ReflectiveOperationException 反射调用失败
+     */
+    public static Object invokeChecked(Object target, String methodName, Object... arguments)
+            throws ReflectiveOperationException {
+        if (target == null) {
+            return null;
+        }
+        Object[] values = arguments == null ? new Object[0] : arguments;
+        Method method = findMethod(target.getClass(), methodName, values);
+        if (method == null) {
+            throw new NoSuchMethodException(target.getClass().getName() + "." + methodName);
+        }
+        return invokeChecked(target, method, values);
+    }
+
+    /**
+     * 调用指定方法，自动为非public方法授权，并还原InvocationTargetException的原始异常。
+     *
+     * @param target    目标对象
+     * @param method    方法
+     * @param arguments 方法参数
+     * @return 方法返回值
+     * @throws ReflectiveOperationException 反射调用失败
+     */
+    public static Object invokeChecked(Object target, Method method, Object... arguments)
+            throws ReflectiveOperationException {
+        if (method == null) {
+            throw new NoSuchMethodException("method");
+        }
+        makeAccessible(method);
+        try {
+            return method.invoke(target, arguments == null ? new Object[0] : arguments);
+        } catch (InvocationTargetException ex) {
+            throw unwrapInvocation(ex);
+        }
+    }
+
+    /**
+     * 判断对象类型或接口名是否匹配指定类名之一。
+     *
+     * @param value      对象
+     * @param classNames 类名，可为null
+     * @return 匹配返回true
+     */
+    public static boolean isType(Object value, String... classNames) {
+        if (value == null || classNames == null || classNames.length == 0) {
+            return false;
+        }
+        return isType(value.getClass(), classNames);
+    }
+
+    private static boolean isType(Class<?> type, String[] classNames) {
+        if (type == null) {
+            return false;
+        }
+        for (String className : classNames) {
+            if (type.getName().equals(className)) {
+                return true;
+            }
+        }
+        for (Class<?> interfaceType : type.getInterfaces()) {
+            if (isType(interfaceType, classNames)) {
+                return true;
+            }
+        }
+        return isType(type.getSuperclass(), classNames);
+    }
+
+    private static Method findMethod(Class<?> type, String methodName, Object[] arguments) {
+        List<Method> candidates = new ArrayList<>();
+        Collections.addAll(candidates, type.getMethods());
+        for (Class<?> current = type; current != null; current = current.getSuperclass()) {
+            for (Method method : current.getDeclaredMethods()) {
+                if (!candidates.contains(method)) {
+                    candidates.add(method);
+                }
+            }
+        }
+        for (Method method : candidates) {
+            if (method.getName().equals(methodName)
+                    && method.getParameterCount() == arguments.length
+                    && accepts(method.getParameterTypes(), arguments)) {
+                return method;
+            }
+        }
+        return null;
+    }
+
+    private static boolean accepts(Class<?>[] parameterTypes, Object[] arguments) {
+        for (int i = 0; i < parameterTypes.length; i++) {
+            Object argument = arguments[i];
+            if (argument == null) {
+                if (parameterTypes[i].isPrimitive()) {
+                    return false;
+                }
+            } else if (!wrap(parameterTypes[i]).isInstance(argument)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static Class<?> wrap(Class<?> type) {
+        if (!type.isPrimitive()) {
+            return type;
+        }
+        if (type == boolean.class) {
+            return Boolean.class;
+        }
+        if (type == byte.class) {
+            return Byte.class;
+        }
+        if (type == short.class) {
+            return Short.class;
+        }
+        if (type == int.class) {
+            return Integer.class;
+        }
+        if (type == long.class) {
+            return Long.class;
+        }
+        if (type == float.class) {
+            return Float.class;
+        }
+        if (type == double.class) {
+            return Double.class;
+        }
+        if (type == char.class) {
+            return Character.class;
+        }
+        return type;
+    }
+
+    private static ReflectiveOperationException unwrapInvocation(InvocationTargetException ex) {
+        Throwable cause = ex.getCause();
+        if (cause instanceof ReflectiveOperationException reflectionException) {
+            return reflectionException;
+        }
+        if (cause instanceof RuntimeException runtimeException) {
+            throw runtimeException;
+        }
+        if (cause instanceof Error error) {
+            throw error;
+        }
+        return ex;
     }
 
     /**
