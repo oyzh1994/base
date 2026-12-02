@@ -1010,4 +1010,14 @@ public class StringUtil {
     public static String trim(String str) {
         return str == null ? null : str.trim();
     }
+
+    /**
+     * 去除空格
+     *
+     * @param str 字符串
+     * @return 结果
+     */
+    public static String strip(String str) {
+        return str == null ? null : str.strip();
+    }
 }
