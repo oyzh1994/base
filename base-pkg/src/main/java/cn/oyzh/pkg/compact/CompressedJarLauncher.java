@@ -51,7 +51,7 @@ import java.util.zip.ZipInputStream;
  * 压缩 JAR 的通用启动器。
  * <p>
  * 启动器根据当前用户和自身 JAR 的 SHA-256 选择缓存目录，并行重建应用和依赖 JAR，
- * 再在当前 JVM（AOT 关闭）或独立子 JVM（AOT 开启）中启动实际主类。
+ * 再在当前 JVM（AOT/AppCDS 关闭）或独立子 JVM（AOT 或 AppCDS 开启）中启动实际主类。
  */
 public final class CompressedJarLauncher {
 
@@ -756,28 +756,42 @@ public final class CompressedJarLauncher {
     }
 
     /**
-     * 启动实际应用；AOT 开启时通过子 JVM 注入启动参数，否则直接使用当前 JVM。
+     * 启动实际应用；AOT 开启时优先使用 AOT 缓存（Java 24+），否则回退 AppCDS
+     * （Java 10+）。两者都不可用时直接使用当前 JVM。
      */
     private static int launch(Path cache, String startClass, String[] args, String applicationIdentity,
                               String applicationId) throws Exception {
+        CacheRetentionManager.cleanupAsync(cache, applicationId);
         try (AotCacheManager.Session aot = AotCacheManager.open(cache, applicationIdentity)) {
-            CacheRetentionManager.cleanupAsync(cache, applicationId);
-            if (!aot.requiresChildProcess()) {
-                launchInProcess(cache, startClass, args);
-                return 0;
+            if (aot.requiresChildProcess()) {
+                return launchChild(cache, startClass, args, aot.jvmArguments(), aot::complete);
             }
-            List<String> command = new ArrayList<>();
-            command.add(javaExecutable());
-            command.addAll(aot.jvmArguments());
-            command.add("-cp");
-            command.add(classPath(cache));
-            command.add(startClass);
-            command.addAll(List.of(args));
-            Process process = new ProcessBuilder(command).inheritIO().start();
-            int status = waitFor(process);
-            aot.complete();
-            return status;
+            try (CdsCacheManager.Session cds = CdsCacheManager.open(cache, applicationIdentity)) {
+                if (!cds.requiresChildProcess()) {
+                    launchInProcess(cache, startClass, args);
+                    return 0;
+                }
+                return launchChild(cache, startClass, args, cds.jvmArguments(), cds::complete);
+            }
         }
+    }
+
+    /**
+     * 在独立子 JVM 中启动应用，退出后执行缓存收尾（训练归档）。
+     */
+    private static int launchChild(Path cache, String startClass, String[] args,
+                                   List<String> jvmArguments, Runnable onComplete) throws Exception {
+        List<String> command = new ArrayList<>();
+        command.add(javaExecutable());
+        command.addAll(jvmArguments);
+        command.add("-cp");
+        command.add(classPath(cache));
+        command.add(startClass);
+        command.addAll(List.of(args));
+        Process process = new ProcessBuilder(command).inheritIO().start();
+        int status = waitFor(process);
+        onComplete.run();
+        return status;
     }
 
     /**

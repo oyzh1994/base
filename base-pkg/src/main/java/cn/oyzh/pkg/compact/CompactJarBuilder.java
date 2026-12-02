@@ -63,6 +63,8 @@ public final class CompactJarBuilder {
     private static final String LAUNCHER_CLASS_PATH = LAUNCHER_CLASS.replace('.', '/');
     private static final String AOT_CLASS_PATH = AotCacheManager.class.getName().replace('.', '/');
     private static final String AOT_ASSEMBLY_CLASS_PATH = AotAssemblyMain.class.getName().replace('.', '/');
+    private static final String CDS_CLASS_PATH = CdsCacheManager.class.getName().replace('.', '/');
+    private static final String CDS_ASSEMBLY_CLASS_PATH = CdsAssemblyMain.class.getName().replace('.', '/');
     private static final String CACHE_RETENTION_CLASS_PATH =
             CacheRetentionManager.class.getName().replace('.', '/');
     private static final String XZ_CLASS_PREFIX = "org/tukaani/xz/";
@@ -792,6 +794,8 @@ public final class CompactJarBuilder {
                 name -> isRuntimeClass(name, LAUNCHER_CLASS_PATH)
                         || isRuntimeClass(name, AOT_CLASS_PATH)
                         || isRuntimeClass(name, AOT_ASSEMBLY_CLASS_PATH)
+                        || isRuntimeClass(name, CDS_CLASS_PATH)
+                        || isRuntimeClass(name, CDS_ASSEMBLY_CLASS_PATH)
                         || isRuntimeClass(name, CACHE_RETENTION_CLASS_PATH));
         addClassSource(output, XZInputStream.class, name -> name.startsWith(XZ_CLASS_PREFIX));
     }
