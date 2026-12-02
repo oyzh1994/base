@@ -290,6 +290,44 @@ java -Dcompact.jar.aot=true -jar target/application-compressed.jar
 AOT cache 是启动优化，不替代展开缓存；程序更新后会生成新的展开缓存和 AOT 缓存，旧版本超过
 30 天未使用后由上述后台清理任务删除。
 
+## AppCDS 缓存
+
+AOT 缓存要求 Java 24 及以上；运行在更低版本 JDK 上时，可改用 AppCDS（Java 10 起的 HotSpot
+均支持）。设置 `-Dcompact.jar.cds=true` 后，启动器按经典的三阶段流程管理归档，文件位于对应
+展开缓存的 `cds/` 目录：
+
+1. 首次启动：应用 JVM 以 `-Xshare:off -XX:DumpLoadedClassList=<list>` 正常运行，
+   退出时只写出一个类名列表，训练几乎零开销。
+2. 归档：应用退出后由启动器执行 `java -Xshare:dump -XX:SharedClassListFile=<list>
+   -XX:SharedArchiveFile=<jsa> -cp <classpath.jar>`。该进程不运行应用逻辑，
+   通常数秒内完成，成本远低于 AOT 装配。
+3. 后续启动：注入 `-XX:SharedArchiveFile=<jsa>`，配合显式的 `-Xshare:auto`，
+   归档不可用时 JVM 静默回退到常规类加载，不会影响启动。
+
+通过 `-Dcompact.jar.cds.assembly` 选择归档时机：
+
+- `auto`：默认值，等同 `async`。
+- `async`：应用退出后拉起独立后台进程执行 dump，启动器不等待，退出零延迟。
+- `one-step` / `two-step`：应用退出前同步执行 dump（dump 不运行应用，通常只有数秒）。
+
+与 AOT 一样，归档与 JDK 版本、classpath（字面路径）、最大堆和有效 JVM 参数强相关，
+签名变化后自动重新训练；训练和归档全程持有 `cds/cache.lock`，归档成功并写入
+`<signature>.ok` 标记前不会被其他启动误用。诊断日志写入 `cds/<signature>.jsa.cds.log`。
+
+开启托管后，调用方传入的任何 `-Xshare` 参数（`off/on/auto/dump`）都会被忽略，并向控制台
+输出 `[compact-jar] 已忽略 ...` 警告，共享参数统一由启动器注入；传入 `-XX` 形式的经典
+CDS 参数（`-XX:SharedArchiveFile`、`-XX:DumpLoadedClassList`、`-XX:ArchiveClassesAtExit`
+等）时，启动器放弃管理并保留原始启动方式。`JAVA_TOOL_OPTIONS`、`JDK_JAVA_OPTIONS`、
+`_JAVA_OPTIONS` 中包含这些参数时同样跳过管理（环境变量会被所有子 JVM 继承，无法可靠剔除）。
+AppCDS 不归档 Lambda、动态代理和自定义类
+加载器加载的类，这部分类仍按常规路径加载。AOT 与 AppCDS 都开启时优先使用 AOT。
+
+需要启用时：
+
+```bash
+java -Dcompact.jar.cds=true -jar target/application-compressed.jar
+```
+
 ## 缓存写入模式
 
 缓存 JAR 可以选择压缩写入或直接存储，通过 JVM 系统属性切换：
