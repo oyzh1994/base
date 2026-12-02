@@ -32,6 +32,7 @@ import cn.oyzh.pkg.woa.WoaUtil;
 import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.FileInputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -115,11 +116,13 @@ public class JarHandler implements PreHandler {
         FileUtil.del(dest);
         // 解压主jar
         JarUtil.unJar(src, jarUnDir);
-        // 裁剪主jar
-        PkgUtil.minimize(src, dest, this::jarFilter);
-        // 裁剪类库jar
+        // 处理类库jar
         this.handleLibs(jarUnDir);
-        // 合并类库jar
+        // 同步类库索引
+        this.updateClasspathIndex(jarUnDir);
+        // 遍历原jar条目，按处理后的目录过滤
+        PkgUtil.minimize(src, dest, (source, name) -> this.jarFilterFromDir(source, name, jarUnDir));
+        // 合并处理后的类库jar和类库索引
         this.mergeLibs(jarUnDir, dest, jdkPath);
         // 设置最小化后的主程序
         packConfig.setMinimizeMainJar(dest);
@@ -159,13 +162,14 @@ public class JarHandler implements PreHandler {
             String fName = mainJarPath.toFile().getName();
             String name = fName.substring(0, fName.lastIndexOf("."));
             Path compactPath = Path.of(mainJarPath.getParent().toString(), name + "_compact.jar");
+            Path compactApplicationJar = this.filteredTinyJar(mainTinyJar);
             int compactType = jarConfig.getCompactType();
             if (compactType == 1) {
                 JulLog.info("compactMainJar with xz start...");
-                CompactJarTool.compact(mainJarPath, Path.of(mainTinyJar), compactPath);
+                CompactJarTool.compact(mainJarPath, compactApplicationJar, compactPath);
             } else {
                 JulLog.info("compactMainJar with zstd start...");
-                CompactJarToolV2.compact(mainJarPath, Path.of(mainTinyJar), compactPath);
+                CompactJarToolV2.compact(mainJarPath, compactApplicationJar, compactPath);
             }
             // 压缩成功
             if (FileUtil.exists(compactPath)) {
@@ -180,6 +184,51 @@ public class JarHandler implements PreHandler {
             ex.printStackTrace();
             JulLog.error("compactMainJar error", ex);
         }
+    }
+
+    /**
+     * 按处理后的应用目录生成紧凑压缩使用的非fat jar
+     *
+     * @param mainTinyJar 原非fat jar
+     * @return 过滤后的非fat jar
+     * @throws Exception 异常
+     */
+    private Path filteredTinyJar(String mainTinyJar) throws Exception {
+        Path tinyJar = Path.of(mainTinyJar);
+        String jarUnDir = this.config.getJarUnDir();
+        if (jarUnDir == null) {
+            return tinyJar;
+        }
+        Path classesDir = Path.of(jarUnDir, "BOOT-INF", "classes");
+        if (!Files.isDirectory(classesDir)) {
+            return tinyJar;
+        }
+        Path filteredJar = Path.of(mainTinyJar + ".filtered.jar");
+        FileUtil.del(filteredJar);
+        PkgUtil.minimize(mainTinyJar, filteredJar.toString(),
+                (src, name) -> this.filteredTinyJarFilter(src, name, classesDir));
+        this.config.addTempFile(filteredJar.toString());
+        JulLog.info("紧凑压缩应用jar已过滤: {}", filteredJar);
+        return filteredJar;
+    }
+
+    /**
+     * 按处理后的BOOT-INF/classes过滤非fat jar条目
+     *
+     * @param src        非fat jar
+     * @param name       jar条目
+     * @param classesDir 处理后的应用目录
+     * @return 是否保留
+     */
+    private boolean filteredTinyJarFilter(String src, String name, Path classesDir) {
+        if (name.endsWith("/")) {
+            return true;
+        }
+        if (!Files.isRegularFile(classesDir.resolve(name))) {
+            JulLog.info("紧凑压缩应用文件:{}已从jar目录清理.", name);
+            return false;
+        }
+        return this.jarFilter(src, name);
     }
 
     /**
@@ -370,6 +419,32 @@ public class JarHandler implements PreHandler {
     }
 
     /**
+     * 按处理后的目录过滤jar条目
+     *
+     * @param src      来源jar
+     * @param name     jar条目
+     * @param jarUnDir jar解压目录
+     * @return 是否保留
+     */
+    private boolean jarFilterFromDir(String src, String name, String jarUnDir) {
+        // 目录项保留
+        if (name.endsWith("/")) {
+            return true;
+        }
+        // 文件已被清理
+        Path path = Path.of(jarUnDir, name);
+        if (!Files.isRegularFile(path)) {
+            JulLog.info("文件:{}已从jar目录清理.", name);
+            return false;
+        }
+        // 类库在mergeLibs中合并处理后的版本
+        if (name.startsWith("BOOT-INF/lib/") && name.endsWith(".jar")) {
+            return false;
+        }
+        return this.jarFilter(src, name);
+    }
+
+    /**
      * 处理类库
      *
      * @param jarUnDir 主jar解压目录
@@ -441,6 +516,53 @@ public class JarHandler implements PreHandler {
     }
 
     /**
+     * 同步类库索引，移除已删除的类库
+     *
+     * @param jarUnDir 主jar解压目录
+     */
+    private void updateClasspathIndex(String jarUnDir) throws Exception {
+        Path indexPath = Path.of(jarUnDir, "BOOT-INF", "classpath.idx");
+        if (!Files.isRegularFile(indexPath)) {
+            return;
+        }
+        List<String> oldLines = Files.readAllLines(indexPath, StandardCharsets.UTF_8);
+        List<String> newLines = new ArrayList<>(oldLines.size());
+        boolean changed = false;
+        for (String line : oldLines) {
+            String dependency = this.classpathDependency(line);
+            if (dependency != null && !Files.isRegularFile(Path.of(jarUnDir, dependency))) {
+                JulLog.warn("类库索引:{}已失效, 已删除.", dependency);
+                changed = true;
+                continue;
+            }
+            newLines.add(line);
+        }
+        if (changed) {
+            Files.write(indexPath, newLines, StandardCharsets.UTF_8);
+            JulLog.info("类库索引已同步: {}", indexPath);
+        }
+    }
+
+    /**
+     * 获取类库索引中的依赖路径
+     *
+     * @param line 索引行
+     * @return 依赖路径
+     */
+    private String classpathDependency(String line) {
+        int start = line.indexOf('"');
+        int end = line.lastIndexOf('"');
+        if (start < 0 || end <= start) {
+            return null;
+        }
+        String dependency = line.substring(start + 1, end);
+        if (dependency.startsWith("BOOT-INF/lib/") && dependency.endsWith(".jar")) {
+            return dependency;
+        }
+        return null;
+    }
+
+    /**
      * 合并类库
      *
      * @param jarUnDir 主jar解压目录
@@ -457,35 +579,44 @@ public class JarHandler implements PreHandler {
         File dir = new File(jarUnDir);
         // lib目录合并
         if (FileUtil.exists(jarUnDir + "/BOOT-INF/lib")) {
-            // 合并lib目录到主jar文件
-            String[] cmdArr = new String[]{"jar", "-uvf0", mainJarNewFile.getName(), "./BOOT-INF/lib"};
-            cmdArr = PkgUtil.getJDKExecCMD(jdkPath, cmdArr);
-            String cmdStr = StringUtil.join(" ", cmdArr);
-            JulLog.info(cmdStr);
-            ProcessExecResult result = RuntimeUtil.execForResult(cmdArr, null, dir);
-            if (!result.isSuccess()) {
-                JulLog.error("Jar error:{} exitCode:{}", result.getError(), result.getExitCode());
-                throw new RuntimeException("Jar error:" + result.getError() + " exitCode:" + result.getExitCode());
-            }
-        } else {// 单个jar逐个合并
+            this.updateJar(jdkPath, dir, mainJarNewFile, "./BOOT-INF/lib");
+        } else {
             List<File> files = FileUtil.getAllFiles(dir);
             files = files.parallelStream().filter(f -> f.isFile() && f.getName().endsWith(".jar")).toList();
             for (File file : files) {
                 String fName = file.getPath().replace(dir.getPath(), "");
-                String[] cmdArr = new String[]{"jar", "-uvf0", mainJarNewFile.getName(), "." + fName};
-                cmdArr = PkgUtil.getJDKExecCMD(jdkPath, cmdArr);
-                String cmdStr = StringUtil.join(" ", cmdArr);
-                JulLog.info(cmdStr);
-                ProcessExecResult result = RuntimeUtil.execForResult(cmdArr, null, dir);
-                if (!result.isSuccess()) {
-                    JulLog.error("Jar error:{} exitCode:{}", result.getError(), result.getExitCode());
-                    throw new RuntimeException("Jar error:" + result.getError() + " exitCode:" + result.getExitCode());
-                }
+                this.updateJar(jdkPath, dir, mainJarNewFile, "." + fName);
             }
         }
-        // 移动主jar文件到原始目录
+        if (FileUtil.exists(jarUnDir + "/BOOT-INF/classpath.idx")) {
+            this.updateJar(jdkPath, dir, mainJarNewFile, "./BOOT-INF/classpath.idx");
+        }
         FileUtil.move(mainJarNewFile, new File(mainJar), true);
         JulLog.info("mergeLibs finish.");
+    }
+
+    /**
+     * 更新jar条目
+     *
+     * @param jdkPath jdk路径
+     * @param dir     工作目录
+     * @param jar     jar文件
+     * @param paths   条目路径
+     */
+    private void updateJar(String jdkPath, File dir, File jar, String... paths) {
+        List<String> cmdList = new ArrayList<>();
+        cmdList.add("jar");
+        cmdList.add("-uvf0");
+        cmdList.add(jar.getName());
+        cmdList.addAll(List.of(paths));
+        String[] cmdArr = PkgUtil.getJDKExecCMD(jdkPath, cmdList.toArray(String[]::new));
+        String cmdStr = StringUtil.join(" ", cmdArr);
+        JulLog.info(cmdStr);
+        ProcessExecResult result = RuntimeUtil.execForResult(cmdArr, null, dir);
+        if (!result.isSuccess()) {
+            JulLog.error("Jar error:{} exitCode:{}", result.getError(), result.getExitCode());
+            throw new RuntimeException("Jar error:" + result.getError() + " exitCode:" + result.getExitCode());
+        }
     }
 
 }
