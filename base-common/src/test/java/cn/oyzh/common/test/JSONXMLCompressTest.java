@@ -1,7 +1,7 @@
 package cn.oyzh.common.test;
 
 import cn.oyzh.common.json.JSONUtil;
-import cn.oyzh.common.xml.XMLUtil;
+import cn.oyzh.common.xml.XmlUtil;
 import com.alibaba.fastjson2.JSON;
 import org.junit.Test;
 import org.w3c.dom.Document;
@@ -81,7 +81,7 @@ public class JSONXMLCompressTest {
                 "\t\t<!-- keep comment -->\n" +
                 "\t</dict>\n" +
                 "</plist>\n";
-        String compressed = XMLUtil.toCompress(xml);
+        String compressed = XmlUtil.toCompress(xml);
         assertTrue(compressed.length() < xml.length());
         // 保留声明、DOCTYPE、注释、CDATA
         assertTrue(compressed.startsWith("<?xml"));
@@ -92,8 +92,8 @@ public class JSONXMLCompressTest {
         assertEquals(leafValues(xml), leafValues(compressed));
         assertEquals(comments(xml), comments(compressed));
         // 幂等
-        assertEquals(compressed, XMLUtil.toCompress(compressed));
-        assertEquals(compressed, XMLUtil.compress(compressed));
+        assertEquals(compressed, XmlUtil.toCompress(compressed));
+        assertEquals(compressed, XmlUtil.compress(compressed));
     }
 
     @Test
@@ -107,9 +107,9 @@ public class JSONXMLCompressTest {
     @Test
     public void benchmarkXml() {
         String xml = buildLargeXml();
-        bench("XML", xml, XMLUtil::toCompress);
+        bench("XML", xml, XmlUtil::toCompress);
         try {
-            assertEquals(leafValues(xml), leafValues(XMLUtil.toCompress(xml)));
+            assertEquals(leafValues(xml), leafValues(XmlUtil.toCompress(xml)));
         } catch (Exception ex) {
             throw new AssertionError(ex);
         }

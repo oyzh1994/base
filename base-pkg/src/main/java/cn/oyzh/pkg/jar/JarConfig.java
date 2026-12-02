@@ -72,7 +72,7 @@ public class JarConfig implements ConfigMargeAble<JarConfig> {
      * @return 是否移除空jar
      */
     public boolean isRemoveEmpty() {
-        return removeEmpty == null || this.removeEmpty;
+        return BooleanUtil.isTrue(this.removeEmpty);
     }
 
     /**

@@ -14,7 +14,7 @@ import java.util.Map;
  * @author oyzh
  * @since 2024-11-14
  */
-public class XMLElement {
+public class XmlElement {
 
     /**
      * 文本内容
@@ -46,14 +46,14 @@ public class XMLElement {
     /**
      * 子节点
      */
-    private List<XMLElement> elements;
+    private List<XmlElement> elements;
 
     /**
      * 获取子节点列表，为空时初始化
      *
      * @return 子节点列表
      */
-    public List<XMLElement> elements() {
+    public List<XmlElement> elements() {
         if (this.elements == null) {
             this.elements = new ArrayList<>();
         }
@@ -66,7 +66,7 @@ public class XMLElement {
      * @param tagName 标签名
      * @return 子节点迭代器
      */
-    public Iterator<XMLElement> elementIterator(String tagName) {
+    public Iterator<XmlElement> elementIterator(String tagName) {
         return this.elements(tagName).iterator();
     }
 
@@ -76,7 +76,7 @@ public class XMLElement {
      * @param tagName 标签名
      * @return 子节点列表
      */
-    public List<XMLElement> elements(String tagName) {
+    public List<XmlElement> elements(String tagName) {
         if (tagName != null && this.elements != null) {
             return this.elements.parallelStream().filter(e -> StringUtil.equals(e.tagName, tagName)).toList();
         }
@@ -89,9 +89,9 @@ public class XMLElement {
      * @param tagName 标签名
      * @return 子节点，未找到返回null
      */
-    public XMLElement element(String tagName) {
+    public XmlElement element(String tagName) {
         if (tagName != null && this.elements != null) {
-            for (XMLElement element : this.elements) {
+            for (XmlElement element : this.elements) {
                 if (StringUtil.equals(element.tagName, tagName)) {
                     return element;
                 }

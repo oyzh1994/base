@@ -1,12 +1,20 @@
 package cn.oyzh.common.xml;
 
+import org.w3c.dom.Document;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import java.io.File;
+
 /**
  * xml工具类
  *
  * @author oyzh
  * @since 2026-10-24
  */
-public class XMLUtil {
+public class XmlUtil {
 
     /**
      * 压缩xml。

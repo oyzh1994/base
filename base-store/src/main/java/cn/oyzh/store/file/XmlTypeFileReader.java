@@ -1,6 +1,6 @@
 package cn.oyzh.store.file;
 
-import cn.oyzh.common.xml.XMLHelper;
+import cn.oyzh.common.xml.XmlHelper;
 
 import javax.xml.stream.XMLEventReader;
 import javax.xml.stream.XMLInputFactory;
@@ -41,7 +41,7 @@ public class XmlTypeFileReader extends TypeFileReader<FileRecord> {
     public XmlTypeFileReader(FileReadConfig config, FileColumns columns) throws Exception {
         this.config = config;
         this.columns = columns;
-        XMLInputFactory factory = XMLHelper.newFactory();
+        XMLInputFactory factory = XmlHelper.newFactory();
         this.reader = factory.createXMLEventReader(new FileInputStream(config.filePath()), config.charset());
         this.init();
     }

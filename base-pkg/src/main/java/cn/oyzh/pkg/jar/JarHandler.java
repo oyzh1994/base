@@ -18,14 +18,15 @@ import cn.oyzh.common.util.JarUtil;
 import cn.oyzh.common.util.NumberUtil;
 import cn.oyzh.common.util.StringUtil;
 import cn.oyzh.common.util.UUIDUtil;
+import cn.oyzh.common.xml.XmlValidator;
 import cn.oyzh.pkg.PackOrder;
 import cn.oyzh.pkg.PreHandler;
+import cn.oyzh.pkg.compact.CompactJarTool;
+import cn.oyzh.pkg.compact.CompactJarToolV2;
 import cn.oyzh.pkg.config.PackConfig;
 import cn.oyzh.pkg.filter.RegFilter;
 import cn.oyzh.pkg.macos.MacosUtil;
 import cn.oyzh.pkg.util.PkgUtil;
-import cn.oyzh.pkg.compact.CompactJarTool;
-import cn.oyzh.pkg.compact.CompactJarToolV2;
 import cn.oyzh.pkg.woa.WoaUtil;
 
 import java.io.BufferedInputStream;
@@ -378,8 +379,20 @@ public class JarHandler implements PreHandler {
         List<Runnable> tasks = new ArrayList<>();
         List<File> files = FileUtil.getAllFiles(jarUnDir);
         AtomicReference<Exception> errRef = new AtomicReference<>();
+        JarConfig jarConfig = this.config.getJarConfig();
+        boolean removeEmpty = jarConfig != null && jarConfig.isEnable() && jarConfig.isRemoveEmpty();
         for (File file : files) {
             try {
+                String extName = FileNameUtil.extName(file);
+                // 移除空文件
+                if (removeEmpty
+                        && (FileNameUtil.isXmlType(extName) || FileNameUtil.isFxmlType(extName))
+                        && XmlValidator.isEffectivelyEmpty(file.toPath())
+                ) {
+                    FileUtil.del(file);
+                    JulLog.warn("xml:{}内容为空, 已删除.", file.getName());
+                    continue;
+                }
                 // 非jar，跳过
                 if (!JarUtil.isJar(file)) {
                     continue;
@@ -396,8 +409,7 @@ public class JarHandler implements PreHandler {
                     continue;
                 }
                 // 内容为空
-                JarConfig jarConfig = this.config.getJarConfig();
-                if (jarConfig != null && jarConfig.isEnable() && jarConfig.isRemoveEmpty() && !JarUtil.hasClass(file.getPath())) {
+                if (removeEmpty && !JarUtil.hasClass(file.getPath())) {
                     FileUtil.del(file);
                     JulLog.warn("类库:{}内容为空, 已删除.", file.getName());
                     continue;

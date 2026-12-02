@@ -16,12 +16,12 @@ import java.util.Map;
  * @author oyzh
  * @since 2024-11-15
  */
-public class XMLDocument {
+public class XmlDocument {
 
     /**
      * 根节点
      */
-    private XMLElement root;
+    private XmlElement root;
 
     /**
      * 读取器
@@ -33,7 +33,7 @@ public class XMLDocument {
      *
      * @param reader 读取器
      */
-    XMLDocument(XMLEventReader reader) {
+    XmlDocument(XMLEventReader reader) {
         this.reader = reader;
     }
 
@@ -42,7 +42,7 @@ public class XMLDocument {
      *
      * @return 根节点
      */
-    public XMLElement getRootElement() {
+    public XmlElement getRootElement() {
         if (this.root == null) {
             try {
                 this.root = parse(this.reader);
@@ -62,13 +62,13 @@ public class XMLDocument {
      * @return 根节点
      * @throws XMLStreamException 解析XML失败时抛出
      */
-    static XMLElement parse(XMLEventReader reader) throws XMLStreamException {
+    static XmlElement parse(XMLEventReader reader) throws XMLStreamException {
         // 当前等级
         int level = 0;
         // 当前节点
-        XMLElement element = null;
+        XmlElement element = null;
         // 节点集合
-        Map<Integer, XMLElement> nodes = new HashMap<>();
+        Map<Integer, XmlElement> nodes = new HashMap<>();
         // 读取节点
         while (reader.hasNext()) {
             // 事件
@@ -96,7 +96,7 @@ public class XMLDocument {
             // 节点开始
             if (event.isStartElement()) {
                 StartElement startElement = event.asStartElement();
-                element = new XMLElement();
+                element = new XmlElement();
                 // 标签名称
                 element.setTagName(startElement.getName().getLocalPart());
                 // 属性
@@ -107,7 +107,7 @@ public class XMLDocument {
                 }
                 level++;
                 // 寻找当前父节点
-                XMLElement pElement = nodes.get(level - 1);
+                XmlElement pElement = nodes.get(level - 1);
                 // 添加到父节点
                 if (pElement != null) {
                     pElement.elements().add(element);
@@ -131,13 +131,13 @@ public class XMLDocument {
         }
 
         // // 遍历数据列表，为节点添加子节点
-        // for (XMLElement subEle : nodes.keySet()) {
+        // for (XmlElement subEle : nodes.keySet()) {
         //     int subLevel = nodes.get(subEle);
         //     // 一级节点
         //     if (subLevel == 2 && root != null) {
         //         root.elements().add(subEle);
         //     } else {// 二级或其他
-        //         for (XMLElement parentEle : nodes.keySet()) {
+        //         for (XmlElement parentEle : nodes.keySet()) {
         //             int parentLevel = nodes.get(parentEle);
         //             if (parentLevel == subLevel - 1) {
         //                 parentEle.elements().add(subEle);

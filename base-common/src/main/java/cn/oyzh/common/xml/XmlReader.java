@@ -12,7 +12,7 @@ import java.nio.charset.StandardCharsets;
  * @author oyzh
  * @since 2024-11-14
  */
-public class XMLReader implements AutoCloseable {
+public class XmlReader implements AutoCloseable {
 
     /**
      * xml读取器
@@ -23,9 +23,9 @@ public class XMLReader implements AutoCloseable {
      * 读取流
      *
      * @param stream 流
-     * @return XMLDocument
+     * @return XmlDocument
      */
-    public XMLDocument read(InputStream stream) {
+    public XmlDocument read(InputStream stream) {
         return this.read(stream, StandardCharsets.UTF_8.name());
     }
 
@@ -34,14 +34,14 @@ public class XMLReader implements AutoCloseable {
      *
      * @param stream   流
      * @param encoding 字符编码
-     * @return XMLDocument
+     * @return XmlDocument
      */
-    public XMLDocument read(InputStream stream, String encoding) {
+    public XmlDocument read(InputStream stream, String encoding) {
         if (stream != null) {
             try {
-                XMLInputFactory factory = XMLHelper.newFactory();
+                XMLInputFactory factory = XmlHelper.newFactory();
                 this.reader = factory.createXMLEventReader(stream, encoding);
-                return new XMLDocument(this.reader);
+                return new XmlDocument(this.reader);
             } catch (XMLStreamException ex) {
                 throw new RuntimeException(ex);
             }

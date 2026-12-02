@@ -8,7 +8,7 @@ import javax.xml.stream.XMLInputFactory;
  * @author oyzh
  * @since 2024-11-28
  */
-public class XMLHelper {
+public class XmlHelper {
 
     /**
      * 创建禁用了DTD支持的XML输入工厂，以避免外部实体注入风险

@@ -97,6 +97,16 @@ public class FileNameUtil {
     }
 
     /**
+     * 是否fxml类型
+     *
+     * @param fileType 文件类型
+     * @return 结果
+     */
+    public static boolean isFxmlType(String fileType) {
+        return "fxml".equalsIgnoreCase(fileType);
+    }
+
+    /**
      * 是否csv类型
      *
      * @param fileType 文件类型
