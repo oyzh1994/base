@@ -15,10 +15,22 @@ public final class SetIndicatorMap implements OneWayRequest {
   private final short deviceSpec;
   private final List<IndicatorMap> maps;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetIndicator映射
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetIndicatorMap readSetIndicatorMap(X11Input in) throws IOException {
     SetIndicatorMap.SetIndicatorMapBuilder javaBuilder = SetIndicatorMap.builder();
     byte majorOpcode = in.readCard8();
@@ -56,6 +68,11 @@ public final class SetIndicatorMap implements OneWayRequest {
     return 12 + XObject.sizeOf(maps);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -67,10 +84,18 @@ public final class SetIndicatorMap implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private List<IndicatorMap> maps;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12 + XObject.sizeOf(maps);
     }
 
+    /**
+     * 构造SetIndicatorMapBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetIndicatorMapBuilder() {
     }
@@ -96,6 +121,11 @@ public final class SetIndicatorMap implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetIndicatorMap build() {
       return new SetIndicatorMap(this.deviceSpec, this.maps);
@@ -108,6 +138,12 @@ public final class SetIndicatorMap implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetIndicatorMap实例
+   *
+   * @param deviceSpec deviceSpec
+   * @param maps maps
+   */
   @java.lang.SuppressWarnings("all")
   SetIndicatorMap(final short deviceSpec, final List<IndicatorMap> maps) {
     if (maps == null) {
@@ -117,16 +153,31 @@ public final class SetIndicatorMap implements OneWayRequest {
     this.maps = maps;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetIndicatorMap.SetIndicatorMapBuilder builder() {
     return new SetIndicatorMap.SetIndicatorMapBuilder();
   }
 
+  /**
+   * 获取DeviceSpec
+   *
+   * @return 获取到的DeviceSpec
+   */
   @java.lang.SuppressWarnings("all")
   public short getDeviceSpec() {
     return this.deviceSpec;
   }
 
+  /**
+   * 获取Maps
+   *
+   * @return 获取到的Maps
+   */
   @java.lang.SuppressWarnings("all")
   public List<IndicatorMap> getMaps() {
     return this.maps;

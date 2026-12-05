@@ -11,10 +11,22 @@ public final class SelectCursorInput implements OneWayRequest {
   private final int window;
   private final int eventMask;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取选择Cursor输入
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static SelectCursorInput readSelectCursorInput(X11Input in) throws IOException {
     SelectCursorInput.SelectCursorInputBuilder javaBuilder = SelectCursorInput.builder();
     byte majorOpcode = in.readCard8();
@@ -35,6 +47,11 @@ public final class SelectCursorInput implements OneWayRequest {
     out.writeCard32(eventMask);
   }
 
+  /**
+   * 判断是否为事件MaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isEventMaskEnabled(CursorNotifyMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -52,6 +69,11 @@ public final class SelectCursorInput implements OneWayRequest {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -63,6 +85,11 @@ public final class SelectCursorInput implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int eventMask;
 
+    /**
+     * 判断是否为事件MaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isEventMaskEnabled(CursorNotifyMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -75,6 +102,11 @@ public final class SelectCursorInput implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取事件MaskEnable
+     *
+     * @return 处理结果
+     */
     public SelectCursorInput.SelectCursorInputBuilder eventMaskEnable(CursorNotifyMask... maskEnums) {
       for (CursorNotifyMask m : maskEnums) {
         eventMask((int) m.enableFor(eventMask));
@@ -82,6 +114,11 @@ public final class SelectCursorInput implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取事件MaskDisable
+     *
+     * @return 处理结果
+     */
     public SelectCursorInput.SelectCursorInputBuilder eventMaskDisable(CursorNotifyMask... maskEnums) {
       for (CursorNotifyMask m : maskEnums) {
         eventMask((int) m.disableFor(eventMask));
@@ -89,10 +126,18 @@ public final class SelectCursorInput implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造SelectCursorInputBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SelectCursorInputBuilder() {
     }
@@ -115,6 +160,11 @@ public final class SelectCursorInput implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public SelectCursorInput build() {
       return new SelectCursorInput(this.window, this.eventMask);
@@ -127,22 +177,43 @@ public final class SelectCursorInput implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SelectCursorInput实例
+   *
+   * @param window 窗口
+   * @param eventMask 事件Mask
+   */
   @java.lang.SuppressWarnings("all")
   SelectCursorInput(final int window, final int eventMask) {
     this.window = window;
     this.eventMask = eventMask;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static SelectCursorInput.SelectCursorInputBuilder builder() {
     return new SelectCursorInput.SelectCursorInputBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取事件Mask
+   *
+   * @return 获取到的事件Mask
+   */
   @java.lang.SuppressWarnings("all")
   public int getEventMask() {
     return this.eventMask;

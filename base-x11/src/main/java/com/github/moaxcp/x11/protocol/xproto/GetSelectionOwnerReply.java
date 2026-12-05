@@ -10,6 +10,15 @@ public final class GetSelectionOwnerReply implements XReply {
   private final short sequenceNumber;
   private final int owner;
 
+  /**
+   * 读取GetSelectionOwnerReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetSelectionOwnerReply readGetSelectionOwnerReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     GetSelectionOwnerReply.GetSelectionOwnerReplyBuilder javaBuilder = GetSelectionOwnerReply.builder();
     int length = in.readCard32();
@@ -34,6 +43,11 @@ public final class GetSelectionOwnerReply implements XReply {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -45,10 +59,18 @@ public final class GetSelectionOwnerReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int owner;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造GetSelectionOwnerReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetSelectionOwnerReplyBuilder() {
     }
@@ -71,6 +93,11 @@ public final class GetSelectionOwnerReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetSelectionOwnerReply build() {
       return new GetSelectionOwnerReply(this.sequenceNumber, this.owner);
@@ -83,22 +110,43 @@ public final class GetSelectionOwnerReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetSelectionOwnerReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param owner owner
+   */
   @java.lang.SuppressWarnings("all")
   GetSelectionOwnerReply(final short sequenceNumber, final int owner) {
     this.sequenceNumber = sequenceNumber;
     this.owner = owner;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetSelectionOwnerReply.GetSelectionOwnerReplyBuilder builder() {
     return new GetSelectionOwnerReply.GetSelectionOwnerReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Owner
+   *
+   * @return 获取到的Owner
+   */
   @java.lang.SuppressWarnings("all")
   public int getOwner() {
     return this.owner;

@@ -30,6 +30,9 @@ public class ProviderRegistry {
     private static HashMap<String, AuthenticationProvider> authenticationProviders =
         new HashMap<String, AuthenticationProvider>();
 
+    /**
+     * 初始化
+     */
     public static void initialize() {
         synchronized (ProviderRegistry.class) {
             if (initialized)
@@ -58,12 +61,23 @@ public class ProviderRegistry {
         }
     }
 
+    /**
+     * 获取Provider
+     *
+     * @param scheme scheme
+     * @return 获取到的Provider
+     */
     public static AuthenticationProvider getProvider(String scheme) {
         if(!initialized)
             initialize();
         return authenticationProviders.get(scheme);
     }
 
+    /**
+     * 获取列表Providers
+     *
+     * @return 结果字符串
+     */
     public static String listProviders() {
         StringBuilder sb = new StringBuilder();
         for(String s: authenticationProviders.keySet()) {

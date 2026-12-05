@@ -11,10 +11,22 @@ public final class SetMonitor implements OneWayRequest {
   private final int window;
   private final MonitorInfo monitorinfo;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetMonitor
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetMonitor readSetMonitor(X11Input in) throws IOException {
     SetMonitor.SetMonitorBuilder javaBuilder = SetMonitor.builder();
     byte majorOpcode = in.readCard8();
@@ -42,6 +54,11 @@ public final class SetMonitor implements OneWayRequest {
     return 8 + monitorinfo.getSize();
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -53,10 +70,18 @@ public final class SetMonitor implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private MonitorInfo monitorinfo;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8 + monitorinfo.getSize();
     }
 
+    /**
+     * 构造SetMonitorBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetMonitorBuilder() {
     }
@@ -82,6 +107,11 @@ public final class SetMonitor implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetMonitor build() {
       return new SetMonitor(this.window, this.monitorinfo);
@@ -94,6 +124,12 @@ public final class SetMonitor implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetMonitor实例
+   *
+   * @param window 窗口
+   * @param monitorinfo monitorinfo
+   */
   @java.lang.SuppressWarnings("all")
   SetMonitor(final int window, final MonitorInfo monitorinfo) {
     if (monitorinfo == null) {
@@ -103,16 +139,31 @@ public final class SetMonitor implements OneWayRequest {
     this.monitorinfo = monitorinfo;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetMonitor.SetMonitorBuilder builder() {
     return new SetMonitor.SetMonitorBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Monitorinfo
+   *
+   * @return 获取到的Monitorinfo
+   */
   @java.lang.SuppressWarnings("all")
   public MonitorInfo getMonitorinfo() {
     return this.monitorinfo;

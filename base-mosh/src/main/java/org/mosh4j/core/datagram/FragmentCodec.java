@@ -144,6 +144,12 @@ public final class FragmentCodec {
         return null;
     }
 
+    /**
+     * 获取zlibCompress
+     *
+     * @param input 输入
+     * @return 结果集合
+     */
     private static byte[] zlibCompress(byte[] input) {
         Deflater deflater = new Deflater();
         try {
@@ -161,6 +167,12 @@ public final class FragmentCodec {
         }
     }
 
+    /**
+     * 获取zlibDecompress
+     *
+     * @param input 输入
+     * @return 结果集合
+     */
     private static byte[] zlibDecompress(byte[] input) {
         Inflater inflater = new Inflater();
         try {
@@ -198,10 +210,22 @@ public final class FragmentCodec {
         int totalFragments = -1;
         long bufferedBytes = 0;
 
+        /**
+         * 构造FragmentAssembly实例
+         *
+         * @param id 标识
+         */
         FragmentAssembly(long id) {
             this.id = id;
         }
 
+        /**
+         * 添加Fragment
+         *
+         * @param num 数值
+         * @param data 数据
+         * @param isFinal isFinal
+         */
         void addFragment(int num, byte[] data, boolean isFinal) {
             byte[] prev = fragments.put(num, data);
             if (prev != null) {
@@ -217,6 +241,11 @@ public final class FragmentCodec {
             }
         }
 
+        /**
+         * 判断是否为Complete
+         *
+         * @return 是否满足条件
+         */
         boolean isComplete() {
             if (totalFragments <= 0) return false;
             if (fragments.size() != totalFragments) return false;
@@ -226,6 +255,11 @@ public final class FragmentCodec {
             return true;
         }
 
+        /**
+         * 获取assemble
+         *
+         * @return 结果集合
+         */
         byte[] assemble() {
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             for (int i = 0; i < totalFragments; i++) {

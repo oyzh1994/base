@@ -13,6 +13,15 @@ public final class AllocColorPlanesReply implements XReply {
   private final int blueMask;
   private final int[] pixels;
 
+  /**
+   * 读取Alloc颜色PlanesReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static AllocColorPlanesReply readAllocColorPlanesReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     AllocColorPlanesReply.AllocColorPlanesReplyBuilder javaBuilder = AllocColorPlanesReply.builder();
     int length = in.readCard32();
@@ -57,6 +66,11 @@ public final class AllocColorPlanesReply implements XReply {
     return 32 + 4 * pixels.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -74,10 +88,18 @@ public final class AllocColorPlanesReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int[] pixels;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + 4 * pixels.length;
     }
 
+    /**
+     * 构造AllocColorPlanesReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     AllocColorPlanesReplyBuilder() {
     }
@@ -130,6 +152,11 @@ public final class AllocColorPlanesReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public AllocColorPlanesReply build() {
       return new AllocColorPlanesReply(this.sequenceNumber, this.redMask, this.greenMask, this.blueMask, this.pixels);
@@ -142,6 +169,15 @@ public final class AllocColorPlanesReply implements XReply {
     }
   }
 
+  /**
+   * 构造AllocColorPlanesReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param redMask redMask
+   * @param greenMask greenMask
+   * @param blueMask blueMask
+   * @param pixels pixels
+   */
   @java.lang.SuppressWarnings("all")
   AllocColorPlanesReply(final short sequenceNumber, final int redMask, final int greenMask, final int blueMask, final int[] pixels) {
     if (pixels == null) {
@@ -154,31 +190,61 @@ public final class AllocColorPlanesReply implements XReply {
     this.pixels = pixels;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static AllocColorPlanesReply.AllocColorPlanesReplyBuilder builder() {
     return new AllocColorPlanesReply.AllocColorPlanesReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取RedMask
+   *
+   * @return 获取到的RedMask
+   */
   @java.lang.SuppressWarnings("all")
   public int getRedMask() {
     return this.redMask;
   }
 
+  /**
+   * 获取GreenMask
+   *
+   * @return 获取到的GreenMask
+   */
   @java.lang.SuppressWarnings("all")
   public int getGreenMask() {
     return this.greenMask;
   }
 
+  /**
+   * 获取BlueMask
+   *
+   * @return 获取到的BlueMask
+   */
   @java.lang.SuppressWarnings("all")
   public int getBlueMask() {
     return this.blueMask;
   }
 
+  /**
+   * 获取Pixels
+   *
+   * @return 获取到的Pixels
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getPixels() {
     return this.pixels;

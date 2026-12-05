@@ -11,14 +11,31 @@ public final class GetIndicatorState implements TwoWayRequest<GetIndicatorStateR
   public static final byte OPCODE = 12;
   private final short deviceSpec;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetIndicatorStateReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetIndicatorStateReply.readGetIndicatorStateReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetIndicator状态
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetIndicatorState readGetIndicatorState(X11Input in) throws IOException {
     GetIndicatorState.GetIndicatorStateBuilder javaBuilder = GetIndicatorState.builder();
     byte majorOpcode = in.readCard8();
@@ -43,6 +60,11 @@ public final class GetIndicatorState implements TwoWayRequest<GetIndicatorStateR
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -52,10 +74,18 @@ public final class GetIndicatorState implements TwoWayRequest<GetIndicatorStateR
     @java.lang.SuppressWarnings("all")
     private short deviceSpec;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造GetIndicatorStateBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetIndicatorStateBuilder() {
     }
@@ -69,6 +99,11 @@ public final class GetIndicatorState implements TwoWayRequest<GetIndicatorStateR
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetIndicatorState build() {
       return new GetIndicatorState(this.deviceSpec);
@@ -81,16 +116,31 @@ public final class GetIndicatorState implements TwoWayRequest<GetIndicatorStateR
     }
   }
 
+  /**
+   * 构造GetIndicatorState实例
+   *
+   * @param deviceSpec deviceSpec
+   */
   @java.lang.SuppressWarnings("all")
   GetIndicatorState(final short deviceSpec) {
     this.deviceSpec = deviceSpec;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetIndicatorState.GetIndicatorStateBuilder builder() {
     return new GetIndicatorState.GetIndicatorStateBuilder();
   }
 
+  /**
+   * 获取DeviceSpec
+   *
+   * @return 获取到的DeviceSpec
+   */
   @java.lang.SuppressWarnings("all")
   public short getDeviceSpec() {
     return this.deviceSpec;

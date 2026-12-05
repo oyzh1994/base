@@ -14,14 +14,31 @@ public final class CreateLease implements TwoWayRequest<CreateLeaseReply> {
   private final int[] crtcs;
   private final int[] outputs;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<CreateLeaseReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> CreateLeaseReply.readCreateLeaseReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取创建Lease
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CreateLease readCreateLease(X11Input in) throws IOException {
     CreateLease.CreateLeaseBuilder javaBuilder = CreateLease.builder();
     byte majorOpcode = in.readCard8();
@@ -61,6 +78,11 @@ public final class CreateLease implements TwoWayRequest<CreateLeaseReply> {
     return 16 + 4 * crtcs.length + 4 * outputs.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -76,10 +98,18 @@ public final class CreateLease implements TwoWayRequest<CreateLeaseReply> {
     @java.lang.SuppressWarnings("all")
     private int[] outputs;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16 + 4 * crtcs.length + 4 * outputs.length;
     }
 
+    /**
+     * 构造CreateLeaseBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CreateLeaseBuilder() {
     }
@@ -126,6 +156,11 @@ public final class CreateLease implements TwoWayRequest<CreateLeaseReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CreateLease build() {
       return new CreateLease(this.window, this.lid, this.crtcs, this.outputs);
@@ -138,6 +173,14 @@ public final class CreateLease implements TwoWayRequest<CreateLeaseReply> {
     }
   }
 
+  /**
+   * 构造CreateLease实例
+   *
+   * @param window 窗口
+   * @param lid lid
+   * @param crtcs crtcs
+   * @param outputs outputs
+   */
   @java.lang.SuppressWarnings("all")
   CreateLease(final int window, final int lid, final int[] crtcs, final int[] outputs) {
     if (crtcs == null) {
@@ -152,26 +195,51 @@ public final class CreateLease implements TwoWayRequest<CreateLeaseReply> {
     this.outputs = outputs;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CreateLease.CreateLeaseBuilder builder() {
     return new CreateLease.CreateLeaseBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Lid
+   *
+   * @return 获取到的Lid
+   */
   @java.lang.SuppressWarnings("all")
   public int getLid() {
     return this.lid;
   }
 
+  /**
+   * 获取Crtcs
+   *
+   * @return 获取到的Crtcs
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getCrtcs() {
     return this.crtcs;
   }
 
+  /**
+   * 获取Outputs
+   *
+   * @return 获取到的Outputs
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getOutputs() {
     return this.outputs;

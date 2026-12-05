@@ -34,6 +34,9 @@ public class SyncCommand extends CliCommand {
     private static Options options = new Options();
     private String[] args;
 
+    /**
+     * 构造SyncCommand实例
+     */
     public SyncCommand() {
         super("sync", "path");
     }
@@ -55,6 +58,13 @@ public class SyncCommand extends CliCommand {
         String path = args[1];
         zk.sync(path, new AsyncCallback.VoidCallback() {
 
+            /**
+             * 处理结果
+             *
+             * @param rc rc
+             * @param path 路径
+             * @param ctx ctx
+             */
             public void processResult(int rc, String path, Object ctx) {
                 out.println("Sync returned " + rc);
             }

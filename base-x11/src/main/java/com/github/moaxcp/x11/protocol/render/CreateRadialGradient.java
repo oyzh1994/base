@@ -19,10 +19,22 @@ public final class CreateRadialGradient implements OneWayRequest {
   private final int[] stops;
   private final List<Color> colors;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取创建RadialGradient
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CreateRadialGradient readCreateRadialGradient(X11Input in) throws IOException {
     CreateRadialGradient.CreateRadialGradientBuilder javaBuilder = CreateRadialGradient.builder();
     byte majorOpcode = in.readCard8();
@@ -73,6 +85,11 @@ public final class CreateRadialGradient implements OneWayRequest {
     return 36 + 4 * stops.length + XObject.sizeOf(colors);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -94,10 +111,18 @@ public final class CreateRadialGradient implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private List<Color> colors;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 36 + 4 * stops.length + XObject.sizeOf(colors);
     }
 
+    /**
+     * 构造CreateRadialGradientBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CreateRadialGradientBuilder() {
     }
@@ -177,6 +202,11 @@ public final class CreateRadialGradient implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CreateRadialGradient build() {
       return new CreateRadialGradient(this.picture, this.inner, this.outer, this.innerRadius, this.outerRadius, this.stops, this.colors);
@@ -189,6 +219,17 @@ public final class CreateRadialGradient implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造CreateRadialGradient实例
+   *
+   * @param picture picture
+   * @param inner inner
+   * @param outer outer
+   * @param innerRadius innerRadius
+   * @param outerRadius outerRadius
+   * @param stops stops
+   * @param colors colors
+   */
   @java.lang.SuppressWarnings("all")
   CreateRadialGradient(final int picture, final Pointfix inner, final Pointfix outer, final int innerRadius, final int outerRadius, final int[] stops, final List<Color> colors) {
     if (inner == null) {
@@ -212,41 +253,81 @@ public final class CreateRadialGradient implements OneWayRequest {
     this.colors = colors;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CreateRadialGradient.CreateRadialGradientBuilder builder() {
     return new CreateRadialGradient.CreateRadialGradientBuilder();
   }
 
+  /**
+   * 获取Picture
+   *
+   * @return 获取到的Picture
+   */
   @java.lang.SuppressWarnings("all")
   public int getPicture() {
     return this.picture;
   }
 
+  /**
+   * 获取Inner
+   *
+   * @return 获取到的Inner
+   */
   @java.lang.SuppressWarnings("all")
   public Pointfix getInner() {
     return this.inner;
   }
 
+  /**
+   * 获取Outer
+   *
+   * @return 获取到的Outer
+   */
   @java.lang.SuppressWarnings("all")
   public Pointfix getOuter() {
     return this.outer;
   }
 
+  /**
+   * 获取InnerRadius
+   *
+   * @return 获取到的InnerRadius
+   */
   @java.lang.SuppressWarnings("all")
   public int getInnerRadius() {
     return this.innerRadius;
   }
 
+  /**
+   * 获取OuterRadius
+   *
+   * @return 获取到的OuterRadius
+   */
   @java.lang.SuppressWarnings("all")
   public int getOuterRadius() {
     return this.outerRadius;
   }
 
+  /**
+   * 获取Stops
+   *
+   * @return 获取到的Stops
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getStops() {
     return this.stops;
   }
 
+  /**
+   * 获取Colors
+   *
+   * @return 获取到的Colors
+   */
   @java.lang.SuppressWarnings("all")
   public List<Color> getColors() {
     return this.colors;

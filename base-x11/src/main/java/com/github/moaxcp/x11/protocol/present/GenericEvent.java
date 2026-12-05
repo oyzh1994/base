@@ -26,6 +26,15 @@ public final class GenericEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取Generic事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GenericEvent readGenericEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     GenericEvent.GenericEventBuilder javaBuilder = GenericEvent.builder();
     byte extension = in.readCard8();
@@ -62,6 +71,11 @@ public final class GenericEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -83,10 +97,18 @@ public final class GenericEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private int event;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造GenericEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GenericEventBuilder() {
     }
@@ -154,6 +176,11 @@ public final class GenericEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GenericEvent build() {
       return new GenericEvent(this.firstEventOffset, this.sentEvent, this.extension, this.sequenceNumber, this.length, this.evtype, this.event);
@@ -166,6 +193,17 @@ public final class GenericEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造GenericEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param extension extension
+   * @param sequenceNumber sequence数值
+   * @param length 长度
+   * @param evtype evtype
+   * @param event 事件
+   */
   @java.lang.SuppressWarnings("all")
   GenericEvent(final byte firstEventOffset, final boolean sentEvent, final byte extension, final short sequenceNumber, final int length, final short evtype, final int event) {
     this.firstEventOffset = firstEventOffset;
@@ -177,41 +215,81 @@ public final class GenericEvent implements XEvent {
     this.event = event;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GenericEvent.GenericEventBuilder builder() {
     return new GenericEvent.GenericEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Extension
+   *
+   * @return 获取到的Extension
+   */
   @java.lang.SuppressWarnings("all")
   public byte getExtension() {
     return this.extension;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取长度
+   *
+   * @return 获取到的长度
+   */
   @java.lang.SuppressWarnings("all")
   public int getLength() {
     return this.length;
   }
 
+  /**
+   * 获取Evtype
+   *
+   * @return 获取到的Evtype
+   */
   @java.lang.SuppressWarnings("all")
   public short getEvtype() {
     return this.evtype;
   }
 
+  /**
+   * 获取事件
+   *
+   * @return 获取到的事件
+   */
   @java.lang.SuppressWarnings("all")
   public int getEvent() {
     return this.event;

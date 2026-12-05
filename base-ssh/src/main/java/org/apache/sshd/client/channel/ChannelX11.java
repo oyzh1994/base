@@ -63,6 +63,12 @@ public class ChannelX11 extends AbstractClientChannel {
     /** Set once the connection setup request cannot be honoured. */
     private boolean setupRejected;
 
+    /**
+     * 构造ChannelX11实例
+     *
+     * @param host 主机
+     * @param port 端口
+     */
     public ChannelX11(String host, int port) {
         super("x11");
         this.host = host;
@@ -240,6 +246,11 @@ public class ChannelX11 extends AbstractClientChannel {
         return merged;
     }
 
+    /**
+     * 执行rejectSetup处理
+     *
+     * @throws IOException 异常
+     */
     private void rejectSetup() throws IOException {
         setupRequest = null;
         setupRejected = true;
@@ -252,12 +263,20 @@ public class ChannelX11 extends AbstractClientChannel {
         close(true);
     }
 
+    /**
+     * 注销Self
+     */
     private void unregisterSelf() {
         getSession().getService(ClientConnectionService.class)
                 .unregisterChannel(this);
         close(true);
     }
 
+    /**
+     * 获取XCookie
+     *
+     * @return 获取到的XCookie
+     */
     protected byte[] getXCookie() {
         final Object xCookie = X11_COOKIE.getOrNull(getSession());
         if (xCookie instanceof byte[]) {
@@ -266,6 +285,11 @@ public class ChannelX11 extends AbstractClientChannel {
         return null;
     }
 
+    /**
+     * 创建X11Io处理器
+     *
+     * @return 处理结果
+     */
     protected IoHandler createX11IoHandler() {
         return new X11IoHandler(this, log);
     }

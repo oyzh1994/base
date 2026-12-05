@@ -19,6 +19,15 @@ public final class QueryExtentsReply implements XReply {
   private final short clipShapeExtentsWidth;
   private final short clipShapeExtentsHeight;
 
+  /**
+   * 读取查询ExtentsReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryExtentsReply readQueryExtentsReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     QueryExtentsReply.QueryExtentsReplyBuilder javaBuilder = QueryExtentsReply.builder();
     int length = in.readCard32();
@@ -72,6 +81,11 @@ public final class QueryExtentsReply implements XReply {
     return 28;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -101,10 +115,18 @@ public final class QueryExtentsReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private short clipShapeExtentsHeight;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 28;
     }
 
+    /**
+     * 构造QueryExtentsReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryExtentsReplyBuilder() {
     }
@@ -208,6 +230,11 @@ public final class QueryExtentsReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryExtentsReply build() {
       return new QueryExtentsReply(this.sequenceNumber, this.boundingShaped, this.clipShaped, this.boundingShapeExtentsX, this.boundingShapeExtentsY, this.boundingShapeExtentsWidth, this.boundingShapeExtentsHeight, this.clipShapeExtentsX, this.clipShapeExtentsY, this.clipShapeExtentsWidth, this.clipShapeExtentsHeight);
@@ -220,6 +247,21 @@ public final class QueryExtentsReply implements XReply {
     }
   }
 
+  /**
+   * 构造QueryExtentsReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param boundingShaped boundingShaped
+   * @param clipShaped clipShaped
+   * @param boundingShapeExtentsX boundingShapeExtentsX
+   * @param boundingShapeExtentsY boundingShapeExtentsY
+   * @param boundingShapeExtentsWidth boundingShapeExtents宽度
+   * @param boundingShapeExtentsHeight boundingShapeExtents高度
+   * @param clipShapeExtentsX clipShapeExtentsX
+   * @param clipShapeExtentsY clipShapeExtentsY
+   * @param clipShapeExtentsWidth clipShapeExtents宽度
+   * @param clipShapeExtentsHeight clipShapeExtents高度
+   */
   @java.lang.SuppressWarnings("all")
   QueryExtentsReply(final short sequenceNumber, final boolean boundingShaped, final boolean clipShaped, final short boundingShapeExtentsX, final short boundingShapeExtentsY, final short boundingShapeExtentsWidth, final short boundingShapeExtentsHeight, final short clipShapeExtentsX, final short clipShapeExtentsY, final short clipShapeExtentsWidth, final short clipShapeExtentsHeight) {
     this.sequenceNumber = sequenceNumber;
@@ -235,61 +277,121 @@ public final class QueryExtentsReply implements XReply {
     this.clipShapeExtentsHeight = clipShapeExtentsHeight;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryExtentsReply.QueryExtentsReplyBuilder builder() {
     return new QueryExtentsReply.QueryExtentsReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 判断是否为BoundingShaped
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isBoundingShaped() {
     return this.boundingShaped;
   }
 
+  /**
+   * 判断是否为ClipShaped
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isClipShaped() {
     return this.clipShaped;
   }
 
+  /**
+   * 获取BoundingShapeExtentsX
+   *
+   * @return 获取到的BoundingShapeExtentsX
+   */
   @java.lang.SuppressWarnings("all")
   public short getBoundingShapeExtentsX() {
     return this.boundingShapeExtentsX;
   }
 
+  /**
+   * 获取BoundingShapeExtentsY
+   *
+   * @return 获取到的BoundingShapeExtentsY
+   */
   @java.lang.SuppressWarnings("all")
   public short getBoundingShapeExtentsY() {
     return this.boundingShapeExtentsY;
   }
 
+  /**
+   * 获取BoundingShapeExtents宽度
+   *
+   * @return 获取到的BoundingShapeExtents宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getBoundingShapeExtentsWidth() {
     return this.boundingShapeExtentsWidth;
   }
 
+  /**
+   * 获取BoundingShapeExtents高度
+   *
+   * @return 获取到的BoundingShapeExtents高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getBoundingShapeExtentsHeight() {
     return this.boundingShapeExtentsHeight;
   }
 
+  /**
+   * 获取ClipShapeExtentsX
+   *
+   * @return 获取到的ClipShapeExtentsX
+   */
   @java.lang.SuppressWarnings("all")
   public short getClipShapeExtentsX() {
     return this.clipShapeExtentsX;
   }
 
+  /**
+   * 获取ClipShapeExtentsY
+   *
+   * @return 获取到的ClipShapeExtentsY
+   */
   @java.lang.SuppressWarnings("all")
   public short getClipShapeExtentsY() {
     return this.clipShapeExtentsY;
   }
 
+  /**
+   * 获取ClipShapeExtents宽度
+   *
+   * @return 获取到的ClipShapeExtents宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getClipShapeExtentsWidth() {
     return this.clipShapeExtentsWidth;
   }
 
+  /**
+   * 获取ClipShapeExtents高度
+   *
+   * @return 获取到的ClipShapeExtents高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getClipShapeExtentsHeight() {
     return this.clipShapeExtentsHeight;

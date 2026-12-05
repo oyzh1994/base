@@ -17,6 +17,13 @@ public final class Transform implements XStruct {
   private final int matrix32;
   private final int matrix33;
 
+  /**
+   * 读取Transform
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Transform readTransform(X11Input in) throws IOException {
     Transform.TransformBuilder javaBuilder = Transform.builder();
     int matrix11 = in.readInt32();
@@ -58,6 +65,11 @@ public final class Transform implements XStruct {
     return 36;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -83,10 +95,18 @@ public final class Transform implements XStruct {
     @java.lang.SuppressWarnings("all")
     private int matrix33;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 36;
     }
 
+    /**
+     * 构造TransformBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     TransformBuilder() {
     }
@@ -172,6 +192,11 @@ public final class Transform implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Transform build() {
       return new Transform(this.matrix11, this.matrix12, this.matrix13, this.matrix21, this.matrix22, this.matrix23, this.matrix31, this.matrix32, this.matrix33);
@@ -184,6 +209,19 @@ public final class Transform implements XStruct {
     }
   }
 
+  /**
+   * 构造Transform实例
+   *
+   * @param matrix11 matrix11
+   * @param matrix12 matrix12
+   * @param matrix13 matrix13
+   * @param matrix21 matrix21
+   * @param matrix22 matrix22
+   * @param matrix23 matrix23
+   * @param matrix31 matrix31
+   * @param matrix32 matrix32
+   * @param matrix33 matrix33
+   */
   @java.lang.SuppressWarnings("all")
   Transform(final int matrix11, final int matrix12, final int matrix13, final int matrix21, final int matrix22, final int matrix23, final int matrix31, final int matrix32, final int matrix33) {
     this.matrix11 = matrix11;
@@ -197,51 +235,101 @@ public final class Transform implements XStruct {
     this.matrix33 = matrix33;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Transform.TransformBuilder builder() {
     return new Transform.TransformBuilder();
   }
 
+  /**
+   * 获取Matrix11
+   *
+   * @return 获取到的Matrix11
+   */
   @java.lang.SuppressWarnings("all")
   public int getMatrix11() {
     return this.matrix11;
   }
 
+  /**
+   * 获取Matrix12
+   *
+   * @return 获取到的Matrix12
+   */
   @java.lang.SuppressWarnings("all")
   public int getMatrix12() {
     return this.matrix12;
   }
 
+  /**
+   * 获取Matrix13
+   *
+   * @return 获取到的Matrix13
+   */
   @java.lang.SuppressWarnings("all")
   public int getMatrix13() {
     return this.matrix13;
   }
 
+  /**
+   * 获取Matrix21
+   *
+   * @return 获取到的Matrix21
+   */
   @java.lang.SuppressWarnings("all")
   public int getMatrix21() {
     return this.matrix21;
   }
 
+  /**
+   * 获取Matrix22
+   *
+   * @return 获取到的Matrix22
+   */
   @java.lang.SuppressWarnings("all")
   public int getMatrix22() {
     return this.matrix22;
   }
 
+  /**
+   * 获取Matrix23
+   *
+   * @return 获取到的Matrix23
+   */
   @java.lang.SuppressWarnings("all")
   public int getMatrix23() {
     return this.matrix23;
   }
 
+  /**
+   * 获取Matrix31
+   *
+   * @return 获取到的Matrix31
+   */
   @java.lang.SuppressWarnings("all")
   public int getMatrix31() {
     return this.matrix31;
   }
 
+  /**
+   * 获取Matrix32
+   *
+   * @return 获取到的Matrix32
+   */
   @java.lang.SuppressWarnings("all")
   public int getMatrix32() {
     return this.matrix32;
   }
 
+  /**
+   * 获取Matrix33
+   *
+   * @return 获取到的Matrix33
+   */
   @java.lang.SuppressWarnings("all")
   public int getMatrix33() {
     return this.matrix33;

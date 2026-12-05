@@ -15,6 +15,15 @@ public final class QueryVersionReply implements XReply {
   private final short gid;
   private final byte pixmapFormat;
 
+  /**
+   * 读取查询版本Reply
+   *
+   * @param sharedPixmaps sharedPixmaps
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryVersionReply readQueryVersionReply(byte sharedPixmaps, short sequenceNumber, X11Input in) throws IOException {
     QueryVersionReply.QueryVersionReplyBuilder javaBuilder = QueryVersionReply.builder();
     int length = in.readCard32();
@@ -53,6 +62,11 @@ public final class QueryVersionReply implements XReply {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -74,10 +88,18 @@ public final class QueryVersionReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private byte pixmapFormat;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造QueryVersionReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryVersionReplyBuilder() {
     }
@@ -145,6 +167,11 @@ public final class QueryVersionReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryVersionReply build() {
       return new QueryVersionReply(this.sharedPixmaps, this.sequenceNumber, this.majorVersion, this.minorVersion, this.uid, this.gid, this.pixmapFormat);
@@ -157,6 +184,17 @@ public final class QueryVersionReply implements XReply {
     }
   }
 
+  /**
+   * 构造QueryVersionReply实例
+   *
+   * @param sharedPixmaps sharedPixmaps
+   * @param sequenceNumber sequence数值
+   * @param majorVersion major版本
+   * @param minorVersion minor版本
+   * @param uid uid
+   * @param gid gid
+   * @param pixmapFormat pixmap格式
+   */
   @java.lang.SuppressWarnings("all")
   QueryVersionReply(final boolean sharedPixmaps, final short sequenceNumber, final short majorVersion, final short minorVersion, final short uid, final short gid, final byte pixmapFormat) {
     this.sharedPixmaps = sharedPixmaps;
@@ -168,41 +206,81 @@ public final class QueryVersionReply implements XReply {
     this.pixmapFormat = pixmapFormat;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryVersionReply.QueryVersionReplyBuilder builder() {
     return new QueryVersionReply.QueryVersionReplyBuilder();
   }
 
+  /**
+   * 判断是否为SharedPixmaps
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSharedPixmaps() {
     return this.sharedPixmaps;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Major版本
+   *
+   * @return 获取到的Major版本
+   */
   @java.lang.SuppressWarnings("all")
   public short getMajorVersion() {
     return this.majorVersion;
   }
 
+  /**
+   * 获取Minor版本
+   *
+   * @return 获取到的Minor版本
+   */
   @java.lang.SuppressWarnings("all")
   public short getMinorVersion() {
     return this.minorVersion;
   }
 
+  /**
+   * 获取Uid
+   *
+   * @return 获取到的Uid
+   */
   @java.lang.SuppressWarnings("all")
   public short getUid() {
     return this.uid;
   }
 
+  /**
+   * 获取Gid
+   *
+   * @return 获取到的Gid
+   */
   @java.lang.SuppressWarnings("all")
   public short getGid() {
     return this.gid;
   }
 
+  /**
+   * 获取Pixmap格式
+   *
+   * @return 获取到的Pixmap格式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getPixmapFormat() {
     return this.pixmapFormat;

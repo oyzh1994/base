@@ -22,6 +22,11 @@ class SLF4JLogger implements Logger {
 
     private final org.slf4j.Logger delegate;
 
+    /**
+     * 构造SLF4JLogger实例
+     *
+     * @param name 名称
+     */
     SLF4JLogger(final String name) {
         this.delegate = LoggerFactory.getLogger(name);
     }

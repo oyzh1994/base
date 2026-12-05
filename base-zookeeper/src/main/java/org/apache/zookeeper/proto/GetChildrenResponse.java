@@ -28,18 +28,43 @@ import org.apache.jute.OutputArchive;
 import org.apache.jute.Record;
 public class GetChildrenResponse implements Record {
   private java.util.List<String> children;
+  /**
+   * 构造GetChildrenResponse实例
+   */
   public GetChildrenResponse() {
   }
+  /**
+   * 构造GetChildrenResponse实例
+   *
+   * @param children 子级
+   */
   public GetChildrenResponse(
         java.util.List<String> children) {
     this.children=children;
   }
+  /**
+   * 获取子级
+   *
+   * @return 获取到的子级
+   */
   public java.util.List<String> getChildren() {
     return children;
   }
+  /**
+   * 设置子级
+   *
+   * @param m_ m
+   */
   public void setChildren(java.util.List<String> m_) {
     children=m_;
   }
+  /**
+   * 序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void serialize(OutputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(this,tag);
     {
@@ -54,6 +79,13 @@ public class GetChildrenResponse implements Record {
     }
     a_.endRecord(this,tag);
   }
+  /**
+   * 反序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void deserialize(InputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(tag);
     {
@@ -69,6 +101,11 @@ public class GetChildrenResponse implements Record {
     }
     a_.endRecord(tag);
 }
+  /**
+   * 转换为字符串
+   *
+   * @return 结果字符串
+   */
   public String toString() {
     try {
       java.io.ByteArrayOutputStream s =
@@ -93,17 +130,42 @@ public class GetChildrenResponse implements Record {
     }
     return "ERROR";
   }
+  /**
+   * 写入
+   *
+   * @param out out
+   * @throws java.io.IOException 异常
+   */
   public void write(java.io.DataOutput out) throws java.io.IOException {
     BinaryOutputArchive archive = new BinaryOutputArchive(out);
     serialize(archive, "");
   }
+  /**
+   * 读取Fields
+   *
+   * @param in in
+   * @throws java.io.IOException 异常
+   */
   public void readFields(java.io.DataInput in) throws java.io.IOException {
     BinaryInputArchive archive = new BinaryInputArchive(in);
     deserialize(archive, "");
   }
+  /**
+   * 比较大小
+   *
+   * @param peer_ peer
+   * @return 处理结果
+   * @throws ClassCastException 异常
+   */
   public int compareTo (Object peer_) throws ClassCastException {
     throw new UnsupportedOperationException("comparing GetChildrenResponse is unimplemented");
   }
+  /**
+   * 比较对象是否相等
+   *
+   * @param peer_ peer
+   * @return 是否满足条件
+   */
   public boolean equals(Object peer_) {
     if (!(peer_ instanceof GetChildrenResponse)) {
       return false;
@@ -117,6 +179,11 @@ public class GetChildrenResponse implements Record {
     if (!ret) return ret;
      return ret;
   }
+  /**
+   * 获取哈希码
+   *
+   * @return 判断是否成立
+   */
   public int hashCode() {
     int result = 17;
     int ret;
@@ -124,6 +191,11 @@ public class GetChildrenResponse implements Record {
     result = 37*result + ret;
     return result;
   }
+  /**
+   * 获取signature
+   *
+   * @return 结果字符串
+   */
   public static String signature() {
     return "LGetChildrenResponse([s])";
   }

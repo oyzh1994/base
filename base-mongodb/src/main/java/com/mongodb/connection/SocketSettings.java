@@ -68,6 +68,9 @@ public final class SocketSettings {
         private int sendBufferSize;
         private ProxySettings.Builder proxySettingsBuilder = ProxySettings.builder();
 
+        /**
+         * 构造Builder实例
+         */
         private Builder() {
         }
 
@@ -278,6 +281,11 @@ public final class SocketSettings {
                 + '}';
     }
 
+    /**
+     * 构造SocketSettings实例
+     *
+     * @param builder 构建器
+     */
     private SocketSettings(final Builder builder) {
         connectTimeoutMS = builder.connectTimeoutMS;
         readTimeoutMS = builder.readTimeoutMS;

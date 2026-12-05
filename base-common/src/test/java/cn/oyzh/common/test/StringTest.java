@@ -10,6 +10,9 @@ import org.junit.Test;
  */
 public class StringTest {
 
+    /**
+     * 执行test1处理
+     */
     @Test
     public void test1(){
         String str="/Users/oyzh/Desktop/Package/EasyShell/1.2.2/EasyShell.app/Contents/runtime/Contents/Home/bin/nested:/Users/oyzh/Desktop/Package/EasyShell/1.2.2/EasyShell.app/Contents/app/easyshell-1.2.2_clip.jar/!BOOT-INF/lib/base-common-1.0.5.jar!";

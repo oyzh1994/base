@@ -8,6 +8,11 @@ public final class ClientMessageData8 implements ClientMessageDataUnion {
   private final byte[] data8;
   private final byte format = 8;
 
+  /**
+   * 构造ClientMessageData8实例
+   *
+   * @param data8 data8
+   */
   public ClientMessageData8(byte[] data8) {
     if (data8 == null) {
       throw new java.lang.NullPointerException("data8 is marked non-null but is null");
@@ -28,15 +33,31 @@ public final class ClientMessageData8 implements ClientMessageDataUnion {
     return PLUGIN_NAME;
   }
 
+  /**
+   * 写入
+   *
+   * @param out out
+   * @throws IOException 异常
+   */
   public void write(X11Output out) throws IOException {
     out.writeCard8(data8);
   }
 
+  /**
+   * 获取Data8
+   *
+   * @return 获取到的Data8
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getData8() {
     return this.data8;
   }
 
+  /**
+   * 获取格式
+   *
+   * @return 获取到的格式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFormat() {
     return this.format;

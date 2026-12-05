@@ -18,14 +18,31 @@ public final class GrabPointer implements TwoWayRequest<GrabPointerReply> {
   private final int cursor;
   private final int time;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GrabPointerReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GrabPointerReply.readGrabPointerReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GrabPointer
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GrabPointer readGrabPointer(X11Input in) throws IOException {
     GrabPointer.GrabPointerBuilder javaBuilder = GrabPointer.builder();
     boolean ownerEvents = in.readBool();
@@ -62,6 +79,11 @@ public final class GrabPointer implements TwoWayRequest<GrabPointerReply> {
     out.writeCard32(time);
   }
 
+  /**
+   * 判断是否为事件MaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isEventMaskEnabled(EventMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -79,6 +101,11 @@ public final class GrabPointer implements TwoWayRequest<GrabPointerReply> {
     return 24;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -102,6 +129,11 @@ public final class GrabPointer implements TwoWayRequest<GrabPointerReply> {
     @java.lang.SuppressWarnings("all")
     private int time;
 
+    /**
+     * 判断是否为事件MaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isEventMaskEnabled(EventMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -114,6 +146,11 @@ public final class GrabPointer implements TwoWayRequest<GrabPointerReply> {
       return true;
     }
 
+    /**
+     * 获取事件MaskEnable
+     *
+     * @return 处理结果
+     */
     public GrabPointer.GrabPointerBuilder eventMaskEnable(EventMask... maskEnums) {
       for (EventMask m : maskEnums) {
         eventMask((short) m.enableFor(eventMask));
@@ -121,6 +158,11 @@ public final class GrabPointer implements TwoWayRequest<GrabPointerReply> {
       return this;
     }
 
+    /**
+     * 获取事件MaskDisable
+     *
+     * @return 处理结果
+     */
     public GrabPointer.GrabPointerBuilder eventMaskDisable(EventMask... maskEnums) {
       for (EventMask m : maskEnums) {
         eventMask((short) m.disableFor(eventMask));
@@ -128,30 +170,62 @@ public final class GrabPointer implements TwoWayRequest<GrabPointerReply> {
       return this;
     }
 
+    /**
+     * 获取pointer模式
+     *
+     * @param pointerMode pointer模式
+     * @return 处理结果
+     */
     public GrabPointer.GrabPointerBuilder pointerMode(GrabMode pointerMode) {
       this.pointerMode = (byte) pointerMode.getValue();
       return this;
     }
 
+    /**
+     * 获取pointer模式
+     *
+     * @param pointerMode pointer模式
+     * @return 处理结果
+     */
     public GrabPointer.GrabPointerBuilder pointerMode(byte pointerMode) {
       this.pointerMode = pointerMode;
       return this;
     }
 
+    /**
+     * 获取keyboard模式
+     *
+     * @param keyboardMode keyboard模式
+     * @return 处理结果
+     */
     public GrabPointer.GrabPointerBuilder keyboardMode(GrabMode keyboardMode) {
       this.keyboardMode = (byte) keyboardMode.getValue();
       return this;
     }
 
+    /**
+     * 获取keyboard模式
+     *
+     * @param keyboardMode keyboard模式
+     * @return 处理结果
+     */
     public GrabPointer.GrabPointerBuilder keyboardMode(byte keyboardMode) {
       this.keyboardMode = keyboardMode;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 24;
     }
 
+    /**
+     * 构造GrabPointerBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GrabPointerBuilder() {
     }
@@ -210,6 +284,11 @@ public final class GrabPointer implements TwoWayRequest<GrabPointerReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GrabPointer build() {
       return new GrabPointer(this.ownerEvents, this.grabWindow, this.eventMask, this.pointerMode, this.keyboardMode, this.confineTo, this.cursor, this.time);
@@ -222,6 +301,18 @@ public final class GrabPointer implements TwoWayRequest<GrabPointerReply> {
     }
   }
 
+  /**
+   * 构造GrabPointer实例
+   *
+   * @param ownerEvents ownerEvents
+   * @param grabWindow grab窗口
+   * @param eventMask 事件Mask
+   * @param pointerMode pointer模式
+   * @param keyboardMode keyboard模式
+   * @param confineTo confineTo
+   * @param cursor cursor
+   * @param time 时间
+   */
   @java.lang.SuppressWarnings("all")
   GrabPointer(final boolean ownerEvents, final int grabWindow, final short eventMask, final byte pointerMode, final byte keyboardMode, final int confineTo, final int cursor, final int time) {
     this.ownerEvents = ownerEvents;
@@ -234,46 +325,91 @@ public final class GrabPointer implements TwoWayRequest<GrabPointerReply> {
     this.time = time;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GrabPointer.GrabPointerBuilder builder() {
     return new GrabPointer.GrabPointerBuilder();
   }
 
+  /**
+   * 判断是否为OwnerEvents
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isOwnerEvents() {
     return this.ownerEvents;
   }
 
+  /**
+   * 获取Grab窗口
+   *
+   * @return 获取到的Grab窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getGrabWindow() {
     return this.grabWindow;
   }
 
+  /**
+   * 获取事件Mask
+   *
+   * @return 获取到的事件Mask
+   */
   @java.lang.SuppressWarnings("all")
   public short getEventMask() {
     return this.eventMask;
   }
 
+  /**
+   * 获取Pointer模式
+   *
+   * @return 获取到的Pointer模式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getPointerMode() {
     return this.pointerMode;
   }
 
+  /**
+   * 获取Keyboard模式
+   *
+   * @return 获取到的Keyboard模式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getKeyboardMode() {
     return this.keyboardMode;
   }
 
+  /**
+   * 获取ConfineTo
+   *
+   * @return 获取到的ConfineTo
+   */
   @java.lang.SuppressWarnings("all")
   public int getConfineTo() {
     return this.confineTo;
   }
 
+  /**
+   * 获取Cursor
+   *
+   * @return 获取到的Cursor
+   */
   @java.lang.SuppressWarnings("all")
   public int getCursor() {
     return this.cursor;
   }
 
+  /**
+   * 获取时间
+   *
+   * @return 获取到的时间
+   */
   @java.lang.SuppressWarnings("all")
   public int getTime() {
     return this.time;

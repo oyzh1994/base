@@ -27,28 +27,65 @@ import org.apache.jute.OutputArchive;
 import org.apache.jute.Record;
 public class GetMaxChildrenResponse implements Record {
   private int max;
+  /**
+   * 构造GetMaxChildrenResponse实例
+   */
   public GetMaxChildrenResponse() {
   }
+  /**
+   * 构造GetMaxChildrenResponse实例
+   *
+   * @param max 最大值
+   */
   public GetMaxChildrenResponse(
         int max) {
     this.max=max;
   }
+  /**
+   * 获取最大值
+   *
+   * @return 获取到的最大值
+   */
   public int getMax() {
     return max;
   }
+  /**
+   * 设置最大值
+   *
+   * @param m_ m
+   */
   public void setMax(int m_) {
     max=m_;
   }
+  /**
+   * 序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void serialize(OutputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(this,tag);
     a_.writeInt(max,"max");
     a_.endRecord(this,tag);
   }
+  /**
+   * 反序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void deserialize(InputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(tag);
     max=a_.readInt("max");
     a_.endRecord(tag);
 }
+  /**
+   * 转换为字符串
+   *
+   * @return 结果字符串
+   */
   public String toString() {
     try {
       java.io.ByteArrayOutputStream s =
@@ -64,14 +101,33 @@ public class GetMaxChildrenResponse implements Record {
     }
     return "ERROR";
   }
+  /**
+   * 写入
+   *
+   * @param out out
+   * @throws java.io.IOException 异常
+   */
   public void write(java.io.DataOutput out) throws java.io.IOException {
     BinaryOutputArchive archive = new BinaryOutputArchive(out);
     serialize(archive, "");
   }
+  /**
+   * 读取Fields
+   *
+   * @param in in
+   * @throws java.io.IOException 异常
+   */
   public void readFields(java.io.DataInput in) throws java.io.IOException {
     BinaryInputArchive archive = new BinaryInputArchive(in);
     deserialize(archive, "");
   }
+  /**
+   * 比较大小
+   *
+   * @param peer_ peer
+   * @return 处理结果
+   * @throws ClassCastException 异常
+   */
   public int compareTo (Object peer_) throws ClassCastException {
     if (!(peer_ instanceof GetMaxChildrenResponse)) {
       throw new ClassCastException("Comparing different types of records.");
@@ -82,6 +138,12 @@ public class GetMaxChildrenResponse implements Record {
     if (ret != 0) return ret;
      return ret;
   }
+  /**
+   * 比较对象是否相等
+   *
+   * @param peer_ peer
+   * @return 是否满足条件
+   */
   public boolean equals(Object peer_) {
     if (!(peer_ instanceof GetMaxChildrenResponse)) {
       return false;
@@ -95,6 +157,11 @@ public class GetMaxChildrenResponse implements Record {
     if (!ret) return ret;
      return ret;
   }
+  /**
+   * 获取哈希码
+   *
+   * @return 判断是否成立
+   */
   public int hashCode() {
     int result = 17;
     int ret;
@@ -102,6 +169,11 @@ public class GetMaxChildrenResponse implements Record {
     result = 37*result + ret;
     return result;
   }
+  /**
+   * 获取signature
+   *
+   * @return 结果字符串
+   */
   public static String signature() {
     return "LGetMaxChildrenResponse(i)";
   }

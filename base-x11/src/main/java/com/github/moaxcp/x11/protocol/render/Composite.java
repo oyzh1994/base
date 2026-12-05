@@ -21,10 +21,22 @@ public final class Composite implements OneWayRequest {
   private final short width;
   private final short height;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Composite
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Composite readComposite(X11Input in) throws IOException {
     Composite.CompositeBuilder javaBuilder = Composite.builder();
     byte majorOpcode = in.readCard8();
@@ -82,6 +94,11 @@ public final class Composite implements OneWayRequest {
     return 36;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -113,20 +130,40 @@ public final class Composite implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private short height;
 
+    /**
+     * 获取操作
+     *
+     * @param op 操作
+     * @return 处理结果
+     */
     public Composite.CompositeBuilder op(PictOp op) {
       this.op = (byte) op.getValue();
       return this;
     }
 
+    /**
+     * 获取操作
+     *
+     * @param op 操作
+     * @return 处理结果
+     */
     public Composite.CompositeBuilder op(byte op) {
       this.op = op;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 36;
     }
 
+    /**
+     * 构造CompositeBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CompositeBuilder() {
     }
@@ -230,6 +267,11 @@ public final class Composite implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Composite build() {
       return new Composite(this.op, this.src, this.mask, this.dst, this.srcX, this.srcY, this.maskX, this.maskY, this.dstX, this.dstY, this.width, this.height);
@@ -242,6 +284,22 @@ public final class Composite implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造Composite实例
+   *
+   * @param op 操作
+   * @param src src
+   * @param mask mask
+   * @param dst dst
+   * @param srcX srcX
+   * @param srcY srcY
+   * @param maskX maskX
+   * @param maskY maskY
+   * @param dstX dstX
+   * @param dstY dstY
+   * @param width 宽度
+   * @param height 高度
+   */
   @java.lang.SuppressWarnings("all")
   Composite(final byte op, final int src, final int mask, final int dst, final short srcX, final short srcY, final short maskX, final short maskY, final short dstX, final short dstY, final short width, final short height) {
     this.op = op;
@@ -258,66 +316,131 @@ public final class Composite implements OneWayRequest {
     this.height = height;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Composite.CompositeBuilder builder() {
     return new Composite.CompositeBuilder();
   }
 
+  /**
+   * 获取操作
+   *
+   * @return 获取到的操作
+   */
   @java.lang.SuppressWarnings("all")
   public byte getOp() {
     return this.op;
   }
 
+  /**
+   * 获取Src
+   *
+   * @return 获取到的Src
+   */
   @java.lang.SuppressWarnings("all")
   public int getSrc() {
     return this.src;
   }
 
+  /**
+   * 获取Mask
+   *
+   * @return 获取到的Mask
+   */
   @java.lang.SuppressWarnings("all")
   public int getMask() {
     return this.mask;
   }
 
+  /**
+   * 获取Dst
+   *
+   * @return 获取到的Dst
+   */
   @java.lang.SuppressWarnings("all")
   public int getDst() {
     return this.dst;
   }
 
+  /**
+   * 获取SrcX
+   *
+   * @return 获取到的SrcX
+   */
   @java.lang.SuppressWarnings("all")
   public short getSrcX() {
     return this.srcX;
   }
 
+  /**
+   * 获取SrcY
+   *
+   * @return 获取到的SrcY
+   */
   @java.lang.SuppressWarnings("all")
   public short getSrcY() {
     return this.srcY;
   }
 
+  /**
+   * 获取MaskX
+   *
+   * @return 获取到的MaskX
+   */
   @java.lang.SuppressWarnings("all")
   public short getMaskX() {
     return this.maskX;
   }
 
+  /**
+   * 获取MaskY
+   *
+   * @return 获取到的MaskY
+   */
   @java.lang.SuppressWarnings("all")
   public short getMaskY() {
     return this.maskY;
   }
 
+  /**
+   * 获取DstX
+   *
+   * @return 获取到的DstX
+   */
   @java.lang.SuppressWarnings("all")
   public short getDstX() {
     return this.dstX;
   }
 
+  /**
+   * 获取DstY
+   *
+   * @return 获取到的DstY
+   */
   @java.lang.SuppressWarnings("all")
   public short getDstY() {
     return this.dstY;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;

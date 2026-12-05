@@ -16,14 +16,31 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
   private final int autoCtrls;
   private final int autoCtrlsValues;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<PerClientFlagsReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> PerClientFlagsReply.readPerClientFlagsReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Per客户端Flags
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static PerClientFlags readPerClientFlags(X11Input in) throws IOException {
     PerClientFlags.PerClientFlagsBuilder javaBuilder = PerClientFlags.builder();
     byte majorOpcode = in.readCard8();
@@ -58,6 +75,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     out.writeCard32(autoCtrlsValues);
   }
 
+  /**
+   * 判断是否为ChangeEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isChangeEnabled(PerClientFlag... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -70,6 +92,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     return true;
   }
 
+  /**
+   * 判断是否为值Enabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isValueEnabled(PerClientFlag... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -82,6 +109,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     return true;
   }
 
+  /**
+   * 判断是否为CtrlsToChangeEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isCtrlsToChangeEnabled(BoolCtrl... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -94,6 +126,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     return true;
   }
 
+  /**
+   * 判断是否为AutoCtrlsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAutoCtrlsEnabled(BoolCtrl... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -106,6 +143,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     return true;
   }
 
+  /**
+   * 判断是否为AutoCtrls值列表Enabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAutoCtrlsValuesEnabled(BoolCtrl... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -123,6 +165,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     return 28;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -142,6 +189,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     @java.lang.SuppressWarnings("all")
     private int autoCtrlsValues;
 
+    /**
+     * 判断是否为ChangeEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isChangeEnabled(PerClientFlag... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -154,6 +206,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
       return true;
     }
 
+    /**
+     * 获取changeEnable
+     *
+     * @return 处理结果
+     */
     public PerClientFlags.PerClientFlagsBuilder changeEnable(PerClientFlag... maskEnums) {
       for (PerClientFlag m : maskEnums) {
         change((int) m.enableFor(change));
@@ -161,6 +218,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
       return this;
     }
 
+    /**
+     * 获取changeDisable
+     *
+     * @return 处理结果
+     */
     public PerClientFlags.PerClientFlagsBuilder changeDisable(PerClientFlag... maskEnums) {
       for (PerClientFlag m : maskEnums) {
         change((int) m.disableFor(change));
@@ -168,6 +230,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
       return this;
     }
 
+    /**
+     * 判断是否为值Enabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isValueEnabled(PerClientFlag... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -180,6 +247,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
       return true;
     }
 
+    /**
+     * 获取值Enable
+     *
+     * @return 处理结果
+     */
     public PerClientFlags.PerClientFlagsBuilder valueEnable(PerClientFlag... maskEnums) {
       for (PerClientFlag m : maskEnums) {
         value((int) m.enableFor(value));
@@ -187,6 +259,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
       return this;
     }
 
+    /**
+     * 获取值Disable
+     *
+     * @return 处理结果
+     */
     public PerClientFlags.PerClientFlagsBuilder valueDisable(PerClientFlag... maskEnums) {
       for (PerClientFlag m : maskEnums) {
         value((int) m.disableFor(value));
@@ -194,6 +271,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
       return this;
     }
 
+    /**
+     * 判断是否为CtrlsToChangeEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isCtrlsToChangeEnabled(BoolCtrl... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -206,6 +288,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
       return true;
     }
 
+    /**
+     * 将ctrls转换为ChangeEnable
+     *
+     * @return 处理结果
+     */
     public PerClientFlags.PerClientFlagsBuilder ctrlsToChangeEnable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         ctrlsToChange((int) m.enableFor(ctrlsToChange));
@@ -213,6 +300,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
       return this;
     }
 
+    /**
+     * 将ctrls转换为ChangeDisable
+     *
+     * @return 处理结果
+     */
     public PerClientFlags.PerClientFlagsBuilder ctrlsToChangeDisable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         ctrlsToChange((int) m.disableFor(ctrlsToChange));
@@ -220,6 +312,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
       return this;
     }
 
+    /**
+     * 判断是否为AutoCtrlsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAutoCtrlsEnabled(BoolCtrl... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -232,6 +329,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
       return true;
     }
 
+    /**
+     * 获取autoCtrlsEnable
+     *
+     * @return 处理结果
+     */
     public PerClientFlags.PerClientFlagsBuilder autoCtrlsEnable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         autoCtrls((int) m.enableFor(autoCtrls));
@@ -239,6 +341,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
       return this;
     }
 
+    /**
+     * 获取autoCtrlsDisable
+     *
+     * @return 处理结果
+     */
     public PerClientFlags.PerClientFlagsBuilder autoCtrlsDisable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         autoCtrls((int) m.disableFor(autoCtrls));
@@ -246,6 +353,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
       return this;
     }
 
+    /**
+     * 判断是否为AutoCtrls值列表Enabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAutoCtrlsValuesEnabled(BoolCtrl... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -258,6 +370,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
       return true;
     }
 
+    /**
+     * 获取autoCtrls值列表Enable
+     *
+     * @return 处理结果
+     */
     public PerClientFlags.PerClientFlagsBuilder autoCtrlsValuesEnable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         autoCtrlsValues((int) m.enableFor(autoCtrlsValues));
@@ -265,6 +382,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
       return this;
     }
 
+    /**
+     * 获取autoCtrls值列表Disable
+     *
+     * @return 处理结果
+     */
     public PerClientFlags.PerClientFlagsBuilder autoCtrlsValuesDisable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         autoCtrlsValues((int) m.disableFor(autoCtrlsValues));
@@ -272,10 +394,18 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 28;
     }
 
+    /**
+     * 构造PerClientFlagsBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     PerClientFlagsBuilder() {
     }
@@ -334,6 +464,11 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public PerClientFlags build() {
       return new PerClientFlags(this.deviceSpec, this.change, this.value, this.ctrlsToChange, this.autoCtrls, this.autoCtrlsValues);
@@ -346,6 +481,16 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     }
   }
 
+  /**
+   * 构造PerClientFlags实例
+   *
+   * @param deviceSpec deviceSpec
+   * @param change change
+   * @param value 值
+   * @param ctrlsToChange ctrlsToChange
+   * @param autoCtrls autoCtrls
+   * @param autoCtrlsValues autoCtrls值列表
+   */
   @java.lang.SuppressWarnings("all")
   PerClientFlags(final short deviceSpec, final int change, final int value, final int ctrlsToChange, final int autoCtrls, final int autoCtrlsValues) {
     this.deviceSpec = deviceSpec;
@@ -356,36 +501,71 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     this.autoCtrlsValues = autoCtrlsValues;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static PerClientFlags.PerClientFlagsBuilder builder() {
     return new PerClientFlags.PerClientFlagsBuilder();
   }
 
+  /**
+   * 获取DeviceSpec
+   *
+   * @return 获取到的DeviceSpec
+   */
   @java.lang.SuppressWarnings("all")
   public short getDeviceSpec() {
     return this.deviceSpec;
   }
 
+  /**
+   * 获取Change
+   *
+   * @return 获取到的Change
+   */
   @java.lang.SuppressWarnings("all")
   public int getChange() {
     return this.change;
   }
 
+  /**
+   * 获取值
+   *
+   * @return 获取到的值
+   */
   @java.lang.SuppressWarnings("all")
   public int getValue() {
     return this.value;
   }
 
+  /**
+   * 获取CtrlsToChange
+   *
+   * @return 获取到的CtrlsToChange
+   */
   @java.lang.SuppressWarnings("all")
   public int getCtrlsToChange() {
     return this.ctrlsToChange;
   }
 
+  /**
+   * 获取AutoCtrls
+   *
+   * @return 获取到的AutoCtrls
+   */
   @java.lang.SuppressWarnings("all")
   public int getAutoCtrls() {
     return this.autoCtrls;
   }
 
+  /**
+   * 获取AutoCtrls值列表
+   *
+   * @return 获取到的AutoCtrls值列表
+   */
   @java.lang.SuppressWarnings("all")
   public int getAutoCtrlsValues() {
     return this.autoCtrlsValues;

@@ -13,6 +13,15 @@ public final class QueryClientResourcesReply implements XReply {
   private final short sequenceNumber;
   private final List<Type> types;
 
+  /**
+   * 读取查询客户端ResourcesReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryClientResourcesReply readQueryClientResourcesReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     QueryClientResourcesReply.QueryClientResourcesReplyBuilder javaBuilder = QueryClientResourcesReply.builder();
     int length = in.readCard32();
@@ -51,6 +60,11 @@ public final class QueryClientResourcesReply implements XReply {
     return 32 + XObject.sizeOf(types);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -62,10 +76,18 @@ public final class QueryClientResourcesReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private List<Type> types;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + XObject.sizeOf(types);
     }
 
+    /**
+     * 构造QueryClientResourcesReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryClientResourcesReplyBuilder() {
     }
@@ -91,6 +113,11 @@ public final class QueryClientResourcesReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryClientResourcesReply build() {
       return new QueryClientResourcesReply(this.sequenceNumber, this.types);
@@ -103,6 +130,12 @@ public final class QueryClientResourcesReply implements XReply {
     }
   }
 
+  /**
+   * 构造QueryClientResourcesReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param types types
+   */
   @java.lang.SuppressWarnings("all")
   QueryClientResourcesReply(final short sequenceNumber, final List<Type> types) {
     if (types == null) {
@@ -112,16 +145,31 @@ public final class QueryClientResourcesReply implements XReply {
     this.types = types;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryClientResourcesReply.QueryClientResourcesReplyBuilder builder() {
     return new QueryClientResourcesReply.QueryClientResourcesReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Types
+   *
+   * @return 获取到的Types
+   */
   @java.lang.SuppressWarnings("all")
   public List<Type> getTypes() {
     return this.types;

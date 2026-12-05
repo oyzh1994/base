@@ -143,6 +143,11 @@ public class WorkerService {
     private class ScheduledWorkRequest extends ZooKeeperThread {
         private final WorkRequest workRequest;
 
+        /**
+         * 构造ScheduledWorkRequest实例
+         *
+         * @param workRequest work请求
+         */
         ScheduledWorkRequest(WorkRequest workRequest) {
             super("ScheduledWorkRequest");
             this.workRequest = workRequest;
@@ -175,10 +180,21 @@ public class WorkerService {
         final AtomicInteger threadNumber = new AtomicInteger(1);
         final String namePrefix;
 
+        /**
+         * 构造DaemonThreadFactory实例
+         *
+         * @param name 名称
+         */
         DaemonThreadFactory(String name) {
             this(name, 1);
         }
 
+        /**
+         * 构造DaemonThreadFactory实例
+         *
+         * @param name 名称
+         * @param firstThreadNum first线程数值
+         */
         DaemonThreadFactory(String name, int firstThreadNum) {
             threadNumber.set(firstThreadNum);
             SecurityManager s = System.getSecurityManager();
@@ -187,6 +203,12 @@ public class WorkerService {
             namePrefix = name + "-";
         }
 
+        /**
+         * 创建线程
+         *
+         * @param r r
+         * @return 处理结果
+         */
         public Thread newThread(Runnable r) {
             Thread t = new Thread(group, r,
                                   namePrefix + threadNumber.getAndIncrement(),
@@ -199,6 +221,9 @@ public class WorkerService {
         }
     }
 
+    /**
+     * 启动
+     */
     public void start() {
         if (numWorkerThreads > 0) {
             if (threadsAreAssignable) {
@@ -214,6 +239,9 @@ public class WorkerService {
         stopped = false;
     }
 
+    /**
+     * 停止
+     */
     public void stop() {
         stopped = true;
 
@@ -223,6 +251,11 @@ public class WorkerService {
         }
     }
 
+    /**
+     * 拼接
+     *
+     * @param shutdownTimeoutMS shutdown超时时间MS
+     */
     public void join(long shutdownTimeoutMS) {
         // Give the worker threads time to finish executing
         long now = Time.currentElapsedTime();

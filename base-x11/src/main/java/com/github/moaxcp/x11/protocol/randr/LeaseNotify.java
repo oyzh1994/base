@@ -12,6 +12,13 @@ public final class LeaseNotify implements NotifyDataUnion, XStruct {
   private final int lease;
   private final byte created;
 
+  /**
+   * 读取LeaseNotify
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static LeaseNotify readLeaseNotify(X11Input in) throws IOException {
     LeaseNotify.LeaseNotifyBuilder javaBuilder = LeaseNotify.builder();
     int timestamp = in.readCard32();
@@ -40,6 +47,11 @@ public final class LeaseNotify implements NotifyDataUnion, XStruct {
     return 28;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -55,10 +67,18 @@ public final class LeaseNotify implements NotifyDataUnion, XStruct {
     @java.lang.SuppressWarnings("all")
     private byte created;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 28;
     }
 
+    /**
+     * 构造LeaseNotifyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     LeaseNotifyBuilder() {
     }
@@ -99,6 +119,11 @@ public final class LeaseNotify implements NotifyDataUnion, XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public LeaseNotify build() {
       return new LeaseNotify(this.timestamp, this.window, this.lease, this.created);
@@ -111,6 +136,14 @@ public final class LeaseNotify implements NotifyDataUnion, XStruct {
     }
   }
 
+  /**
+   * 构造LeaseNotify实例
+   *
+   * @param timestamp timestamp
+   * @param window 窗口
+   * @param lease lease
+   * @param created created
+   */
   @java.lang.SuppressWarnings("all")
   LeaseNotify(final int timestamp, final int window, final int lease, final byte created) {
     this.timestamp = timestamp;
@@ -119,26 +152,51 @@ public final class LeaseNotify implements NotifyDataUnion, XStruct {
     this.created = created;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static LeaseNotify.LeaseNotifyBuilder builder() {
     return new LeaseNotify.LeaseNotifyBuilder();
   }
 
+  /**
+   * 获取Timestamp
+   *
+   * @return 获取到的Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getTimestamp() {
     return this.timestamp;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Lease
+   *
+   * @return 获取到的Lease
+   */
   @java.lang.SuppressWarnings("all")
   public int getLease() {
     return this.lease;
   }
 
+  /**
+   * 获取Created
+   *
+   * @return 获取到的Created
+   */
   @java.lang.SuppressWarnings("all")
   public byte getCreated() {
     return this.created;

@@ -15,6 +15,11 @@ public final class UdpDatagramChannel implements DatagramChannel {
     private final DatagramSocket socket;
     private final AtomicBoolean open = new AtomicBoolean(true);
 
+    /**
+     * 构造UdpDatagramChannel实例
+     *
+     * @param socket socket
+     */
     public UdpDatagramChannel(DatagramSocket socket) {
         this.socket = socket;
     }

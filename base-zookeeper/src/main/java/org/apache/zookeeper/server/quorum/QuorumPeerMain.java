@@ -97,6 +97,14 @@ public class QuorumPeerMain {
         System.exit(0);
     }
 
+    /**
+     * 初始化Run
+     *
+     * @param args 参数
+     * @throws ConfigException 异常
+     * @throws IOException 异常
+     * @throws AdminServerException 异常
+     */
     protected void initializeAndRun(String[] args)
         throws ConfigException, IOException, AdminServerException
     {
@@ -121,6 +129,13 @@ public class QuorumPeerMain {
         }
     }
 
+    /**
+     * 运行From配置
+     *
+     * @param config 配置
+     * @throws IOException 异常
+     * @throws AdminServerException 异常
+     */
     public void runFromConfig(QuorumPeerConfig config) throws IOException, AdminServerException {
       // try {
       //     ManagedUtil.registerLog4jMBeans();

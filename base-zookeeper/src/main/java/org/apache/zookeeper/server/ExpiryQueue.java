@@ -47,11 +47,22 @@ public class ExpiryQueue<E> {
     private final AtomicLong nextExpirationTime = new AtomicLong();
     private final int expirationInterval;
 
+    /**
+     * 构造ExpiryQueue实例
+     *
+     * @param expirationInterval expiration间隔
+     */
     public ExpiryQueue(int expirationInterval) {
         this.expirationInterval = expirationInterval;
         nextExpirationTime.set(roundToNextInterval(Time.currentElapsedTime()));
     }
 
+    /**
+     * 将round转换为下一个间隔
+     *
+     * @param time 时间
+     * @return 处理结果
+     */
     private long roundToNextInterval(long time) {
         return (time / expirationInterval + 1) * expirationInterval;
     }
@@ -156,6 +167,11 @@ public class ExpiryQueue<E> {
         return set;
     }
 
+    /**
+     * 输出
+     *
+     * @param pwriter 打印写入器
+     */
     public void dump(PrintWriter pwriter) {
         pwriter.print("Sets (");
         pwriter.print(expiryMap.size());

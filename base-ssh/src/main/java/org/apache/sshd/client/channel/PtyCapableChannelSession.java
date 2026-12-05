@@ -94,6 +94,13 @@ public class PtyCapableChannelSession extends ChannelSession implements PtyChann
     private boolean usePty;
     private final PtyChannelConfiguration config;
 
+    /**
+     * 构造PtyCapableChannelSession实例
+     *
+     * @param usePty usePty
+     * @param configHolder 配置持有者
+     * @param env env
+     */
     public PtyCapableChannelSession(boolean usePty, PtyChannelConfigurationHolder configHolder, Map<String, ?> env) {
         this.usePty = usePty;
         this.config = PtyChannelConfigurationMutator.copyConfiguration(
@@ -106,6 +113,12 @@ public class PtyCapableChannelSession extends ChannelSession implements PtyChann
         }
     }
 
+    /**
+     * 解析Pty类型
+     *
+     * @param configHolder 配置持有者
+     * @return 结果字符串
+     */
     protected String resolvePtyType(PtyChannelConfigurationHolder configHolder) {
         String ptyType = configHolder.getPtyType();
         if (GenericUtils.isNotEmpty(ptyType)) {
@@ -120,6 +133,9 @@ public class PtyCapableChannelSession extends ChannelSession implements PtyChann
         return DUMMY_PTY_TYPE;
     }
 
+    /**
+     * 初始化Sensible默认值Pty
+     */
     public void setupSensibleDefaultPty() {
         try {
             PtyChannelConfigurationMutator.setupSensitiveDefaultPtyConfiguration(this);
@@ -129,18 +145,38 @@ public class PtyCapableChannelSession extends ChannelSession implements PtyChann
         }
     }
 
+    /**
+     * 判断是否为AgentForwarding
+     *
+     * @return 是否满足条件
+     */
     public boolean isAgentForwarding() {
         return agentForwarding;
     }
 
+    /**
+     * 设置AgentForwarding
+     *
+     * @param agentForwarding agentForwarding
+     */
     public void setAgentForwarding(boolean agentForwarding) {
         this.agentForwarding = agentForwarding;
     }
 
+    /**
+     * 判断是否为XForwarding
+     *
+     * @return 是否满足条件
+     */
     public boolean isXForwarding() {
         return xForwarding;
     }
 
+    /**
+     * 设置XForwarding
+     *
+     * @param xForwarding xForwarding
+     */
     public void setXForwarding(boolean xForwarding) {
         this.xForwarding = xForwarding;
     }
@@ -182,10 +218,20 @@ public class PtyCapableChannelSession extends ChannelSession implements PtyChann
         this.getSession().getProperties().put(ChannelX11.X11_COOKIE_HEX.getName(), cookie_hex);
     }
 
+    /**
+     * 判断是否为UsePty
+     *
+     * @return 是否满足条件
+     */
     public boolean isUsePty() {
         return usePty;
     }
 
+    /**
+     * 设置UsePty
+     *
+     * @param usePty usePty
+     */
     public void setUsePty(boolean usePty) {
         this.usePty = usePty;
     }
@@ -250,10 +296,26 @@ public class PtyCapableChannelSession extends ChannelSession implements PtyChann
         config.setPtyModes((ptyModes == null) ? Collections.emptyMap() : ptyModes);
     }
 
+    /**
+     * 发送窗口Change
+     *
+     * @param columns columns
+     * @param lines lines
+     * @throws IOException 异常
+     */
     public void sendWindowChange(int columns, int lines) throws IOException {
         sendWindowChange(columns, lines, getPtyHeight(), getPtyWidth());
     }
 
+    /**
+     * 发送窗口Change
+     *
+     * @param columns columns
+     * @param lines lines
+     * @param height 高度
+     * @param width 宽度
+     * @throws IOException 异常
+     */
     public void sendWindowChange(int columns, int lines, int height, int width) throws IOException {
         if (log.isDebugEnabled()) {
             log.debug("sendWindowChange({}) cols={}, lines={}, height={}, width={}",
@@ -277,6 +339,11 @@ public class PtyCapableChannelSession extends ChannelSession implements PtyChann
         writePacket(buffer);
     }
 
+    /**
+     * 执行OpenPty
+     *
+     * @throws IOException 异常
+     */
     protected void doOpenPty() throws IOException {
         Session session = getSession();
         boolean debugEnabled = log.isDebugEnabled();
@@ -342,6 +409,11 @@ public class PtyCapableChannelSession extends ChannelSession implements PtyChann
         sendEnvVariables(session);
     }
 
+    /**
+     * 获取XCookie
+     *
+     * @return 获取到的XCookie
+     */
     protected byte[] getXCookie() {
         final Session session = getSession();
         Object xCookie = ChannelX11.X11_COOKIE.getOrNull(session);

@@ -21,6 +21,11 @@ public enum AutoRepeatMode implements IntValue {
 
   private int value;
 
+  /**
+   * 构造AutoRepeatMode实例
+   *
+   * @param value 值
+   */
   AutoRepeatMode(int value) {
     this.value = value;
   }
@@ -30,6 +35,12 @@ public enum AutoRepeatMode implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static AutoRepeatMode getByCode(int code) {
     return byCode.get(code);
   }

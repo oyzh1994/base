@@ -28,6 +28,11 @@ public final class XAuthority {
     INTERNET(0), DEC_NET(1), CHAOS(2), SERVER_INTERPRETED(5), INTERNET6(6), LOCAL(256), WILD(65535), NETNAME(254), KRB5PRINCIPAL(253), LOCALHOST(252);
     private final int code;
 
+    /**
+     * 构造Family实例
+     *
+     * @param code 代码
+     */
     Family(int code) {
       this.code = code;
     }
@@ -95,6 +100,12 @@ public final class XAuthority {
     this.protocolData = requireNonEmpty("protocolData", protocolData);
   }
 
+  /**
+   * 读取
+   *
+   * @param in in
+   * @return 处理结果
+   */
   public static Optional<XAuthority> read(DataInput in) {
     try {
       Family family = Family.getByCode(in.readUnsignedShort());
@@ -115,12 +126,28 @@ public final class XAuthority {
     }
   }
 
+  /**
+   * 读取字节数组
+   *
+   * @param in in
+   * @param length 长度
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   private static byte[] readBytes(DataInput in, int length) throws IOException {
     byte[] bytes = new byte[length];
     in.readFully(bytes);
     return bytes;
   }
 
+  /**
+   * 获取Authority
+   *
+   * @param authorities authorities
+   * @param displayName display名称
+   * @return 获取到的Authority
+   * @throws UnknownHostException 异常
+   */
   public static Optional<XAuthority> getAuthority(List<XAuthority> authorities, DisplayName displayName) throws UnknownHostException {
     for (int i = 0; i < authorities.size(); i++) {
       XAuthority auth = authorities.get(i);
@@ -161,6 +188,12 @@ public final class XAuthority {
     return new File(authFilename);
   }
 
+  /**
+   * 获取Authorities
+   *
+   * @param file 文件
+   * @return 获取到的Authorities
+   */
   public static List<XAuthority> getAuthorities(File file) {
     List<XAuthority> authorities = new ArrayList<>();
     try (DataInputStream in = new DataInputStream(new FileInputStream(file))) {
@@ -176,26 +209,51 @@ public final class XAuthority {
     return authorities;
   }
 
+  /**
+   * 获取Family
+   *
+   * @return 获取到的Family
+   */
   @java.lang.SuppressWarnings("all")
   public Family getFamily() {
     return this.family;
   }
 
+  /**
+   * 获取地址
+   *
+   * @return 获取到的地址
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getAddress() {
     return this.address;
   }
 
+  /**
+   * 获取Display数值
+   *
+   * @return 获取到的Display数值
+   */
   @java.lang.SuppressWarnings("all")
   public int getDisplayNumber() {
     return this.displayNumber;
   }
 
+  /**
+   * 获取Protocol名称
+   *
+   * @return 获取到的Protocol名称
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getProtocolName() {
     return this.protocolName;
   }
 
+  /**
+   * 获取Protocol数据
+   *
+   * @return 获取到的Protocol数据
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getProtocolData() {
     return this.protocolData;

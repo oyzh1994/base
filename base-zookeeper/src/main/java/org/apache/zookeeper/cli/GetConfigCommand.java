@@ -41,6 +41,9 @@ public class GetConfigCommand extends CliCommand {
         options.addOption("c", false, "client connection string");
     }
 
+    /**
+     * 构造GetConfigCommand实例
+     */
     public GetConfigCommand() {
         super("config", "[-c] [-w] [-s]");
     }

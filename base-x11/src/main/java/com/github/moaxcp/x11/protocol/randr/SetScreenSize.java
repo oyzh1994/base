@@ -14,10 +14,22 @@ public final class SetScreenSize implements OneWayRequest {
   private final int mmWidth;
   private final int mmHeight;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetScreen大小
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetScreenSize readSetScreenSize(X11Input in) throws IOException {
     SetScreenSize.SetScreenSizeBuilder javaBuilder = SetScreenSize.builder();
     byte majorOpcode = in.readCard8();
@@ -52,6 +64,11 @@ public final class SetScreenSize implements OneWayRequest {
     return 20;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -69,10 +86,18 @@ public final class SetScreenSize implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int mmHeight;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 20;
     }
 
+    /**
+     * 构造SetScreenSizeBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetScreenSizeBuilder() {
     }
@@ -122,6 +147,11 @@ public final class SetScreenSize implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetScreenSize build() {
       return new SetScreenSize(this.window, this.width, this.height, this.mmWidth, this.mmHeight);
@@ -134,6 +164,15 @@ public final class SetScreenSize implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetScreenSize实例
+   *
+   * @param window 窗口
+   * @param width 宽度
+   * @param height 高度
+   * @param mmWidth mm宽度
+   * @param mmHeight mm高度
+   */
   @java.lang.SuppressWarnings("all")
   SetScreenSize(final int window, final short width, final short height, final int mmWidth, final int mmHeight) {
     this.window = window;
@@ -143,31 +182,61 @@ public final class SetScreenSize implements OneWayRequest {
     this.mmHeight = mmHeight;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetScreenSize.SetScreenSizeBuilder builder() {
     return new SetScreenSize.SetScreenSizeBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;
   }
 
+  /**
+   * 获取Mm宽度
+   *
+   * @return 获取到的Mm宽度
+   */
   @java.lang.SuppressWarnings("all")
   public int getMmWidth() {
     return this.mmWidth;
   }
 
+  /**
+   * 获取Mm高度
+   *
+   * @return 获取到的Mm高度
+   */
   @java.lang.SuppressWarnings("all")
   public int getMmHeight() {
     return this.mmHeight;

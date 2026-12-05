@@ -13,6 +13,13 @@ public final class SADeviceBtn implements ActionUnion, XStruct {
   private final byte button;
   private final byte device;
 
+  /**
+   * 读取SADeviceBtn
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static SADeviceBtn readSADeviceBtn(X11Input in) throws IOException {
     SADeviceBtn.SADeviceBtnBuilder javaBuilder = SADeviceBtn.builder();
     byte type = in.readCard8();
@@ -44,6 +51,11 @@ public final class SADeviceBtn implements ActionUnion, XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -61,20 +73,40 @@ public final class SADeviceBtn implements ActionUnion, XStruct {
     @java.lang.SuppressWarnings("all")
     private byte device;
 
+    /**
+     * 获取类型
+     *
+     * @param type 类型
+     * @return 处理结果
+     */
     public SADeviceBtn.SADeviceBtnBuilder type(SAType type) {
       this.type = (byte) type.getValue();
       return this;
     }
 
+    /**
+     * 获取类型
+     *
+     * @param type 类型
+     * @return 处理结果
+     */
     public SADeviceBtn.SADeviceBtnBuilder type(byte type) {
       this.type = type;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造SADeviceBtnBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SADeviceBtnBuilder() {
     }
@@ -115,6 +147,11 @@ public final class SADeviceBtn implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public SADeviceBtn build() {
       return new SADeviceBtn(this.type, this.flags, this.count, this.button, this.device);
@@ -127,6 +164,15 @@ public final class SADeviceBtn implements ActionUnion, XStruct {
     }
   }
 
+  /**
+   * 构造SADeviceBtn实例
+   *
+   * @param type 类型
+   * @param flags flags
+   * @param count 数量
+   * @param button button
+   * @param device device
+   */
   @java.lang.SuppressWarnings("all")
   SADeviceBtn(final byte type, final byte flags, final byte count, final byte button, final byte device) {
     this.type = type;
@@ -136,31 +182,61 @@ public final class SADeviceBtn implements ActionUnion, XStruct {
     this.device = device;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static SADeviceBtn.SADeviceBtnBuilder builder() {
     return new SADeviceBtn.SADeviceBtnBuilder();
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getType() {
     return this.type;
   }
 
+  /**
+   * 获取Flags
+   *
+   * @return 获取到的Flags
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFlags() {
     return this.flags;
   }
 
+  /**
+   * 获取数量
+   *
+   * @return 获取到的数量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getCount() {
     return this.count;
   }
 
+  /**
+   * 获取Button
+   *
+   * @return 获取到的Button
+   */
   @java.lang.SuppressWarnings("all")
   public byte getButton() {
     return this.button;
   }
 
+  /**
+   * 获取Device
+   *
+   * @return 获取到的Device
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDevice() {
     return this.device;

@@ -14,6 +14,13 @@ public final class Outline implements XStruct {
   private final byte cornerRadius;
   private final List<Point> points;
 
+  /**
+   * 读取Outline
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Outline readOutline(X11Input in) throws IOException {
     Outline.OutlineBuilder javaBuilder = Outline.builder();
     byte nPoints = in.readCard8();
@@ -44,6 +51,11 @@ public final class Outline implements XStruct {
     return 4 + XObject.sizeOf(points);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -55,10 +67,18 @@ public final class Outline implements XStruct {
     @java.lang.SuppressWarnings("all")
     private List<Point> points;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 4 + XObject.sizeOf(points);
     }
 
+    /**
+     * 构造OutlineBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     OutlineBuilder() {
     }
@@ -84,6 +104,11 @@ public final class Outline implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Outline build() {
       return new Outline(this.cornerRadius, this.points);
@@ -96,6 +121,12 @@ public final class Outline implements XStruct {
     }
   }
 
+  /**
+   * 构造Outline实例
+   *
+   * @param cornerRadius cornerRadius
+   * @param points points
+   */
   @java.lang.SuppressWarnings("all")
   Outline(final byte cornerRadius, final List<Point> points) {
     if (points == null) {
@@ -105,16 +136,31 @@ public final class Outline implements XStruct {
     this.points = points;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Outline.OutlineBuilder builder() {
     return new Outline.OutlineBuilder();
   }
 
+  /**
+   * 获取CornerRadius
+   *
+   * @return 获取到的CornerRadius
+   */
   @java.lang.SuppressWarnings("all")
   public byte getCornerRadius() {
     return this.cornerRadius;
   }
 
+  /**
+   * 获取Points
+   *
+   * @return 获取到的Points
+   */
   @java.lang.SuppressWarnings("all")
   public List<Point> getPoints() {
     return this.points;

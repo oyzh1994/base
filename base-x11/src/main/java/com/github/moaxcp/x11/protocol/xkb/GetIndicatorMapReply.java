@@ -17,6 +17,15 @@ public final class GetIndicatorMapReply implements XReply {
   private final byte nIndicators;
   private final List<IndicatorMap> maps;
 
+  /**
+   * 读取GetIndicator映射Reply
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static GetIndicatorMapReply readGetIndicatorMapReply(byte deviceID, short sequenceNumber, X11Input in) throws IOException {
     GetIndicatorMapReply.GetIndicatorMapReplyBuilder javaBuilder = GetIndicatorMapReply.builder();
     int length = in.readCard32();
@@ -62,6 +71,11 @@ public final class GetIndicatorMapReply implements XReply {
     return 32 + XObject.sizeOf(maps);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -79,10 +93,18 @@ public final class GetIndicatorMapReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private List<IndicatorMap> maps;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + XObject.sizeOf(maps);
     }
 
+    /**
+     * 构造GetIndicatorMapReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetIndicatorMapReplyBuilder() {
     }
@@ -135,6 +157,11 @@ public final class GetIndicatorMapReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public GetIndicatorMapReply build() {
       return new GetIndicatorMapReply(this.deviceID, this.sequenceNumber, this.realIndicators, this.nIndicators, this.maps);
@@ -147,6 +174,15 @@ public final class GetIndicatorMapReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetIndicatorMapReply实例
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param realIndicators realIndicators
+   * @param nIndicators nIndicators
+   * @param maps maps
+   */
   @java.lang.SuppressWarnings("all")
   GetIndicatorMapReply(final byte deviceID, final short sequenceNumber, final int realIndicators, final byte nIndicators, final List<IndicatorMap> maps) {
     if (maps == null) {
@@ -159,31 +195,61 @@ public final class GetIndicatorMapReply implements XReply {
     this.maps = maps;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static GetIndicatorMapReply.GetIndicatorMapReplyBuilder builder() {
     return new GetIndicatorMapReply.GetIndicatorMapReplyBuilder();
   }
 
+  /**
+   * 获取Device标识
+   *
+   * @return 获取到的Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceID() {
     return this.deviceID;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取RealIndicators
+   *
+   * @return 获取到的RealIndicators
+   */
   @java.lang.SuppressWarnings("all")
   public int getRealIndicators() {
     return this.realIndicators;
   }
 
+  /**
+   * 获取NIndicators
+   *
+   * @return 获取到的NIndicators
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNIndicators() {
     return this.nIndicators;
   }
 
+  /**
+   * 获取Maps
+   *
+   * @return 获取到的Maps
+   */
   @java.lang.SuppressWarnings("all")
   public List<IndicatorMap> getMaps() {
     return this.maps;

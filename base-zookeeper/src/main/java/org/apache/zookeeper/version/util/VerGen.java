@@ -28,12 +28,23 @@ public class VerGen {
     private static final String PACKAGE_NAME = "org.apache.zookeeper.version";
     private static final String TYPE_NAME = "Info";
 
+    /**
+     * 打印Usage
+     */
     static void printUsage() {
         System.out.print("Usage:\tjava  -cp <classpath> org.apache.zookeeper."
                 + "version.util.VerGen maj.min.micro[-qualifier] rev buildDate");
         System.exit(1);
     }
 
+    /**
+     * 执行generate文件处理
+     *
+     * @param outputDir 输出目录
+     * @param version 版本
+     * @param rev rev
+     * @param buildDate build日期
+     */
     public static void generateFile(File outputDir, Version version, int rev, String buildDate)
     {
         String path = PACKAGE_NAME.replaceAll("\\.", "/");
@@ -113,6 +124,12 @@ public class VerGen {
         public String qualifier;
     }
 
+    /**
+     * 解析版本字符串
+     *
+     * @param input 输入
+     * @return 处理结果
+     */
     public static Version parseVersionString(String input) {
         Version result = new Version();
 

@@ -576,6 +576,11 @@ public class ConnectionString {
     }
 
 
+    /**
+     * 警告OnUnsupportedOptions
+     *
+     * @param optionsMap options映射
+     */
     private void warnOnUnsupportedOptions(final Map<String, List<String>> optionsMap) {
         for (final String key : optionsMap.keySet()) {
             if (!ALL_KEYS.contains(key)) {
@@ -586,6 +591,11 @@ public class ConnectionString {
         }
     }
 
+    /**
+     * 执行translateOptions处理
+     *
+     * @param optionsMap options映射
+     */
     private void translateOptions(final Map<String, List<String>> optionsMap) {
         boolean tlsInsecureSet = false;
         boolean tlsAllowInvalidHostnamesSet = false;
@@ -707,6 +717,12 @@ public class ConnectionString {
         compressorList = createCompressors(optionsMap);
     }
 
+    /**
+     * 初始化SslEnabled
+     *
+     * @param key 键
+     * @param value 值
+     */
     private void initializeSslEnabled(final String key, final String value) {
         Boolean booleanValue = parseBoolean(value, key);
         if (sslEnabled != null && !sslEnabled.equals(booleanValue)) {
@@ -715,6 +731,12 @@ public class ConnectionString {
         sslEnabled = booleanValue;
     }
 
+    /**
+     * 创建Compressors
+     *
+     * @param optionsMap options映射
+     * @return 结果集合
+     */
     private List<MongoCompressor> createCompressors(final Map<String, List<String>> optionsMap) {
         String compressors = "";
         Integer zlibCompressionLevel = null;
@@ -734,6 +756,13 @@ public class ConnectionString {
         return buildCompressors(compressors, zlibCompressionLevel);
     }
 
+    /**
+     * 构建Compressors
+     *
+     * @param compressors compressors
+     * @param zlibCompressionLevel zlibCompression级别
+     * @return 结果集合
+     */
     private List<MongoCompressor> buildCompressors(final String compressors, @Nullable final Integer zlibCompressionLevel) {
         List<MongoCompressor> compressorsList = new ArrayList<>();
 
@@ -756,6 +785,12 @@ public class ConnectionString {
         return unmodifiableList(compressorsList);
     }
 
+    /**
+     * 创建写入Concern
+     *
+     * @param optionsMap options映射
+     * @return 处理结果
+     */
     @Nullable
     private WriteConcern createWriteConcern(final Map<String, List<String>> optionsMap) {
         String w = null;
@@ -789,6 +824,12 @@ public class ConnectionString {
         return buildWriteConcern(safe, w, wTimeout, journal);
     }
 
+    /**
+     * 创建读取Preference
+     *
+     * @param optionsMap options映射
+     * @return 处理结果
+     */
     @Nullable
     private ReadPreference createReadPreference(final Map<String, List<String>> optionsMap) {
         String readPreferenceType = null;
@@ -821,6 +862,12 @@ public class ConnectionString {
         return buildReadPreference(readPreferenceType, tagSetList, maxStalenessSeconds);
     }
 
+    /**
+     * 创建UUIDRepresentation
+     *
+     * @param value 值
+     * @return 处理结果
+     */
     private UuidRepresentation createUuidRepresentation(final String value) {
         if (value.equalsIgnoreCase("unspecified")) {
             return UuidRepresentation.UNSPECIFIED;
@@ -840,6 +887,14 @@ public class ConnectionString {
         throw new IllegalArgumentException("Unknown uuid representation: " + value);
     }
 
+    /**
+     * 创建Credentials
+     *
+     * @param optionsMap options映射
+     * @param userName 用户名称
+     * @param password 密码
+     * @return 处理结果
+     */
     @Nullable
     private MongoCredential createCredentials(final Map<String, List<String>> optionsMap, @Nullable final String userName,
                                               @Nullable final char[] password) {
@@ -911,6 +966,16 @@ public class ConnectionString {
         return credential;
     }
 
+    /**
+     * 创建MongoCredentialMechanism
+     *
+     * @param mechanism mechanism
+     * @param userName 用户名称
+     * @param password 密码
+     * @param authSource auth来源
+     * @param gssapiServiceName gssapiService名称
+     * @return 处理结果
+     */
     private MongoCredential createMongoCredentialWithMechanism(final AuthenticationMechanism mechanism, final String userName,
                                                                @Nullable final char[] password,
                                                                @Nullable final String authSource,
@@ -968,6 +1033,13 @@ public class ConnectionString {
         return credential;
     }
 
+    /**
+     * 获取Auth来源Or默认值
+     *
+     * @param authSource auth来源
+     * @param defaultAuthSource 默认值Auth来源
+     * @return 获取到的Auth来源Or默认值
+     */
     private String getAuthSourceOrDefault(@Nullable final String authSource, final String defaultAuthSource) {
         if (authSource != null) {
             return authSource;
@@ -976,6 +1048,13 @@ public class ConnectionString {
         }
     }
 
+    /**
+     * 获取Last值
+     *
+     * @param optionsMap options映射
+     * @param key 键
+     * @return 获取到的Last值
+     */
     @Nullable
     private String getLastValue(final Map<String, List<String>> optionsMap, final String key) {
         List<String> valueList = optionsMap.get(key);
@@ -985,6 +1064,12 @@ public class ConnectionString {
         return valueList.get(valueList.size() - 1);
     }
 
+    /**
+     * 解析Options
+     *
+     * @param optionsPart optionsPart
+     * @return 结果字符串
+     */
     private Map<String, List<String>> parseOptions(final String optionsPart) {
         Map<String, List<String>> optionsMap = new HashMap<>();
         if (optionsPart.length() == 0) {
@@ -1040,6 +1125,14 @@ public class ConnectionString {
         return optionsMap;
     }
 
+    /**
+     * 构建读取Preference
+     *
+     * @param readPreferenceType 读取Preference类型
+     * @param tagSetList tagSet列表
+     * @param maxStalenessSeconds 最大值StalenessSeconds
+     * @return 处理结果
+     */
     @Nullable
     private ReadPreference buildReadPreference(@Nullable final String readPreferenceType,
                                                final List<TagSet> tagSetList, final long maxStalenessSeconds) {
@@ -1058,6 +1151,15 @@ public class ConnectionString {
         return null;
     }
 
+    /**
+     * 构建写入Concern
+     *
+     * @param safe safe
+     * @param w w
+     * @param wTimeout w超时时间
+     * @param journal journal
+     * @return 处理结果
+     */
     @Nullable
     private WriteConcern buildWriteConcern(@Nullable final Boolean safe, @Nullable final String w,
                                            @Nullable final Integer wTimeout,
@@ -1090,6 +1192,12 @@ public class ConnectionString {
         return retVal;
     }
 
+    /**
+     * 获取Tags
+     *
+     * @param tagSetString tagSet字符串
+     * @return 获取到的Tags
+     */
     private TagSet getTags(final String tagSetString) {
         List<Tag> tagList = new ArrayList<>();
         if (tagSetString.length() > 0) {
@@ -1108,6 +1216,13 @@ public class ConnectionString {
     private static final Set<String> TRUE_VALUES = new HashSet<>(asList("true", "yes", "1"));
     private static final Set<String> FALSE_VALUES = new HashSet<>(asList("false", "no", "0"));
 
+    /**
+     * 解析Boolean
+     *
+     * @param input 输入
+     * @param key 键
+     * @return 是否满足条件
+     */
     @Nullable
     private Boolean parseBoolean(final String input, final String key) {
         String trimmedInput = input.trim().toLowerCase();
@@ -1131,6 +1246,13 @@ public class ConnectionString {
         }
     }
 
+    /**
+     * 解析整数
+     *
+     * @param input 输入
+     * @param key 键
+     * @return 处理结果
+     */
     private int parseInteger(final String input, final String key) {
         try {
             return Integer.parseInt(input);
@@ -1140,6 +1262,12 @@ public class ConnectionString {
         }
     }
 
+    /**
+     * 解析Hosts
+     *
+     * @param rawHosts rawHosts
+     * @return 结果字符串
+     */
     private List<String> parseHosts(final List<String> rawHosts) {
         if (rawHosts.size() == 0){
             throw new IllegalArgumentException("The connection string must contain at least one host");
@@ -1175,6 +1303,12 @@ public class ConnectionString {
         return hosts;
     }
 
+    /**
+     * 校验端口
+     *
+     * @param host 主机
+     * @param port 端口
+     */
     private void validatePort(final String host, final String port) {
         boolean invalidPort = false;
         try {
@@ -1191,6 +1325,9 @@ public class ConnectionString {
         }
     }
 
+    /**
+     * 校验ProxyParameters
+     */
     private void validateProxyParameters() {
         if (proxyHost == null) {
             if (proxyPort != null) {
@@ -1226,14 +1363,34 @@ public class ConnectionString {
         }
     }
 
+    /**
+     * 统计Occurrences
+     *
+     * @param haystack haystack
+     * @param needle needle
+     * @return 处理结果
+     */
     private int countOccurrences(final String haystack, final String needle) {
         return haystack.length() - haystack.replace(needle, "").length();
     }
 
+    /**
+     * 获取urldecode
+     *
+     * @param input 输入
+     * @return 结果字符串
+     */
     private String urldecode(final String input) {
         return urldecode(input, false);
     }
 
+    /**
+     * 获取urldecode
+     *
+     * @param input 输入
+     * @param password 密码
+     * @return 结果字符串
+     */
     private String urldecode(final String input, final boolean password) {
         try {
             return URLDecoder.decode(input, StandardCharsets.UTF_8.name());

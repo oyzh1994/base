@@ -10,10 +10,22 @@ public final class FreeColormap implements OneWayRequest {
   public static final byte OPCODE = 79;
   private final int cmap;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取FreeColormap
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static FreeColormap readFreeColormap(X11Input in) throws IOException {
     FreeColormap.FreeColormapBuilder javaBuilder = FreeColormap.builder();
     byte[] pad1 = in.readPad(1);
@@ -36,6 +48,11 @@ public final class FreeColormap implements OneWayRequest {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -45,10 +62,18 @@ public final class FreeColormap implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int cmap;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造FreeColormapBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     FreeColormapBuilder() {
     }
@@ -62,6 +87,11 @@ public final class FreeColormap implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public FreeColormap build() {
       return new FreeColormap(this.cmap);
@@ -74,16 +104,31 @@ public final class FreeColormap implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造FreeColormap实例
+   *
+   * @param cmap cmap
+   */
   @java.lang.SuppressWarnings("all")
   FreeColormap(final int cmap) {
     this.cmap = cmap;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static FreeColormap.FreeColormapBuilder builder() {
     return new FreeColormap.FreeColormapBuilder();
   }
 
+  /**
+   * 获取Cmap
+   *
+   * @return 获取到的Cmap
+   */
   @java.lang.SuppressWarnings("all")
   public int getCmap() {
     return this.cmap;

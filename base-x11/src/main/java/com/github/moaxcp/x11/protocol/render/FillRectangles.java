@@ -17,10 +17,22 @@ public final class FillRectangles implements OneWayRequest {
   private final Color color;
   private final List<Rectangle> rects;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取FillRectangles
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static FillRectangles readFillRectangles(X11Input in) throws IOException {
     FillRectangles.FillRectanglesBuilder javaBuilder = FillRectangles.builder();
     int javaStart = 1;
@@ -70,6 +82,11 @@ public final class FillRectangles implements OneWayRequest {
     return 20 + XObject.sizeOf(rects);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -85,20 +102,40 @@ public final class FillRectangles implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private List<Rectangle> rects;
 
+    /**
+     * 获取操作
+     *
+     * @param op 操作
+     * @return 处理结果
+     */
     public FillRectangles.FillRectanglesBuilder op(PictOp op) {
       this.op = (byte) op.getValue();
       return this;
     }
 
+    /**
+     * 获取操作
+     *
+     * @param op 操作
+     * @return 处理结果
+     */
     public FillRectangles.FillRectanglesBuilder op(byte op) {
       this.op = op;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 20 + XObject.sizeOf(rects);
     }
 
+    /**
+     * 构造FillRectanglesBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     FillRectanglesBuilder() {
     }
@@ -136,6 +173,11 @@ public final class FillRectangles implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public FillRectangles build() {
       return new FillRectangles(this.op, this.dst, this.color, this.rects);
@@ -148,6 +190,14 @@ public final class FillRectangles implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造FillRectangles实例
+   *
+   * @param op 操作
+   * @param dst dst
+   * @param color 颜色
+   * @param rects rects
+   */
   @java.lang.SuppressWarnings("all")
   FillRectangles(final byte op, final int dst, final Color color, final List<Rectangle> rects) {
     if (color == null) {
@@ -162,26 +212,51 @@ public final class FillRectangles implements OneWayRequest {
     this.rects = rects;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static FillRectangles.FillRectanglesBuilder builder() {
     return new FillRectangles.FillRectanglesBuilder();
   }
 
+  /**
+   * 获取操作
+   *
+   * @return 获取到的操作
+   */
   @java.lang.SuppressWarnings("all")
   public byte getOp() {
     return this.op;
   }
 
+  /**
+   * 获取Dst
+   *
+   * @return 获取到的Dst
+   */
   @java.lang.SuppressWarnings("all")
   public int getDst() {
     return this.dst;
   }
 
+  /**
+   * 获取颜色
+   *
+   * @return 获取到的颜色
+   */
   @java.lang.SuppressWarnings("all")
   public Color getColor() {
     return this.color;
   }
 
+  /**
+   * 获取Rects
+   *
+   * @return 获取到的Rects
+   */
   @java.lang.SuppressWarnings("all")
   public List<Rectangle> getRects() {
     return this.rects;

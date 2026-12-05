@@ -40,6 +40,11 @@ import static com.mongodb.internal.VisibleForTesting.AccessModifier.PRIVATE;
 public final class TimePoint implements Comparable<TimePoint> {
     private final long nanos;
 
+    /**
+     * 构造TimePoint实例
+     *
+     * @param nanos nanos
+     */
     private TimePoint(final long nanos) {
         this.nanos = nanos;
     }
@@ -51,6 +56,12 @@ public final class TimePoint implements Comparable<TimePoint> {
         return at(System.nanoTime());
     }
 
+    /**
+     * 获取位置
+     *
+     * @param nanos nanos
+     * @return 处理结果
+     */
     @VisibleForTesting(otherwise = PRIVATE)
     static TimePoint at(final long nanos) {
         return new TimePoint(nanos);
@@ -87,11 +98,6 @@ public final class TimePoint implements Comparable<TimePoint> {
         return TimePoint.at(nanos + durationNanos);
     }
 
-    /**
-     * If this {@link TimePoint} is less/greater than {@code t}, then it is before/after {@code t}.
-     * <p>
-     * {@inheritDoc}</p>
-     */
     @Override
     public int compareTo(final TimePoint t) {
         return Long.signum(nanos - t.nanos);

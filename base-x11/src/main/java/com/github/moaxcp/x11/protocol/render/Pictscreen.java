@@ -13,6 +13,13 @@ public final class Pictscreen implements XStruct {
   private final int fallback;
   private final List<Pictdepth> depths;
 
+  /**
+   * 读取Pictscreen
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Pictscreen readPictscreen(X11Input in) throws IOException {
     Pictscreen.PictscreenBuilder javaBuilder = Pictscreen.builder();
     int numDepths = in.readCard32();
@@ -41,6 +48,11 @@ public final class Pictscreen implements XStruct {
     return 8 + XObject.sizeOf(depths);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -52,10 +64,18 @@ public final class Pictscreen implements XStruct {
     @java.lang.SuppressWarnings("all")
     private List<Pictdepth> depths;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8 + XObject.sizeOf(depths);
     }
 
+    /**
+     * 构造PictscreenBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     PictscreenBuilder() {
     }
@@ -81,6 +101,11 @@ public final class Pictscreen implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Pictscreen build() {
       return new Pictscreen(this.fallback, this.depths);
@@ -93,6 +118,12 @@ public final class Pictscreen implements XStruct {
     }
   }
 
+  /**
+   * 构造Pictscreen实例
+   *
+   * @param fallback fallback
+   * @param depths depths
+   */
   @java.lang.SuppressWarnings("all")
   Pictscreen(final int fallback, final List<Pictdepth> depths) {
     if (depths == null) {
@@ -102,16 +133,31 @@ public final class Pictscreen implements XStruct {
     this.depths = depths;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Pictscreen.PictscreenBuilder builder() {
     return new Pictscreen.PictscreenBuilder();
   }
 
+  /**
+   * 获取Fallback
+   *
+   * @return 获取到的Fallback
+   */
   @java.lang.SuppressWarnings("all")
   public int getFallback() {
     return this.fallback;
   }
 
+  /**
+   * 获取Depths
+   *
+   * @return 获取到的Depths
+   */
   @java.lang.SuppressWarnings("all")
   public List<Pictdepth> getDepths() {
     return this.depths;

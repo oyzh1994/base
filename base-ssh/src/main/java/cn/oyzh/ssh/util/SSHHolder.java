@@ -15,6 +15,11 @@ public class SSHHolder {
      */
     private static volatile JSch localJSch;
 
+    /**
+     * 获取Jsch
+     *
+     * @return 获取到的Jsch
+     */
     public static JSch getJsch() {
         JSch result = localJSch;
         if (result == null) {
@@ -38,6 +43,11 @@ public class SSHHolder {
      */
     private static volatile JSch agentJSch;
 
+    /**
+     * 获取AgentJsch
+     *
+     * @return 获取到的AgentJsch
+     */
     public static JSch getAgentJsch() {
         JSch result = agentJSch;
         if (result == null) {
@@ -56,6 +66,11 @@ public class SSHHolder {
         return result;
     }
 
+    /**
+     * 创建Jsch
+     *
+     * @return 处理结果
+     */
     public static JSch newJsch() {
         if (JSch.getLogger() == null) {
             synchronized (SSHHolder.class) {

@@ -27,29 +27,64 @@ import org.apache.zookeeper.jmx.ZKMBeanInfo;
 public class RemotePeerBean implements RemotePeerMXBean,ZKMBeanInfo {
     private QuorumPeer.QuorumServer peer;
     
+    /**
+     * 构造RemotePeerBean实例
+     *
+     * @param peer peer
+     */
     public RemotePeerBean(QuorumPeer.QuorumServer peer){
         this.peer=peer;
     }
 
+    /**
+     * 设置Quorum服务端
+     *
+     * @param peer peer
+     */
     public void setQuorumServer(QuorumPeer.QuorumServer peer) {
         this.peer = peer;
     }
 
+    /**
+     * 获取名称
+     *
+     * @return 获取到的名称
+     */
     public String getName() {
         return "replica."+peer.id;
     }
+    /**
+     * 判断是否为Hidden
+     *
+     * @return 是否满足条件
+     */
     public boolean isHidden() {
         return false;
     }
 
+    /**
+     * 获取Quorum地址
+     *
+     * @return 获取到的Quorum地址
+     */
     public String getQuorumAddress() {
         return peer.addr.getHostString()+":"+peer.addr.getPort();
     }
 
+    /**
+     * 获取Election地址
+     *
+     * @return 获取到的Election地址
+     */
     public String getElectionAddress() {
         return peer.electionAddr.getHostString() + ":" + peer.electionAddr.getPort();
     }
 
+    /**
+     * 获取客户端地址
+     *
+     * @return 获取到的客户端地址
+     */
     public String getClientAddress() {
         if (null == peer.clientAddr) {
             return "";
@@ -58,6 +93,11 @@ public class RemotePeerBean implements RemotePeerMXBean,ZKMBeanInfo {
                 + peer.clientAddr.getPort();
     }
 
+    /**
+     * 获取Learner类型
+     *
+     * @return 获取到的Learner类型
+     */
     public String getLearnerType() {
         return peer.type.toString();
     }

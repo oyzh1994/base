@@ -17,6 +17,11 @@ import org.apache.maven.settings.building.SettingsBuildingResult;
  * @since 2026-09-18
  */
 public class MvnUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private MvnUtil() {
+    }
 
     /**
      * 获取本地仓库地址

@@ -25,19 +25,41 @@ package org.apache.zookeeper.server.quorum;
 public class StateSummary {
 	private long currentEpoch;
 	private long lastZxid;
+	/**
+	 * 构造StateSummary实例
+	 *
+	 * @param currentEpoch 当前纪元
+	 * @param lastZxid lastZXID
+	 */
 	public StateSummary(long currentEpoch, long lastZxid) {
 		this.currentEpoch = currentEpoch;
 		this.lastZxid = lastZxid;
 	}
 	
+	/**
+	 * 获取当前纪元
+	 *
+	 * @return 获取到的当前纪元
+	 */
 	public long getCurrentEpoch() {
 		return currentEpoch;
 	}
 	
+	/**
+	 * 获取LastZXID
+	 *
+	 * @return 获取到的LastZXID
+	 */
 	public long getLastZxid() {
 		return lastZxid;
 	}
 	
+	/**
+	 * 判断是否为MoreRecentThan
+	 *
+	 * @param ss ss
+	 * @return 是否满足条件
+	 */
 	public boolean isMoreRecentThan(StateSummary ss) {
 		return (currentEpoch > ss.currentEpoch) || (currentEpoch == ss.currentEpoch && lastZxid > ss.lastZxid);
 	}

@@ -30,8 +30,18 @@ public class WatcherEvent implements Record {
   private int type;
   private int state;
   private String path;
+  /**
+   * 构造WatcherEvent实例
+   */
   public WatcherEvent() {
   }
+  /**
+   * 构造WatcherEvent实例
+   *
+   * @param type 类型
+   * @param state 状态
+   * @param path 路径
+   */
   public WatcherEvent(
         int type,
         int state,
@@ -40,24 +50,61 @@ public class WatcherEvent implements Record {
     this.state=state;
     this.path=path;
   }
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   public int getType() {
     return type;
   }
+  /**
+   * 设置类型
+   *
+   * @param m_ m
+   */
   public void setType(int m_) {
     type=m_;
   }
+  /**
+   * 获取状态
+   *
+   * @return 获取到的状态
+   */
   public int getState() {
     return state;
   }
+  /**
+   * 设置状态
+   *
+   * @param m_ m
+   */
   public void setState(int m_) {
     state=m_;
   }
+  /**
+   * 获取路径
+   *
+   * @return 获取到的路径
+   */
   public String getPath() {
     return path;
   }
+  /**
+   * 设置路径
+   *
+   * @param m_ m
+   */
   public void setPath(String m_) {
     path=m_;
   }
+  /**
+   * 序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void serialize(OutputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(this,tag);
     a_.writeInt(type,"type");
@@ -65,6 +112,13 @@ public class WatcherEvent implements Record {
     a_.writeString(path,"path");
     a_.endRecord(this,tag);
   }
+  /**
+   * 反序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void deserialize(InputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(tag);
     type=a_.readInt("type");
@@ -72,6 +126,11 @@ public class WatcherEvent implements Record {
     path=a_.readString("path");
     a_.endRecord(tag);
 }
+  /**
+   * 转换为字符串
+   *
+   * @return 结果字符串
+   */
   public String toString() {
     try {
       java.io.ByteArrayOutputStream s =
@@ -89,14 +148,33 @@ public class WatcherEvent implements Record {
     }
     return "ERROR";
   }
+  /**
+   * 写入
+   *
+   * @param out out
+   * @throws java.io.IOException 异常
+   */
   public void write(java.io.DataOutput out) throws java.io.IOException {
     BinaryOutputArchive archive = new BinaryOutputArchive(out);
     serialize(archive, "");
   }
+  /**
+   * 读取Fields
+   *
+   * @param in in
+   * @throws java.io.IOException 异常
+   */
   public void readFields(java.io.DataInput in) throws java.io.IOException {
     BinaryInputArchive archive = new BinaryInputArchive(in);
     deserialize(archive, "");
   }
+  /**
+   * 比较大小
+   *
+   * @param peer_ peer
+   * @return 处理结果
+   * @throws ClassCastException 异常
+   */
   public int compareTo (Object peer_) throws ClassCastException {
     if (!(peer_ instanceof WatcherEvent)) {
       throw new ClassCastException("Comparing different types of records.");
@@ -111,6 +189,12 @@ public class WatcherEvent implements Record {
     if (ret != 0) return ret;
      return ret;
   }
+  /**
+   * 比较对象是否相等
+   *
+   * @param peer_ peer
+   * @return 是否满足条件
+   */
   public boolean equals(Object peer_) {
     if (!(peer_ instanceof WatcherEvent)) {
       return false;
@@ -128,6 +212,11 @@ public class WatcherEvent implements Record {
     if (!ret) return ret;
      return ret;
   }
+  /**
+   * 获取哈希码
+   *
+   * @return 判断是否成立
+   */
   public int hashCode() {
     int result = 17;
     int ret;
@@ -139,6 +228,11 @@ public class WatcherEvent implements Record {
     result = 37*result + ret;
     return result;
   }
+  /**
+   * 获取signature
+   *
+   * @return 结果字符串
+   */
   public static String signature() {
     return "LWatcherEvent(iis)";
   }

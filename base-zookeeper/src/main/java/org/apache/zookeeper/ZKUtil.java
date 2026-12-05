@@ -28,6 +28,12 @@ import java.util.List;
 
 public class ZKUtil {
     /**
+     * 私有构造，禁止实例化
+     */
+    private ZKUtil() {
+    }
+
+    /**
      * Recursively delete the node with the given path.
      * <p>
      * Important: All versions, of all nodes, under the given node are deleted.

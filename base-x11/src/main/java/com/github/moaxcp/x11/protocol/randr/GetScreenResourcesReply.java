@@ -18,6 +18,15 @@ public final class GetScreenResourcesReply implements XReply {
   private final List<ModeInfo> modes;
   private final byte[] names;
 
+  /**
+   * 读取GetScreenResourcesReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetScreenResourcesReply readGetScreenResourcesReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     GetScreenResourcesReply.GetScreenResourcesReplyBuilder javaBuilder = GetScreenResourcesReply.builder();
     int length = in.readCard32();
@@ -80,6 +89,11 @@ public final class GetScreenResourcesReply implements XReply {
     return 32 + 4 * crtcs.length + 4 * outputs.length + XObject.sizeOf(modes) + 1 * names.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -101,10 +115,18 @@ public final class GetScreenResourcesReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private byte[] names;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + 4 * crtcs.length + 4 * outputs.length + XObject.sizeOf(modes) + 1 * names.length;
     }
 
+    /**
+     * 构造GetScreenResourcesReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetScreenResourcesReplyBuilder() {
     }
@@ -184,6 +206,11 @@ public final class GetScreenResourcesReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetScreenResourcesReply build() {
       return new GetScreenResourcesReply(this.sequenceNumber, this.timestamp, this.configTimestamp, this.crtcs, this.outputs, this.modes, this.names);
@@ -196,6 +223,17 @@ public final class GetScreenResourcesReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetScreenResourcesReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param timestamp timestamp
+   * @param configTimestamp 配置Timestamp
+   * @param crtcs crtcs
+   * @param outputs outputs
+   * @param modes modes
+   * @param names names
+   */
   @java.lang.SuppressWarnings("all")
   GetScreenResourcesReply(final short sequenceNumber, final int timestamp, final int configTimestamp, final int[] crtcs, final int[] outputs, final List<ModeInfo> modes, final byte[] names) {
     if (crtcs == null) {
@@ -219,41 +257,81 @@ public final class GetScreenResourcesReply implements XReply {
     this.names = names;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetScreenResourcesReply.GetScreenResourcesReplyBuilder builder() {
     return new GetScreenResourcesReply.GetScreenResourcesReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Timestamp
+   *
+   * @return 获取到的Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getTimestamp() {
     return this.timestamp;
   }
 
+  /**
+   * 获取配置Timestamp
+   *
+   * @return 获取到的配置Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getConfigTimestamp() {
     return this.configTimestamp;
   }
 
+  /**
+   * 获取Crtcs
+   *
+   * @return 获取到的Crtcs
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getCrtcs() {
     return this.crtcs;
   }
 
+  /**
+   * 获取Outputs
+   *
+   * @return 获取到的Outputs
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getOutputs() {
     return this.outputs;
   }
 
+  /**
+   * 获取Modes
+   *
+   * @return 获取到的Modes
+   */
   @java.lang.SuppressWarnings("all")
   public List<ModeInfo> getModes() {
     return this.modes;
   }
 
+  /**
+   * 获取Names
+   *
+   * @return 获取到的Names
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getNames() {
     return this.names;

@@ -12,6 +12,11 @@ import java.util.Date;
  * @since 2024-10-18
  */
 public class DateHelper {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private DateHelper() {
+    }
 
     /**
      * 全局通用日期时间格式化对象（含毫秒）

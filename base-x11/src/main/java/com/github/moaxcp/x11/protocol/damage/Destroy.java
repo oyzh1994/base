@@ -10,10 +10,22 @@ public final class Destroy implements OneWayRequest {
   public static final byte OPCODE = 2;
   private final int damage;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Destroy
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Destroy readDestroy(X11Input in) throws IOException {
     Destroy.DestroyBuilder javaBuilder = Destroy.builder();
     byte majorOpcode = in.readCard8();
@@ -36,6 +48,11 @@ public final class Destroy implements OneWayRequest {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -45,10 +62,18 @@ public final class Destroy implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int damage;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造DestroyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     DestroyBuilder() {
     }
@@ -62,6 +87,11 @@ public final class Destroy implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Destroy build() {
       return new Destroy(this.damage);
@@ -74,16 +104,31 @@ public final class Destroy implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造Destroy实例
+   *
+   * @param damage damage
+   */
   @java.lang.SuppressWarnings("all")
   Destroy(final int damage) {
     this.damage = damage;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Destroy.DestroyBuilder builder() {
     return new Destroy.DestroyBuilder();
   }
 
+  /**
+   * 获取Damage
+   *
+   * @return 获取到的Damage
+   */
   @java.lang.SuppressWarnings("all")
   public int getDamage() {
     return this.damage;

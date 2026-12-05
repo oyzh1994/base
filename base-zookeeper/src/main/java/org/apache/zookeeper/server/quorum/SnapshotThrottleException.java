@@ -28,10 +28,23 @@ package org.apache.zookeeper.server.quorum;
 public class SnapshotThrottleException extends Exception {
     private static final long serialVersionUID = 1L;
 
+    /**
+     * 构造SnapshotThrottleException实例
+     *
+     * @param concurrentSnapshotNumber concurrent快照数值
+     * @param throttleThreshold throttleThreshold
+     */
     public SnapshotThrottleException(int concurrentSnapshotNumber, int throttleThreshold) {
         super(getMessage(concurrentSnapshotNumber, throttleThreshold));
     }
 
+    /**
+     * 获取消息
+     *
+     * @param concurrentSnapshotNumber concurrent快照数值
+     * @param throttleThreshold throttleThreshold
+     * @return 获取到的消息
+     */
     private static String getMessage(int concurrentSnapshotNumber, int throttleThreshold) {
         return String.format("new snapshot would make %d concurrently in progress; " +
                 "maximum is %d", concurrentSnapshotNumber, throttleThreshold);

@@ -16,6 +16,15 @@ public final class GetGeometryReply implements XReply {
   private final short height;
   private final short borderWidth;
 
+  /**
+   * 读取GetGeometryReply
+   *
+   * @param depth depth
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetGeometryReply readGetGeometryReply(byte depth, short sequenceNumber, X11Input in) throws IOException {
     GetGeometryReply.GetGeometryReplyBuilder javaBuilder = GetGeometryReply.builder();
     int length = in.readCard32();
@@ -58,6 +67,11 @@ public final class GetGeometryReply implements XReply {
     return 24;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -81,10 +95,18 @@ public final class GetGeometryReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private short borderWidth;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 24;
     }
 
+    /**
+     * 构造GetGeometryReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetGeometryReplyBuilder() {
     }
@@ -161,6 +183,11 @@ public final class GetGeometryReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetGeometryReply build() {
       return new GetGeometryReply(this.depth, this.sequenceNumber, this.root, this.x, this.y, this.width, this.height, this.borderWidth);
@@ -173,6 +200,18 @@ public final class GetGeometryReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetGeometryReply实例
+   *
+   * @param depth depth
+   * @param sequenceNumber sequence数值
+   * @param root 根
+   * @param x 参数
+   * @param y 参数
+   * @param width 宽度
+   * @param height 高度
+   * @param borderWidth border宽度
+   */
   @java.lang.SuppressWarnings("all")
   GetGeometryReply(final byte depth, final short sequenceNumber, final int root, final short x, final short y, final short width, final short height, final short borderWidth) {
     this.depth = depth;
@@ -185,46 +224,91 @@ public final class GetGeometryReply implements XReply {
     this.borderWidth = borderWidth;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetGeometryReply.GetGeometryReplyBuilder builder() {
     return new GetGeometryReply.GetGeometryReplyBuilder();
   }
 
+  /**
+   * 获取Depth
+   *
+   * @return 获取到的Depth
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDepth() {
     return this.depth;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取根
+   *
+   * @return 获取到的根
+   */
   @java.lang.SuppressWarnings("all")
   public int getRoot() {
     return this.root;
   }
 
+  /**
+   * 获取X
+   *
+   * @return 获取到的X
+   */
   @java.lang.SuppressWarnings("all")
   public short getX() {
     return this.x;
   }
 
+  /**
+   * 获取Y
+   *
+   * @return 获取到的Y
+   */
   @java.lang.SuppressWarnings("all")
   public short getY() {
     return this.y;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;
   }
 
+  /**
+   * 获取Border宽度
+   *
+   * @return 获取到的Border宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getBorderWidth() {
     return this.borderWidth;

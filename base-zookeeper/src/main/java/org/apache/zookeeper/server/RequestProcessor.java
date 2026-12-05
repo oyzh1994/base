@@ -33,12 +33,27 @@ package org.apache.zookeeper.server;
 public interface RequestProcessor {
     @SuppressWarnings("serial")
     public static class RequestProcessorException extends Exception {
+        /**
+         * 构造RequestProcessorException实例
+         *
+         * @param msg 消息
+         * @param t 异常
+         */
         public RequestProcessorException(String msg, Throwable t) {
             super(msg, t);
         }
     }
 
+    /**
+     * 处理请求
+     *
+     * @param request 请求
+     * @throws RequestProcessorException 异常
+     */
     void processRequest(Request request) throws RequestProcessorException;
 
+    /**
+     * 关闭
+     */
     void shutdown();
 }

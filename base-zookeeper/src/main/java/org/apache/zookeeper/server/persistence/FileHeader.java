@@ -29,8 +29,18 @@ public class FileHeader implements Record {
   private int magic;
   private int version;
   private long dbid;
+  /**
+   * 构造FileHeader实例
+   */
   public FileHeader() {
   }
+  /**
+   * 构造FileHeader实例
+   *
+   * @param magic magic
+   * @param version 版本
+   * @param dbid dbid
+   */
   public FileHeader(
         int magic,
         int version,
@@ -39,24 +49,61 @@ public class FileHeader implements Record {
     this.version=version;
     this.dbid=dbid;
   }
+  /**
+   * 获取Magic
+   *
+   * @return 获取到的Magic
+   */
   public int getMagic() {
     return magic;
   }
+  /**
+   * 设置Magic
+   *
+   * @param m_ m
+   */
   public void setMagic(int m_) {
     magic=m_;
   }
+  /**
+   * 获取版本
+   *
+   * @return 获取到的版本
+   */
   public int getVersion() {
     return version;
   }
+  /**
+   * 设置版本
+   *
+   * @param m_ m
+   */
   public void setVersion(int m_) {
     version=m_;
   }
+  /**
+   * 获取Dbid
+   *
+   * @return 获取到的Dbid
+   */
   public long getDbid() {
     return dbid;
   }
+  /**
+   * 设置Dbid
+   *
+   * @param m_ m
+   */
   public void setDbid(long m_) {
     dbid=m_;
   }
+  /**
+   * 序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void serialize(OutputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(this,tag);
     a_.writeInt(magic,"magic");
@@ -64,6 +111,13 @@ public class FileHeader implements Record {
     a_.writeLong(dbid,"dbid");
     a_.endRecord(this,tag);
   }
+  /**
+   * 反序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void deserialize(InputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(tag);
     magic=a_.readInt("magic");
@@ -71,6 +125,11 @@ public class FileHeader implements Record {
     dbid=a_.readLong("dbid");
     a_.endRecord(tag);
 }
+  /**
+   * 转换为字符串
+   *
+   * @return 结果字符串
+   */
   public String toString() {
     try {
       java.io.ByteArrayOutputStream s =
@@ -88,14 +147,33 @@ public class FileHeader implements Record {
     }
     return "ERROR";
   }
+  /**
+   * 写入
+   *
+   * @param out out
+   * @throws java.io.IOException 异常
+   */
   public void write(java.io.DataOutput out) throws java.io.IOException {
     BinaryOutputArchive archive = new BinaryOutputArchive(out);
     serialize(archive, "");
   }
+  /**
+   * 读取Fields
+   *
+   * @param in in
+   * @throws java.io.IOException 异常
+   */
   public void readFields(java.io.DataInput in) throws java.io.IOException {
     BinaryInputArchive archive = new BinaryInputArchive(in);
     deserialize(archive, "");
   }
+  /**
+   * 比较大小
+   *
+   * @param peer_ peer
+   * @return 处理结果
+   * @throws ClassCastException 异常
+   */
   public int compareTo (Object peer_) throws ClassCastException {
     if (!(peer_ instanceof FileHeader)) {
       throw new ClassCastException("Comparing different types of records.");
@@ -110,6 +188,12 @@ public class FileHeader implements Record {
     if (ret != 0) return ret;
      return ret;
   }
+  /**
+   * 比较对象是否相等
+   *
+   * @param peer_ peer
+   * @return 是否满足条件
+   */
   public boolean equals(Object peer_) {
     if (!(peer_ instanceof FileHeader)) {
       return false;
@@ -127,6 +211,11 @@ public class FileHeader implements Record {
     if (!ret) return ret;
      return ret;
   }
+  /**
+   * 获取哈希码
+   *
+   * @return 判断是否成立
+   */
   public int hashCode() {
     int result = 17;
     int ret;
@@ -138,6 +227,11 @@ public class FileHeader implements Record {
     result = 37*result + ret;
     return result;
   }
+  /**
+   * 获取signature
+   *
+   * @return 结果字符串
+   */
   public static String signature() {
     return "LFileHeader(iil)";
   }

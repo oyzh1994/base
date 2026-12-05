@@ -22,6 +22,11 @@ import java.io.IOException;
  * @since 2024-10-18
  */
 public class WorkbookHelper {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private WorkbookHelper() {
+    }
 
     /**
      * 创建空的表格对象

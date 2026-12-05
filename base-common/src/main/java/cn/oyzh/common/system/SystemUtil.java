@@ -23,6 +23,11 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * @since 2024-10-18
  */
 public class SystemUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private SystemUtil() {
+    }
 
     /**
      * 移除可选属性

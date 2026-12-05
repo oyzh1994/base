@@ -31,6 +31,19 @@ public final class CompleteNotifyEvent implements XGenericEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取CompleteNotify事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param extension extension
+   * @param sequenceNumber sequence数值
+   * @param length 长度
+   * @param eventType 事件类型
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CompleteNotifyEvent readCompleteNotifyEvent(byte firstEventOffset, boolean sentEvent, byte extension, short sequenceNumber, int length, short eventType, X11Input in) throws IOException {
     CompleteNotifyEvent.CompleteNotifyEventBuilder javaBuilder = CompleteNotifyEvent.builder();
     byte kind = in.readCard8();
@@ -76,6 +89,11 @@ public final class CompleteNotifyEvent implements XGenericEvent {
     return 40;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -107,30 +125,62 @@ public final class CompleteNotifyEvent implements XGenericEvent {
     @java.lang.SuppressWarnings("all")
     private long msc;
 
+    /**
+     * 获取kind
+     *
+     * @param kind kind
+     * @return 处理结果
+     */
     public CompleteNotifyEvent.CompleteNotifyEventBuilder kind(CompleteKind kind) {
       this.kind = (byte) kind.getValue();
       return this;
     }
 
+    /**
+     * 获取kind
+     *
+     * @param kind kind
+     * @return 处理结果
+     */
     public CompleteNotifyEvent.CompleteNotifyEventBuilder kind(byte kind) {
       this.kind = kind;
       return this;
     }
 
+    /**
+     * 获取模式
+     *
+     * @param mode 模式
+     * @return 处理结果
+     */
     public CompleteNotifyEvent.CompleteNotifyEventBuilder mode(CompleteMode mode) {
       this.mode = (byte) mode.getValue();
       return this;
     }
 
+    /**
+     * 获取模式
+     *
+     * @param mode 模式
+     * @return 处理结果
+     */
     public CompleteNotifyEvent.CompleteNotifyEventBuilder mode(byte mode) {
       this.mode = mode;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 40;
     }
 
+    /**
+     * 构造CompleteNotifyEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CompleteNotifyEventBuilder() {
     }
@@ -225,6 +275,11 @@ public final class CompleteNotifyEvent implements XGenericEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CompleteNotifyEvent build() {
       return new CompleteNotifyEvent(this.firstEventOffset, this.sentEvent, this.extension, this.sequenceNumber, this.eventType, this.kind, this.mode, this.event, this.window, this.serial, this.ust, this.msc);
@@ -237,6 +292,22 @@ public final class CompleteNotifyEvent implements XGenericEvent {
     }
   }
 
+  /**
+   * 构造CompleteNotifyEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param extension extension
+   * @param sequenceNumber sequence数值
+   * @param eventType 事件类型
+   * @param kind kind
+   * @param mode 模式
+   * @param event 事件
+   * @param window 窗口
+   * @param serial serial
+   * @param ust ust
+   * @param msc msc
+   */
   @java.lang.SuppressWarnings("all")
   CompleteNotifyEvent(final byte firstEventOffset, final boolean sentEvent, final byte extension, final short sequenceNumber, final short eventType, final byte kind, final byte mode, final int event, final int window, final int serial, final long ust, final long msc) {
     this.firstEventOffset = firstEventOffset;
@@ -253,66 +324,131 @@ public final class CompleteNotifyEvent implements XGenericEvent {
     this.msc = msc;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CompleteNotifyEvent.CompleteNotifyEventBuilder builder() {
     return new CompleteNotifyEvent.CompleteNotifyEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Extension
+   *
+   * @return 获取到的Extension
+   */
   @java.lang.SuppressWarnings("all")
   public byte getExtension() {
     return this.extension;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取事件类型
+   *
+   * @return 获取到的事件类型
+   */
   @java.lang.SuppressWarnings("all")
   public short getEventType() {
     return this.eventType;
   }
 
+  /**
+   * 获取Kind
+   *
+   * @return 获取到的Kind
+   */
   @java.lang.SuppressWarnings("all")
   public byte getKind() {
     return this.kind;
   }
 
+  /**
+   * 获取模式
+   *
+   * @return 获取到的模式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMode() {
     return this.mode;
   }
 
+  /**
+   * 获取事件
+   *
+   * @return 获取到的事件
+   */
   @java.lang.SuppressWarnings("all")
   public int getEvent() {
     return this.event;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Serial
+   *
+   * @return 获取到的Serial
+   */
   @java.lang.SuppressWarnings("all")
   public int getSerial() {
     return this.serial;
   }
 
+  /**
+   * 获取Ust
+   *
+   * @return 获取到的Ust
+   */
   @java.lang.SuppressWarnings("all")
   public long getUst() {
     return this.ust;
   }
 
+  /**
+   * 获取Msc
+   *
+   * @return 获取到的Msc
+   */
   @java.lang.SuppressWarnings("all")
   public long getMsc() {
     return this.msc;

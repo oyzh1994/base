@@ -29,6 +29,15 @@ public final class CounterNotifyEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取计数器Notify事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CounterNotifyEvent readCounterNotifyEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     CounterNotifyEvent.CounterNotifyEventBuilder javaBuilder = CounterNotifyEvent.builder();
     byte kind = in.readCard8();
@@ -72,6 +81,11 @@ public final class CounterNotifyEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -99,10 +113,18 @@ public final class CounterNotifyEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private boolean destroyed;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造CounterNotifyEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CounterNotifyEventBuilder() {
     }
@@ -203,6 +225,11 @@ public final class CounterNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CounterNotifyEvent build() {
       return new CounterNotifyEvent(this.firstEventOffset, this.sentEvent, this.kind, this.sequenceNumber, this.counter, this.waitValue, this.counterValue, this.timestamp, this.count, this.destroyed);
@@ -215,6 +242,20 @@ public final class CounterNotifyEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造CounterNotifyEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param kind kind
+   * @param sequenceNumber sequence数值
+   * @param counter 计数器
+   * @param waitValue wait值
+   * @param counterValue 计数器值
+   * @param timestamp timestamp
+   * @param count 数量
+   * @param destroyed destroyed
+   */
   @java.lang.SuppressWarnings("all")
   CounterNotifyEvent(final byte firstEventOffset, final boolean sentEvent, final byte kind, final short sequenceNumber, final int counter, final Int64 waitValue, final Int64 counterValue, final int timestamp, final short count, final boolean destroyed) {
     if (waitValue == null) {
@@ -235,56 +276,111 @@ public final class CounterNotifyEvent implements XEvent {
     this.destroyed = destroyed;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CounterNotifyEvent.CounterNotifyEventBuilder builder() {
     return new CounterNotifyEvent.CounterNotifyEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Kind
+   *
+   * @return 获取到的Kind
+   */
   @java.lang.SuppressWarnings("all")
   public byte getKind() {
     return this.kind;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取计数器
+   *
+   * @return 获取到的计数器
+   */
   @java.lang.SuppressWarnings("all")
   public int getCounter() {
     return this.counter;
   }
 
+  /**
+   * 获取Wait值
+   *
+   * @return 获取到的Wait值
+   */
   @java.lang.SuppressWarnings("all")
   public Int64 getWaitValue() {
     return this.waitValue;
   }
 
+  /**
+   * 获取计数器值
+   *
+   * @return 获取到的计数器值
+   */
   @java.lang.SuppressWarnings("all")
   public Int64 getCounterValue() {
     return this.counterValue;
   }
 
+  /**
+   * 获取Timestamp
+   *
+   * @return 获取到的Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getTimestamp() {
     return this.timestamp;
   }
 
+  /**
+   * 获取数量
+   *
+   * @return 获取到的数量
+   */
   @java.lang.SuppressWarnings("all")
   public short getCount() {
     return this.count;
   }
 
+  /**
+   * 判断是否为Destroyed
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isDestroyed() {
     return this.destroyed;

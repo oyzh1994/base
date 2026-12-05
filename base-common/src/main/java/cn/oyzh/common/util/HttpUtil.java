@@ -9,6 +9,11 @@ import java.util.Base64;
  * @since 2025-10-10
  */
 public class HttpUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private HttpUtil() {
+    }
 
     /**
      * 生成Basic认证头

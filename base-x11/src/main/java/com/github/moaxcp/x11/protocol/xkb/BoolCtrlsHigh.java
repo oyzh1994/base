@@ -25,6 +25,11 @@ public enum BoolCtrlsHigh implements IntValue {
 
   private int value;
 
+  /**
+   * 构造BoolCtrlsHigh实例
+   *
+   * @param value 值
+   */
   BoolCtrlsHigh(int value) {
     this.value = value;
   }
@@ -34,6 +39,12 @@ public enum BoolCtrlsHigh implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static BoolCtrlsHigh getByCode(int code) {
     return byCode.get(code);
   }

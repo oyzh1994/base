@@ -58,6 +58,14 @@ public enum CreateMode {
     private final boolean isContainer;
     private int flag;
 
+    /**
+     * 构造CreateMode实例
+     *
+     * @param flag 标志
+     * @param ephemeral ephemeral
+     * @param sequential sequential
+     * @param isContainer isContainer
+     */
     CreateMode(int flag, boolean ephemeral, boolean sequential,
                boolean isContainer) {
         this.flag = flag;
@@ -66,18 +74,38 @@ public enum CreateMode {
         this.isContainer = isContainer;
     }
 
+    /**
+     * 判断是否为Ephemeral
+     *
+     * @return 是否满足条件
+     */
     public boolean isEphemeral() {
         return ephemeral;
     }
 
+    /**
+     * 判断是否为Sequential
+     *
+     * @return 是否满足条件
+     */
     public boolean isSequential() {
         return sequential;
     }
 
+    /**
+     * 判断是否为Container
+     *
+     * @return 是否满足条件
+     */
     public boolean isContainer() {
         return isContainer;
     }
 
+    /**
+     * 转换为标志
+     *
+     * @return 处理结果
+     */
     public int toFlag() {
         return flag;
     }

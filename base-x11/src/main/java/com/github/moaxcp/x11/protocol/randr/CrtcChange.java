@@ -17,6 +17,13 @@ public final class CrtcChange implements NotifyDataUnion, XStruct {
   private final short width;
   private final short height;
 
+  /**
+   * 读取CrtcChange
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CrtcChange readCrtcChange(X11Input in) throws IOException {
     CrtcChange.CrtcChangeBuilder javaBuilder = CrtcChange.builder();
     int timestamp = in.readCard32();
@@ -55,6 +62,11 @@ public final class CrtcChange implements NotifyDataUnion, XStruct {
     out.writeCard16(height);
   }
 
+  /**
+   * 判断是否为RotationEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isRotationEnabled(Rotation... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -72,6 +84,11 @@ public final class CrtcChange implements NotifyDataUnion, XStruct {
     return 28;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -97,6 +114,11 @@ public final class CrtcChange implements NotifyDataUnion, XStruct {
     @java.lang.SuppressWarnings("all")
     private short height;
 
+    /**
+     * 判断是否为RotationEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isRotationEnabled(Rotation... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -109,6 +131,11 @@ public final class CrtcChange implements NotifyDataUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取rotationEnable
+     *
+     * @return 处理结果
+     */
     public CrtcChange.CrtcChangeBuilder rotationEnable(Rotation... maskEnums) {
       for (Rotation m : maskEnums) {
         rotation((short) m.enableFor(rotation));
@@ -116,6 +143,11 @@ public final class CrtcChange implements NotifyDataUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取rotationDisable
+     *
+     * @return 处理结果
+     */
     public CrtcChange.CrtcChangeBuilder rotationDisable(Rotation... maskEnums) {
       for (Rotation m : maskEnums) {
         rotation((short) m.disableFor(rotation));
@@ -123,10 +155,18 @@ public final class CrtcChange implements NotifyDataUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 28;
     }
 
+    /**
+     * 构造CrtcChangeBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CrtcChangeBuilder() {
     }
@@ -212,6 +252,11 @@ public final class CrtcChange implements NotifyDataUnion, XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CrtcChange build() {
       return new CrtcChange(this.timestamp, this.window, this.crtc, this.mode, this.rotation, this.x, this.y, this.width, this.height);
@@ -224,6 +269,19 @@ public final class CrtcChange implements NotifyDataUnion, XStruct {
     }
   }
 
+  /**
+   * 构造CrtcChange实例
+   *
+   * @param timestamp timestamp
+   * @param window 窗口
+   * @param crtc crtc
+   * @param mode 模式
+   * @param rotation rotation
+   * @param x 参数
+   * @param y 参数
+   * @param width 宽度
+   * @param height 高度
+   */
   @java.lang.SuppressWarnings("all")
   CrtcChange(final int timestamp, final int window, final int crtc, final int mode, final short rotation, final short x, final short y, final short width, final short height) {
     this.timestamp = timestamp;
@@ -237,51 +295,101 @@ public final class CrtcChange implements NotifyDataUnion, XStruct {
     this.height = height;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CrtcChange.CrtcChangeBuilder builder() {
     return new CrtcChange.CrtcChangeBuilder();
   }
 
+  /**
+   * 获取Timestamp
+   *
+   * @return 获取到的Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getTimestamp() {
     return this.timestamp;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Crtc
+   *
+   * @return 获取到的Crtc
+   */
   @java.lang.SuppressWarnings("all")
   public int getCrtc() {
     return this.crtc;
   }
 
+  /**
+   * 获取模式
+   *
+   * @return 获取到的模式
+   */
   @java.lang.SuppressWarnings("all")
   public int getMode() {
     return this.mode;
   }
 
+  /**
+   * 获取Rotation
+   *
+   * @return 获取到的Rotation
+   */
   @java.lang.SuppressWarnings("all")
   public short getRotation() {
     return this.rotation;
   }
 
+  /**
+   * 获取X
+   *
+   * @return 获取到的X
+   */
   @java.lang.SuppressWarnings("all")
   public short getX() {
     return this.x;
   }
 
+  /**
+   * 获取Y
+   *
+   * @return 获取到的Y
+   */
   @java.lang.SuppressWarnings("all")
   public short getY() {
     return this.y;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;

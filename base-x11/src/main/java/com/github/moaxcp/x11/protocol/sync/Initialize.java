@@ -12,14 +12,31 @@ public final class Initialize implements TwoWayRequest<InitializeReply> {
   private final byte desiredMajorVersion;
   private final byte desiredMinorVersion;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<InitializeReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> InitializeReply.readInitializeReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Initialize
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Initialize readInitialize(X11Input in) throws IOException {
     Initialize.InitializeBuilder javaBuilder = Initialize.builder();
     byte majorOpcode = in.readCard8();
@@ -47,6 +64,11 @@ public final class Initialize implements TwoWayRequest<InitializeReply> {
     return 6;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -58,10 +80,18 @@ public final class Initialize implements TwoWayRequest<InitializeReply> {
     @java.lang.SuppressWarnings("all")
     private byte desiredMinorVersion;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 6;
     }
 
+    /**
+     * 构造InitializeBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     InitializeBuilder() {
     }
@@ -84,6 +114,11 @@ public final class Initialize implements TwoWayRequest<InitializeReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Initialize build() {
       return new Initialize(this.desiredMajorVersion, this.desiredMinorVersion);
@@ -96,22 +131,43 @@ public final class Initialize implements TwoWayRequest<InitializeReply> {
     }
   }
 
+  /**
+   * 构造Initialize实例
+   *
+   * @param desiredMajorVersion desiredMajor版本
+   * @param desiredMinorVersion desiredMinor版本
+   */
   @java.lang.SuppressWarnings("all")
   Initialize(final byte desiredMajorVersion, final byte desiredMinorVersion) {
     this.desiredMajorVersion = desiredMajorVersion;
     this.desiredMinorVersion = desiredMinorVersion;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Initialize.InitializeBuilder builder() {
     return new Initialize.InitializeBuilder();
   }
 
+  /**
+   * 获取DesiredMajor版本
+   *
+   * @return 获取到的DesiredMajor版本
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDesiredMajorVersion() {
     return this.desiredMajorVersion;
   }
 
+  /**
+   * 获取DesiredMinor版本
+   *
+   * @return 获取到的DesiredMinor版本
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDesiredMinorVersion() {
     return this.desiredMinorVersion;

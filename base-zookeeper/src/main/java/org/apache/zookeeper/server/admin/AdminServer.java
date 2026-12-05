@@ -26,15 +26,41 @@ import org.apache.zookeeper.server.ZooKeeperServer;
  * nothing, is used when we do not wish to run a server.
  */
 public interface AdminServer {
+    /**
+     * 启动
+     *
+     * @throws AdminServerException 异常
+     */
     public void start() throws AdminServerException;
+    /**
+     * 关闭
+     *
+     * @throws AdminServerException 异常
+     */
     public void shutdown() throws AdminServerException;
+    /**
+     * 设置ZooKeeper服务端
+     *
+     * @param zkServer zk服务端
+     */
     public void setZooKeeperServer(ZooKeeperServer zkServer);
 
     public class AdminServerException extends Exception {
         private static final long serialVersionUID = 1L;
+        /**
+         * 构造AdminServerException实例
+         *
+         * @param message 消息
+         * @param cause 异常
+         */
         public AdminServerException(String message, Throwable cause) {
             super(message, cause);
         }
+        /**
+         * 构造AdminServerException实例
+         *
+         * @param cause 异常
+         */
         public AdminServerException(Throwable cause) {
             super(cause);
         }

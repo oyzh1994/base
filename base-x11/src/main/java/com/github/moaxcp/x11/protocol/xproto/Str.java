@@ -9,6 +9,13 @@ public final class Str implements XStruct {
   public static final String PLUGIN_NAME = "xproto";
   private final byte[] name;
 
+  /**
+   * 读取字符串
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Str readStr(X11Input in) throws IOException {
     Str.StrBuilder javaBuilder = Str.builder();
     byte nameLen = in.readCard8();
@@ -29,6 +36,11 @@ public final class Str implements XStruct {
     return 1 + 1 * name.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -38,10 +50,18 @@ public final class Str implements XStruct {
     @java.lang.SuppressWarnings("all")
     private byte[] name;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 1 + 1 * name.length;
     }
 
+    /**
+     * 构造StrBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     StrBuilder() {
     }
@@ -58,6 +78,11 @@ public final class Str implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Str build() {
       return new Str(this.name);
@@ -70,6 +95,11 @@ public final class Str implements XStruct {
     }
   }
 
+  /**
+   * 构造Str实例
+   *
+   * @param name 名称
+   */
   @java.lang.SuppressWarnings("all")
   Str(final byte[] name) {
     if (name == null) {
@@ -78,11 +108,21 @@ public final class Str implements XStruct {
     this.name = name;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Str.StrBuilder builder() {
     return new Str.StrBuilder();
   }
 
+  /**
+   * 获取名称
+   *
+   * @return 获取到的名称
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getName() {
     return this.name;

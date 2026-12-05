@@ -142,6 +142,18 @@ public class FastLeaderElection implements Election {
     static public class ToSend {
         static enum mType {crequest, challenge, notification, ack}
 
+        /**
+         * 构造ToSend实例
+         *
+         * @param type 类型
+         * @param leader leader
+         * @param zxid ZXID
+         * @param electionEpoch election纪元
+         * @param state 状态
+         * @param sid sid
+         * @param peerEpoch peer纪元
+         * @param configData 配置数据
+         */
         ToSend(mType type,
                 long leader,
                 long zxid,
@@ -217,12 +229,20 @@ public class FastLeaderElection implements Election {
             volatile boolean stop;
             QuorumCnxManager manager;
 
+            /**
+             * 构造WorkerReceiver实例
+             *
+             * @param manager manager
+             */
             WorkerReceiver(QuorumCnxManager manager) {
                 super("WorkerReceiver");
                 this.stop = false;
                 this.manager = manager;
             }
 
+            /**
+             * 执行运行逻辑
+             */
             public void run() {
 
                 Message response;
@@ -447,12 +467,20 @@ public class FastLeaderElection implements Election {
             volatile boolean stop;
             QuorumCnxManager manager;
 
+            /**
+             * 构造WorkerSender实例
+             *
+             * @param manager manager
+             */
             WorkerSender(QuorumCnxManager manager){
                 super("WorkerSender");
                 this.stop = false;
                 this.manager = manager;
             }
 
+            /**
+             * 执行运行逻辑
+             */
             public void run() {
                 while (!stop) {
                     try {
@@ -543,6 +571,16 @@ public class FastLeaderElection implements Election {
         return logicalclock.get();
     }
 
+    /**
+     * 构建消息
+     *
+     * @param state 状态
+     * @param leader leader
+     * @param zxid ZXID
+     * @param electionEpoch election纪元
+     * @param epoch 纪元
+     * @return 处理结果
+     */
     static ByteBuffer buildMsg(int state,
             long leader,
             long zxid,
@@ -566,6 +604,17 @@ public class FastLeaderElection implements Election {
         return requestBuffer;
     }
 
+    /**
+     * 构建消息
+     *
+     * @param state 状态
+     * @param leader leader
+     * @param zxid ZXID
+     * @param electionEpoch election纪元
+     * @param epoch 纪元
+     * @param configData 配置数据
+     * @return 处理结果
+     */
     static ByteBuffer buildMsg(int state,
             long leader,
             long zxid,
@@ -634,6 +683,11 @@ public class FastLeaderElection implements Election {
         this.messenger.start();
     }
 
+    /**
+     * 执行leave实例处理
+     *
+     * @param v v
+     */
     private void leaveInstance(Vote v) {
         if(JulLog.isDebugEnabled()){
             JulLog.debug("About to leave FLE instance: leader={}, zxid=0x{}, my id={}, my state={}",
@@ -642,11 +696,19 @@ public class FastLeaderElection implements Election {
         recvqueue.clear();
     }
 
+    /**
+     * 获取CnxManager
+     *
+     * @return 获取到的CnxManager
+     */
     public QuorumCnxManager getCnxManager(){
         return manager;
     }
 
     volatile boolean stop;
+    /**
+     * 关闭
+     */
     public void shutdown(){
         stop = true;
         proposedLeader = -1;
@@ -681,6 +743,11 @@ public class FastLeaderElection implements Election {
         }
     }
 
+    /**
+     * 打印Notification
+     *
+     * @param n 参数
+     */
     private void printNotification(Notification n){
         JulLog.info("Notification: "
                 + Long.toHexString(n.version) + " (message format version), "
@@ -787,6 +854,13 @@ public class FastLeaderElection implements Election {
         return predicate;
     }
 
+    /**
+     * 更新Proposal
+     *
+     * @param leader leader
+     * @param zxid ZXID
+     * @param epoch 纪元
+     */
     synchronized void updateProposal(long leader, long zxid, long epoch){
         if(JulLog.isDebugEnabled()){
             JulLog.debug("Updating proposal: " + leader + " (newleader), 0x"
@@ -798,6 +872,11 @@ public class FastLeaderElection implements Election {
         proposedEpoch = epoch;
     }
 
+    /**
+     * 获取Vote
+     *
+     * @return 获取到的Vote
+     */
     synchronized public Vote getVote(){
         return new Vote(proposedLeader, proposedZxid, proposedEpoch);
     }

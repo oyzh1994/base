@@ -61,6 +61,11 @@ public enum Gc implements IntValue {
 
   private int value;
 
+  /**
+   * 构造Gc实例
+   *
+   * @param value 值
+   */
   Gc(int value) {
     this.value = value;
   }
@@ -70,6 +75,12 @@ public enum Gc implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static Gc getByCode(int code) {
     return byCode.get(code);
   }

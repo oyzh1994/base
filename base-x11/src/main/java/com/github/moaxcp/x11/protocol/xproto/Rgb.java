@@ -11,6 +11,13 @@ public final class Rgb implements XStruct {
   private final short green;
   private final short blue;
 
+  /**
+   * 读取Rgb
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Rgb readRgb(X11Input in) throws IOException {
     Rgb.RgbBuilder javaBuilder = Rgb.builder();
     short red = in.readCard16();
@@ -36,6 +43,11 @@ public final class Rgb implements XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -49,10 +61,18 @@ public final class Rgb implements XStruct {
     @java.lang.SuppressWarnings("all")
     private short blue;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造RgbBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     RgbBuilder() {
     }
@@ -84,6 +104,11 @@ public final class Rgb implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Rgb build() {
       return new Rgb(this.red, this.green, this.blue);
@@ -96,6 +121,13 @@ public final class Rgb implements XStruct {
     }
   }
 
+  /**
+   * 构造Rgb实例
+   *
+   * @param red red
+   * @param green green
+   * @param blue blue
+   */
   @java.lang.SuppressWarnings("all")
   Rgb(final short red, final short green, final short blue) {
     this.red = red;
@@ -103,21 +135,41 @@ public final class Rgb implements XStruct {
     this.blue = blue;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Rgb.RgbBuilder builder() {
     return new Rgb.RgbBuilder();
   }
 
+  /**
+   * 获取Red
+   *
+   * @return 获取到的Red
+   */
   @java.lang.SuppressWarnings("all")
   public short getRed() {
     return this.red;
   }
 
+  /**
+   * 获取Green
+   *
+   * @return 获取到的Green
+   */
   @java.lang.SuppressWarnings("all")
   public short getGreen() {
     return this.green;
   }
 
+  /**
+   * 获取Blue
+   *
+   * @return 获取到的Blue
+   */
   @java.lang.SuppressWarnings("all")
   public short getBlue() {
     return this.blue;

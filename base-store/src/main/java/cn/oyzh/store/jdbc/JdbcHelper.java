@@ -17,6 +17,11 @@ import java.util.Collection;
  * @since 2024-10-18
  */
 public class JdbcHelper {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private JdbcHelper() {
+    }
 
     /**
      * 执行sql

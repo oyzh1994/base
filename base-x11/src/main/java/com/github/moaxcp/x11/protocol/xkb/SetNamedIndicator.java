@@ -25,10 +25,22 @@ public final class SetNamedIndicator implements OneWayRequest {
   private final short mapVmods;
   private final int mapCtrls;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetNamedIndicator
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetNamedIndicator readSetNamedIndicator(X11Input in) throws IOException {
     SetNamedIndicator.SetNamedIndicatorBuilder javaBuilder = SetNamedIndicator.builder();
     byte majorOpcode = in.readCard8();
@@ -92,6 +104,11 @@ public final class SetNamedIndicator implements OneWayRequest {
     out.writeCard32(mapCtrls);
   }
 
+  /**
+   * 判断是否为映射FlagsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isMapFlagsEnabled(IMFlag... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -104,6 +121,11 @@ public final class SetNamedIndicator implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为映射WhichgroupsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isMapWhichgroupsEnabled(IMGroupsWhich... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -116,6 +138,11 @@ public final class SetNamedIndicator implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为映射GroupsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isMapGroupsEnabled(SetOfGroups... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -128,6 +155,11 @@ public final class SetNamedIndicator implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为映射WhichmodsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isMapWhichmodsEnabled(IMModsWhich... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -140,6 +172,11 @@ public final class SetNamedIndicator implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为映射RealmodsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isMapRealmodsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -152,6 +189,11 @@ public final class SetNamedIndicator implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为映射VmodsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isMapVmodsEnabled(VMod... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -164,6 +206,11 @@ public final class SetNamedIndicator implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为映射CtrlsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isMapCtrlsEnabled(BoolCtrl... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -181,6 +228,11 @@ public final class SetNamedIndicator implements OneWayRequest {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -218,16 +270,33 @@ public final class SetNamedIndicator implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int mapCtrls;
 
+    /**
+     * 获取led类
+     *
+     * @param ledClass led类
+     * @return 结果集合
+     */
     public SetNamedIndicator.SetNamedIndicatorBuilder ledClass(LedClass ledClass) {
       this.ledClass = (short) ledClass.getValue();
       return this;
     }
 
+    /**
+     * 获取led类
+     *
+     * @param ledClass led类
+     * @return 结果集合
+     */
     public SetNamedIndicator.SetNamedIndicatorBuilder ledClass(short ledClass) {
       this.ledClass = ledClass;
       return this;
     }
 
+    /**
+     * 判断是否为映射FlagsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isMapFlagsEnabled(IMFlag... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -240,6 +309,11 @@ public final class SetNamedIndicator implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取映射FlagsEnable
+     *
+     * @return 结果集合
+     */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapFlagsEnable(IMFlag... maskEnums) {
       for (IMFlag m : maskEnums) {
         mapFlags((byte) m.enableFor(mapFlags));
@@ -247,6 +321,11 @@ public final class SetNamedIndicator implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取映射FlagsDisable
+     *
+     * @return 结果集合
+     */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapFlagsDisable(IMFlag... maskEnums) {
       for (IMFlag m : maskEnums) {
         mapFlags((byte) m.disableFor(mapFlags));
@@ -254,6 +333,11 @@ public final class SetNamedIndicator implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为映射WhichgroupsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isMapWhichgroupsEnabled(IMGroupsWhich... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -266,6 +350,11 @@ public final class SetNamedIndicator implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取映射WhichgroupsEnable
+     *
+     * @return 结果集合
+     */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapWhichgroupsEnable(IMGroupsWhich... maskEnums) {
       for (IMGroupsWhich m : maskEnums) {
         mapWhichgroups((byte) m.enableFor(mapWhichgroups));
@@ -273,6 +362,11 @@ public final class SetNamedIndicator implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取映射WhichgroupsDisable
+     *
+     * @return 结果集合
+     */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapWhichgroupsDisable(IMGroupsWhich... maskEnums) {
       for (IMGroupsWhich m : maskEnums) {
         mapWhichgroups((byte) m.disableFor(mapWhichgroups));
@@ -280,6 +374,11 @@ public final class SetNamedIndicator implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为映射GroupsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isMapGroupsEnabled(SetOfGroups... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -292,6 +391,11 @@ public final class SetNamedIndicator implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取映射GroupsEnable
+     *
+     * @return 结果集合
+     */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapGroupsEnable(SetOfGroups... maskEnums) {
       for (SetOfGroups m : maskEnums) {
         mapGroups((byte) m.enableFor(mapGroups));
@@ -299,6 +403,11 @@ public final class SetNamedIndicator implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取映射GroupsDisable
+     *
+     * @return 结果集合
+     */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapGroupsDisable(SetOfGroups... maskEnums) {
       for (SetOfGroups m : maskEnums) {
         mapGroups((byte) m.disableFor(mapGroups));
@@ -306,6 +415,11 @@ public final class SetNamedIndicator implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为映射WhichmodsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isMapWhichmodsEnabled(IMModsWhich... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -318,6 +432,11 @@ public final class SetNamedIndicator implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取映射WhichmodsEnable
+     *
+     * @return 结果集合
+     */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapWhichmodsEnable(IMModsWhich... maskEnums) {
       for (IMModsWhich m : maskEnums) {
         mapWhichmods((byte) m.enableFor(mapWhichmods));
@@ -325,6 +444,11 @@ public final class SetNamedIndicator implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取映射WhichmodsDisable
+     *
+     * @return 结果集合
+     */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapWhichmodsDisable(IMModsWhich... maskEnums) {
       for (IMModsWhich m : maskEnums) {
         mapWhichmods((byte) m.disableFor(mapWhichmods));
@@ -332,6 +456,11 @@ public final class SetNamedIndicator implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为映射RealmodsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isMapRealmodsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -344,6 +473,11 @@ public final class SetNamedIndicator implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取映射RealmodsEnable
+     *
+     * @return 结果集合
+     */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapRealmodsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         mapRealmods((byte) m.enableFor(mapRealmods));
@@ -351,6 +485,11 @@ public final class SetNamedIndicator implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取映射RealmodsDisable
+     *
+     * @return 结果集合
+     */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapRealmodsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         mapRealmods((byte) m.disableFor(mapRealmods));
@@ -358,6 +497,11 @@ public final class SetNamedIndicator implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为映射VmodsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isMapVmodsEnabled(VMod... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -370,6 +514,11 @@ public final class SetNamedIndicator implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取映射VmodsEnable
+     *
+     * @return 结果集合
+     */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapVmodsEnable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         mapVmods((short) m.enableFor(mapVmods));
@@ -377,6 +526,11 @@ public final class SetNamedIndicator implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取映射VmodsDisable
+     *
+     * @return 结果集合
+     */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapVmodsDisable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         mapVmods((short) m.disableFor(mapVmods));
@@ -384,6 +538,11 @@ public final class SetNamedIndicator implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为映射CtrlsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isMapCtrlsEnabled(BoolCtrl... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -396,6 +555,11 @@ public final class SetNamedIndicator implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取映射CtrlsEnable
+     *
+     * @return 结果集合
+     */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapCtrlsEnable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         mapCtrls((int) m.enableFor(mapCtrls));
@@ -403,6 +567,11 @@ public final class SetNamedIndicator implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取映射CtrlsDisable
+     *
+     * @return 结果集合
+     */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapCtrlsDisable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         mapCtrls((int) m.disableFor(mapCtrls));
@@ -410,10 +579,18 @@ public final class SetNamedIndicator implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造SetNamedIndicatorBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetNamedIndicatorBuilder() {
     }
@@ -544,6 +721,11 @@ public final class SetNamedIndicator implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetNamedIndicator build() {
       return new SetNamedIndicator(this.deviceSpec, this.ledClass, this.ledID, this.indicator, this.setState, this.on, this.setMap, this.createMap, this.mapFlags, this.mapWhichgroups, this.mapGroups, this.mapWhichmods, this.mapRealmods, this.mapVmods, this.mapCtrls);
@@ -556,6 +738,25 @@ public final class SetNamedIndicator implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetNamedIndicator实例
+   *
+   * @param deviceSpec deviceSpec
+   * @param ledClass led类
+   * @param ledID led标识
+   * @param indicator indicator
+   * @param setState set状态
+   * @param on on
+   * @param setMap set映射
+   * @param createMap 创建映射
+   * @param mapFlags 映射Flags
+   * @param mapWhichgroups 映射Whichgroups
+   * @param mapGroups 映射Groups
+   * @param mapWhichmods 映射Whichmods
+   * @param mapRealmods 映射Realmods
+   * @param mapVmods 映射Vmods
+   * @param mapCtrls 映射Ctrls
+   */
   @java.lang.SuppressWarnings("all")
   SetNamedIndicator(final short deviceSpec, final short ledClass, final short ledID, final int indicator, final boolean setState, final boolean on, final boolean setMap, final boolean createMap, final byte mapFlags, final byte mapWhichgroups, final byte mapGroups, final byte mapWhichmods, final byte mapRealmods, final short mapVmods, final int mapCtrls) {
     this.deviceSpec = deviceSpec;
@@ -575,81 +776,161 @@ public final class SetNamedIndicator implements OneWayRequest {
     this.mapCtrls = mapCtrls;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetNamedIndicator.SetNamedIndicatorBuilder builder() {
     return new SetNamedIndicator.SetNamedIndicatorBuilder();
   }
 
+  /**
+   * 获取DeviceSpec
+   *
+   * @return 获取到的DeviceSpec
+   */
   @java.lang.SuppressWarnings("all")
   public short getDeviceSpec() {
     return this.deviceSpec;
   }
 
+  /**
+   * 获取Led类
+   *
+   * @return 获取到的Led类
+   */
   @java.lang.SuppressWarnings("all")
   public short getLedClass() {
     return this.ledClass;
   }
 
+  /**
+   * 获取Led标识
+   *
+   * @return 获取到的Led标识
+   */
   @java.lang.SuppressWarnings("all")
   public short getLedID() {
     return this.ledID;
   }
 
+  /**
+   * 获取Indicator
+   *
+   * @return 获取到的Indicator
+   */
   @java.lang.SuppressWarnings("all")
   public int getIndicator() {
     return this.indicator;
   }
 
+  /**
+   * 判断是否为Set状态
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSetState() {
     return this.setState;
   }
 
+  /**
+   * 判断是否为On
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isOn() {
     return this.on;
   }
 
+  /**
+   * 判断是否为Set映射
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSetMap() {
     return this.setMap;
   }
 
+  /**
+   * 判断是否为创建映射
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isCreateMap() {
     return this.createMap;
   }
 
+  /**
+   * 获取映射Flags
+   *
+   * @return 获取到的映射Flags
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMapFlags() {
     return this.mapFlags;
   }
 
+  /**
+   * 获取映射Whichgroups
+   *
+   * @return 获取到的映射Whichgroups
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMapWhichgroups() {
     return this.mapWhichgroups;
   }
 
+  /**
+   * 获取映射Groups
+   *
+   * @return 获取到的映射Groups
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMapGroups() {
     return this.mapGroups;
   }
 
+  /**
+   * 获取映射Whichmods
+   *
+   * @return 获取到的映射Whichmods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMapWhichmods() {
     return this.mapWhichmods;
   }
 
+  /**
+   * 获取映射Realmods
+   *
+   * @return 获取到的映射Realmods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMapRealmods() {
     return this.mapRealmods;
   }
 
+  /**
+   * 获取映射Vmods
+   *
+   * @return 获取到的映射Vmods
+   */
   @java.lang.SuppressWarnings("all")
   public short getMapVmods() {
     return this.mapVmods;
   }
 
+  /**
+   * 获取映射Ctrls
+   *
+   * @return 获取到的映射Ctrls
+   */
   @java.lang.SuppressWarnings("all")
   public int getMapCtrls() {
     return this.mapCtrls;

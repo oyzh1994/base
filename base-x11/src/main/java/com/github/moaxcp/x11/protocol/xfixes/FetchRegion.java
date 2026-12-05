@@ -11,14 +11,31 @@ public final class FetchRegion implements TwoWayRequest<FetchRegionReply> {
   public static final byte OPCODE = 19;
   private final int region;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<FetchRegionReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> FetchRegionReply.readFetchRegionReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取FetchRegion
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static FetchRegion readFetchRegion(X11Input in) throws IOException {
     FetchRegion.FetchRegionBuilder javaBuilder = FetchRegion.builder();
     byte majorOpcode = in.readCard8();
@@ -41,6 +58,11 @@ public final class FetchRegion implements TwoWayRequest<FetchRegionReply> {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +72,18 @@ public final class FetchRegion implements TwoWayRequest<FetchRegionReply> {
     @java.lang.SuppressWarnings("all")
     private int region;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造FetchRegionBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     FetchRegionBuilder() {
     }
@@ -67,6 +97,11 @@ public final class FetchRegion implements TwoWayRequest<FetchRegionReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public FetchRegion build() {
       return new FetchRegion(this.region);
@@ -79,16 +114,31 @@ public final class FetchRegion implements TwoWayRequest<FetchRegionReply> {
     }
   }
 
+  /**
+   * 构造FetchRegion实例
+   *
+   * @param region region
+   */
   @java.lang.SuppressWarnings("all")
   FetchRegion(final int region) {
     this.region = region;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static FetchRegion.FetchRegionBuilder builder() {
     return new FetchRegion.FetchRegionBuilder();
   }
 
+  /**
+   * 获取Region
+   *
+   * @return 获取到的Region
+   */
   @java.lang.SuppressWarnings("all")
   public int getRegion() {
     return this.region;

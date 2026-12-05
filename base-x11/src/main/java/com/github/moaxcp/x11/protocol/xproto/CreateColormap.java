@@ -13,10 +13,22 @@ public final class CreateColormap implements OneWayRequest {
   private final int window;
   private final int visual;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取创建Colormap
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CreateColormap readCreateColormap(X11Input in) throws IOException {
     CreateColormap.CreateColormapBuilder javaBuilder = CreateColormap.builder();
     byte alloc = in.readByte();
@@ -46,6 +58,11 @@ public final class CreateColormap implements OneWayRequest {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -61,20 +78,40 @@ public final class CreateColormap implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int visual;
 
+    /**
+     * 获取alloc
+     *
+     * @param alloc alloc
+     * @return 处理结果
+     */
     public CreateColormap.CreateColormapBuilder alloc(ColormapAlloc alloc) {
       this.alloc = (byte) alloc.getValue();
       return this;
     }
 
+    /**
+     * 获取alloc
+     *
+     * @param alloc alloc
+     * @return 处理结果
+     */
     public CreateColormap.CreateColormapBuilder alloc(byte alloc) {
       this.alloc = alloc;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造CreateColormapBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CreateColormapBuilder() {
     }
@@ -106,6 +143,11 @@ public final class CreateColormap implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CreateColormap build() {
       return new CreateColormap(this.alloc, this.mid, this.window, this.visual);
@@ -118,6 +160,14 @@ public final class CreateColormap implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造CreateColormap实例
+   *
+   * @param alloc alloc
+   * @param mid mid
+   * @param window 窗口
+   * @param visual visual
+   */
   @java.lang.SuppressWarnings("all")
   CreateColormap(final byte alloc, final int mid, final int window, final int visual) {
     this.alloc = alloc;
@@ -126,26 +176,51 @@ public final class CreateColormap implements OneWayRequest {
     this.visual = visual;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CreateColormap.CreateColormapBuilder builder() {
     return new CreateColormap.CreateColormapBuilder();
   }
 
+  /**
+   * 获取Alloc
+   *
+   * @return 获取到的Alloc
+   */
   @java.lang.SuppressWarnings("all")
   public byte getAlloc() {
     return this.alloc;
   }
 
+  /**
+   * 获取Mid
+   *
+   * @return 获取到的Mid
+   */
   @java.lang.SuppressWarnings("all")
   public int getMid() {
     return this.mid;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Visual
+   *
+   * @return 获取到的Visual
+   */
   @java.lang.SuppressWarnings("all")
   public int getVisual() {
     return this.visual;

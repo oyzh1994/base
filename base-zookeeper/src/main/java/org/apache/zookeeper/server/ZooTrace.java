@@ -54,25 +54,57 @@ public class ZooTrace {
             | SERVER_PACKET_TRACE_MASK | SESSION_TRACE_MASK
             | WARNING_TRACE_MASK;
 
+    /**
+     * 获取文本跟踪信息级别
+     *
+     * @return 获取到的文本跟踪信息级别
+     */
     public static synchronized long getTextTraceLevel() {
         return traceMask;
     }
 
+    /**
+     * 设置文本跟踪信息级别
+     *
+     * @param mask mask
+     */
     public static synchronized void setTextTraceLevel(long mask) {
         traceMask = mask;
         JulLog.info("Set text trace mask to 0x" + Long.toHexString(mask));
     }
 
+    /**
+     * 判断是否为跟踪信息Enabled
+     *
+     * @param log 日志
+     * @param mask mask
+     * @return 是否满足条件
+     */
     public static synchronized boolean isTraceEnabled(Logger log, long mask) {
         return log.isLoggable(JulLevel.TRACE.toLevel()) && (mask & traceMask) != 0;
     }
 
+    /**
+     * 记录跟踪信息消息
+     *
+     * @param log 日志
+     * @param mask mask
+     * @param msg 消息
+     */
     public static void logTraceMessage(Logger log, long mask, String msg) {
         if (isTraceEnabled(log, mask)) {
             log.log(JulLevel.TRACE.toLevel(), msg);
         }
     }
 
+    /**
+     * 记录Quorum数据包
+     *
+     * @param log 日志
+     * @param mask mask
+     * @param direction direction
+     * @param qp qp
+     */
     static public void logQuorumPacket(Logger log, long mask,
                                        char direction, QuorumPacket qp) {
         return;
@@ -83,6 +115,15 @@ public class ZooTrace {
         // }
     }
 
+    /**
+     * 记录请求
+     *
+     * @param log 日志
+     * @param mask mask
+     * @param rp rp
+     * @param request 请求
+     * @param header 头信息
+     */
     static public void logRequest(Logger log, long mask,
                                   char rp, Request request, String header) {
         if (isTraceEnabled(log, mask)) {

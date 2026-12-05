@@ -45,6 +45,11 @@ public class LeaderElection implements Election  {
 
     protected QuorumPeer self;
 
+    /**
+     * 构造LeaderElection实例
+     *
+     * @param self self
+     */
     public LeaderElection(QuorumPeer self) {
         this.self = self;
     }
@@ -61,6 +66,13 @@ public class LeaderElection implements Election  {
         public int numValidVotes;
     }
 
+    /**
+     * 统计Votes
+     *
+     * @param votes votes
+     * @param heardFrom heardFrom
+     * @return 处理结果
+     */
     protected ElectionResult countVotes(HashMap<InetSocketAddress, Vote> votes, HashSet<Long> heardFrom) {
         final ElectionResult result = new ElectionResult();
         // Initialize with null vote

@@ -5,5 +5,10 @@ package com.github.moaxcp.x11.protocol;
  * @param <T>
  */
 public interface TwoWayRequest<T extends XReply> extends XRequest {
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   XReplyFunction<T> getReplyFunction();
 }

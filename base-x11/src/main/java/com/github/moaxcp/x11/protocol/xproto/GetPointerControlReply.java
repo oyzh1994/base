@@ -12,6 +12,15 @@ public final class GetPointerControlReply implements XReply {
   private final short accelerationDenominator;
   private final short threshold;
 
+  /**
+   * 读取GetPointer控件Reply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetPointerControlReply readGetPointerControlReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     GetPointerControlReply.GetPointerControlReplyBuilder javaBuilder = GetPointerControlReply.builder();
     int length = in.readCard32();
@@ -43,6 +52,11 @@ public final class GetPointerControlReply implements XReply {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -58,10 +72,18 @@ public final class GetPointerControlReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private short threshold;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造GetPointerControlReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetPointerControlReplyBuilder() {
     }
@@ -102,6 +124,11 @@ public final class GetPointerControlReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetPointerControlReply build() {
       return new GetPointerControlReply(this.sequenceNumber, this.accelerationNumerator, this.accelerationDenominator, this.threshold);
@@ -114,6 +141,14 @@ public final class GetPointerControlReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetPointerControlReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param accelerationNumerator accelerationNumerator
+   * @param accelerationDenominator accelerationDenominator
+   * @param threshold threshold
+   */
   @java.lang.SuppressWarnings("all")
   GetPointerControlReply(final short sequenceNumber, final short accelerationNumerator, final short accelerationDenominator, final short threshold) {
     this.sequenceNumber = sequenceNumber;
@@ -122,26 +157,51 @@ public final class GetPointerControlReply implements XReply {
     this.threshold = threshold;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetPointerControlReply.GetPointerControlReplyBuilder builder() {
     return new GetPointerControlReply.GetPointerControlReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取AccelerationNumerator
+   *
+   * @return 获取到的AccelerationNumerator
+   */
   @java.lang.SuppressWarnings("all")
   public short getAccelerationNumerator() {
     return this.accelerationNumerator;
   }
 
+  /**
+   * 获取AccelerationDenominator
+   *
+   * @return 获取到的AccelerationDenominator
+   */
   @java.lang.SuppressWarnings("all")
   public short getAccelerationDenominator() {
     return this.accelerationDenominator;
   }
 
+  /**
+   * 获取Threshold
+   *
+   * @return 获取到的Threshold
+   */
   @java.lang.SuppressWarnings("all")
   public short getThreshold() {
     return this.threshold;

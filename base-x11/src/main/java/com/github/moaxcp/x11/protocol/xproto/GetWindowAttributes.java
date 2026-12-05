@@ -11,14 +11,31 @@ public final class GetWindowAttributes implements TwoWayRequest<GetWindowAttribu
   public static final byte OPCODE = 3;
   private final int window;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetWindowAttributesReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetWindowAttributesReply.readGetWindowAttributesReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Get窗口属性
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetWindowAttributes readGetWindowAttributes(X11Input in) throws IOException {
     GetWindowAttributes.GetWindowAttributesBuilder javaBuilder = GetWindowAttributes.builder();
     byte[] pad1 = in.readPad(1);
@@ -41,6 +58,11 @@ public final class GetWindowAttributes implements TwoWayRequest<GetWindowAttribu
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +72,18 @@ public final class GetWindowAttributes implements TwoWayRequest<GetWindowAttribu
     @java.lang.SuppressWarnings("all")
     private int window;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造GetWindowAttributesBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetWindowAttributesBuilder() {
     }
@@ -67,6 +97,11 @@ public final class GetWindowAttributes implements TwoWayRequest<GetWindowAttribu
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetWindowAttributes build() {
       return new GetWindowAttributes(this.window);
@@ -79,16 +114,31 @@ public final class GetWindowAttributes implements TwoWayRequest<GetWindowAttribu
     }
   }
 
+  /**
+   * 构造GetWindowAttributes实例
+   *
+   * @param window 窗口
+   */
   @java.lang.SuppressWarnings("all")
   GetWindowAttributes(final int window) {
     this.window = window;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetWindowAttributes.GetWindowAttributesBuilder builder() {
     return new GetWindowAttributes.GetWindowAttributesBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;

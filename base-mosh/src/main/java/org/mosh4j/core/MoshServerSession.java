@@ -45,6 +45,15 @@ public class MoshServerSession {
     private volatile boolean running = true;
     private volatile int lastTimestampReceived = 0;
 
+    /**
+     * 构造MoshServerSession实例
+     *
+     * @param port 端口
+     * @param key 键
+     * @param width 宽度
+     * @param height 高度
+     * @throws Exception 异常
+     */
     public MoshServerSession(int port, MoshKey key, int width, int height) throws Exception {
         DatagramSocket socket = new DatagramSocket(port);
         this.channel = new UdpDatagramChannel(socket);
@@ -132,15 +141,28 @@ public class MoshServerSession {
         return true;
     }
 
+    /**
+     * 获取Framebuffer
+     *
+     * @return 获取到的Framebuffer
+     */
     public Framebuffer getFramebuffer() {
         return framebuffer;
     }
 
+    /**
+     * 关闭
+     */
     public void close() {
         running = false;
         channel.close();
     }
 
+    /**
+     * 判断是否为Running
+     *
+     * @return 是否满足条件
+     */
     public boolean isRunning() {
         return running;
     }

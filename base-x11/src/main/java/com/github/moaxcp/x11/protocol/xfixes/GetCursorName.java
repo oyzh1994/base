@@ -11,14 +11,31 @@ public final class GetCursorName implements TwoWayRequest<GetCursorNameReply> {
   public static final byte OPCODE = 24;
   private final int cursor;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetCursorNameReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetCursorNameReply.readGetCursorNameReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetCursor名称
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetCursorName readGetCursorName(X11Input in) throws IOException {
     GetCursorName.GetCursorNameBuilder javaBuilder = GetCursorName.builder();
     byte majorOpcode = in.readCard8();
@@ -41,6 +58,11 @@ public final class GetCursorName implements TwoWayRequest<GetCursorNameReply> {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +72,18 @@ public final class GetCursorName implements TwoWayRequest<GetCursorNameReply> {
     @java.lang.SuppressWarnings("all")
     private int cursor;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造GetCursorNameBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetCursorNameBuilder() {
     }
@@ -67,6 +97,11 @@ public final class GetCursorName implements TwoWayRequest<GetCursorNameReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetCursorName build() {
       return new GetCursorName(this.cursor);
@@ -79,16 +114,31 @@ public final class GetCursorName implements TwoWayRequest<GetCursorNameReply> {
     }
   }
 
+  /**
+   * 构造GetCursorName实例
+   *
+   * @param cursor cursor
+   */
   @java.lang.SuppressWarnings("all")
   GetCursorName(final int cursor) {
     this.cursor = cursor;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetCursorName.GetCursorNameBuilder builder() {
     return new GetCursorName.GetCursorNameBuilder();
   }
 
+  /**
+   * 获取Cursor
+   *
+   * @return 获取到的Cursor
+   */
   @java.lang.SuppressWarnings("all")
   public int getCursor() {
     return this.cursor;

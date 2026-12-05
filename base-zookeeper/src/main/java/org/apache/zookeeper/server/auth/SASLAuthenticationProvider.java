@@ -23,10 +23,22 @@ import org.apache.zookeeper.server.ServerCnxn;
 
 public class SASLAuthenticationProvider implements AuthenticationProvider {
 
+    /**
+     * 获取Scheme
+     *
+     * @return 获取到的Scheme
+     */
     public String getScheme() {
         return "sasl";
     }
 
+    /**
+     * 处理Authentication
+     *
+     * @param cnxn 连接
+     * @param authData auth数据
+     * @return 处理结果
+     */
     public KeeperException.Code
         handleAuthentication(ServerCnxn cnxn, byte[] authData)
     {
@@ -37,6 +49,13 @@ public class SASLAuthenticationProvider implements AuthenticationProvider {
 
     }
 
+    /**
+     * 判断是否matches
+     *
+     * @param id 标识
+     * @param aclExpr aclExpr
+     * @return 是否满足条件
+     */
     public boolean matches(String id,String aclExpr) {
         if (System.getProperty("zookeeper.superUser") != null) {
             if (id.equals(System.getProperty("zookeeper.superUser")) || id.equals(aclExpr)) {
@@ -53,10 +72,21 @@ public class SASLAuthenticationProvider implements AuthenticationProvider {
         return false;
     }
 
+    /**
+     * 判断是否为Authenticated
+     *
+     * @return 是否满足条件
+     */
     public boolean isAuthenticated() {
         return true;
     }
 
+    /**
+     * 判断是否为Valid
+     *
+     * @param id 标识
+     * @return 是否满足条件
+     */
     public boolean isValid(String id) {
         // Since the SASL authenticator will usually be used with Kerberos authentication,
         // it should enforce that these names are valid according to Kerberos's

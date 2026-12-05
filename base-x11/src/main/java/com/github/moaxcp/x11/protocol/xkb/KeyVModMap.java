@@ -10,6 +10,13 @@ public final class KeyVModMap implements XStruct {
   private final byte keycode;
   private final short vmods;
 
+  /**
+   * 读取键VMod映射
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static KeyVModMap readKeyVModMap(X11Input in) throws IOException {
     KeyVModMap.KeyVModMapBuilder javaBuilder = KeyVModMap.builder();
     byte keycode = in.readCard8();
@@ -27,6 +34,11 @@ public final class KeyVModMap implements XStruct {
     out.writeCard16(vmods);
   }
 
+  /**
+   * 判断是否为VmodsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isVmodsEnabled(VMod... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -44,6 +56,11 @@ public final class KeyVModMap implements XStruct {
     return 4;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -55,6 +72,11 @@ public final class KeyVModMap implements XStruct {
     @java.lang.SuppressWarnings("all")
     private short vmods;
 
+    /**
+     * 判断是否为VmodsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isVmodsEnabled(VMod... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -67,6 +89,11 @@ public final class KeyVModMap implements XStruct {
       return true;
     }
 
+    /**
+     * 获取vmodsEnable
+     *
+     * @return 结果集合
+     */
     public KeyVModMap.KeyVModMapBuilder vmodsEnable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         vmods((short) m.enableFor(vmods));
@@ -74,6 +101,11 @@ public final class KeyVModMap implements XStruct {
       return this;
     }
 
+    /**
+     * 获取vmodsDisable
+     *
+     * @return 结果集合
+     */
     public KeyVModMap.KeyVModMapBuilder vmodsDisable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         vmods((short) m.disableFor(vmods));
@@ -81,10 +113,18 @@ public final class KeyVModMap implements XStruct {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 4;
     }
 
+    /**
+     * 构造KeyVModMapBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     KeyVModMapBuilder() {
     }
@@ -107,6 +147,11 @@ public final class KeyVModMap implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public KeyVModMap build() {
       return new KeyVModMap(this.keycode, this.vmods);
@@ -119,22 +164,43 @@ public final class KeyVModMap implements XStruct {
     }
   }
 
+  /**
+   * 构造KeyVModMap实例
+   *
+   * @param keycode keycode
+   * @param vmods vmods
+   */
   @java.lang.SuppressWarnings("all")
   KeyVModMap(final byte keycode, final short vmods) {
     this.keycode = keycode;
     this.vmods = vmods;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static KeyVModMap.KeyVModMapBuilder builder() {
     return new KeyVModMap.KeyVModMapBuilder();
   }
 
+  /**
+   * 获取Keycode
+   *
+   * @return 获取到的Keycode
+   */
   @java.lang.SuppressWarnings("all")
   public byte getKeycode() {
     return this.keycode;
   }
 
+  /**
+   * 获取Vmods
+   *
+   * @return 获取到的Vmods
+   */
   @java.lang.SuppressWarnings("all")
   public short getVmods() {
     return this.vmods;

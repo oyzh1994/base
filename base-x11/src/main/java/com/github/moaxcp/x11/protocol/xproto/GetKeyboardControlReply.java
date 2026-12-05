@@ -16,6 +16,15 @@ public final class GetKeyboardControlReply implements XReply {
   private final short bellDuration;
   private final byte[] autoRepeats;
 
+  /**
+   * 读取GetKeyboard控件Reply
+   *
+   * @param globalAutoRepeat globalAutoRepeat
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetKeyboardControlReply readGetKeyboardControlReply(byte globalAutoRepeat, short sequenceNumber, X11Input in) throws IOException {
     GetKeyboardControlReply.GetKeyboardControlReplyBuilder javaBuilder = GetKeyboardControlReply.builder();
     int length = in.readCard32();
@@ -62,6 +71,11 @@ public final class GetKeyboardControlReply implements XReply {
     return 20 + 1 * autoRepeats.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -85,20 +99,40 @@ public final class GetKeyboardControlReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private byte[] autoRepeats;
 
+    /**
+     * 获取globalAutoRepeat
+     *
+     * @param globalAutoRepeat globalAutoRepeat
+     * @return 处理结果
+     */
     public GetKeyboardControlReply.GetKeyboardControlReplyBuilder globalAutoRepeat(AutoRepeatMode globalAutoRepeat) {
       this.globalAutoRepeat = (byte) globalAutoRepeat.getValue();
       return this;
     }
 
+    /**
+     * 获取globalAutoRepeat
+     *
+     * @param globalAutoRepeat globalAutoRepeat
+     * @return 处理结果
+     */
     public GetKeyboardControlReply.GetKeyboardControlReplyBuilder globalAutoRepeat(byte globalAutoRepeat) {
       this.globalAutoRepeat = globalAutoRepeat;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 20 + 1 * autoRepeats.length;
     }
 
+    /**
+     * 构造GetKeyboardControlReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetKeyboardControlReplyBuilder() {
     }
@@ -169,6 +203,11 @@ public final class GetKeyboardControlReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetKeyboardControlReply build() {
       return new GetKeyboardControlReply(this.globalAutoRepeat, this.sequenceNumber, this.ledMask, this.keyClickPercent, this.bellPercent, this.bellPitch, this.bellDuration, this.autoRepeats);
@@ -181,6 +220,18 @@ public final class GetKeyboardControlReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetKeyboardControlReply实例
+   *
+   * @param globalAutoRepeat globalAutoRepeat
+   * @param sequenceNumber sequence数值
+   * @param ledMask ledMask
+   * @param keyClickPercent 键ClickPercent
+   * @param bellPercent bellPercent
+   * @param bellPitch bellPitch
+   * @param bellDuration bell时长
+   * @param autoRepeats autoRepeats
+   */
   @java.lang.SuppressWarnings("all")
   GetKeyboardControlReply(final byte globalAutoRepeat, final short sequenceNumber, final int ledMask, final byte keyClickPercent, final byte bellPercent, final short bellPitch, final short bellDuration, final byte[] autoRepeats) {
     if (autoRepeats == null) {
@@ -196,46 +247,91 @@ public final class GetKeyboardControlReply implements XReply {
     this.autoRepeats = autoRepeats;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetKeyboardControlReply.GetKeyboardControlReplyBuilder builder() {
     return new GetKeyboardControlReply.GetKeyboardControlReplyBuilder();
   }
 
+  /**
+   * 获取GlobalAutoRepeat
+   *
+   * @return 获取到的GlobalAutoRepeat
+   */
   @java.lang.SuppressWarnings("all")
   public byte getGlobalAutoRepeat() {
     return this.globalAutoRepeat;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取LedMask
+   *
+   * @return 获取到的LedMask
+   */
   @java.lang.SuppressWarnings("all")
   public int getLedMask() {
     return this.ledMask;
   }
 
+  /**
+   * 获取键ClickPercent
+   *
+   * @return 获取到的键ClickPercent
+   */
   @java.lang.SuppressWarnings("all")
   public byte getKeyClickPercent() {
     return this.keyClickPercent;
   }
 
+  /**
+   * 获取BellPercent
+   *
+   * @return 获取到的BellPercent
+   */
   @java.lang.SuppressWarnings("all")
   public byte getBellPercent() {
     return this.bellPercent;
   }
 
+  /**
+   * 获取BellPitch
+   *
+   * @return 获取到的BellPitch
+   */
   @java.lang.SuppressWarnings("all")
   public short getBellPitch() {
     return this.bellPitch;
   }
 
+  /**
+   * 获取Bell时长
+   *
+   * @return 获取到的Bell时长
+   */
   @java.lang.SuppressWarnings("all")
   public short getBellDuration() {
     return this.bellDuration;
   }
 
+  /**
+   * 获取AutoRepeats
+   *
+   * @return 获取到的AutoRepeats
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getAutoRepeats() {
     return this.autoRepeats;

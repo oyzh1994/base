@@ -29,8 +29,18 @@ public class LearnerInfo implements Record {
   private long serverid;
   private int protocolVersion;
   private long configVersion;
+  /**
+   * 构造LearnerInfo实例
+   */
   public LearnerInfo() {
   }
+  /**
+   * 构造LearnerInfo实例
+   *
+   * @param serverid serverid
+   * @param protocolVersion protocol版本
+   * @param configVersion 配置版本
+   */
   public LearnerInfo(
         long serverid,
         int protocolVersion,
@@ -39,24 +49,61 @@ public class LearnerInfo implements Record {
     this.protocolVersion=protocolVersion;
     this.configVersion=configVersion;
   }
+  /**
+   * 获取Serverid
+   *
+   * @return 获取到的Serverid
+   */
   public long getServerid() {
     return serverid;
   }
+  /**
+   * 设置Serverid
+   *
+   * @param m_ m
+   */
   public void setServerid(long m_) {
     serverid=m_;
   }
+  /**
+   * 获取Protocol版本
+   *
+   * @return 获取到的Protocol版本
+   */
   public int getProtocolVersion() {
     return protocolVersion;
   }
+  /**
+   * 设置Protocol版本
+   *
+   * @param m_ m
+   */
   public void setProtocolVersion(int m_) {
     protocolVersion=m_;
   }
+  /**
+   * 获取配置版本
+   *
+   * @return 获取到的配置版本
+   */
   public long getConfigVersion() {
     return configVersion;
   }
+  /**
+   * 设置配置版本
+   *
+   * @param m_ m
+   */
   public void setConfigVersion(long m_) {
     configVersion=m_;
   }
+  /**
+   * 序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void serialize(OutputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(this,tag);
     a_.writeLong(serverid,"serverid");
@@ -64,6 +111,13 @@ public class LearnerInfo implements Record {
     a_.writeLong(configVersion,"configVersion");
     a_.endRecord(this,tag);
   }
+  /**
+   * 反序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void deserialize(InputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(tag);
     serverid=a_.readLong("serverid");
@@ -71,6 +125,11 @@ public class LearnerInfo implements Record {
     configVersion=a_.readLong("configVersion");
     a_.endRecord(tag);
 }
+  /**
+   * 转换为字符串
+   *
+   * @return 结果字符串
+   */
   public String toString() {
     try {
       java.io.ByteArrayOutputStream s =
@@ -88,14 +147,33 @@ public class LearnerInfo implements Record {
     }
     return "ERROR";
   }
+  /**
+   * 写入
+   *
+   * @param out out
+   * @throws java.io.IOException 异常
+   */
   public void write(java.io.DataOutput out) throws java.io.IOException {
     BinaryOutputArchive archive = new BinaryOutputArchive(out);
     serialize(archive, "");
   }
+  /**
+   * 读取Fields
+   *
+   * @param in in
+   * @throws java.io.IOException 异常
+   */
   public void readFields(java.io.DataInput in) throws java.io.IOException {
     BinaryInputArchive archive = new BinaryInputArchive(in);
     deserialize(archive, "");
   }
+  /**
+   * 比较大小
+   *
+   * @param peer_ peer
+   * @return 处理结果
+   * @throws ClassCastException 异常
+   */
   public int compareTo (Object peer_) throws ClassCastException {
     if (!(peer_ instanceof LearnerInfo)) {
       throw new ClassCastException("Comparing different types of records.");
@@ -110,6 +188,12 @@ public class LearnerInfo implements Record {
     if (ret != 0) return ret;
      return ret;
   }
+  /**
+   * 比较对象是否相等
+   *
+   * @param peer_ peer
+   * @return 是否满足条件
+   */
   public boolean equals(Object peer_) {
     if (!(peer_ instanceof LearnerInfo)) {
       return false;
@@ -127,6 +211,11 @@ public class LearnerInfo implements Record {
     if (!ret) return ret;
      return ret;
   }
+  /**
+   * 获取哈希码
+   *
+   * @return 判断是否成立
+   */
   public int hashCode() {
     int result = 17;
     int ret;
@@ -138,6 +227,11 @@ public class LearnerInfo implements Record {
     result = 37*result + ret;
     return result;
   }
+  /**
+   * 获取signature
+   *
+   * @return 结果字符串
+   */
   public static String signature() {
     return "LLearnerInfo(lil)";
   }

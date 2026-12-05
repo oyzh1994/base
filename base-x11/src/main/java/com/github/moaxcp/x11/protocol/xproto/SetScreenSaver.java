@@ -13,10 +13,22 @@ public final class SetScreenSaver implements OneWayRequest {
   private final byte preferBlanking;
   private final byte allowExposures;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetScreenSaver
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetScreenSaver readSetScreenSaver(X11Input in) throws IOException {
     SetScreenSaver.SetScreenSaverBuilder javaBuilder = SetScreenSaver.builder();
     byte[] pad1 = in.readPad(1);
@@ -50,6 +62,11 @@ public final class SetScreenSaver implements OneWayRequest {
     return 10;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -65,30 +82,62 @@ public final class SetScreenSaver implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte allowExposures;
 
+    /**
+     * 获取preferBlanking
+     *
+     * @param preferBlanking preferBlanking
+     * @return 结果集合
+     */
     public SetScreenSaver.SetScreenSaverBuilder preferBlanking(Blanking preferBlanking) {
       this.preferBlanking = (byte) preferBlanking.getValue();
       return this;
     }
 
+    /**
+     * 获取preferBlanking
+     *
+     * @param preferBlanking preferBlanking
+     * @return 结果集合
+     */
     public SetScreenSaver.SetScreenSaverBuilder preferBlanking(byte preferBlanking) {
       this.preferBlanking = preferBlanking;
       return this;
     }
 
+    /**
+     * 获取allowExposures
+     *
+     * @param allowExposures allowExposures
+     * @return 结果集合
+     */
     public SetScreenSaver.SetScreenSaverBuilder allowExposures(Exposures allowExposures) {
       this.allowExposures = (byte) allowExposures.getValue();
       return this;
     }
 
+    /**
+     * 获取allowExposures
+     *
+     * @param allowExposures allowExposures
+     * @return 结果集合
+     */
     public SetScreenSaver.SetScreenSaverBuilder allowExposures(byte allowExposures) {
       this.allowExposures = allowExposures;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 10;
     }
 
+    /**
+     * 构造SetScreenSaverBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetScreenSaverBuilder() {
     }
@@ -111,6 +160,11 @@ public final class SetScreenSaver implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetScreenSaver build() {
       return new SetScreenSaver(this.timeout, this.interval, this.preferBlanking, this.allowExposures);
@@ -123,6 +177,14 @@ public final class SetScreenSaver implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetScreenSaver实例
+   *
+   * @param timeout 超时时间
+   * @param interval 间隔
+   * @param preferBlanking preferBlanking
+   * @param allowExposures allowExposures
+   */
   @java.lang.SuppressWarnings("all")
   SetScreenSaver(final short timeout, final short interval, final byte preferBlanking, final byte allowExposures) {
     this.timeout = timeout;
@@ -131,26 +193,51 @@ public final class SetScreenSaver implements OneWayRequest {
     this.allowExposures = allowExposures;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetScreenSaver.SetScreenSaverBuilder builder() {
     return new SetScreenSaver.SetScreenSaverBuilder();
   }
 
+  /**
+   * 获取超时时间
+   *
+   * @return 获取到的超时时间
+   */
   @java.lang.SuppressWarnings("all")
   public short getTimeout() {
     return this.timeout;
   }
 
+  /**
+   * 获取间隔
+   *
+   * @return 获取到的间隔
+   */
   @java.lang.SuppressWarnings("all")
   public short getInterval() {
     return this.interval;
   }
 
+  /**
+   * 获取PreferBlanking
+   *
+   * @return 获取到的PreferBlanking
+   */
   @java.lang.SuppressWarnings("all")
   public byte getPreferBlanking() {
     return this.preferBlanking;
   }
 
+  /**
+   * 获取AllowExposures
+   *
+   * @return 获取到的AllowExposures
+   */
   @java.lang.SuppressWarnings("all")
   public byte getAllowExposures() {
     return this.allowExposures;

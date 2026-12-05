@@ -48,11 +48,24 @@ public class ObserverZooKeeperServer extends LearnerZooKeeperServer {
     ConcurrentLinkedQueue<Request> pendingSyncs =
         new ConcurrentLinkedQueue<Request>();
 
+    /**
+     * 构造ObserverZooKeeperServer实例
+     *
+     * @param logFactory 日志工厂
+     * @param self self
+     * @param zkDb zk数据库
+     * @throws IOException 异常
+     */
     ObserverZooKeeperServer(FileTxnSnapLog logFactory, QuorumPeer self, ZKDatabase zkDb) throws IOException {
         super(logFactory, self.tickTime, self.minSessionTimeout, self.maxSessionTimeout, zkDb, self);
         JulLog.info("syncEnabled =" + syncRequestProcessorEnabled);
     }
 
+    /**
+     * 获取Observer
+     *
+     * @return 获取到的Observer
+     */
     public Observer getObserver() {
         return self.observer;
     }
@@ -78,10 +91,6 @@ public class ObserverZooKeeperServer extends LearnerZooKeeperServer {
         commitProcessor.commit(request);
     }
 
-    /**
-     * Set up the request processors for an Observer:
-     * firstProcesor->commitProcessor->finalProcessor
-     */
     @Override
     protected void setupRequestProcessors() {
         // We might consider changing the processor behaviour of

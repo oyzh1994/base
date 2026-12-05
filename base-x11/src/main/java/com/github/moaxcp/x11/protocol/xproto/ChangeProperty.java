@@ -16,10 +16,22 @@ public final class ChangeProperty implements OneWayRequest {
   private final int dataLen;
   private final byte[] data;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Change属性
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ChangeProperty readChangeProperty(X11Input in) throws IOException {
     ChangeProperty.ChangePropertyBuilder javaBuilder = ChangeProperty.builder();
     byte mode = in.readCard8();
@@ -62,6 +74,11 @@ public final class ChangeProperty implements OneWayRequest {
     return 24 + 1 * data.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -83,20 +100,40 @@ public final class ChangeProperty implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte[] data;
 
+    /**
+     * 获取模式
+     *
+     * @param mode 模式
+     * @return 处理结果
+     */
     public ChangeProperty.ChangePropertyBuilder mode(PropMode mode) {
       this.mode = (byte) mode.getValue();
       return this;
     }
 
+    /**
+     * 获取模式
+     *
+     * @param mode 模式
+     * @return 处理结果
+     */
     public ChangeProperty.ChangePropertyBuilder mode(byte mode) {
       this.mode = mode;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 24 + 1 * data.length;
     }
 
+    /**
+     * 构造ChangePropertyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ChangePropertyBuilder() {
     }
@@ -158,6 +195,11 @@ public final class ChangeProperty implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ChangeProperty build() {
       return new ChangeProperty(this.mode, this.window, this.property, this.type, this.format, this.dataLen, this.data);
@@ -170,6 +212,17 @@ public final class ChangeProperty implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造ChangeProperty实例
+   *
+   * @param mode 模式
+   * @param window 窗口
+   * @param property 属性
+   * @param type 类型
+   * @param format 格式
+   * @param dataLen 数据Len
+   * @param data 数据
+   */
   @java.lang.SuppressWarnings("all")
   ChangeProperty(final byte mode, final int window, final int property, final int type, final byte format, final int dataLen, final byte[] data) {
     if (data == null) {
@@ -184,41 +237,81 @@ public final class ChangeProperty implements OneWayRequest {
     this.data = data;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ChangeProperty.ChangePropertyBuilder builder() {
     return new ChangeProperty.ChangePropertyBuilder();
   }
 
+  /**
+   * 获取模式
+   *
+   * @return 获取到的模式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMode() {
     return this.mode;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取属性
+   *
+   * @return 获取到的属性
+   */
   @java.lang.SuppressWarnings("all")
   public int getProperty() {
     return this.property;
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public int getType() {
     return this.type;
   }
 
+  /**
+   * 获取格式
+   *
+   * @return 获取到的格式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFormat() {
     return this.format;
   }
 
+  /**
+   * 获取数据Len
+   *
+   * @return 获取到的数据Len
+   */
   @java.lang.SuppressWarnings("all")
   public int getDataLen() {
     return this.dataLen;
   }
 
+  /**
+   * 获取数据
+   *
+   * @return 获取到的数据
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getData() {
     return this.data;

@@ -33,17 +33,33 @@ public class CsvOutputArchive implements OutputArchive {
     private PrintStream stream;
     private boolean isFirst = true;
     
+    /**
+     * 获取Archive
+     *
+     * @param strm strm
+     * @return 获取到的Archive
+     * @throws UnsupportedEncodingException 异常
+     */
     static CsvOutputArchive getArchive(OutputStream strm)
     throws UnsupportedEncodingException {
         return new CsvOutputArchive(strm);
     }
     
+    /**
+     * 执行throw异常On错误处理
+     *
+     * @param tag tag
+     * @throws IOException 异常
+     */
     private void throwExceptionOnError(String tag) throws IOException {
         if (stream.checkError()) {
             throw new IOException("Error serializing "+tag);
         }
     }
  
+    /**
+     * 打印CommaUnlessFirst
+     */
     private void printCommaUnlessFirst() {
         if (!isFirst) {
             stream.print(",");
@@ -57,10 +73,24 @@ public class CsvOutputArchive implements OutputArchive {
         stream = new PrintStream(out, true, "UTF-8");
     }
     
+    /**
+     * 写入字节
+     *
+     * @param b 参数
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void writeByte(byte b, String tag) throws IOException {
         writeLong((long)b, tag);
     }
     
+    /**
+     * 写入Bool
+     *
+     * @param b 参数
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void writeBool(boolean b, String tag) throws IOException {
         printCommaUnlessFirst();
         String val = b ? "T" : "F";
@@ -68,32 +98,74 @@ public class CsvOutputArchive implements OutputArchive {
         throwExceptionOnError(tag);
     }
     
+    /**
+     * 写入Int
+     *
+     * @param i 参数
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void writeInt(int i, String tag) throws IOException {
         writeLong((long)i, tag);
     }
     
+    /**
+     * 写入Long
+     *
+     * @param l l
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void writeLong(long l, String tag) throws IOException {
         printCommaUnlessFirst();
         stream.print(l);
         throwExceptionOnError(tag);
     }
     
+    /**
+     * 写入Float
+     *
+     * @param f f
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void writeFloat(float f, String tag) throws IOException {
         writeDouble((double)f, tag);
     }
     
+    /**
+     * 写入Double
+     *
+     * @param d d
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void writeDouble(double d, String tag) throws IOException {
         printCommaUnlessFirst();
         stream.print(d);
         throwExceptionOnError(tag);
     }
     
+    /**
+     * 写入字符串
+     *
+     * @param s 参数
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void writeString(String s, String tag) throws IOException {
         printCommaUnlessFirst();
         stream.print(Utils.toCSVString(s));
         throwExceptionOnError(tag);
     }
     
+    /**
+     * 写入缓冲区
+     *
+     * @param buf buf
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void writeBuffer(byte buf[], String tag)
     throws IOException {
         printCommaUnlessFirst();
@@ -101,6 +173,13 @@ public class CsvOutputArchive implements OutputArchive {
         throwExceptionOnError(tag);
     }
     
+    /**
+     * 写入记录
+     *
+     * @param r r
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void writeRecord(Record r, String tag) throws IOException {
         if (r == null) {
             return;
@@ -108,6 +187,13 @@ public class CsvOutputArchive implements OutputArchive {
         r.serialize(this, tag);
     }
     
+    /**
+     * 启动记录
+     *
+     * @param r r
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void startRecord(Record r, String tag) throws IOException {
         if (tag != null && !"".equals(tag)) {
             printCommaUnlessFirst();
@@ -116,6 +202,13 @@ public class CsvOutputArchive implements OutputArchive {
         }
     }
     
+    /**
+     * 执行end记录处理
+     *
+     * @param r r
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void endRecord(Record r, String tag) throws IOException {
         if (tag == null || "".equals(tag)) {
             stream.print("\n");
@@ -126,23 +219,51 @@ public class CsvOutputArchive implements OutputArchive {
         }
     }
     
+    /**
+     * 启动Vector
+     *
+     * @param v v
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void startVector(List<?> v, String tag) throws IOException {
         printCommaUnlessFirst();
         stream.print("v{");
         isFirst = true;
     }
     
+    /**
+     * 执行endVector处理
+     *
+     * @param v v
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void endVector(List<?> v, String tag) throws IOException {
         stream.print("}");
         isFirst = false;
     }
     
+    /**
+     * 启动映射
+     *
+     * @param v v
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void startMap(TreeMap<?,?> v, String tag) throws IOException {
         printCommaUnlessFirst();
         stream.print("m{");
         isFirst = true;
     }
     
+    /**
+     * 执行end映射处理
+     *
+     * @param v v
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void endMap(TreeMap<?,?> v, String tag) throws IOException {
         stream.print("}");
         isFirst = false;

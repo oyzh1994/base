@@ -51,6 +51,12 @@ public class SnapshotFormatter {
         new SnapshotFormatter().run(args[0]);
     }
 
+    /**
+     * 执行运行逻辑
+     *
+     * @param snapshotFileName 快照文件名称
+     * @throws IOException 异常
+     */
     public void run(String snapshotFileName) throws IOException {
         InputStream is = new CheckedInputStream(
                 new BufferedInputStream(new FileInputStream(snapshotFileName)),
@@ -67,11 +73,22 @@ public class SnapshotFormatter {
         printDetails(dataTree, sessions);
     }
 
+    /**
+     * 打印Details
+     *
+     * @param dataTree 数据树
+     * @param sessions sessions
+     */
     private void printDetails(DataTree dataTree, Map<Long, Integer> sessions) {
         printZnodeDetails(dataTree);
         printSessionDetails(dataTree, sessions);
     }
 
+    /**
+     * 打印ZnodeDetails
+     *
+     * @param dataTree 数据树
+     */
     private void printZnodeDetails(DataTree dataTree) {
         System.out.println(String.format("ZNode Details (count=%d):",
                 dataTree.getNodeCount()));
@@ -80,6 +97,12 @@ public class SnapshotFormatter {
         System.out.println("----");
     }
 
+    /**
+     * 打印Znode
+     *
+     * @param dataTree 数据树
+     * @param name 名称
+     */
     private void printZnode(DataTree dataTree, String name) {
         System.out.println("----");
         DataNode n = dataTree.getNode(name);
@@ -101,6 +124,12 @@ public class SnapshotFormatter {
         }
     }
 
+    /**
+     * 打印会话Details
+     *
+     * @param dataTree 数据树
+     * @param sessions sessions
+     */
     private void printSessionDetails(DataTree dataTree, Map<Long, Integer> sessions) {
         System.out.println("Session Details (sid, timeout, ephemeralCount):");
         for (Map.Entry<Long, Integer> e : sessions.entrySet()) {
@@ -110,6 +139,11 @@ public class SnapshotFormatter {
         }
     }
 
+    /**
+     * 打印Stat
+     *
+     * @param stat stat
+     */
     private void printStat(StatPersisted stat) {
         printHex("cZxid", stat.getCzxid());
         System.out.println("  ctime = " + new Date(stat.getCtime()).toString());
@@ -122,6 +156,12 @@ public class SnapshotFormatter {
         printHex("ephemeralOwner", stat.getEphemeralOwner());
     }
 
+    /**
+     * 打印Hex
+     *
+     * @param prefix 前缀
+     * @param value 值
+     */
     private void printHex(String prefix, long value) {
         System.out.println(String.format("  %s = %#016x", prefix, value));
     }

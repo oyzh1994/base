@@ -9,6 +9,13 @@ public final class DefaultBehavior implements BehaviorUnion, XStruct {
   public static final String PLUGIN_NAME = "xkb";
   private final byte type;
 
+  /**
+   * 读取默认值Behavior
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static DefaultBehavior readDefaultBehavior(X11Input in) throws IOException {
     DefaultBehavior.DefaultBehaviorBuilder javaBuilder = DefaultBehavior.builder();
     byte type = in.readCard8();
@@ -28,6 +35,11 @@ public final class DefaultBehavior implements BehaviorUnion, XStruct {
     return 2;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -37,10 +49,18 @@ public final class DefaultBehavior implements BehaviorUnion, XStruct {
     @java.lang.SuppressWarnings("all")
     private byte type;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 2;
     }
 
+    /**
+     * 构造DefaultBehaviorBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     DefaultBehaviorBuilder() {
     }
@@ -54,6 +74,11 @@ public final class DefaultBehavior implements BehaviorUnion, XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public DefaultBehavior build() {
       return new DefaultBehavior(this.type);
@@ -66,16 +91,31 @@ public final class DefaultBehavior implements BehaviorUnion, XStruct {
     }
   }
 
+  /**
+   * 构造DefaultBehavior实例
+   *
+   * @param type 类型
+   */
   @java.lang.SuppressWarnings("all")
   DefaultBehavior(final byte type) {
     this.type = type;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static DefaultBehavior.DefaultBehaviorBuilder builder() {
     return new DefaultBehavior.DefaultBehaviorBuilder();
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getType() {
     return this.type;

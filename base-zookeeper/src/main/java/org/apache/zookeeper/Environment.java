@@ -33,11 +33,27 @@ public class Environment {
     public static class Entry {
         private String k;
         private String v;
+        /**
+         * 构造Entry实例
+         *
+         * @param k k
+         * @param v v
+         */
         public Entry(String k, String v) {
             this.k = k;
             this.v = v;
         }
+        /**
+         * 获取键
+         *
+         * @return 获取到的键
+         */
         public String getKey() { return k; }
+        /**
+         * 获取值
+         *
+         * @return 获取到的值
+         */
         public String getValue() { return v; }
 
         @Override
@@ -46,10 +62,22 @@ public class Environment {
         }
     }
 
+    /**
+     * 放入
+     *
+     * @param l l
+     * @param k k
+     * @param v v
+     */
     private static void put(ArrayList<Entry> l, String k, String v) {
         l.add(new Entry(k,v));
     }
 
+    /**
+     * 获取列表
+     *
+     * @return 结果集合
+     */
     public static List<Entry> list() {
         ArrayList<Entry> l = new ArrayList<Entry>();
         put(l, "zookeeper.version", Version.getFullVersion());
@@ -101,6 +129,12 @@ public class Environment {
         return l;
     }
 
+    /**
+     * 记录Env
+     *
+     * @param msg 消息
+     * @param log 日志
+     */
     public static void logEnv(String msg, Logger log) {
         List<Entry> env = Environment.list();
         for (Entry e : env) {

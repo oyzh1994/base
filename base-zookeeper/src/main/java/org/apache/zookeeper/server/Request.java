@@ -37,6 +37,16 @@ import java.util.List;
 public class Request {
     public final static Request requestOfDeath = new Request(null, 0, 0, 0, null, null);
 
+    /**
+     * 构造Request实例
+     *
+     * @param cnxn 连接
+     * @param sessionId 会话标识
+     * @param xid xid
+     * @param type 类型
+     * @param bb bb
+     * @param authInfo auth信息
+     */
     public Request(ServerCnxn cnxn, long sessionId, int xid, int type, ByteBuffer bb, List<Id> authInfo) {
         this.cnxn = cnxn;
         this.sessionId = sessionId;
@@ -46,6 +56,16 @@ public class Request {
         this.authInfo = authInfo;
     }
 
+    /**
+     * 构造Request实例
+     *
+     * @param sessionId 会话标识
+     * @param xid xid
+     * @param type 类型
+     * @param hdr hdr
+     * @param txn txn
+     * @param zxid ZXID
+     */
     public Request(long sessionId, int xid, int type, TxnHeader hdr, Record txn, long zxid) {
         this.sessionId = sessionId;
         this.cxid = xid;
@@ -89,34 +109,74 @@ public class Request {
      */
     private boolean isLocalSession = false;
 
+    /**
+     * 判断是否为Local会话
+     *
+     * @return 是否满足条件
+     */
     public boolean isLocalSession() {
         return isLocalSession;
     }
 
+    /**
+     * 设置Local会话
+     *
+     * @param isLocalSession isLocal会话
+     */
     public void setLocalSession(boolean isLocalSession) {
         this.isLocalSession = isLocalSession;
     }
 
+    /**
+     * 获取Owner
+     *
+     * @return 获取到的Owner
+     */
     public Object getOwner() {
         return owner;
     }
 
+    /**
+     * 设置Owner
+     *
+     * @param owner owner
+     */
     public void setOwner(Object owner) {
         this.owner = owner;
     }
 
+    /**
+     * 获取Hdr
+     *
+     * @return 获取到的Hdr
+     */
     public TxnHeader getHdr() {
         return hdr;
     }
 
+    /**
+     * 设置Hdr
+     *
+     * @param hdr hdr
+     */
     public void setHdr(TxnHeader hdr) {
         this.hdr = hdr;
     }
 
+    /**
+     * 获取Txn
+     *
+     * @return 获取到的Txn
+     */
     public Record getTxn() {
         return txn;
     }
 
+    /**
+     * 设置Txn
+     *
+     * @param txn txn
+     */
     public void setTxn(Record txn) {
         this.txn = txn;
     }
@@ -161,6 +221,11 @@ public class Request {
         }
     }
 
+    /**
+     * 判断是否为Quorum
+     *
+     * @return 是否满足条件
+     */
     public boolean isQuorum() {
         switch (this.type) {
         case OpCode.exists:
@@ -189,6 +254,12 @@ public class Request {
         }
     }
 
+    /**
+     * 获取op2字符串
+     *
+     * @param op 操作
+     * @return 结果字符串
+     */
     static String op2String(int op) {
         switch (op) {
         case OpCode.notification:
@@ -286,10 +357,20 @@ public class Request {
         return sb.toString();
     }
 
+    /**
+     * 设置异常
+     *
+     * @param e 异常
+     */
     public void setException(KeeperException e) {
         this.e = e;
     }
 
+    /**
+     * 获取异常
+     *
+     * @return 获取到的异常
+     */
     public KeeperException getException() {
         return e;
     }

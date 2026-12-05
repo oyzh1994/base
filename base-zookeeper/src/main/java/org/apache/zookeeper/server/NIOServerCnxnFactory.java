@@ -86,6 +86,12 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
 
     static {
         Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+                /**
+                 * 执行uncaught异常处理
+                 *
+                 * @param t 参数
+                 * @param e 异常
+                 */
                 public void uncaughtException(Thread t, Throwable e) {
                     JulLog.error("Thread " + t + " died", e);
                 }
@@ -119,6 +125,12 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
     private abstract class AbstractSelectThread extends ZooKeeperThread {
         protected final Selector selector;
 
+        /**
+         * 构造AbstractSelectThread实例
+         *
+         * @param name 名称
+         * @throws IOException 异常
+         */
         public AbstractSelectThread(String name) throws IOException {
             super(name);
             // Allows the JVM to shutdown even if this thread is still running.
@@ -126,6 +138,9 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
             this.selector = Selector.open();
         }
 
+        /**
+         * 执行wakeupSelector处理
+         */
         public void wakeupSelector() {
             selector.wakeup();
         }
@@ -144,6 +159,11 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
             }
         }
 
+        /**
+         * 执行cleanupSelection键处理
+         *
+         * @param key 键
+         */
         protected void cleanupSelectionKey(SelectionKey key) {
             if (key != null) {
                 try {
@@ -156,6 +176,11 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
             }
         }
 
+        /**
+         * 执行fastCloseSock处理
+         *
+         * @param sc sc
+         */
         protected void fastCloseSock(SocketChannel sc) {
             if (sc != null) {
                 try {
@@ -185,6 +210,14 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
         private Iterator<SelectorThread> selectorIterator;
         private volatile boolean reconfiguring = false;
 
+        /**
+         * 构造AcceptThread实例
+         *
+         * @param ss ss
+         * @param addr addr
+         * @param selectorThreads selectorThreads
+         * @throws IOException 异常
+         */
         public AcceptThread(ServerSocketChannel ss, InetSocketAddress addr,
                 Set<SelectorThread> selectorThreads) throws IOException {
             super("NIOServerCxnFactory.AcceptThread:" + addr);
@@ -196,6 +229,9 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
             selectorIterator = this.selectorThreads.iterator();
         }
 
+        /**
+         * 执行运行逻辑
+         */
         public void run() {
             try {
                 while (!stopped && !acceptSocket.socket().isClosed()) {
@@ -218,10 +254,16 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
             }
         }
 
+        /**
+         * 设置Reconfiguring
+         */
         public void setReconfiguring() {
         	reconfiguring = true;
         }
 
+        /**
+         * 查询
+         */
         private void select() {
             try {
                 selector.select();
@@ -342,6 +384,12 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
         private final Queue<SocketChannel> acceptedQueue;
         private final Queue<SelectionKey> updateQueue;
 
+        /**
+         * 构造SelectorThread实例
+         *
+         * @param id 标识
+         * @throws IOException 异常
+         */
         public SelectorThread(int id) throws IOException {
             super("NIOServerCxnFactory.SelectorThread-" + id);
             this.id = id;
@@ -419,6 +467,9 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
             }
         }
 
+        /**
+         * 查询
+         */
         private void select() {
             try {
                 selector.select();
@@ -512,12 +563,23 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
         private final SelectionKey key;
         private final NIOServerCnxn cnxn;
 
+        /**
+         * 构造IOWorkRequest实例
+         *
+         * @param selectorThread selector线程
+         * @param key 键
+         */
         IOWorkRequest(SelectorThread selectorThread, SelectionKey key) {
             this.selectorThread = selectorThread;
             this.key = key;
             this.cnxn = (NIOServerCnxn) key.attachment();
         }
 
+        /**
+         * 执行Work
+         *
+         * @throws InterruptedException 异常
+         */
         public void doWork() throws InterruptedException {
             if (!key.isValid()) {
                 selectorThread.cleanupSelectionKey(key);
@@ -560,10 +622,16 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
      * connections on which no session is established are properly expired.
      */
     private class ConnectionExpirerThread extends ZooKeeperThread {
+        /**
+         * 构造ConnectionExpirerThread实例
+         */
         ConnectionExpirerThread() {
             super("ConnnectionExpirer");
         }
 
+        /**
+         * 执行运行逻辑
+         */
         public void run() {
             try {
                 while (!stopped) {
@@ -598,6 +666,11 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
             }
         };
 
+    /**
+     * 获取Direct缓冲区
+     *
+     * @return 获取到的Direct缓冲区
+     */
     public static ByteBuffer getDirectBuffer() {
         return directBufferBytes > 0 ? directBuffer.get() : null;
     }
@@ -687,6 +760,11 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
         acceptThread = new AcceptThread(ss, addr, selectorThreads);
     }
 
+    /**
+     * 执行tryClose处理
+     *
+     * @param s 参数
+     */
     private void tryClose(ServerSocketChannel s) {
         try {
             s.close();
@@ -813,6 +891,11 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
         cnxnExpiryQueue.update(cnxn, cnxn.getSessionTimeout());
     }
 
+    /**
+     * 添加连接
+     *
+     * @param cnxn 连接
+     */
     private void addCnxn(NIOServerCnxn cnxn) {
         InetAddress addr = cnxn.getSocketAddress();
         Set<NIOServerCnxn> set = ipMap.get(addr);
@@ -838,21 +921,32 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
         touchCnxn(cnxn);
     }
 
+    /**
+     * 创建连接
+     *
+     * @param sock sock
+     * @param sk sk
+     * @param selectorThread selector线程
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     protected NIOServerCnxn createConnection(SocketChannel sock,
             SelectionKey sk, SelectorThread selectorThread) throws IOException {
         return new NIOServerCnxn(zkServer, sock, sk, this, selectorThread);
     }
 
+    /**
+     * 获取客户端连接数量
+     *
+     * @param cl cl
+     * @return 获取到的客户端连接数量
+     */
     private int getClientCnxnCount(InetAddress cl) {
         Set<NIOServerCnxn> s = ipMap.get(cl);
         if (s == null) return 0;
         return s.size();
     }
 
-    /**
-     * clear all the connections in the selector
-     *
-     */
     @Override
     @SuppressWarnings("unchecked")
     public void closeAll() {
@@ -868,6 +962,9 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
         }
     }
 
+    /**
+     * 停止
+     */
     public void stop() {
         stopped = true;
 
@@ -892,6 +989,9 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
         }
     }
 
+    /**
+     * 关闭
+     */
     public void shutdown() {
         try {
             // close listen socket and signal selector threads to stop
@@ -917,6 +1017,12 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
         }
     }
 
+    /**
+     * 添加会话
+     *
+     * @param sessionId 会话标识
+     * @param cnxn 连接
+     */
     public void addSession(long sessionId, NIOServerCnxn cnxn) {
         sessionMap.put(sessionId, cnxn);
     }
@@ -949,6 +1055,11 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
         return cnxns;
     }
 
+    /**
+     * 输出Connections
+     *
+     * @param pwriter 打印写入器
+     */
     public void dumpConnections(PrintWriter pwriter) {
         pwriter.print("Connections ");
         cnxnExpiryQueue.dump(pwriter);

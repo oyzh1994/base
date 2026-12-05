@@ -41,6 +41,17 @@ public abstract class LearnerZooKeeperServer extends QuorumZooKeeperServer {
     protected CommitProcessor commitProcessor;
     protected SyncRequestProcessor syncProcessor;
 
+    /**
+     * 构造LearnerZooKeeperServer实例
+     *
+     * @param logFactory 日志工厂
+     * @param tickTime tick时间
+     * @param minSessionTimeout 最小值会话超时时间
+     * @param maxSessionTimeout 最大值会话超时时间
+     * @param zkDb zk数据库
+     * @param self self
+     * @throws IOException 异常
+     */
     public LearnerZooKeeperServer(FileTxnSnapLog logFactory, int tickTime,
             int minSessionTimeout, int maxSessionTimeout,
             ZKDatabase zkDb, QuorumPeer self)
@@ -70,10 +81,6 @@ public abstract class LearnerZooKeeperServer extends QuorumZooKeeperServer {
         return map;
     }
 
-    /**
-     * Returns the id of the associated QuorumPeer, which will do for a unique
-     * id of this server.
-     */
     @Override
     public long getServerId() {
         return self.getId();
@@ -109,6 +116,12 @@ public abstract class LearnerZooKeeperServer extends QuorumZooKeeperServer {
         }
     }
 
+    /**
+     * 注册JMX
+     *
+     * @param serverBean 服务端Bean
+     * @param localPeerBean localPeerBean
+     */
     public void registerJMX(ZooKeeperServerBean serverBean,
             LocalPeerBean localPeerBean)
     {
@@ -144,6 +157,11 @@ public abstract class LearnerZooKeeperServer extends QuorumZooKeeperServer {
         jmxDataTreeBean = null;
     }
 
+    /**
+     * 注销JMX
+     *
+     * @param peer peer
+     */
     protected void unregisterJMX(Learner peer) {
         // unregister from JMX
         try {

@@ -10,6 +10,15 @@ public final class ListInstalledColormapsReply implements XReply {
   private final short sequenceNumber;
   private final int[] cmaps;
 
+  /**
+   * 读取列表InstalledColormapsReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static ListInstalledColormapsReply readListInstalledColormapsReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     ListInstalledColormapsReply.ListInstalledColormapsReplyBuilder javaBuilder = ListInstalledColormapsReply.builder();
     int length = in.readCard32();
@@ -43,6 +52,11 @@ public final class ListInstalledColormapsReply implements XReply {
     return 32 + 4 * cmaps.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -54,10 +68,18 @@ public final class ListInstalledColormapsReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int[] cmaps;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + 4 * cmaps.length;
     }
 
+    /**
+     * 构造ListInstalledColormapsReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ListInstalledColormapsReplyBuilder() {
     }
@@ -83,6 +105,11 @@ public final class ListInstalledColormapsReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public ListInstalledColormapsReply build() {
       return new ListInstalledColormapsReply(this.sequenceNumber, this.cmaps);
@@ -95,6 +122,12 @@ public final class ListInstalledColormapsReply implements XReply {
     }
   }
 
+  /**
+   * 构造ListInstalledColormapsReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param cmaps cmaps
+   */
   @java.lang.SuppressWarnings("all")
   ListInstalledColormapsReply(final short sequenceNumber, final int[] cmaps) {
     if (cmaps == null) {
@@ -104,16 +137,31 @@ public final class ListInstalledColormapsReply implements XReply {
     this.cmaps = cmaps;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static ListInstalledColormapsReply.ListInstalledColormapsReplyBuilder builder() {
     return new ListInstalledColormapsReply.ListInstalledColormapsReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Cmaps
+   *
+   * @return 获取到的Cmaps
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getCmaps() {
     return this.cmaps;

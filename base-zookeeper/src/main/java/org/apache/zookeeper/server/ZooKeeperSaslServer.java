@@ -41,10 +41,21 @@ public class ZooKeeperSaslServer {
 
     private SaslServer saslServer;
 
+    /**
+     * 构造ZooKeeperSaslServer实例
+     *
+     * @param login login
+     */
     ZooKeeperSaslServer(final Login login) {
         saslServer = createSaslServer(login);
     }
 
+    /**
+     * 创建Sasl服务端
+     *
+     * @param login login
+     * @return 处理结果
+     */
     private SaslServer createSaslServer(final Login login) {
         synchronized (login) {
             Subject subject = login.getSubject();
@@ -116,6 +127,11 @@ public class ZooKeeperSaslServer {
                         }
                         try {
                             return Subject.doAs(subject,new PrivilegedExceptionAction<SaslServer>() {
+                                /**
+                                 * 执行运行逻辑
+                                 *
+                                 * @return 处理结果
+                                 */
                                 public SaslServer run() {
                                     try {
                                         SaslServer saslServer;
@@ -158,14 +174,31 @@ public class ZooKeeperSaslServer {
         return null;
     }
 
+    /**
+     * 获取evaluate响应
+     *
+     * @param response 响应
+     * @return 结果集合
+     * @throws SaslException 异常
+     */
     public byte[] evaluateResponse(byte[] response) throws SaslException {
         return saslServer.evaluateResponse(response);
     }
 
+    /**
+     * 判断是否为Complete
+     *
+     * @return 是否满足条件
+     */
     public boolean isComplete() {
         return saslServer.isComplete();
     }
 
+    /**
+     * 获取Authorization标识
+     *
+     * @return 获取到的Authorization标识
+     */
     public String getAuthorizationID() {
         return saslServer.getAuthorizationID();
     }

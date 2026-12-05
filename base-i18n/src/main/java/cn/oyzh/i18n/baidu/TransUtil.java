@@ -12,6 +12,11 @@ import java.util.Locale;
  * @since 2025-01-23
  */
 public class TransUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private TransUtil() {
+    }
 
     /**
      * 获取百度的语言名称

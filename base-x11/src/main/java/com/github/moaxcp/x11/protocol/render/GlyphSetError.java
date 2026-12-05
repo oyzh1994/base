@@ -18,6 +18,14 @@ public final class GlyphSetError implements XError {
     return (byte) (firstErrorOffset + CODE);
   }
 
+  /**
+   * 读取GlyphSet错误
+   *
+   * @param firstErrorOffset first错误偏移量
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static GlyphSetError readGlyphSetError(byte firstErrorOffset, X11Input in) throws IOException {
     GlyphSetError.GlyphSetErrorBuilder javaBuilder = GlyphSetError.builder();
     short sequenceNumber = in.readCard16();
@@ -46,6 +54,11 @@ public final class GlyphSetError implements XError {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -61,10 +74,18 @@ public final class GlyphSetError implements XError {
     @java.lang.SuppressWarnings("all")
     private byte majorOpcode;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造GlyphSetErrorBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GlyphSetErrorBuilder() {
     }
@@ -105,6 +126,11 @@ public final class GlyphSetError implements XError {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public GlyphSetError build() {
       return new GlyphSetError(this.firstErrorOffset, this.sequenceNumber, this.minorOpcode, this.majorOpcode);
@@ -117,6 +143,14 @@ public final class GlyphSetError implements XError {
     }
   }
 
+  /**
+   * 构造GlyphSetError实例
+   *
+   * @param firstErrorOffset first错误偏移量
+   * @param sequenceNumber sequence数值
+   * @param minorOpcode minorOpcode
+   * @param majorOpcode majorOpcode
+   */
   @java.lang.SuppressWarnings("all")
   GlyphSetError(final byte firstErrorOffset, final short sequenceNumber, final short minorOpcode, final byte majorOpcode) {
     this.firstErrorOffset = firstErrorOffset;
@@ -125,26 +159,51 @@ public final class GlyphSetError implements XError {
     this.majorOpcode = majorOpcode;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static GlyphSetError.GlyphSetErrorBuilder builder() {
     return new GlyphSetError.GlyphSetErrorBuilder();
   }
 
+  /**
+   * 获取First错误偏移量
+   *
+   * @return 获取到的First错误偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstErrorOffset() {
     return this.firstErrorOffset;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取MinorOpcode
+   *
+   * @return 获取到的MinorOpcode
+   */
   @java.lang.SuppressWarnings("all")
   public short getMinorOpcode() {
     return this.minorOpcode;
   }
 
+  /**
+   * 获取MajorOpcode
+   *
+   * @return 获取到的MajorOpcode
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMajorOpcode() {
     return this.majorOpcode;

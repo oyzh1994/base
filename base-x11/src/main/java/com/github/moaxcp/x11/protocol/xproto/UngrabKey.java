@@ -12,10 +12,22 @@ public final class UngrabKey implements OneWayRequest {
   private final int grabWindow;
   private final short modifiers;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Ungrab键
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static UngrabKey readUngrabKey(X11Input in) throws IOException {
     UngrabKey.UngrabKeyBuilder javaBuilder = UngrabKey.builder();
     byte key = in.readCard8();
@@ -39,6 +51,11 @@ public final class UngrabKey implements OneWayRequest {
     out.writePad(2);
   }
 
+  /**
+   * 判断是否为ModifiersEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isModifiersEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -56,6 +73,11 @@ public final class UngrabKey implements OneWayRequest {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -69,6 +91,11 @@ public final class UngrabKey implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private short modifiers;
 
+    /**
+     * 判断是否为ModifiersEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isModifiersEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -81,6 +108,11 @@ public final class UngrabKey implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取modifiersEnable
+     *
+     * @return 处理结果
+     */
     public UngrabKey.UngrabKeyBuilder modifiersEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         modifiers((short) m.enableFor(modifiers));
@@ -88,6 +120,11 @@ public final class UngrabKey implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取modifiersDisable
+     *
+     * @return 处理结果
+     */
     public UngrabKey.UngrabKeyBuilder modifiersDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         modifiers((short) m.disableFor(modifiers));
@@ -95,10 +132,18 @@ public final class UngrabKey implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造UngrabKeyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     UngrabKeyBuilder() {
     }
@@ -130,6 +175,11 @@ public final class UngrabKey implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public UngrabKey build() {
       return new UngrabKey(this.key, this.grabWindow, this.modifiers);
@@ -142,6 +192,13 @@ public final class UngrabKey implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造UngrabKey实例
+   *
+   * @param key 键
+   * @param grabWindow grab窗口
+   * @param modifiers modifiers
+   */
   @java.lang.SuppressWarnings("all")
   UngrabKey(final byte key, final int grabWindow, final short modifiers) {
     this.key = key;
@@ -149,21 +206,41 @@ public final class UngrabKey implements OneWayRequest {
     this.modifiers = modifiers;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static UngrabKey.UngrabKeyBuilder builder() {
     return new UngrabKey.UngrabKeyBuilder();
   }
 
+  /**
+   * 获取键
+   *
+   * @return 获取到的键
+   */
   @java.lang.SuppressWarnings("all")
   public byte getKey() {
     return this.key;
   }
 
+  /**
+   * 获取Grab窗口
+   *
+   * @return 获取到的Grab窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getGrabWindow() {
     return this.grabWindow;
   }
 
+  /**
+   * 获取Modifiers
+   *
+   * @return 获取到的Modifiers
+   */
   @java.lang.SuppressWarnings("all")
   public short getModifiers() {
     return this.modifiers;

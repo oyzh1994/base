@@ -12,14 +12,31 @@ public final class QueryOutputProperty implements TwoWayRequest<QueryOutputPrope
   private final int output;
   private final int property;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<QueryOutputPropertyReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> QueryOutputPropertyReply.readQueryOutputPropertyReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取查询输出属性
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryOutputProperty readQueryOutputProperty(X11Input in) throws IOException {
     QueryOutputProperty.QueryOutputPropertyBuilder javaBuilder = QueryOutputProperty.builder();
     byte majorOpcode = in.readCard8();
@@ -45,6 +62,11 @@ public final class QueryOutputProperty implements TwoWayRequest<QueryOutputPrope
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -56,10 +78,18 @@ public final class QueryOutputProperty implements TwoWayRequest<QueryOutputPrope
     @java.lang.SuppressWarnings("all")
     private int property;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造QueryOutputPropertyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryOutputPropertyBuilder() {
     }
@@ -82,6 +112,11 @@ public final class QueryOutputProperty implements TwoWayRequest<QueryOutputPrope
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryOutputProperty build() {
       return new QueryOutputProperty(this.output, this.property);
@@ -94,22 +129,43 @@ public final class QueryOutputProperty implements TwoWayRequest<QueryOutputPrope
     }
   }
 
+  /**
+   * 构造QueryOutputProperty实例
+   *
+   * @param output 输出
+   * @param property 属性
+   */
   @java.lang.SuppressWarnings("all")
   QueryOutputProperty(final int output, final int property) {
     this.output = output;
     this.property = property;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryOutputProperty.QueryOutputPropertyBuilder builder() {
     return new QueryOutputProperty.QueryOutputPropertyBuilder();
   }
 
+  /**
+   * 获取输出
+   *
+   * @return 获取到的输出
+   */
   @java.lang.SuppressWarnings("all")
   public int getOutput() {
     return this.output;
   }
 
+  /**
+   * 获取属性
+   *
+   * @return 获取到的属性
+   */
   @java.lang.SuppressWarnings("all")
   public int getProperty() {
     return this.property;

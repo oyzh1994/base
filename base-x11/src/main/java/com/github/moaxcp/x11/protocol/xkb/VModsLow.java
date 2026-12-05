@@ -31,6 +31,11 @@ public enum VModsLow implements IntValue {
 
   private int value;
 
+  /**
+   * 构造VModsLow实例
+   *
+   * @param value 值
+   */
   VModsLow(int value) {
     this.value = value;
   }
@@ -40,6 +45,12 @@ public enum VModsLow implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static VModsLow getByCode(int code) {
     return byCode.get(code);
   }

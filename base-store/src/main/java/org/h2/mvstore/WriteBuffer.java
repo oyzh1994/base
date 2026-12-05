@@ -33,11 +33,19 @@ public class WriteBuffer {
      */
     private ByteBuffer buff;
 
+    /**
+     * 构造WriteBuffer实例
+     *
+     * @param initialSize initial大小
+     */
     public WriteBuffer(int initialSize) {
         reuse = ByteBuffer.allocate(initialSize);
         buff = reuse;
     }
 
+    /**
+     * 构造WriteBuffer实例
+     */
     public WriteBuffer() {
        this(MIN_GROW);
     }
@@ -297,6 +305,12 @@ public class WriteBuffer {
         return buff;
     }
 
+    /**
+     * 确保容量
+     *
+     * @param len len
+     * @return 处理结果
+     */
     private ByteBuffer ensureCapacity(int len) {
         if (buff.remaining() < len) {
             grow(len);
@@ -304,6 +318,11 @@ public class WriteBuffer {
         return buff;
     }
 
+    /**
+     * 执行grow处理
+     *
+     * @param additional additional
+     */
     private void grow(int additional) {
         ByteBuffer temp = buff;
         int needed = additional - temp.remaining();

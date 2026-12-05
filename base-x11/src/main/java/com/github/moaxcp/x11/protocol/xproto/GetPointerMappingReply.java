@@ -10,6 +10,15 @@ public final class GetPointerMappingReply implements XReply {
   private final short sequenceNumber;
   private final byte[] map;
 
+  /**
+   * 读取GetPointerMappingReply
+   *
+   * @param mapLen 映射Len
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static GetPointerMappingReply readGetPointerMappingReply(byte mapLen, short sequenceNumber, X11Input in) throws IOException {
     GetPointerMappingReply.GetPointerMappingReplyBuilder javaBuilder = GetPointerMappingReply.builder();
     int length = in.readCard32();
@@ -41,6 +50,11 @@ public final class GetPointerMappingReply implements XReply {
     return 32 + 1 * map.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -52,10 +66,18 @@ public final class GetPointerMappingReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private byte[] map;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + 1 * map.length;
     }
 
+    /**
+     * 构造GetPointerMappingReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetPointerMappingReplyBuilder() {
     }
@@ -81,6 +103,11 @@ public final class GetPointerMappingReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public GetPointerMappingReply build() {
       return new GetPointerMappingReply(this.sequenceNumber, this.map);
@@ -93,6 +120,12 @@ public final class GetPointerMappingReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetPointerMappingReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param map 映射
+   */
   @java.lang.SuppressWarnings("all")
   GetPointerMappingReply(final short sequenceNumber, final byte[] map) {
     if (map == null) {
@@ -102,16 +135,31 @@ public final class GetPointerMappingReply implements XReply {
     this.map = map;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static GetPointerMappingReply.GetPointerMappingReplyBuilder builder() {
     return new GetPointerMappingReply.GetPointerMappingReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取映射
+   *
+   * @return 获取到的映射
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getMap() {
     return this.map;

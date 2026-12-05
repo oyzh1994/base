@@ -11,6 +11,13 @@ public final class Format implements XStruct {
   private final byte bitsPerPixel;
   private final byte scanlinePad;
 
+  /**
+   * 读取格式
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Format readFormat(X11Input in) throws IOException {
     Format.FormatBuilder javaBuilder = Format.builder();
     byte depth = in.readCard8();
@@ -36,6 +43,11 @@ public final class Format implements XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -49,10 +61,18 @@ public final class Format implements XStruct {
     @java.lang.SuppressWarnings("all")
     private byte scanlinePad;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造FormatBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     FormatBuilder() {
     }
@@ -84,6 +104,11 @@ public final class Format implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Format build() {
       return new Format(this.depth, this.bitsPerPixel, this.scanlinePad);
@@ -96,6 +121,13 @@ public final class Format implements XStruct {
     }
   }
 
+  /**
+   * 构造Format实例
+   *
+   * @param depth depth
+   * @param bitsPerPixel bitsPerPixel
+   * @param scanlinePad scanlinePad
+   */
   @java.lang.SuppressWarnings("all")
   Format(final byte depth, final byte bitsPerPixel, final byte scanlinePad) {
     this.depth = depth;
@@ -103,21 +135,41 @@ public final class Format implements XStruct {
     this.scanlinePad = scanlinePad;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Format.FormatBuilder builder() {
     return new Format.FormatBuilder();
   }
 
+  /**
+   * 获取Depth
+   *
+   * @return 获取到的Depth
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDepth() {
     return this.depth;
   }
 
+  /**
+   * 获取BitsPerPixel
+   *
+   * @return 获取到的BitsPerPixel
+   */
   @java.lang.SuppressWarnings("all")
   public byte getBitsPerPixel() {
     return this.bitsPerPixel;
   }
 
+  /**
+   * 获取ScanlinePad
+   *
+   * @return 获取到的ScanlinePad
+   */
   @java.lang.SuppressWarnings("all")
   public byte getScanlinePad() {
     return this.scanlinePad;

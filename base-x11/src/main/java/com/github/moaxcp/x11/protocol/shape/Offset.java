@@ -13,10 +13,22 @@ public final class Offset implements OneWayRequest {
   private final short xOffset;
   private final short yOffset;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取偏移量
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Offset readOffset(X11Input in) throws IOException {
     Offset.OffsetBuilder javaBuilder = Offset.builder();
     byte majorOpcode = in.readCard8();
@@ -50,6 +62,11 @@ public final class Offset implements OneWayRequest {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -65,20 +82,40 @@ public final class Offset implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private short yOffset;
 
+    /**
+     * 获取destinationKind
+     *
+     * @param destinationKind destinationKind
+     * @return 处理结果
+     */
     public Offset.OffsetBuilder destinationKind(Sk destinationKind) {
       this.destinationKind = (byte) destinationKind.getValue();
       return this;
     }
 
+    /**
+     * 获取destinationKind
+     *
+     * @param destinationKind destinationKind
+     * @return 处理结果
+     */
     public Offset.OffsetBuilder destinationKind(byte destinationKind) {
       this.destinationKind = destinationKind;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造OffsetBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     OffsetBuilder() {
     }
@@ -110,6 +147,11 @@ public final class Offset implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Offset build() {
       return new Offset(this.destinationKind, this.destinationWindow, this.xOffset, this.yOffset);
@@ -122,6 +164,14 @@ public final class Offset implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造Offset实例
+   *
+   * @param destinationKind destinationKind
+   * @param destinationWindow destination窗口
+   * @param xOffset x偏移量
+   * @param yOffset y偏移量
+   */
   @java.lang.SuppressWarnings("all")
   Offset(final byte destinationKind, final int destinationWindow, final short xOffset, final short yOffset) {
     this.destinationKind = destinationKind;
@@ -130,26 +180,51 @@ public final class Offset implements OneWayRequest {
     this.yOffset = yOffset;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Offset.OffsetBuilder builder() {
     return new Offset.OffsetBuilder();
   }
 
+  /**
+   * 获取DestinationKind
+   *
+   * @return 获取到的DestinationKind
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDestinationKind() {
     return this.destinationKind;
   }
 
+  /**
+   * 获取Destination窗口
+   *
+   * @return 获取到的Destination窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getDestinationWindow() {
     return this.destinationWindow;
   }
 
+  /**
+   * 获取X偏移量
+   *
+   * @return 获取到的X偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public short getXOffset() {
     return this.xOffset;
   }
 
+  /**
+   * 获取Y偏移量
+   *
+   * @return 获取到的Y偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public short getYOffset() {
     return this.yOffset;

@@ -11,10 +11,22 @@ public final class SetPictureTransform implements OneWayRequest {
   private final int picture;
   private final Transform transform;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetPictureTransform
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetPictureTransform readSetPictureTransform(X11Input in) throws IOException {
     SetPictureTransform.SetPictureTransformBuilder javaBuilder = SetPictureTransform.builder();
     byte majorOpcode = in.readCard8();
@@ -40,6 +52,11 @@ public final class SetPictureTransform implements OneWayRequest {
     return 44;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -51,10 +68,18 @@ public final class SetPictureTransform implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private Transform transform;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 44;
     }
 
+    /**
+     * 构造SetPictureTransformBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetPictureTransformBuilder() {
     }
@@ -80,6 +105,11 @@ public final class SetPictureTransform implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetPictureTransform build() {
       return new SetPictureTransform(this.picture, this.transform);
@@ -92,6 +122,12 @@ public final class SetPictureTransform implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetPictureTransform实例
+   *
+   * @param picture picture
+   * @param transform transform
+   */
   @java.lang.SuppressWarnings("all")
   SetPictureTransform(final int picture, final Transform transform) {
     if (transform == null) {
@@ -101,16 +137,31 @@ public final class SetPictureTransform implements OneWayRequest {
     this.transform = transform;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetPictureTransform.SetPictureTransformBuilder builder() {
     return new SetPictureTransform.SetPictureTransformBuilder();
   }
 
+  /**
+   * 获取Picture
+   *
+   * @return 获取到的Picture
+   */
   @java.lang.SuppressWarnings("all")
   public int getPicture() {
     return this.picture;
   }
 
+  /**
+   * 获取Transform
+   *
+   * @return 获取到的Transform
+   */
   @java.lang.SuppressWarnings("all")
   public Transform getTransform() {
     return this.transform;

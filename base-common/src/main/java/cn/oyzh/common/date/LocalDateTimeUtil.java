@@ -16,6 +16,11 @@ import java.util.Date;
  * @since 2024-10-18
  */
 public class LocalDateTimeUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private LocalDateTimeUtil() {
+    }
 
     /**
      * 将日期转换为本地日期时间

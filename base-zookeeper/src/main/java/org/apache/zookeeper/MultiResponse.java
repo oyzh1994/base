@@ -41,6 +41,11 @@ import java.util.List;
 public class MultiResponse implements Record, Iterable<OpResult> {
     private List<OpResult> results = new ArrayList<OpResult>();
 
+    /**
+     * 添加
+     *
+     * @param x 参数
+     */
     public void add(OpResult x) {
         results.add(x);
     }
@@ -50,6 +55,11 @@ public class MultiResponse implements Record, Iterable<OpResult> {
         return results.iterator();
     }
 
+    /**
+     * 获取元素数量
+     *
+     * @return 处理结果
+     */
     public int size() {
         return results.size();
     }
@@ -139,6 +149,11 @@ public class MultiResponse implements Record, Iterable<OpResult> {
         archive.endRecord(tag);
     }
 
+    /**
+     * 获取结果列表
+     *
+     * @return 获取到的结果列表
+     */
     public List<OpResult> getResultList() {
         return results;
     }

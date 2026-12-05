@@ -11,6 +11,15 @@ public final class QueryVersionReply implements XReply {
   private final short major;
   private final short minor;
 
+  /**
+   * 读取查询版本Reply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryVersionReply readQueryVersionReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     QueryVersionReply.QueryVersionReplyBuilder javaBuilder = QueryVersionReply.builder();
     int length = in.readCard32();
@@ -38,6 +47,11 @@ public final class QueryVersionReply implements XReply {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -51,10 +65,18 @@ public final class QueryVersionReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private short minor;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造QueryVersionReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryVersionReplyBuilder() {
     }
@@ -86,6 +108,11 @@ public final class QueryVersionReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryVersionReply build() {
       return new QueryVersionReply(this.sequenceNumber, this.major, this.minor);
@@ -98,6 +125,13 @@ public final class QueryVersionReply implements XReply {
     }
   }
 
+  /**
+   * 构造QueryVersionReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param major major
+   * @param minor minor
+   */
   @java.lang.SuppressWarnings("all")
   QueryVersionReply(final short sequenceNumber, final short major, final short minor) {
     this.sequenceNumber = sequenceNumber;
@@ -105,21 +139,41 @@ public final class QueryVersionReply implements XReply {
     this.minor = minor;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryVersionReply.QueryVersionReplyBuilder builder() {
     return new QueryVersionReply.QueryVersionReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Major
+   *
+   * @return 获取到的Major
+   */
   @java.lang.SuppressWarnings("all")
   public short getMajor() {
     return this.major;
   }
 
+  /**
+   * 获取Minor
+   *
+   * @return 获取到的Minor
+   */
   @java.lang.SuppressWarnings("all")
   public short getMinor() {
     return this.minor;

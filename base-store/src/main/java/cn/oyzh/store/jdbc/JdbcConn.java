@@ -234,10 +234,22 @@ public class JdbcConn implements AutoCloseable {
         return this.connection;
     }
 
+    /**
+     * 判断是否为AutoCommit
+     *
+     * @return 是否满足条件
+     * @throws SQLException 异常
+     */
     public boolean isAutoCommit() throws SQLException {
         return this.connection.getAutoCommit();
     }
 
+    /**
+     * 获取AutoCommit
+     *
+     * @return 是否满足条件
+     * @throws SQLException 异常
+     */
     public boolean getAutoCommit() throws SQLException {
         return this.connection.getAutoCommit();
     }

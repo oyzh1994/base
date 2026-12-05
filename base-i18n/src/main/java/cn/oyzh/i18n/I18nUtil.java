@@ -9,6 +9,11 @@ import java.util.Locale;
  * @since 2026-09-30
  */
 public class I18nUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private I18nUtil() {
+    }
 
     /**
      * 纠正区域，将英国、美国、加拿大及根区域统一为英语，将加拿大法语统一为法语

@@ -14,6 +14,9 @@ import static org.junit.Assert.assertTrue;
  */
 public class SqlCompressorTest {
 
+    /**
+     * 将compressesFormattingWhitespace转换为One行
+     */
     @Test
     public void compressesFormattingWhitespaceToOneLine() {
         String sql = """
@@ -33,6 +36,9 @@ public class SqlCompressorTest {
         assertFalse(compressed.contains("\r"));
     }
 
+    /**
+     * 执行removesCommentsDuringCompression处理
+     */
     @Test
     public void removesCommentsDuringCompression() {
         String sql = """
@@ -47,6 +53,9 @@ public class SqlCompressorTest {
         assertFalse(compressed.contains("\n"));
     }
 
+    /**
+     * 执行preservesLiteralIdentifier文本处理
+     */
     @Test
     public void preservesLiteralAndIdentifierText() {
         String sql = "select 'a;b -- not comment', \"c;d\", `e;f` from t";
@@ -56,6 +65,9 @@ public class SqlCompressorTest {
         assertEquals("select 'a;b -- not comment', \"c;d\", `e;f` from t", compressed);
     }
 
+    /**
+     * 执行alwaysReturnsDisplaySingle行处理
+     */
     @Test
     public void alwaysReturnsDisplaySingleLine() {
         String compressed = SqlUtil.compress("SELECT 'line1\nline2' FROM t");
@@ -64,6 +76,9 @@ public class SqlCompressorTest {
         assertFalse(compressed.contains("\n"));
     }
 
+    /**
+     * 执行compressesMultipleStatementsOracleQuotedLiterals处理
+     */
     @Test
     public void compressesMultipleStatementsAndOracleQuotedLiterals() {
         String sql = """
@@ -79,6 +94,9 @@ public class SqlCompressorTest {
         assertFalse(compressed.contains("\n"));
     }
 
+    /**
+     * 执行handlesEmptyCommentsOnlySQL处理
+     */
     @Test
     public void handlesEmptyAndCommentsOnlySql() {
         assertEquals("", SqlUtil.compress(null));
@@ -87,6 +105,9 @@ public class SqlCompressorTest {
         assertEquals("", SqlUtil.compress("/* comment only */"));
     }
 
+    /**
+     * 执行supports数据库名称OverloadAlias处理
+     */
     @Test
     public void supportsDatabaseNameOverloadAndAlias() {
         assertEquals("show tables", SqlUtil.compress("\n show \n tables \n", "MySQL"));

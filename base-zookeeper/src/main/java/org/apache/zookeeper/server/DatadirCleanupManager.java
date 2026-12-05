@@ -125,6 +125,13 @@ public class DatadirCleanupManager {
         private File snapsDir;
         private int snapRetainCount;
 
+        /**
+         * 构造PurgeTask实例
+         *
+         * @param dataDir 数据目录
+         * @param snapDir snap目录
+         * @param count 数量
+         */
         public PurgeTask(File dataDir, File snapDir, int count) {
             logsDir = dataDir;
             snapsDir = snapDir;

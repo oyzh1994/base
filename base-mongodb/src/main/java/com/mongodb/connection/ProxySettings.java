@@ -87,6 +87,9 @@ public final class ProxySettings {
         private String username;
         private String password;
 
+        /**
+         * 构造Builder实例
+         */
         private Builder() {
         }
 
@@ -327,6 +330,11 @@ public final class ProxySettings {
                 + '}';
     }
 
+    /**
+     * 构造ProxySettings实例
+     *
+     * @param builder 构建器
+     */
     private ProxySettings(final Builder builder) {
         if (builder.host == null) {
             isTrue("proxyPort can only be specified with proxyHost",

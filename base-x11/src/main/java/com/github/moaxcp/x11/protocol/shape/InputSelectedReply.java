@@ -10,6 +10,15 @@ public final class InputSelectedReply implements XReply {
   private final boolean enabled;
   private final short sequenceNumber;
 
+  /**
+   * 读取输入SelectedReply
+   *
+   * @param enabled enabled
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static InputSelectedReply readInputSelectedReply(byte enabled, short sequenceNumber, X11Input in) throws IOException {
     InputSelectedReply.InputSelectedReplyBuilder javaBuilder = InputSelectedReply.builder();
     int length = in.readCard32();
@@ -32,6 +41,11 @@ public final class InputSelectedReply implements XReply {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -43,10 +57,18 @@ public final class InputSelectedReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private short sequenceNumber;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造InputSelectedReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     InputSelectedReplyBuilder() {
     }
@@ -69,6 +91,11 @@ public final class InputSelectedReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public InputSelectedReply build() {
       return new InputSelectedReply(this.enabled, this.sequenceNumber);
@@ -81,22 +108,43 @@ public final class InputSelectedReply implements XReply {
     }
   }
 
+  /**
+   * 构造InputSelectedReply实例
+   *
+   * @param enabled enabled
+   * @param sequenceNumber sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   InputSelectedReply(final boolean enabled, final short sequenceNumber) {
     this.enabled = enabled;
     this.sequenceNumber = sequenceNumber;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static InputSelectedReply.InputSelectedReplyBuilder builder() {
     return new InputSelectedReply.InputSelectedReplyBuilder();
   }
 
+  /**
+   * 判断是否为Enabled
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isEnabled() {
     return this.enabled;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;

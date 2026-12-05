@@ -18,6 +18,13 @@ public final class MonitorInfo implements XStruct {
   private final int heightInMillimeters;
   private final int[] outputs;
 
+  /**
+   * 读取Monitor信息
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static MonitorInfo readMonitorInfo(X11Input in) throws IOException {
     MonitorInfo.MonitorInfoBuilder javaBuilder = MonitorInfo.builder();
     int name = in.readCard32();
@@ -65,6 +72,11 @@ public final class MonitorInfo implements XStruct {
     return 24 + 4 * outputs.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -92,10 +104,18 @@ public final class MonitorInfo implements XStruct {
     @java.lang.SuppressWarnings("all")
     private int[] outputs;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 24 + 4 * outputs.length;
     }
 
+    /**
+     * 构造MonitorInfoBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     MonitorInfoBuilder() {
     }
@@ -193,6 +213,11 @@ public final class MonitorInfo implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public MonitorInfo build() {
       return new MonitorInfo(this.name, this.primary, this.automatic, this.x, this.y, this.width, this.height, this.widthInMillimeters, this.heightInMillimeters, this.outputs);
@@ -205,6 +230,20 @@ public final class MonitorInfo implements XStruct {
     }
   }
 
+  /**
+   * 构造MonitorInfo实例
+   *
+   * @param name 名称
+   * @param primary primary
+   * @param automatic automatic
+   * @param x 参数
+   * @param y 参数
+   * @param width 宽度
+   * @param height 高度
+   * @param widthInMillimeters 宽度InMillimeters
+   * @param heightInMillimeters 高度InMillimeters
+   * @param outputs outputs
+   */
   @java.lang.SuppressWarnings("all")
   MonitorInfo(final int name, final boolean primary, final boolean automatic, final short x, final short y, final short width, final short height, final int widthInMillimeters, final int heightInMillimeters, final int[] outputs) {
     if (outputs == null) {
@@ -222,56 +261,111 @@ public final class MonitorInfo implements XStruct {
     this.outputs = outputs;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static MonitorInfo.MonitorInfoBuilder builder() {
     return new MonitorInfo.MonitorInfoBuilder();
   }
 
+  /**
+   * 获取名称
+   *
+   * @return 获取到的名称
+   */
   @java.lang.SuppressWarnings("all")
   public int getName() {
     return this.name;
   }
 
+  /**
+   * 判断是否为Primary
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isPrimary() {
     return this.primary;
   }
 
+  /**
+   * 判断是否为Automatic
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isAutomatic() {
     return this.automatic;
   }
 
+  /**
+   * 获取X
+   *
+   * @return 获取到的X
+   */
   @java.lang.SuppressWarnings("all")
   public short getX() {
     return this.x;
   }
 
+  /**
+   * 获取Y
+   *
+   * @return 获取到的Y
+   */
   @java.lang.SuppressWarnings("all")
   public short getY() {
     return this.y;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;
   }
 
+  /**
+   * 获取宽度InMillimeters
+   *
+   * @return 获取到的宽度InMillimeters
+   */
   @java.lang.SuppressWarnings("all")
   public int getWidthInMillimeters() {
     return this.widthInMillimeters;
   }
 
+  /**
+   * 获取高度InMillimeters
+   *
+   * @return 获取到的高度InMillimeters
+   */
   @java.lang.SuppressWarnings("all")
   public int getHeightInMillimeters() {
     return this.heightInMillimeters;
   }
 
+  /**
+   * 获取Outputs
+   *
+   * @return 获取到的Outputs
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getOutputs() {
     return this.outputs;

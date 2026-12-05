@@ -18,6 +18,13 @@ public final class DeviceLedInfo implements XStruct {
   private final int[] names;
   private final List<IndicatorMap> maps;
 
+  /**
+   * 读取DeviceLed信息
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static DeviceLedInfo readDeviceLedInfo(X11Input in) throws IOException {
     DeviceLedInfo.DeviceLedInfoBuilder javaBuilder = DeviceLedInfo.builder();
     short ledClass = in.readCard16();
@@ -61,6 +68,11 @@ public final class DeviceLedInfo implements XStruct {
     return 20 + 4 * names.length + XObject.sizeOf(maps);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -80,20 +92,40 @@ public final class DeviceLedInfo implements XStruct {
     @java.lang.SuppressWarnings("all")
     private List<IndicatorMap> maps;
 
+    /**
+     * 获取led类
+     *
+     * @param ledClass led类
+     * @return 处理结果
+     */
     public DeviceLedInfo.DeviceLedInfoBuilder ledClass(LedClass ledClass) {
       this.ledClass = (short) ledClass.getValue();
       return this;
     }
 
+    /**
+     * 获取led类
+     *
+     * @param ledClass led类
+     * @return 处理结果
+     */
     public DeviceLedInfo.DeviceLedInfoBuilder ledClass(short ledClass) {
       this.ledClass = ledClass;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 20 + 4 * names.length + XObject.sizeOf(maps);
     }
 
+    /**
+     * 构造DeviceLedInfoBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     DeviceLedInfoBuilder() {
     }
@@ -149,6 +181,11 @@ public final class DeviceLedInfo implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public DeviceLedInfo build() {
       return new DeviceLedInfo(this.ledClass, this.ledID, this.physIndicators, this.state, this.names, this.maps);
@@ -161,6 +198,16 @@ public final class DeviceLedInfo implements XStruct {
     }
   }
 
+  /**
+   * 构造DeviceLedInfo实例
+   *
+   * @param ledClass led类
+   * @param ledID led标识
+   * @param physIndicators physIndicators
+   * @param state 状态
+   * @param names names
+   * @param maps maps
+   */
   @java.lang.SuppressWarnings("all")
   DeviceLedInfo(final short ledClass, final short ledID, final int physIndicators, final int state, final int[] names, final List<IndicatorMap> maps) {
     if (names == null) {
@@ -177,36 +224,71 @@ public final class DeviceLedInfo implements XStruct {
     this.maps = maps;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static DeviceLedInfo.DeviceLedInfoBuilder builder() {
     return new DeviceLedInfo.DeviceLedInfoBuilder();
   }
 
+  /**
+   * 获取Led类
+   *
+   * @return 获取到的Led类
+   */
   @java.lang.SuppressWarnings("all")
   public short getLedClass() {
     return this.ledClass;
   }
 
+  /**
+   * 获取Led标识
+   *
+   * @return 获取到的Led标识
+   */
   @java.lang.SuppressWarnings("all")
   public short getLedID() {
     return this.ledID;
   }
 
+  /**
+   * 获取PhysIndicators
+   *
+   * @return 获取到的PhysIndicators
+   */
   @java.lang.SuppressWarnings("all")
   public int getPhysIndicators() {
     return this.physIndicators;
   }
 
+  /**
+   * 获取状态
+   *
+   * @return 获取到的状态
+   */
   @java.lang.SuppressWarnings("all")
   public int getState() {
     return this.state;
   }
 
+  /**
+   * 获取Names
+   *
+   * @return 获取到的Names
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getNames() {
     return this.names;
   }
 
+  /**
+   * 获取Maps
+   *
+   * @return 获取到的Maps
+   */
   @java.lang.SuppressWarnings("all")
   public List<IndicatorMap> getMaps() {
     return this.maps;

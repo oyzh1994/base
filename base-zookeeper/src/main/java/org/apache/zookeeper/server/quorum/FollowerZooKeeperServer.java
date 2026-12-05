@@ -58,6 +58,11 @@ public class FollowerZooKeeperServer extends LearnerZooKeeperServer {
         this.pendingSyncs = new ConcurrentLinkedQueue<Request>();
     }
 
+    /**
+     * 获取Follower
+     *
+     * @return 获取到的Follower
+     */
     public Follower getFollower(){
         return self.follower;
     }
@@ -77,6 +82,12 @@ public class FollowerZooKeeperServer extends LearnerZooKeeperServer {
 
     LinkedBlockingQueue<Request> pendingTxns = new LinkedBlockingQueue<Request>();
 
+    /**
+     * 记录请求
+     *
+     * @param hdr hdr
+     * @param txn txn
+     */
     public void logRequest(TxnHeader hdr, Record txn) {
         Request request = new Request(hdr.getClientId(), hdr.getCxid(), hdr.getType(), hdr, txn, hdr.getZxid());
         if ((request.zxid & 0xffffffffL) != 0) {
@@ -108,6 +119,9 @@ public class FollowerZooKeeperServer extends LearnerZooKeeperServer {
         commitProcessor.commit(request);
     }
 
+    /**
+     * 执行sync处理
+     */
     synchronized public void sync(){
         if(pendingSyncs.size() ==0){
             JulLog.warn("Not expecting a sync.");

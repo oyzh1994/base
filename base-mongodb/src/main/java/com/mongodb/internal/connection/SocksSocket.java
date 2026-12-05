@@ -60,10 +60,21 @@ public final class SocksSocket extends Socket {
     @Nullable
     private final Socket socket;
 
+    /**
+     * 构造SocksSocket实例
+     *
+     * @param proxySettings proxySettings
+     */
     public SocksSocket(final ProxySettings proxySettings) {
         this(null, proxySettings);
     }
 
+    /**
+     * 构造SocksSocket实例
+     *
+     * @param socket socket
+     * @param proxySettings proxySettings
+     */
     public SocksSocket(@Nullable final Socket socket, final ProxySettings proxySettings) {
         assertNotNull(proxySettings.getHost());
         /* Explanation for using Socket instead of SocketFactory: The process of initializing a socket for a SOCKS proxy follows a specific sequence.
@@ -114,6 +125,12 @@ public final class SocksSocket extends Socket {
         }
     }
 
+    /**
+     * 发送Connect
+     *
+     * @param timeout 超时时间
+     * @throws IOException 异常
+     */
     private void sendConnect(final Timeout timeout) throws IOException {
         final String host = remoteAddress.getHostName();
         final int port = remoteAddress.getPort();
@@ -158,11 +175,25 @@ public final class SocksSocket extends Socket {
         checkServerReply(timeout);
     }
 
+    /**
+     * 添加端口
+     *
+     * @param bufferSent 缓冲区Sent
+     * @param index 索引
+     * @param port 端口
+     */
     private static void addPort(final byte[] bufferSent, final int index, final int port) {
         bufferSent[index] = (byte) (port >> 8);
         bufferSent[index + 1] = (byte) port;
     }
 
+    /**
+     * 从IP 地址地址创建字节数组
+     *
+     * @param host 主机
+     * @return 结果集合
+     * @throws SocketException 异常
+     */
     private static byte[] createByteArrayFromIpAddress(final String host) throws SocketException {
         byte[] bytes = InetAddressUtils.ipStringToBytes(host);
         if (bytes == null) {
@@ -171,6 +202,12 @@ public final class SocksSocket extends Socket {
         return bytes;
     }
 
+    /**
+     * 获取determine地址类型
+     *
+     * @param ipAddress IP 地址地址
+     * @return 处理结果
+     */
     private AddressType determineAddressType(final byte[] ipAddress) {
         if (ipAddress.length == IP_V4.getLength()) {
             return IP_V4;
@@ -180,6 +217,13 @@ public final class SocksSocket extends Socket {
         throw fail();
     }
 
+    /**
+     * 创建缓冲区
+     *
+     * @param addressType 地址类型
+     * @param hostLength 主机长度
+     * @return 结果集合
+     */
     private static byte[] createBuffer(final AddressType addressType, final int hostLength) {
         switch (addressType) {
             case DOMAIN_NAME:
@@ -193,6 +237,12 @@ public final class SocksSocket extends Socket {
         }
     }
 
+    /**
+     * 检查服务端Reply
+     *
+     * @param timeout 超时时间
+     * @throws IOException 异常
+     */
     private void checkServerReply(final Timeout timeout) throws IOException {
         byte[] data = readSocksReply(4, timeout);
         ServerReply reply = ServerReply.of(data[1]);
@@ -216,6 +266,13 @@ public final class SocksSocket extends Socket {
         throw new ConnectException(reply.getMessage());
     }
 
+    /**
+     * 执行authenticate处理
+     *
+     * @param authenticationMethod authentication方法
+     * @param timeout 超时时间
+     * @throws IOException 异常
+     */
     private void authenticate(final SocksAuthenticationMethod authenticationMethod, final Timeout timeout) throws IOException {
         if (authenticationMethod == SocksAuthenticationMethod.USERNAME_PASSWORD) {
             final byte[] bytesOfUsername = assertNotNull(proxySettings.getUsername()).getBytes(StandardCharsets.UTF_8);
@@ -244,6 +301,13 @@ public final class SocksSocket extends Socket {
         }
     }
 
+    /**
+     * 获取performNegotiation
+     *
+     * @param timeout 超时时间
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     private SocksAuthenticationMethod performNegotiation(final Timeout timeout) throws IOException {
         SocksAuthenticationMethod[] authenticationMethods = getSocksAuthenticationMethods();
 
@@ -280,6 +344,11 @@ public final class SocksSocket extends Socket {
         throw new ConnectException("Proxy returned unsupported authentication method: " + authMethodNumber);
     }
 
+    /**
+     * 获取SocksAuthenticationMethods
+     *
+     * @return 获取到的SocksAuthenticationMethods
+     */
     private SocksAuthenticationMethod[] getSocksAuthenticationMethods() {
         SocksAuthenticationMethod[] authMethods;
         if (proxySettings.getUsername() != null) {
@@ -292,6 +361,12 @@ public final class SocksSocket extends Socket {
         return authMethods;
     }
 
+    /**
+     * 转换为超时时间
+     *
+     * @param timeoutMs 超时时间Ms
+     * @return 处理结果
+     */
     private static Timeout toTimeout(final int timeoutMs) {
         if (timeoutMs == 0) {
             return Timeout.infinite();
@@ -299,6 +374,13 @@ public final class SocksSocket extends Socket {
         return Timeout.startNow(timeoutMs, TimeUnit.MILLISECONDS);
     }
 
+    /**
+     * 获取remainingMillis
+     *
+     * @param timeout 超时时间
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     private static int remainingMillis(final Timeout timeout) throws IOException {
         if (timeout.isInfinite()) {
             return 0;
@@ -312,6 +394,14 @@ public final class SocksSocket extends Socket {
         throw new SocketTimeoutException("Socket connection timed out");
     }
 
+    /**
+     * 读取SocksReply
+     *
+     * @param length 长度
+     * @param timeout 超时时间
+     * @return 结果集合
+     * @throws IOException 异常
+     */
     private byte[] readSocksReply(final int length, final Timeout timeout) throws IOException {
         InputStream inputStream = getInputStream();
         byte[] data = new byte[length];
@@ -340,10 +430,20 @@ public final class SocksSocket extends Socket {
 
         private final byte value;
 
+        /**
+         * 构造SocksCommand实例
+         *
+         * @param value 值
+         */
         SocksCommand(final int value) {
             this.value = (byte) value;
         }
 
+        /**
+         * 获取命令数值
+         *
+         * @return 获取到的命令数值
+         */
         public byte getCommandNumber() {
             return value;
         }
@@ -355,10 +455,20 @@ public final class SocksSocket extends Socket {
 
         private final byte methodNumber;
 
+        /**
+         * 构造SocksAuthenticationMethod实例
+         *
+         * @param methodNumber 方法数值
+         */
         SocksAuthenticationMethod(final int methodNumber) {
             this.methodNumber = (byte) methodNumber;
         }
 
+        /**
+         * 获取方法数值
+         *
+         * @return 获取到的方法数值
+         */
         public byte getMethodNumber() {
             return methodNumber;
         }
@@ -368,6 +478,11 @@ public final class SocksSocket extends Socket {
         IP_V4(0x01, 4),
         IP_V6(0x04, 16),
         DOMAIN_NAME(0x03, -1) {
+            /**
+             * 获取长度
+             *
+             * @return 获取到的长度
+             */
             public byte getLength() {
                 throw fail();
             }
@@ -376,11 +491,24 @@ public final class SocksSocket extends Socket {
         private final byte length;
         private final byte addressTypeNumber;
 
+        /**
+         * 构造AddressType实例
+         *
+         * @param addressTypeNumber 地址类型数值
+         * @param length 长度
+         */
         AddressType(final int addressTypeNumber, final int length) {
             this.addressTypeNumber = (byte) addressTypeNumber;
             this.length = (byte) length;
         }
 
+        /**
+         * 获取
+         *
+         * @param signedAddressType signed地址类型
+         * @return 处理结果
+         * @throws ConnectException 异常
+         */
         static AddressType of(final byte signedAddressType) throws ConnectException {
             int addressTypeNumber = Byte.toUnsignedInt(signedAddressType);
             for (AddressType addressType : AddressType.values()) {
@@ -392,10 +520,20 @@ public final class SocksSocket extends Socket {
                     + " Address type: " + addressTypeNumber);
         }
 
+        /**
+         * 获取长度
+         *
+         * @return 获取到的长度
+         */
         byte getLength() {
             return length;
         }
 
+        /**
+         * 获取地址类型数值
+         *
+         * @return 获取到的地址类型数值
+         */
         byte getAddressTypeNumber() {
             return addressTypeNumber;
         }
@@ -416,11 +554,24 @@ public final class SocksSocket extends Socket {
         private final int replyNumber;
         private final String message;
 
+        /**
+         * 构造ServerReply实例
+         *
+         * @param replyNumber reply数值
+         * @param message 消息
+         */
         ServerReply(final int replyNumber, final String message) {
             this.replyNumber = replyNumber;
             this.message = message;
         }
 
+        /**
+         * 获取
+         *
+         * @param byteStatus 字节状态
+         * @return 处理结果
+         * @throws ConnectException 异常
+         */
         static ServerReply of(final byte byteStatus) throws ConnectException {
             int status = Byte.toUnsignedInt(byteStatus);
             for (ServerReply serverReply : ServerReply.values()) {
@@ -432,6 +583,11 @@ public final class SocksSocket extends Socket {
             throw new ConnectException("Unknown reply field. Reply field: " + status);
         }
 
+        /**
+         * 获取消息
+         *
+         * @return 获取到的消息
+         */
         public String getMessage() {
             return message;
         }

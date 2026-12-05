@@ -19,47 +19,99 @@ package org.apache.zookeeper.common;
 
 @SuppressWarnings("serial")
 public class X509Exception extends Exception {
+    /**
+     * 构造X509Exception实例
+     *
+     * @param message 消息
+     */
     public X509Exception(String message) {
         super(message);
     }
 
+    /**
+     * 构造X509Exception实例
+     *
+     * @param cause 异常
+     */
     public X509Exception(Throwable cause) {
         super(cause);
     }
 
+    /**
+     * 构造X509Exception实例
+     *
+     * @param message 消息
+     * @param cause 异常
+     */
     public X509Exception(String message, Throwable cause) {
         super(message, cause);
     }
 
     public static class KeyManagerException extends X509Exception {
+        /**
+         * 构造KeyManagerException实例
+         *
+         * @param message 消息
+         */
         public KeyManagerException(String message) {
             super(message);
         }
 
+        /**
+         * 构造KeyManagerException实例
+         *
+         * @param cause 异常
+         */
         public KeyManagerException(Throwable cause) {
             super(cause);
         }
     }
 
     public static class TrustManagerException extends X509Exception {
+        /**
+         * 构造TrustManagerException实例
+         *
+         * @param message 消息
+         */
         public TrustManagerException(String message) {
             super(message);
         }
 
+        /**
+         * 构造TrustManagerException实例
+         *
+         * @param cause 异常
+         */
         public TrustManagerException(Throwable cause) {
             super(cause);
         }
     }
 
     public static class SSLContextException extends X509Exception {
+        /**
+         * 构造SSLContextException实例
+         *
+         * @param message 消息
+         */
         public SSLContextException(String message) {
             super(message);
         }
 
+        /**
+         * 构造SSLContextException实例
+         *
+         * @param cause 异常
+         */
         public SSLContextException(Throwable cause) {
             super(cause);
         }
 
+        /**
+         * 构造SSLContextException实例
+         *
+         * @param message 消息
+         * @param cause 异常
+         */
         public SSLContextException(String message, Throwable cause) {
             super(message, cause);
         }

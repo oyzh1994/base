@@ -29,19 +29,40 @@ public class ObserverBean extends ZooKeeperServerBean implements ObserverMXBean{
 
     private Observer observer;
     
+    /**
+     * 构造ObserverBean实例
+     *
+     * @param observer observer
+     * @param zks zks
+     */
     public ObserverBean(Observer observer, ZooKeeperServer zks) {
         super(zks);        
         this.observer = observer;
     }
 
+    /**
+     * 获取名称
+     *
+     * @return 获取到的名称
+     */
     public String getName() {
         return "Observer";
     }
 
+    /**
+     * 获取PendingRevalidation数量
+     *
+     * @return 获取到的PendingRevalidation数量
+     */
     public int getPendingRevalidationCount() {
        return this.observer.getPendingRevalidationsCount(); 
     }
 
+    /**
+     * 获取Quorum地址
+     *
+     * @return 获取到的Quorum地址
+     */
     public String getQuorumAddress() {
         return observer.getSocket().toString();
     }

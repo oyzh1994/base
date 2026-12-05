@@ -34,6 +34,12 @@ import java.util.logging.Logger;
 
 public class IOUtils {
     /**
+     * 私有构造，禁止实例化
+     */
+    private IOUtils() {
+    }
+
+    /**
      * Closes the stream ignoring {@link IOException}. Must only be called in
      * cleaning up from exception handlers.
      *

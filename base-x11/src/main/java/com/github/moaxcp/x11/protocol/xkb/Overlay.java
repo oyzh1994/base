@@ -13,6 +13,13 @@ public final class Overlay implements XStruct {
   private final int name;
   private final List<OverlayRow> rows;
 
+  /**
+   * 读取Overlay
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Overlay readOverlay(X11Input in) throws IOException {
     Overlay.OverlayBuilder javaBuilder = Overlay.builder();
     int name = in.readCard32();
@@ -43,6 +50,11 @@ public final class Overlay implements XStruct {
     return 8 + XObject.sizeOf(rows);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -54,10 +66,18 @@ public final class Overlay implements XStruct {
     @java.lang.SuppressWarnings("all")
     private List<OverlayRow> rows;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8 + XObject.sizeOf(rows);
     }
 
+    /**
+     * 构造OverlayBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     OverlayBuilder() {
     }
@@ -83,6 +103,11 @@ public final class Overlay implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Overlay build() {
       return new Overlay(this.name, this.rows);
@@ -95,6 +120,12 @@ public final class Overlay implements XStruct {
     }
   }
 
+  /**
+   * 构造Overlay实例
+   *
+   * @param name 名称
+   * @param rows rows
+   */
   @java.lang.SuppressWarnings("all")
   Overlay(final int name, final List<OverlayRow> rows) {
     if (rows == null) {
@@ -104,16 +135,31 @@ public final class Overlay implements XStruct {
     this.rows = rows;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Overlay.OverlayBuilder builder() {
     return new Overlay.OverlayBuilder();
   }
 
+  /**
+   * 获取名称
+   *
+   * @return 获取到的名称
+   */
   @java.lang.SuppressWarnings("all")
   public int getName() {
     return this.name;
   }
 
+  /**
+   * 获取Rows
+   *
+   * @return 获取到的Rows
+   */
   @java.lang.SuppressWarnings("all")
   public List<OverlayRow> getRows() {
     return this.rows;

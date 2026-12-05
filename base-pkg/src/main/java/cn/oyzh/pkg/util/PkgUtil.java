@@ -33,6 +33,11 @@ import java.util.zip.ZipEntry;
  * @since 2026-09-18
  */
 public class PkgUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private PkgUtil() {
+    }
 
     //    /**
     //     * 复制jar到jpackage输出目录

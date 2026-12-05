@@ -21,10 +21,22 @@ public final class TransportInstruction {
     private static final int MAX_INSTRUCTION_BYTES = 16 * 1024 * 1024;
     private static final SecureRandom RANDOM = new SecureRandom();
 
+    /**
+     * 获取最大值Fragment大小
+     *
+     * @return 获取到的最大值Fragment大小
+     */
     public static int getMaxFragmentSize() {
         return MAX_FRAGMENT_SIZE;
     }
 
+    /**
+     * 解析
+     *
+     * @param bytes 字节数组
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     public static Transportinstruction.Instruction parse(byte[] bytes) throws IOException {
         Objects.requireNonNull(bytes, "bytes");
         if (bytes.length > MAX_INSTRUCTION_BYTES) {
@@ -33,12 +45,25 @@ public final class TransportInstruction {
         return Transportinstruction.Instruction.parseFrom(bytes);
     }
 
+    /**
+     * 解析From
+     *
+     * @param in in
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     public static Transportinstruction.Instruction parseFrom(InputStream in) throws IOException {
         CodedInputStream cis = CodedInputStream.newInstance(in);
         cis.setSizeLimit(MAX_INSTRUCTION_BYTES);
         return Transportinstruction.Instruction.parseFrom(cis);
     }
 
+    /**
+     * 转换为字节数组
+     *
+     * @param instruction instruction
+     * @return 结果集合
+     */
     public static byte[] toBytes(Transportinstruction.Instruction instruction) {
         Objects.requireNonNull(instruction, "instruction");
         return instruction.toByteArray();

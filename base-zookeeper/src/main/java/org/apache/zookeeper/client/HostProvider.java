@@ -41,6 +41,11 @@ import java.util.Collection;
  * * A HostProvider that prefers nearby hosts.
  */
 public interface HostProvider {
+    /**
+     * 获取元素数量
+     *
+     * @return 处理结果
+     */
     public int size();
 
     /**

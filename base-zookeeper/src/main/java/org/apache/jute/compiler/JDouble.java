@@ -28,10 +28,21 @@ public class JDouble extends JType {
         super("double", "double", "double", "double", "Double", "Double", "double", "toDouble");
     }
     
+    /**
+     * 获取Signature
+     *
+     * @return 获取到的Signature
+     */
     public String getSignature() {
         return "d";
     }
     
+    /**
+     * 获取genJavaHash代码
+     *
+     * @param fname fname
+     * @return 结果字符串
+     */
     public String genJavaHashCode(String fname) {
         String tmp = "Double.doubleToLongBits("+fname+")";
         return "    ret = (int)("+tmp+"^("+tmp+">>>32));\n";

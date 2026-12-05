@@ -33,6 +33,11 @@ public class ZooKeeperThread extends Thread {
         }
     };
 
+    /**
+     * 构造ZooKeeperThread实例
+     *
+     * @param threadName 线程名称
+     */
     public ZooKeeperThread(String threadName) {
         super(threadName);
         setUncaughtExceptionHandler(uncaughtExceptionalHandler);

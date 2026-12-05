@@ -9,6 +9,9 @@ public final class ClientMessageData32 implements ClientMessageDataUnion {
   private final int[] data32;
   private final byte format = 32;
 
+  /**
+   * 构造ClientMessageData32实例
+   */
   public ClientMessageData32(int... data32) {
     if (data32.length > 5) {
       throw new IllegalArgumentException("data32 must have length < 20 bytes. Got: \"" + data32.length + "\"");
@@ -28,15 +31,31 @@ public final class ClientMessageData32 implements ClientMessageDataUnion {
     return PLUGIN_NAME;
   }
 
+  /**
+   * 写入
+   *
+   * @param out out
+   * @throws IOException 异常
+   */
   public void write(X11Output out) throws IOException {
     out.writeCard32(data32);
   }
 
+  /**
+   * 获取Data32
+   *
+   * @return 获取到的Data32
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getData32() {
     return this.data32;
   }
 
+  /**
+   * 获取格式
+   *
+   * @return 获取到的格式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFormat() {
     return this.format;

@@ -13,6 +13,13 @@ public final class ResourceSizeValue implements XStruct {
   private final ResourceSizeSpec size;
   private final List<ResourceSizeSpec> crossReferences;
 
+  /**
+   * 读取Resource大小值
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ResourceSizeValue readResourceSizeValue(X11Input in) throws IOException {
     ResourceSizeValue.ResourceSizeValueBuilder javaBuilder = ResourceSizeValue.builder();
     ResourceSizeSpec size = ResourceSizeSpec.readResourceSizeSpec(in);
@@ -41,6 +48,11 @@ public final class ResourceSizeValue implements XStruct {
     return 24 + XObject.sizeOf(crossReferences);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -52,10 +64,18 @@ public final class ResourceSizeValue implements XStruct {
     @java.lang.SuppressWarnings("all")
     private List<ResourceSizeSpec> crossReferences;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 24 + XObject.sizeOf(crossReferences);
     }
 
+    /**
+     * 构造ResourceSizeValueBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ResourceSizeValueBuilder() {
     }
@@ -84,6 +104,11 @@ public final class ResourceSizeValue implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ResourceSizeValue build() {
       return new ResourceSizeValue(this.size, this.crossReferences);
@@ -96,6 +121,12 @@ public final class ResourceSizeValue implements XStruct {
     }
   }
 
+  /**
+   * 构造ResourceSizeValue实例
+   *
+   * @param size 大小
+   * @param crossReferences crossReferences
+   */
   @java.lang.SuppressWarnings("all")
   ResourceSizeValue(final ResourceSizeSpec size, final List<ResourceSizeSpec> crossReferences) {
     if (size == null) {
@@ -108,11 +139,21 @@ public final class ResourceSizeValue implements XStruct {
     this.crossReferences = crossReferences;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ResourceSizeValue.ResourceSizeValueBuilder builder() {
     return new ResourceSizeValue.ResourceSizeValueBuilder();
   }
 
+  /**
+   * 获取CrossReferences
+   *
+   * @return 获取到的CrossReferences
+   */
   @java.lang.SuppressWarnings("all")
   public List<ResourceSizeSpec> getCrossReferences() {
     return this.crossReferences;

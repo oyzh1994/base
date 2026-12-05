@@ -15,10 +15,22 @@ public final class PolyFillArc implements OneWayRequest {
   private final int gc;
   private final List<Arc> arcs;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取PolyFillArc
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static PolyFillArc readPolyFillArc(X11Input in) throws IOException {
     PolyFillArc.PolyFillArcBuilder javaBuilder = PolyFillArc.builder();
     int javaStart = 1;
@@ -61,6 +73,11 @@ public final class PolyFillArc implements OneWayRequest {
     return 12 + XObject.sizeOf(arcs);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -74,10 +91,18 @@ public final class PolyFillArc implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private List<Arc> arcs;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12 + XObject.sizeOf(arcs);
     }
 
+    /**
+     * 构造PolyFillArcBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     PolyFillArcBuilder() {
     }
@@ -112,6 +137,11 @@ public final class PolyFillArc implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public PolyFillArc build() {
       return new PolyFillArc(this.drawable, this.gc, this.arcs);
@@ -124,6 +154,13 @@ public final class PolyFillArc implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造PolyFillArc实例
+   *
+   * @param drawable drawable
+   * @param gc gc
+   * @param arcs arcs
+   */
   @java.lang.SuppressWarnings("all")
   PolyFillArc(final int drawable, final int gc, final List<Arc> arcs) {
     if (arcs == null) {
@@ -134,21 +171,41 @@ public final class PolyFillArc implements OneWayRequest {
     this.arcs = arcs;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static PolyFillArc.PolyFillArcBuilder builder() {
     return new PolyFillArc.PolyFillArcBuilder();
   }
 
+  /**
+   * 获取Drawable
+   *
+   * @return 获取到的Drawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDrawable() {
     return this.drawable;
   }
 
+  /**
+   * 获取Gc
+   *
+   * @return 获取到的Gc
+   */
   @java.lang.SuppressWarnings("all")
   public int getGc() {
     return this.gc;
   }
 
+  /**
+   * 获取Arcs
+   *
+   * @return 获取到的Arcs
+   */
   @java.lang.SuppressWarnings("all")
   public List<Arc> getArcs() {
     return this.arcs;

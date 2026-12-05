@@ -44,6 +44,13 @@ public class ReadOnlyZooKeeperServer extends ZooKeeperServer {
     protected final QuorumPeer self;
     private volatile boolean shutdown = false;
 
+    /**
+     * 构造ReadOnlyZooKeeperServer实例
+     *
+     * @param logFactory 日志工厂
+     * @param self self
+     * @param zkDb zk数据库
+     */
     ReadOnlyZooKeeperServer(FileTxnSnapLog logFactory, QuorumPeer self,
                             ZKDatabase zkDb) {
         super(logFactory, self.tickTime, self.minSessionTimeout,
@@ -86,6 +93,12 @@ public class ReadOnlyZooKeeperServer extends ZooKeeperServer {
         }
     }
 
+    /**
+     * 注册JMX
+     *
+     * @param serverBean 服务端Bean
+     * @param localPeerBean localPeerBean
+     */
     public void registerJMX(ZooKeeperServerBean serverBean, LocalPeerBean localPeerBean) {
         // register with JMX
         try {
@@ -110,6 +123,11 @@ public class ReadOnlyZooKeeperServer extends ZooKeeperServer {
         jmxDataTreeBean = null;
     }
 
+    /**
+     * 注销JMX
+     *
+     * @param zks zks
+     */
     protected void unregisterJMX(ZooKeeperServer zks) {
         // unregister from JMX
         try {
@@ -127,10 +145,6 @@ public class ReadOnlyZooKeeperServer extends ZooKeeperServer {
         return "read-only";
     }
 
-    /**
-     * Returns the id of the associated QuorumPeer, which will do for a unique
-     * id of this server.
-     */
     @Override
     public long getServerId() {
         return self.getId();

@@ -22,7 +22,22 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
 public class KerberosUtil {
+  /**
+   * 私有构造，禁止实例化
+   */
+  private KerberosUtil() {
+  }
 
+  /**
+   * 获取默认值Realm
+   *
+   * @return 获取到的默认值Realm
+   * @throws ClassNotFoundException 异常
+   * @throws NoSuchMethodException 异常
+   * @throws IllegalArgumentException 异常
+   * @throws IllegalAccessException 异常
+   * @throws InvocationTargetException 异常
+   */
   public static String getDefaultRealm() 
       throws ClassNotFoundException, NoSuchMethodException, 
       IllegalArgumentException, IllegalAccessException, 

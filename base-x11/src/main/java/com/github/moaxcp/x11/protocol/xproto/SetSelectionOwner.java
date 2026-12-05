@@ -12,10 +12,22 @@ public final class SetSelectionOwner implements OneWayRequest {
   private final int selection;
   private final int time;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetSelectionOwner
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetSelectionOwner readSetSelectionOwner(X11Input in) throws IOException {
     SetSelectionOwner.SetSelectionOwnerBuilder javaBuilder = SetSelectionOwner.builder();
     byte[] pad1 = in.readPad(1);
@@ -44,6 +56,11 @@ public final class SetSelectionOwner implements OneWayRequest {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -57,10 +74,18 @@ public final class SetSelectionOwner implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int time;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造SetSelectionOwnerBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetSelectionOwnerBuilder() {
     }
@@ -92,6 +117,11 @@ public final class SetSelectionOwner implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetSelectionOwner build() {
       return new SetSelectionOwner(this.owner, this.selection, this.time);
@@ -104,6 +134,13 @@ public final class SetSelectionOwner implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetSelectionOwner实例
+   *
+   * @param owner owner
+   * @param selection selection
+   * @param time 时间
+   */
   @java.lang.SuppressWarnings("all")
   SetSelectionOwner(final int owner, final int selection, final int time) {
     this.owner = owner;
@@ -111,21 +148,41 @@ public final class SetSelectionOwner implements OneWayRequest {
     this.time = time;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetSelectionOwner.SetSelectionOwnerBuilder builder() {
     return new SetSelectionOwner.SetSelectionOwnerBuilder();
   }
 
+  /**
+   * 获取Owner
+   *
+   * @return 获取到的Owner
+   */
   @java.lang.SuppressWarnings("all")
   public int getOwner() {
     return this.owner;
   }
 
+  /**
+   * 获取Selection
+   *
+   * @return 获取到的Selection
+   */
   @java.lang.SuppressWarnings("all")
   public int getSelection() {
     return this.selection;
   }
 
+  /**
+   * 获取时间
+   *
+   * @return 获取到的时间
+   */
   @java.lang.SuppressWarnings("all")
   public int getTime() {
     return this.time;

@@ -15,14 +15,31 @@ public final class GetCompatMap implements TwoWayRequest<GetCompatMapReply> {
   private final short firstSI;
   private final short nSI;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetCompatMapReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetCompatMapReply.readGetCompatMapReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetCompat映射
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static GetCompatMap readGetCompatMap(X11Input in) throws IOException {
     GetCompatMap.GetCompatMapBuilder javaBuilder = GetCompatMap.builder();
     byte majorOpcode = in.readCard8();
@@ -52,6 +69,11 @@ public final class GetCompatMap implements TwoWayRequest<GetCompatMapReply> {
     out.writeCard16(nSI);
   }
 
+  /**
+   * 判断是否为GroupsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isGroupsEnabled(SetOfGroup... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -69,6 +91,11 @@ public final class GetCompatMap implements TwoWayRequest<GetCompatMapReply> {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -86,6 +113,11 @@ public final class GetCompatMap implements TwoWayRequest<GetCompatMapReply> {
     @java.lang.SuppressWarnings("all")
     private short nSI;
 
+    /**
+     * 判断是否为GroupsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isGroupsEnabled(SetOfGroup... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -98,6 +130,11 @@ public final class GetCompatMap implements TwoWayRequest<GetCompatMapReply> {
       return true;
     }
 
+    /**
+     * 获取groupsEnable
+     *
+     * @return 结果集合
+     */
     public GetCompatMap.GetCompatMapBuilder groupsEnable(SetOfGroup... maskEnums) {
       for (SetOfGroup m : maskEnums) {
         groups((byte) m.enableFor(groups));
@@ -105,6 +142,11 @@ public final class GetCompatMap implements TwoWayRequest<GetCompatMapReply> {
       return this;
     }
 
+    /**
+     * 获取groupsDisable
+     *
+     * @return 结果集合
+     */
     public GetCompatMap.GetCompatMapBuilder groupsDisable(SetOfGroup... maskEnums) {
       for (SetOfGroup m : maskEnums) {
         groups((byte) m.disableFor(groups));
@@ -112,10 +154,18 @@ public final class GetCompatMap implements TwoWayRequest<GetCompatMapReply> {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造GetCompatMapBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetCompatMapBuilder() {
     }
@@ -165,6 +215,11 @@ public final class GetCompatMap implements TwoWayRequest<GetCompatMapReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public GetCompatMap build() {
       return new GetCompatMap(this.deviceSpec, this.groups, this.getAllSI, this.firstSI, this.nSI);
@@ -177,6 +232,15 @@ public final class GetCompatMap implements TwoWayRequest<GetCompatMapReply> {
     }
   }
 
+  /**
+   * 构造GetCompatMap实例
+   *
+   * @param deviceSpec deviceSpec
+   * @param groups groups
+   * @param getAllSI getAllSI
+   * @param firstSI firstSI
+   * @param nSI nSI
+   */
   @java.lang.SuppressWarnings("all")
   GetCompatMap(final short deviceSpec, final byte groups, final boolean getAllSI, final short firstSI, final short nSI) {
     this.deviceSpec = deviceSpec;
@@ -186,31 +250,61 @@ public final class GetCompatMap implements TwoWayRequest<GetCompatMapReply> {
     this.nSI = nSI;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static GetCompatMap.GetCompatMapBuilder builder() {
     return new GetCompatMap.GetCompatMapBuilder();
   }
 
+  /**
+   * 获取DeviceSpec
+   *
+   * @return 获取到的DeviceSpec
+   */
   @java.lang.SuppressWarnings("all")
   public short getDeviceSpec() {
     return this.deviceSpec;
   }
 
+  /**
+   * 获取Groups
+   *
+   * @return 获取到的Groups
+   */
   @java.lang.SuppressWarnings("all")
   public byte getGroups() {
     return this.groups;
   }
 
+  /**
+   * 判断是否为GetAllSI
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isGetAllSI() {
     return this.getAllSI;
   }
 
+  /**
+   * 获取FirstSI
+   *
+   * @return 获取到的FirstSI
+   */
   @java.lang.SuppressWarnings("all")
   public short getFirstSI() {
     return this.firstSI;
   }
 
+  /**
+   * 获取NSI
+   *
+   * @return 获取到的NSI
+   */
   @java.lang.SuppressWarnings("all")
   public short getNSI() {
     return this.nSI;

@@ -42,6 +42,9 @@ public class SetAclCommand extends CliCommand {
         options.addOption("v", true, "version");
     }
 
+    /**
+     * 构造SetAclCommand实例
+     */
     public SetAclCommand() {
         super("setAcl", "[-s] [-v version] path acl");
     }

@@ -62,6 +62,11 @@ public class Dev1MigrationVerificationTest {
 
     private String dev1Sha256;
 
+    /**
+     * 初始化测试环境
+     *
+     * @throws Exception 异常
+     */
     @Before
     public void setUp() throws Exception {
         Assume.assumeTrue("dev1 H2 database not found: " + DEV1_H2,
@@ -74,6 +79,11 @@ public class Dev1MigrationVerificationTest {
         Files.copy(DEV1_H2, this.sourceDatabase);
     }
 
+    /**
+     * 清理测试环境
+     *
+     * @throws Exception 异常
+     */
     @After
     public void tearDown() throws Exception {
         if (this.dev1Sha256 != null) {
@@ -86,6 +96,11 @@ public class Dev1MigrationVerificationTest {
         }
     }
 
+    /**
+     * 执行migratesAllDev1Tables值Parity处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void migratesAllDev1TablesWithValueParity() throws Exception {
         String sourceSha256 = sha256(this.sourceDatabase);
@@ -99,6 +114,12 @@ public class Dev1MigrationVerificationTest {
         this.assertMigrationRecord(stat, sourceSha256);
     }
 
+    /**
+     * 断言Full数据Parity
+     *
+     * @param stat stat
+     * @throws Exception 异常
+     */
     private void assertFullDataParity(H2SqliteMigrator.MigrationStat stat) throws Exception {
         Map<String, List<String>> sourceSchema = this.readH2Schema();
         Map<String, List<String>> sourceRows = this.readRows(this.h2Url(), sourceSchema, null);
@@ -124,11 +145,22 @@ public class Dev1MigrationVerificationTest {
         }
     }
 
+    /**
+     * 获取h2URL
+     *
+     * @return 结果字符串
+     */
     private String h2Url() {
         return "jdbc:h2:file:" + this.sourceBase
                 + ";IFEXISTS=TRUE;ACCESS_MODE_DATA=r;DB_CLOSE_ON_EXIT=FALSE";
     }
 
+    /**
+     * 读取H2Schema
+     *
+     * @return 结果字符串
+     * @throws Exception 异常
+     */
     private Map<String, List<String>> readH2Schema() throws Exception {
         try (Connection connection = DriverManager.getConnection(this.h2Url(), "", "")) {
             connection.setReadOnly(true);
@@ -153,6 +185,12 @@ public class Dev1MigrationVerificationTest {
         }
     }
 
+    /**
+     * 读取SqliteSchema
+     *
+     * @return 结果字符串
+     * @throws Exception 异常
+     */
     private Map<String, List<String>> readSqliteSchema() throws Exception {
         Map<String, List<String>> schema = new LinkedHashMap<>();
         try (Connection connection = DriverManager.getConnection("jdbc:sqlite:" + this.sqliteDatabase);
@@ -177,6 +215,15 @@ public class Dev1MigrationVerificationTest {
         return schema;
     }
 
+    /**
+     * 读取Rows
+     *
+     * @param url URL
+     * @param schema schema
+     * @param expectedTables expectedTables
+     * @return 结果字符串
+     * @throws Exception 异常
+     */
     private Map<String, List<String>> readRows(String url, Map<String, List<String>> schema,
                                                 Iterable<String> expectedTables) throws Exception {
         Map<String, List<String>> rows = new LinkedHashMap<>();
@@ -218,6 +265,13 @@ public class Dev1MigrationVerificationTest {
         return rows;
     }
 
+    /**
+     * 断言Migration记录
+     *
+     * @param stat stat
+     * @param sourceSha256 来源Sha256
+     * @throws Exception 异常
+     */
     private void assertMigrationRecord(H2SqliteMigrator.MigrationStat stat,
                                        String sourceSha256) throws Exception {
         Path recordFile = H2SqliteMigrator.migrationRecordFile(this.sqliteDatabase);
@@ -235,6 +289,14 @@ public class Dev1MigrationVerificationTest {
         assertNotNull(record.getProperty("h2_version"));
     }
 
+    /**
+     * 获取canonical
+     *
+     * @param value 值
+     * @return 判断是否成立
+     * @throws SQLException 异常
+     * @throws IOException 异常
+     */
     private static String canonical(Object value) throws SQLException, IOException {
         if (value == null) {
             return "<NULL>";
@@ -286,6 +348,12 @@ public class Dev1MigrationVerificationTest {
         return "O:" + value.getClass().getName() + ":" + value;
     }
 
+    /**
+     * 引用Columns
+     *
+     * @param columns columns
+     * @return 结果字符串
+     */
     private static String quoteColumns(List<String> columns) {
         StringBuilder sql = new StringBuilder();
         for (String column : columns) {
@@ -295,10 +363,23 @@ public class Dev1MigrationVerificationTest {
         return sql.toString();
     }
 
+    /**
+     * 引用
+     *
+     * @param identifier identifier
+     * @return 结果字符串
+     */
     private static String quote(String identifier) {
         return "\"" + identifier.replace("\"", "\"\"") + "\"";
     }
 
+    /**
+     * 获取sha256
+     *
+     * @param file 文件
+     * @return 结果字符串
+     * @throws Exception 异常
+     */
     private String sha256(Path file) throws Exception {
         MessageDigest digest = MessageDigest.getInstance("SHA-256");
         StringBuilder result = new StringBuilder();
@@ -308,6 +389,11 @@ public class Dev1MigrationVerificationTest {
         return result.toString();
     }
 
+    /**
+     * 删除Quietly
+     *
+     * @param path 路径
+     */
     private void deleteQuietly(Path path) {
         try {
             Files.deleteIfExists(path);

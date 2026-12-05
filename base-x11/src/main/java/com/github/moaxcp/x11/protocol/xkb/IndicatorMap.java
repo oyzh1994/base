@@ -17,6 +17,13 @@ public final class IndicatorMap implements XStruct {
   private final short vmods;
   private final int ctrls;
 
+  /**
+   * 读取Indicator映射
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static IndicatorMap readIndicatorMap(X11Input in) throws IOException {
     IndicatorMap.IndicatorMapBuilder javaBuilder = IndicatorMap.builder();
     byte flags = in.readCard8();
@@ -50,6 +57,11 @@ public final class IndicatorMap implements XStruct {
     out.writeCard32(ctrls);
   }
 
+  /**
+   * 判断是否为ModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -62,6 +74,11 @@ public final class IndicatorMap implements XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为RealModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isRealModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -74,6 +91,11 @@ public final class IndicatorMap implements XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为VmodsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isVmodsEnabled(VMod... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -86,6 +108,11 @@ public final class IndicatorMap implements XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为CtrlsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isCtrlsEnabled(BoolCtrl... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -103,6 +130,11 @@ public final class IndicatorMap implements XStruct {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -126,46 +158,99 @@ public final class IndicatorMap implements XStruct {
     @java.lang.SuppressWarnings("all")
     private int ctrls;
 
+    /**
+     * 获取flags
+     *
+     * @param flags flags
+     * @return 结果集合
+     */
     public IndicatorMap.IndicatorMapBuilder flags(IMFlag flags) {
       this.flags = (byte) flags.getValue();
       return this;
     }
 
+    /**
+     * 获取flags
+     *
+     * @param flags flags
+     * @return 结果集合
+     */
     public IndicatorMap.IndicatorMapBuilder flags(byte flags) {
       this.flags = flags;
       return this;
     }
 
+    /**
+     * 获取whichGroups
+     *
+     * @param whichGroups whichGroups
+     * @return 结果集合
+     */
     public IndicatorMap.IndicatorMapBuilder whichGroups(IMGroupsWhich whichGroups) {
       this.whichGroups = (byte) whichGroups.getValue();
       return this;
     }
 
+    /**
+     * 获取whichGroups
+     *
+     * @param whichGroups whichGroups
+     * @return 结果集合
+     */
     public IndicatorMap.IndicatorMapBuilder whichGroups(byte whichGroups) {
       this.whichGroups = whichGroups;
       return this;
     }
 
+    /**
+     * 获取groups
+     *
+     * @param groups groups
+     * @return 结果集合
+     */
     public IndicatorMap.IndicatorMapBuilder groups(SetOfGroup groups) {
       this.groups = (byte) groups.getValue();
       return this;
     }
 
+    /**
+     * 获取groups
+     *
+     * @param groups groups
+     * @return 结果集合
+     */
     public IndicatorMap.IndicatorMapBuilder groups(byte groups) {
       this.groups = groups;
       return this;
     }
 
+    /**
+     * 获取whichMods
+     *
+     * @param whichMods whichMods
+     * @return 结果集合
+     */
     public IndicatorMap.IndicatorMapBuilder whichMods(IMModsWhich whichMods) {
       this.whichMods = (byte) whichMods.getValue();
       return this;
     }
 
+    /**
+     * 获取whichMods
+     *
+     * @param whichMods whichMods
+     * @return 结果集合
+     */
     public IndicatorMap.IndicatorMapBuilder whichMods(byte whichMods) {
       this.whichMods = whichMods;
       return this;
     }
 
+    /**
+     * 判断是否为ModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -178,6 +263,11 @@ public final class IndicatorMap implements XStruct {
       return true;
     }
 
+    /**
+     * 获取modsEnable
+     *
+     * @return 结果集合
+     */
     public IndicatorMap.IndicatorMapBuilder modsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         mods((byte) m.enableFor(mods));
@@ -185,6 +275,11 @@ public final class IndicatorMap implements XStruct {
       return this;
     }
 
+    /**
+     * 获取modsDisable
+     *
+     * @return 结果集合
+     */
     public IndicatorMap.IndicatorMapBuilder modsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         mods((byte) m.disableFor(mods));
@@ -192,6 +287,11 @@ public final class IndicatorMap implements XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为RealModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isRealModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -204,6 +304,11 @@ public final class IndicatorMap implements XStruct {
       return true;
     }
 
+    /**
+     * 获取realModsEnable
+     *
+     * @return 结果集合
+     */
     public IndicatorMap.IndicatorMapBuilder realModsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         realMods((byte) m.enableFor(realMods));
@@ -211,6 +316,11 @@ public final class IndicatorMap implements XStruct {
       return this;
     }
 
+    /**
+     * 获取realModsDisable
+     *
+     * @return 结果集合
+     */
     public IndicatorMap.IndicatorMapBuilder realModsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         realMods((byte) m.disableFor(realMods));
@@ -218,6 +328,11 @@ public final class IndicatorMap implements XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为VmodsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isVmodsEnabled(VMod... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -230,6 +345,11 @@ public final class IndicatorMap implements XStruct {
       return true;
     }
 
+    /**
+     * 获取vmodsEnable
+     *
+     * @return 结果集合
+     */
     public IndicatorMap.IndicatorMapBuilder vmodsEnable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         vmods((short) m.enableFor(vmods));
@@ -237,6 +357,11 @@ public final class IndicatorMap implements XStruct {
       return this;
     }
 
+    /**
+     * 获取vmodsDisable
+     *
+     * @return 结果集合
+     */
     public IndicatorMap.IndicatorMapBuilder vmodsDisable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         vmods((short) m.disableFor(vmods));
@@ -244,6 +369,11 @@ public final class IndicatorMap implements XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为CtrlsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isCtrlsEnabled(BoolCtrl... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -256,6 +386,11 @@ public final class IndicatorMap implements XStruct {
       return true;
     }
 
+    /**
+     * 获取ctrlsEnable
+     *
+     * @return 结果集合
+     */
     public IndicatorMap.IndicatorMapBuilder ctrlsEnable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         ctrls((int) m.enableFor(ctrls));
@@ -263,6 +398,11 @@ public final class IndicatorMap implements XStruct {
       return this;
     }
 
+    /**
+     * 获取ctrlsDisable
+     *
+     * @return 结果集合
+     */
     public IndicatorMap.IndicatorMapBuilder ctrlsDisable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         ctrls((int) m.disableFor(ctrls));
@@ -270,10 +410,18 @@ public final class IndicatorMap implements XStruct {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造IndicatorMapBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     IndicatorMapBuilder() {
     }
@@ -314,6 +462,11 @@ public final class IndicatorMap implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public IndicatorMap build() {
       return new IndicatorMap(this.flags, this.whichGroups, this.groups, this.whichMods, this.mods, this.realMods, this.vmods, this.ctrls);
@@ -326,6 +479,18 @@ public final class IndicatorMap implements XStruct {
     }
   }
 
+  /**
+   * 构造IndicatorMap实例
+   *
+   * @param flags flags
+   * @param whichGroups whichGroups
+   * @param groups groups
+   * @param whichMods whichMods
+   * @param mods mods
+   * @param realMods realMods
+   * @param vmods vmods
+   * @param ctrls ctrls
+   */
   @java.lang.SuppressWarnings("all")
   IndicatorMap(final byte flags, final byte whichGroups, final byte groups, final byte whichMods, final byte mods, final byte realMods, final short vmods, final int ctrls) {
     this.flags = flags;
@@ -338,46 +503,91 @@ public final class IndicatorMap implements XStruct {
     this.ctrls = ctrls;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static IndicatorMap.IndicatorMapBuilder builder() {
     return new IndicatorMap.IndicatorMapBuilder();
   }
 
+  /**
+   * 获取Flags
+   *
+   * @return 获取到的Flags
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFlags() {
     return this.flags;
   }
 
+  /**
+   * 获取WhichGroups
+   *
+   * @return 获取到的WhichGroups
+   */
   @java.lang.SuppressWarnings("all")
   public byte getWhichGroups() {
     return this.whichGroups;
   }
 
+  /**
+   * 获取Groups
+   *
+   * @return 获取到的Groups
+   */
   @java.lang.SuppressWarnings("all")
   public byte getGroups() {
     return this.groups;
   }
 
+  /**
+   * 获取WhichMods
+   *
+   * @return 获取到的WhichMods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getWhichMods() {
     return this.whichMods;
   }
 
+  /**
+   * 获取Mods
+   *
+   * @return 获取到的Mods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMods() {
     return this.mods;
   }
 
+  /**
+   * 获取RealMods
+   *
+   * @return 获取到的RealMods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getRealMods() {
     return this.realMods;
   }
 
+  /**
+   * 获取Vmods
+   *
+   * @return 获取到的Vmods
+   */
   @java.lang.SuppressWarnings("all")
   public short getVmods() {
     return this.vmods;
   }
 
+  /**
+   * 获取Ctrls
+   *
+   * @return 获取到的Ctrls
+   */
   @java.lang.SuppressWarnings("all")
   public int getCtrls() {
     return this.ctrls;

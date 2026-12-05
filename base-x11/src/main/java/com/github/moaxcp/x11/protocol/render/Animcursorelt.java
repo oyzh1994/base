@@ -10,6 +10,13 @@ public final class Animcursorelt implements XStruct {
   private final int cursor;
   private final int delay;
 
+  /**
+   * 读取Animcursorelt
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Animcursorelt readAnimcursorelt(X11Input in) throws IOException {
     Animcursorelt.AnimcursoreltBuilder javaBuilder = Animcursorelt.builder();
     int cursor = in.readCard32();
@@ -30,6 +37,11 @@ public final class Animcursorelt implements XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -41,10 +53,18 @@ public final class Animcursorelt implements XStruct {
     @java.lang.SuppressWarnings("all")
     private int delay;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造AnimcursoreltBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     AnimcursoreltBuilder() {
     }
@@ -67,6 +87,11 @@ public final class Animcursorelt implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Animcursorelt build() {
       return new Animcursorelt(this.cursor, this.delay);
@@ -79,22 +104,43 @@ public final class Animcursorelt implements XStruct {
     }
   }
 
+  /**
+   * 构造Animcursorelt实例
+   *
+   * @param cursor cursor
+   * @param delay 延迟
+   */
   @java.lang.SuppressWarnings("all")
   Animcursorelt(final int cursor, final int delay) {
     this.cursor = cursor;
     this.delay = delay;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Animcursorelt.AnimcursoreltBuilder builder() {
     return new Animcursorelt.AnimcursoreltBuilder();
   }
 
+  /**
+   * 获取Cursor
+   *
+   * @return 获取到的Cursor
+   */
   @java.lang.SuppressWarnings("all")
   public int getCursor() {
     return this.cursor;
   }
 
+  /**
+   * 获取延迟
+   *
+   * @return 获取到的延迟
+   */
   @java.lang.SuppressWarnings("all")
   public int getDelay() {
     return this.delay;

@@ -16,6 +16,12 @@ import java.util.List;
  */
 public class CompressTest {
 
+    /**
+     * 执行test1处理
+     *
+     * @throws IOException 异常
+     * @throws ArchiveException 异常
+     */
     @Test
     public void test1() throws IOException, ArchiveException {
         String f1 = "/Users/oyzh/Desktop/tsxk";

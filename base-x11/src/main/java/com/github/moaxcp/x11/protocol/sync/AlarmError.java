@@ -19,6 +19,14 @@ public final class AlarmError implements XError {
     return (byte) (firstErrorOffset + CODE);
   }
 
+  /**
+   * 读取Alarm错误
+   *
+   * @param firstErrorOffset first错误偏移量
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static AlarmError readAlarmError(byte firstErrorOffset, X11Input in) throws IOException {
     AlarmError.AlarmErrorBuilder javaBuilder = AlarmError.builder();
     short sequenceNumber = in.readCard16();
@@ -50,6 +58,11 @@ public final class AlarmError implements XError {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -67,10 +80,18 @@ public final class AlarmError implements XError {
     @java.lang.SuppressWarnings("all")
     private byte majorOpcode;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造AlarmErrorBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     AlarmErrorBuilder() {
     }
@@ -120,6 +141,11 @@ public final class AlarmError implements XError {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public AlarmError build() {
       return new AlarmError(this.firstErrorOffset, this.sequenceNumber, this.badAlarm, this.minorOpcode, this.majorOpcode);
@@ -132,6 +158,15 @@ public final class AlarmError implements XError {
     }
   }
 
+  /**
+   * 构造AlarmError实例
+   *
+   * @param firstErrorOffset first错误偏移量
+   * @param sequenceNumber sequence数值
+   * @param badAlarm badAlarm
+   * @param minorOpcode minorOpcode
+   * @param majorOpcode majorOpcode
+   */
   @java.lang.SuppressWarnings("all")
   AlarmError(final byte firstErrorOffset, final short sequenceNumber, final int badAlarm, final short minorOpcode, final byte majorOpcode) {
     this.firstErrorOffset = firstErrorOffset;
@@ -141,31 +176,61 @@ public final class AlarmError implements XError {
     this.majorOpcode = majorOpcode;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static AlarmError.AlarmErrorBuilder builder() {
     return new AlarmError.AlarmErrorBuilder();
   }
 
+  /**
+   * 获取First错误偏移量
+   *
+   * @return 获取到的First错误偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstErrorOffset() {
     return this.firstErrorOffset;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取BadAlarm
+   *
+   * @return 获取到的BadAlarm
+   */
   @java.lang.SuppressWarnings("all")
   public int getBadAlarm() {
     return this.badAlarm;
   }
 
+  /**
+   * 获取MinorOpcode
+   *
+   * @return 获取到的MinorOpcode
+   */
   @java.lang.SuppressWarnings("all")
   public short getMinorOpcode() {
     return this.minorOpcode;
   }
 
+  /**
+   * 获取MajorOpcode
+   *
+   * @return 获取到的MajorOpcode
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMajorOpcode() {
     return this.majorOpcode;

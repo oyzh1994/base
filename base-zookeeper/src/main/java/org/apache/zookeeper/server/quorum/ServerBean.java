@@ -28,10 +28,20 @@ import java.util.Date;
 public abstract class ServerBean implements ServerMXBean, ZKMBeanInfo {
     private final Date startTime=new Date();
 
+    /**
+     * 判断是否为Hidden
+     *
+     * @return 是否满足条件
+     */
     public boolean isHidden() {
         return false;
     }
 
+    /**
+     * 获取Start时间
+     *
+     * @return 获取到的Start时间
+     */
     public String getStartTime() {
         return startTime.toString();
     }

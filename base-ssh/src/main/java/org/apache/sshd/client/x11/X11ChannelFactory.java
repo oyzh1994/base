@@ -34,6 +34,9 @@ public class X11ChannelFactory implements ChannelFactory {
 
     public static final X11ChannelFactory INSTANCE = new X11ChannelFactory();
 
+    /**
+     * 构造X11ChannelFactory实例
+     */
     public X11ChannelFactory() {
     }
 

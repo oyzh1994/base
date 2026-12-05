@@ -53,9 +53,17 @@ public final class Loggers {
         }
     }
 
+    /**
+     * 构造Loggers实例
+     */
     private Loggers() {
     }
 
+    /**
+     * 判断是否应当UseSLF4J
+     *
+     * @return 是否满足条件
+     */
     private static boolean shouldUseSLF4J() {
         try {
             Class.forName("org.slf4j.Logger");

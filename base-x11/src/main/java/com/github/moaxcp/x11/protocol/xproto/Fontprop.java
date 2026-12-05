@@ -10,6 +10,13 @@ public final class Fontprop implements XStruct {
   private final int name;
   private final int value;
 
+  /**
+   * 读取Fontprop
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Fontprop readFontprop(X11Input in) throws IOException {
     Fontprop.FontpropBuilder javaBuilder = Fontprop.builder();
     int name = in.readCard32();
@@ -30,6 +37,11 @@ public final class Fontprop implements XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -41,10 +53,18 @@ public final class Fontprop implements XStruct {
     @java.lang.SuppressWarnings("all")
     private int value;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造FontpropBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     FontpropBuilder() {
     }
@@ -67,6 +87,11 @@ public final class Fontprop implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Fontprop build() {
       return new Fontprop(this.name, this.value);
@@ -79,22 +104,43 @@ public final class Fontprop implements XStruct {
     }
   }
 
+  /**
+   * 构造Fontprop实例
+   *
+   * @param name 名称
+   * @param value 值
+   */
   @java.lang.SuppressWarnings("all")
   Fontprop(final int name, final int value) {
     this.name = name;
     this.value = value;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Fontprop.FontpropBuilder builder() {
     return new Fontprop.FontpropBuilder();
   }
 
+  /**
+   * 获取名称
+   *
+   * @return 获取到的名称
+   */
   @java.lang.SuppressWarnings("all")
   public int getName() {
     return this.name;
   }
 
+  /**
+   * 获取值
+   *
+   * @return 获取到的值
+   */
   @java.lang.SuppressWarnings("all")
   public int getValue() {
     return this.value;

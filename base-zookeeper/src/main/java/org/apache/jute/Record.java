@@ -25,8 +25,22 @@ import java.io.IOException;
  * 
  */
 public interface Record {
+    /**
+     * 序列化
+     *
+     * @param archive archive
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void serialize(OutputArchive archive, String tag)
         throws IOException;
+    /**
+     * 反序列化
+     *
+     * @param archive archive
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void deserialize(InputArchive archive, String tag)
         throws IOException;
 }

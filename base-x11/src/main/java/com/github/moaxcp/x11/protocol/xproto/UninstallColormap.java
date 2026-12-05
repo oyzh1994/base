@@ -10,10 +10,22 @@ public final class UninstallColormap implements OneWayRequest {
   public static final byte OPCODE = 82;
   private final int cmap;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取UninstallColormap
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static UninstallColormap readUninstallColormap(X11Input in) throws IOException {
     UninstallColormap.UninstallColormapBuilder javaBuilder = UninstallColormap.builder();
     byte[] pad1 = in.readPad(1);
@@ -36,6 +48,11 @@ public final class UninstallColormap implements OneWayRequest {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -45,10 +62,18 @@ public final class UninstallColormap implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int cmap;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造UninstallColormapBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     UninstallColormapBuilder() {
     }
@@ -62,6 +87,11 @@ public final class UninstallColormap implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public UninstallColormap build() {
       return new UninstallColormap(this.cmap);
@@ -74,16 +104,31 @@ public final class UninstallColormap implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造UninstallColormap实例
+   *
+   * @param cmap cmap
+   */
   @java.lang.SuppressWarnings("all")
   UninstallColormap(final int cmap) {
     this.cmap = cmap;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static UninstallColormap.UninstallColormapBuilder builder() {
     return new UninstallColormap.UninstallColormapBuilder();
   }
 
+  /**
+   * 获取Cmap
+   *
+   * @return 获取到的Cmap
+   */
   @java.lang.SuppressWarnings("all")
   public int getCmap() {
     return this.cmap;

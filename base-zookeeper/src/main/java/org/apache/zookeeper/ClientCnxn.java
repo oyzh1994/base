@@ -106,6 +106,12 @@ public class ClientCnxn {
     private static final int SET_WATCHES_MAX_LENGTH = 128 * 1024;
 
     static class AuthData {
+        /**
+         * 构造AuthData实例
+         *
+         * @param scheme scheme
+         * @param data 数据
+         */
         AuthData(String scheme, byte data[]) {
             this.scheme = scheme;
             this.data = data;
@@ -197,14 +203,29 @@ public class ClientCnxn {
 
     private final ZKClientConfig clientConfig;
 
+    /**
+     * 获取会话标识
+     *
+     * @return 获取到的会话标识
+     */
     public long getSessionId() {
         return sessionId;
     }
 
+    /**
+     * 获取会话Passwd
+     *
+     * @return 获取到的会话Passwd
+     */
     public byte[] getSessionPasswd() {
         return sessionPasswd;
     }
 
+    /**
+     * 获取会话超时时间
+     *
+     * @return 获取到的会话超时时间
+     */
     public int getSessionTimeout() {
         return negotiatedSessionTimeout;
     }
@@ -269,6 +290,16 @@ public class ClientCnxn {
                  watchRegistration, false);
         }
 
+        /**
+         * 构造Packet实例
+         *
+         * @param requestHeader 请求头信息
+         * @param replyHeader reply头信息
+         * @param request 请求
+         * @param response 响应
+         * @param watchRegistration watchRegistration
+         * @param readOnly 读取Only
+         */
         Packet(RequestHeader requestHeader, ReplyHeader replyHeader,
                Record request, Record response,
                WatchRegistration watchRegistration, boolean readOnly) {
@@ -281,6 +312,9 @@ public class ClientCnxn {
             this.watchRegistration = watchRegistration;
         }
 
+        /**
+         * 创建BB
+         */
         public void createBB() {
             try {
                 ByteArrayOutputStream baos = new ByteArrayOutputStream();
@@ -392,6 +426,9 @@ public class ClientCnxn {
         this.clientConfig=zooKeeper.getClientConfig();
     }
 
+    /**
+     * 启动
+     */
     public void start() {
         sendThread.start();
         eventThread.start();
@@ -403,6 +440,12 @@ public class ClientCnxn {
         private final Set<Watcher> watchers;
         private final WatchedEvent event;
 
+        /**
+         * 构造WatcherSetEventPair实例
+         *
+         * @param watchers watchers
+         * @param event 事件
+         */
         public WatcherSetEventPair(Set<Watcher> watchers, WatchedEvent event) {
             this.watchers = watchers;
             this.event = event;
@@ -433,15 +476,29 @@ public class ClientCnxn {
        private volatile boolean wasKilled = false;
        private volatile boolean isRunning = false;
 
+        /**
+         * 构造EventThread实例
+         */
         EventThread() {
             super(makeThreadName("-EventThread"));
             setDaemon(true);
         }
 
+        /**
+         * 执行队列事件处理
+         *
+         * @param event 事件
+         */
         public void queueEvent(WatchedEvent event) {
             queueEvent(event, null);
         }
 
+        /**
+         * 执行队列事件处理
+         *
+         * @param event 事件
+         * @param materializedWatchers materializedWatchers
+         */
         private void queueEvent(WatchedEvent event,
                 Set<Watcher> materializedWatchers) {
             if (event.getType() == EventType.None
@@ -463,11 +520,24 @@ public class ClientCnxn {
             waitingEvents.add(pair);
         }
 
+        /**
+         * 执行队列回调处理
+         *
+         * @param cb cb
+         * @param rc rc
+         * @param path 路径
+         * @param ctx ctx
+         */
         public void queueCallback(AsyncCallback cb, int rc, String path,
                 Object ctx) {
             waitingEvents.add(new LocalCallback(cb, rc, path, ctx));
         }
 
+       /**
+        * 执行队列数据包处理
+        *
+        * @param packet 数据包
+        */
        public void queuePacket(Packet packet) {
           if (wasKilled) {
              synchronized (waitingEvents) {
@@ -479,6 +549,9 @@ public class ClientCnxn {
           }
        }
 
+        /**
+         * 执行队列事件Death处理
+         */
         public void queueEventOfDeath() {
             waitingEvents.add(eventOfDeath);
         }
@@ -510,6 +583,11 @@ public class ClientCnxn {
                      Long.toHexString(getSessionId()));
         }
 
+       /**
+        * 处理事件
+        *
+        * @param event 事件
+        */
        private void processEvent(Object event) {
           try {
               if (event instanceof WatcherSetEventPair) {
@@ -666,6 +744,11 @@ public class ClientCnxn {
        }
     }
 
+    /**
+     * 执行finish数据包处理
+     *
+     * @param p p
+     */
     private void finishPacket(Packet p) {
         int err = p.replyHeader.getErr();
         if (p.watchRegistration != null) {
@@ -708,6 +791,14 @@ public class ClientCnxn {
         }
     }
 
+    /**
+     * 执行队列事件处理
+     *
+     * @param clientPath 客户端路径
+     * @param err 错误
+     * @param materializedWatchers materializedWatchers
+     * @param eventType 事件类型
+     */
     void queueEvent(String clientPath, int err,
             Set<Watcher> materializedWatchers, EventType eventType) {
         KeeperState sessionState = KeeperState.SyncConnected;
@@ -720,10 +811,23 @@ public class ClientCnxn {
         eventThread.queueEvent(event, materializedWatchers);
     }
 
+    /**
+     * 执行队列回调处理
+     *
+     * @param cb cb
+     * @param rc rc
+     * @param path 路径
+     * @param ctx ctx
+     */
     void queueCallback(AsyncCallback cb, int rc, String path, Object ctx) {
         eventThread.queueCallback(cb, rc, path, ctx);
     }
 
+    /**
+     * 执行conLoss数据包处理
+     *
+     * @param p p
+     */
     private void conLossPacket(Packet p) {
         if (p.replyHeader == null) {
             return;
@@ -743,6 +847,11 @@ public class ClientCnxn {
 
     private volatile long lastZxid;
 
+    /**
+     * 获取LastZXID
+     *
+     * @return 获取到的LastZXID
+     */
     public long getLastZxid() {
         return lastZxid;
     }
@@ -750,6 +859,11 @@ public class ClientCnxn {
     static class EndOfStreamException extends IOException {
         private static final long serialVersionUID = -5438877188796231422L;
 
+        /**
+         * 构造EndOfStreamException实例
+         *
+         * @param msg 消息
+         */
         public EndOfStreamException(String msg) {
             super(msg);
         }
@@ -763,6 +877,11 @@ public class ClientCnxn {
     private static class SessionTimeoutException extends IOException {
         private static final long serialVersionUID = 824482094072071178L;
 
+        /**
+         * 构造SessionTimeoutException实例
+         *
+         * @param msg 消息
+         */
         public SessionTimeoutException(String msg) {
             super(msg);
         }
@@ -771,6 +890,11 @@ public class ClientCnxn {
     private static class SessionExpiredException extends IOException {
         private static final long serialVersionUID = -1388816932076193249L;
 
+        /**
+         * 构造SessionExpiredException实例
+         *
+         * @param msg 消息
+         */
         public SessionExpiredException(String msg) {
             super(msg);
         }
@@ -779,6 +903,11 @@ public class ClientCnxn {
     private static class RWServerFoundException extends IOException {
         private static final long serialVersionUID = 90431199887158758L;
 
+        /**
+         * 构造RWServerFoundException实例
+         *
+         * @param msg 消息
+         */
         public RWServerFoundException(String msg) {
             super(msg);
         }
@@ -794,6 +923,12 @@ public class ClientCnxn {
         private Random r = new Random(System.nanoTime());
         private boolean isFirstConnect = true;
 
+        /**
+         * 读取响应
+         *
+         * @param incomingBuffer incoming缓冲区
+         * @throws IOException 异常
+         */
         void readResponse(ByteBuffer incomingBuffer) throws IOException {
             ByteBufferInputStream bbis = new ByteBufferInputStream(
                     incomingBuffer);
@@ -913,6 +1048,11 @@ public class ClientCnxn {
             }
         }
 
+        /**
+         * 构造SendThread实例
+         *
+         * @param clientCnxnSocket 客户端连接Socket
+         */
         SendThread(ClientCnxnSocket clientCnxnSocket) {
             super(makeThreadName("-SendThread()"));
             state = States.CONNECTING;
@@ -933,6 +1073,11 @@ public class ClientCnxn {
             return state;
         }
 
+        /**
+         * 获取客户端连接Socket
+         *
+         * @return 获取到的客户端连接Socket
+         */
         ClientCnxnSocket getClientCnxnSocket() {
             return clientCnxnSocket;
         }
@@ -1014,6 +1159,12 @@ public class ClientCnxn {
             }
         }
 
+        /**
+         * 获取prependChroot
+         *
+         * @param paths paths
+         * @return 结果字符串
+         */
         private List<String> prependChroot(List<String> paths) {
             if (chrootPath != null && !paths.isEmpty()) {
                 for (int i = 0; i < paths.size(); ++i) {
@@ -1031,6 +1182,9 @@ public class ClientCnxn {
             return paths;
         }
 
+        /**
+         * 发送Ping
+         */
         private void sendPing() {
             lastPingSentNs = System.nanoTime();
             RequestHeader h = new RequestHeader(-2, OpCode.ping);
@@ -1049,6 +1203,11 @@ public class ClientCnxn {
         // throws a LoginException: see startConnect() below.
         private boolean saslLoginFailed = false;
 
+        /**
+         * 启动Connect
+         *
+         * @throws IOException 异常
+         */
         private void startConnect() throws IOException {
             if(!isFirstConnect){
                 try {
@@ -1094,6 +1253,12 @@ public class ClientCnxn {
             clientCnxnSocket.connect(addr);
         }
 
+        /**
+         * 获取服务端Principal
+         *
+         * @param addr addr
+         * @return 获取到的服务端Principal
+         */
         private String getServerPrincipal(InetSocketAddress addr) {
             String principalUserName = clientConfig.getProperty(ZKClientConfig.ZK_SASL_CLIENT_USERNAME,
                     ZKClientConfig.ZK_SASL_CLIENT_USERNAME_DEFAULT);
@@ -1101,6 +1266,11 @@ public class ClientCnxn {
             return serverPrincipal;
         }
 
+        /**
+         * 记录StartConnect
+         *
+         * @param addr addr
+         */
         private void logStartConnect(InetSocketAddress addr) {
             String msg = "Opening socket connection to server " + addr;
             if (zooKeeperSaslClient != null) {
@@ -1265,6 +1435,11 @@ public class ClientCnxn {
                            + Long.toHexString(getSessionId()));
         }
 
+        /**
+         * 执行pingRw服务端处理
+         *
+         * @throws RWServerFoundException 异常
+         */
         private void pingRwServer() throws RWServerFoundException {
             String result = null;
             InetSocketAddress addr = hostProvider.next(0);
@@ -1317,6 +1492,9 @@ public class ClientCnxn {
             }
         }
 
+        /**
+         * 执行cleanup处理
+         */
         private void cleanup() {
             clientCnxnSocket.cleanup();
             synchronized (pendingQueue) {
@@ -1386,15 +1564,28 @@ public class ClientCnxn {
                     eventState, null));
         }
 
+        /**
+         * 关闭
+         */
         void close() {
             state = States.CLOSED;
             clientCnxnSocket.onClosing();
         }
 
+        /**
+         * 执行testableCloseSocket处理
+         *
+         * @throws IOException 异常
+         */
         void testableCloseSocket() throws IOException {
             clientCnxnSocket.testableCloseSocket();
         }
 
+        /**
+         * 判断是否tunnelAuthInProgress
+         *
+         * @return 是否满足条件
+         */
         public boolean tunnelAuthInProgress() {
             // 1. SASL client is disabled.
             if (!clientConfig.isSaslClientEnabled()) {
@@ -1416,6 +1607,12 @@ public class ClientCnxn {
             return zooKeeperSaslClient.clientTunneledAuthenticationInProgress();
         }
 
+        /**
+         * 发送数据包
+         *
+         * @param p p
+         * @throws IOException 异常
+         */
         public void sendPacket(Packet p) throws IOException {
             clientCnxnSocket.sendPacket(p);
         }
@@ -1477,12 +1674,33 @@ public class ClientCnxn {
         return xid++;
     }
 
+    /**
+     * 提交请求
+     *
+     * @param h h
+     * @param request 请求
+     * @param response 响应
+     * @param watchRegistration watchRegistration
+     * @return 处理结果
+     * @throws InterruptedException 异常
+     */
     public ReplyHeader submitRequest(RequestHeader h, Record request,
             Record response, WatchRegistration watchRegistration)
             throws InterruptedException {
         return submitRequest(h, request, response, watchRegistration, null);
     }
 
+    /**
+     * 提交请求
+     *
+     * @param h h
+     * @param request 请求
+     * @param response 响应
+     * @param watchRegistration watchRegistration
+     * @param watchDeregistration watchDeregistration
+     * @return 处理结果
+     * @throws InterruptedException 异常
+     */
     public ReplyHeader submitRequest(RequestHeader h, Record request,
             Record response, WatchRegistration watchRegistration,
             WatchDeregistration watchDeregistration)
@@ -1498,10 +1716,22 @@ public class ClientCnxn {
         return r;
     }
 
+    /**
+     * 执行saslCompleted处理
+     */
     public void saslCompleted() {
         sendThread.getClientCnxnSocket().saslCompleted();
     }
 
+    /**
+     * 发送数据包
+     *
+     * @param request 请求
+     * @param response 响应
+     * @param cb cb
+     * @param opCode 操作代码
+     * @throws IOException 异常
+     */
     public void sendPacket(Record request, Record response, AsyncCallback cb, int opCode)
     throws IOException {
         // Generate Xid now because it will be sent immediately,
@@ -1519,6 +1749,20 @@ public class ClientCnxn {
         sendThread.sendPacket(p);
     }
 
+    /**
+     * 获取队列数据包
+     *
+     * @param h h
+     * @param r r
+     * @param request 请求
+     * @param response 响应
+     * @param cb cb
+     * @param clientPath 客户端路径
+     * @param serverPath 服务端路径
+     * @param ctx ctx
+     * @param watchRegistration watchRegistration
+     * @return 处理结果
+     */
     Packet queuePacket(RequestHeader h, ReplyHeader r, Record request,
             Record response, AsyncCallback cb, String clientPath,
             String serverPath, Object ctx, WatchRegistration watchRegistration) {
@@ -1526,6 +1770,21 @@ public class ClientCnxn {
                 ctx, watchRegistration, null);
     }
 
+    /**
+     * 获取队列数据包
+     *
+     * @param h h
+     * @param r r
+     * @param request 请求
+     * @param response 响应
+     * @param cb cb
+     * @param clientPath 客户端路径
+     * @param serverPath 服务端路径
+     * @param ctx ctx
+     * @param watchRegistration watchRegistration
+     * @param watchDeregistration watchDeregistration
+     * @return 处理结果
+     */
     Packet queuePacket(RequestHeader h, ReplyHeader r, Record request,
             Record response, AsyncCallback cb, String clientPath,
             String serverPath, Object ctx, WatchRegistration watchRegistration,
@@ -1561,6 +1820,12 @@ public class ClientCnxn {
         return packet;
     }
 
+    /**
+     * 添加Auth信息
+     *
+     * @param scheme scheme
+     * @param auth auth
+     */
     public void addAuthInfo(String scheme, byte auth[]) {
         if (!state.isAlive()) {
             return;
@@ -1571,6 +1836,11 @@ public class ClientCnxn {
                 null, null);
     }
 
+    /**
+     * 获取状态
+     *
+     * @return 获取到的状态
+     */
     States getState() {
         return state;
     }
@@ -1581,6 +1851,14 @@ public class ClientCnxn {
         private final String path;
         private final Object ctx;
 
+        /**
+         * 构造LocalCallback实例
+         *
+         * @param cb cb
+         * @param rc rc
+         * @param path 路径
+         * @param ctx ctx
+         */
         public LocalCallback(AsyncCallback cb, int rc, String path, Object ctx) {
             this.cb = cb;
             this.rc = rc;

@@ -31,13 +31,61 @@ import java.util.Set;
  */
 
 public interface QuorumVerifier {
+    /**
+     * 获取权重
+     *
+     * @param id 标识
+     * @return 获取到的权重
+     */
     long getWeight(long id);
+    /**
+     * 判断是否包含Quorum
+     *
+     * @param set set
+     * @return 是否满足条件
+     */
     boolean containsQuorum(Set<Long> set);
+    /**
+     * 获取版本
+     *
+     * @return 获取到的版本
+     */
     long getVersion();
+    /**
+     * 设置版本
+     *
+     * @param ver ver
+     */
     void setVersion(long ver);
+    /**
+     * 获取AllMembers
+     *
+     * @return 获取到的AllMembers
+     */
     Map<Long, QuorumServer> getAllMembers();
+    /**
+     * 获取VotingMembers
+     *
+     * @return 获取到的VotingMembers
+     */
     Map<Long, QuorumServer> getVotingMembers();
+    /**
+     * 获取ObservingMembers
+     *
+     * @return 获取到的ObservingMembers
+     */
     Map<Long, QuorumServer> getObservingMembers();
+    /**
+     * 比较对象是否相等
+     *
+     * @param o 参数
+     * @return 是否满足条件
+     */
     boolean equals(Object o);
+    /**
+     * 转换为字符串
+     *
+     * @return 结果字符串
+     */
     String toString();
 }

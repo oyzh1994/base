@@ -11,10 +11,22 @@ public final class RedirectWindow implements OneWayRequest {
   private final int window;
   private final byte update;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Redirect窗口
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static RedirectWindow readRedirectWindow(X11Input in) throws IOException {
     RedirectWindow.RedirectWindowBuilder javaBuilder = RedirectWindow.builder();
     byte majorOpcode = in.readCard8();
@@ -42,6 +54,11 @@ public final class RedirectWindow implements OneWayRequest {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -53,20 +70,40 @@ public final class RedirectWindow implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte update;
 
+    /**
+     * 更新
+     *
+     * @param update 更新
+     * @return 处理结果
+     */
     public RedirectWindow.RedirectWindowBuilder update(Redirect update) {
       this.update = (byte) update.getValue();
       return this;
     }
 
+    /**
+     * 更新
+     *
+     * @param update 更新
+     * @return 处理结果
+     */
     public RedirectWindow.RedirectWindowBuilder update(byte update) {
       this.update = update;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造RedirectWindowBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     RedirectWindowBuilder() {
     }
@@ -80,6 +117,11 @@ public final class RedirectWindow implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public RedirectWindow build() {
       return new RedirectWindow(this.window, this.update);
@@ -92,22 +134,43 @@ public final class RedirectWindow implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造RedirectWindow实例
+   *
+   * @param window 窗口
+   * @param update 更新
+   */
   @java.lang.SuppressWarnings("all")
   RedirectWindow(final int window, final byte update) {
     this.window = window;
     this.update = update;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static RedirectWindow.RedirectWindowBuilder builder() {
     return new RedirectWindow.RedirectWindowBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取更新
+   *
+   * @return 获取到的更新
+   */
   @java.lang.SuppressWarnings("all")
   public byte getUpdate() {
     return this.update;

@@ -13,6 +13,13 @@ public final class SetupFailed implements XStruct {
   private final short length;
   private final byte[] reason;
 
+  /**
+   * 读取SetupFailed
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetupFailed readSetupFailed(X11Input in) throws IOException {
     SetupFailed.SetupFailedBuilder javaBuilder = SetupFailed.builder();
     byte status = in.readCard8();
@@ -45,6 +52,11 @@ public final class SetupFailed implements XStruct {
     return 8 + 1 * reason.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -62,10 +74,18 @@ public final class SetupFailed implements XStruct {
     @java.lang.SuppressWarnings("all")
     private byte[] reason;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8 + 1 * reason.length;
     }
 
+    /**
+     * 构造SetupFailedBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetupFailedBuilder() {
     }
@@ -118,6 +138,11 @@ public final class SetupFailed implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetupFailed build() {
       return new SetupFailed(this.status, this.protocolMajorVersion, this.protocolMinorVersion, this.length, this.reason);
@@ -130,6 +155,15 @@ public final class SetupFailed implements XStruct {
     }
   }
 
+  /**
+   * 构造SetupFailed实例
+   *
+   * @param status 状态
+   * @param protocolMajorVersion protocolMajor版本
+   * @param protocolMinorVersion protocolMinor版本
+   * @param length 长度
+   * @param reason reason
+   */
   @java.lang.SuppressWarnings("all")
   SetupFailed(final byte status, final short protocolMajorVersion, final short protocolMinorVersion, final short length, final byte[] reason) {
     if (reason == null) {
@@ -142,31 +176,61 @@ public final class SetupFailed implements XStruct {
     this.reason = reason;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetupFailed.SetupFailedBuilder builder() {
     return new SetupFailed.SetupFailedBuilder();
   }
 
+  /**
+   * 获取状态
+   *
+   * @return 获取到的状态
+   */
   @java.lang.SuppressWarnings("all")
   public byte getStatus() {
     return this.status;
   }
 
+  /**
+   * 获取ProtocolMajor版本
+   *
+   * @return 获取到的ProtocolMajor版本
+   */
   @java.lang.SuppressWarnings("all")
   public short getProtocolMajorVersion() {
     return this.protocolMajorVersion;
   }
 
+  /**
+   * 获取ProtocolMinor版本
+   *
+   * @return 获取到的ProtocolMinor版本
+   */
   @java.lang.SuppressWarnings("all")
   public short getProtocolMinorVersion() {
     return this.protocolMinorVersion;
   }
 
+  /**
+   * 获取长度
+   *
+   * @return 获取到的长度
+   */
   @java.lang.SuppressWarnings("all")
   public short getLength() {
     return this.length;
   }
 
+  /**
+   * 获取Reason
+   *
+   * @return 获取到的Reason
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getReason() {
     return this.reason;

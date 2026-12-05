@@ -29,10 +29,20 @@ public class StatPrinter {
 
     protected PrintStream out;
 
+    /**
+     * 构造StatPrinter实例
+     *
+     * @param out out
+     */
     public StatPrinter(PrintStream out) {
         this.out = out;
     }
 
+    /**
+     * 打印
+     *
+     * @param stat stat
+     */
     public void print(Stat stat) {
         out.println("cZxid = 0x" + Long.toHexString(stat.getCzxid()));
         out.println("ctime = " + new Date(stat.getCtime()).toString());

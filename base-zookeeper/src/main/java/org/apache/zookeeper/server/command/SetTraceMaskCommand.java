@@ -24,6 +24,13 @@ import java.io.PrintWriter;
 
 public class SetTraceMaskCommand extends AbstractFourLetterCommand {
     long trace = 0;
+    /**
+     * 构造SetTraceMaskCommand实例
+     *
+     * @param pw pw
+     * @param serverCnxn 服务端连接
+     * @param trace 跟踪信息
+     */
     public SetTraceMaskCommand(PrintWriter pw, ServerCnxn serverCnxn, long trace) {
         super(pw, serverCnxn);
         this.trace = trace;

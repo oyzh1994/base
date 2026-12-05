@@ -43,15 +43,31 @@ public class TransportSender {
     private boolean pendingDataAck = false;
     private long pendingDataAckDeadlineMs = 0;
 
+    /**
+     * 构造TransportSender实例
+     *
+     * @param currentStateSupplier 当前状态Supplier
+     * @param diffSupplier diffSupplier
+     */
     public TransportSender(Supplier<byte[]> currentStateSupplier, Supplier<byte[]> diffSupplier) {
         this.currentStateSupplier = currentStateSupplier;
         this.diffSupplier = diffSupplier;
     }
 
+    /**
+     * 设置Protocol版本
+     *
+     * @param version 版本
+     */
     public void setProtocolVersion(int version) {
         // protocol_version is now always set in TransportInstruction.create()
     }
 
+    /**
+     * 设置KnownReceiver状态
+     *
+     * @param ackNum ack数值
+     */
     public void setKnownReceiverState(long ackNum) {
         if (ackNum > knownReceiverState) {
             knownReceiverState = ackNum;
@@ -77,6 +93,11 @@ public class TransportSender {
         lastSendTimestampMs = 0;
     }
 
+    /**
+     * 获取KnownReceiver状态
+     *
+     * @return 获取到的KnownReceiver状态
+     */
     public long getKnownReceiverState() {
         return knownReceiverState;
     }
@@ -131,11 +152,22 @@ public class TransportSender {
         return Math.min(untilInterval, Math.min(untilAck, untilAckInterval));
     }
 
+    /**
+     * 计算Send间隔
+     *
+     * @param rttMs rttMs
+     * @return 处理结果
+     */
     private long calculateSendInterval(long rttMs) {
         long interval = rttMs / 2;
         return Math.max(SEND_INTERVAL_MIN_MS, Math.min(SEND_INTERVAL_MAX_MS, interval));
     }
 
+    /**
+     * 执行pruneSentStates处理
+     *
+     * @param before before
+     */
     private void pruneSentStates(long before) {
         sentStates.removeIf(n -> n.stateNum <= before);
     }
@@ -198,10 +230,20 @@ public class TransportSender {
         shutdownTries = 0;
     }
 
+    /**
+     * 判断是否为ShutdownInProgress
+     *
+     * @return 是否满足条件
+     */
     public boolean isShutdownInProgress() {
         return shutdownInProgress;
     }
 
+    /**
+     * 判断是否为ShutdownTimedOut
+     *
+     * @return 是否满足条件
+     */
     public boolean isShutdownTimedOut() {
         return shutdownInProgress && shutdownTries >= SHUTDOWN_RETRIES;
     }

@@ -121,6 +121,11 @@ public class Leader {
         }
     }
 
+    /**
+     * 添加ForwardingFollower
+     *
+     * @param lh lh
+     */
     private void addForwardingFollower(LearnerHandler lh) {
         synchronized (forwardingFollowers) {
             forwardingFollowers.add(lh);
@@ -139,6 +144,11 @@ public class Leader {
         }
     }
 
+    /**
+     * 添加ObserverLearner处理器
+     *
+     * @param lh lh
+     */
     private void addObserverLearnerHandler(LearnerHandler lh) {
         synchronized (observingLearners) {
             observingLearners.add(lh);
@@ -149,6 +159,11 @@ public class Leader {
     private final HashMap<Long,List<LearnerSyncRequest>> pendingSyncs =
         new HashMap<Long,List<LearnerSyncRequest>>();
 
+    /**
+     * 获取数值PendingSyncs
+     *
+     * @return 获取到的数值PendingSyncs
+     */
     synchronized public int getNumPendingSyncs() {
         return pendingSyncs.size();
     }
@@ -185,6 +200,12 @@ public class Leader {
         }
     }
 
+    /**
+     * 判断是否为LearnerSynced
+     *
+     * @param peer peer
+     * @return 是否满足条件
+     */
     boolean isLearnerSynced(LearnerHandler peer){
         synchronized (forwardingFollowers) {
             return forwardingFollowers.contains(peer);
@@ -214,6 +235,13 @@ public class Leader {
 
     private final ServerSocket ss;
 
+    /**
+     * 构造Leader实例
+     *
+     * @param self self
+     * @param zk zk
+     * @throws IOException 异常
+     */
     Leader(QuorumPeer self,LeaderZooKeeperServer zk) throws IOException {
         this.self = self;
         try {
@@ -349,6 +377,9 @@ public class Leader {
     class LearnerCnxAcceptor extends ZooKeeperCriticalThread {
         private volatile boolean stop = false;
 
+        /**
+         * 构造LearnerCnxAcceptor实例
+         */
         public LearnerCnxAcceptor() {
             super("LearnerCnxAcceptor-" + ss.getLocalSocketAddress(), zk
                     .getZooKeeperServerListener());
@@ -386,6 +417,9 @@ public class Leader {
             }
         }
 
+        /**
+         * 执行halt处理
+         */
         public void halt() {
             stop = true;
         }
@@ -1012,6 +1046,11 @@ public class Leader {
 
     @SuppressWarnings("serial")
     public static class XidRolloverException extends Exception {
+        /**
+         * 构造XidRolloverException实例
+         *
+         * @param message 消息
+         */
         public XidRolloverException(String message) {
             super(message);
         }
@@ -1075,6 +1114,11 @@ public class Leader {
         return p;
     }
 
+    /**
+     * 获取Learner快照Throttler
+     *
+     * @return 获取到的Learner快照Throttler
+     */
     public LearnerSnapshotThrottler getLearnerSnapshotThrottler() {
         return learnerSnapshotThrottler;
     }
@@ -1155,6 +1199,15 @@ public class Leader {
         return lastProposed;
     }
     private final HashSet<Long> connectingFollowers = new HashSet<Long>();
+    /**
+     * 获取纪元ToPropose
+     *
+     * @param sid sid
+     * @param lastAcceptedEpoch lastAccepted纪元
+     * @return 获取到的纪元ToPropose
+     * @throws InterruptedException 异常
+     * @throws IOException 异常
+     */
     public long getEpochToPropose(long sid, long lastAcceptedEpoch) throws InterruptedException, IOException {
         synchronized(connectingFollowers) {
             if (!waitingForNewEpoch) {
@@ -1188,6 +1241,14 @@ public class Leader {
 
     private final HashSet<Long> electingFollowers = new HashSet<Long>();
     private boolean electionFinished = false;
+    /**
+     * 等待For纪元Ack
+     *
+     * @param id 标识
+     * @param ss ss
+     * @throws IOException 异常
+     * @throws InterruptedException 异常
+     */
     public void waitForEpochAck(long id, StateSummary ss) throws IOException, InterruptedException {
         synchronized(electingFollowers) {
             if (electionFinished) {

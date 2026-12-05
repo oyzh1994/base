@@ -9,6 +9,11 @@ import java.util.Base64;
  * @since 2026-06-08
  */
 public class Base64Util {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private Base64Util() {
+    }
 
     /**
      * 解码Base64字符串

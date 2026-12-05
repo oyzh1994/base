@@ -14,6 +14,15 @@ public final class ListHostsReply implements XReply {
   private final short sequenceNumber;
   private final List<Host> hosts;
 
+  /**
+   * 读取列表HostsReply
+   *
+   * @param mode 模式
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static ListHostsReply readListHostsReply(byte mode, short sequenceNumber, X11Input in) throws IOException {
     ListHostsReply.ListHostsReplyBuilder javaBuilder = ListHostsReply.builder();
     int length = in.readCard32();
@@ -53,6 +62,11 @@ public final class ListHostsReply implements XReply {
     return 32 + XObject.sizeOf(hosts);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -66,20 +80,40 @@ public final class ListHostsReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private List<Host> hosts;
 
+    /**
+     * 获取模式
+     *
+     * @param mode 模式
+     * @return 结果集合
+     */
     public ListHostsReply.ListHostsReplyBuilder mode(AccessControl mode) {
       this.mode = (byte) mode.getValue();
       return this;
     }
 
+    /**
+     * 获取模式
+     *
+     * @param mode 模式
+     * @return 结果集合
+     */
     public ListHostsReply.ListHostsReplyBuilder mode(byte mode) {
       this.mode = mode;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + XObject.sizeOf(hosts);
     }
 
+    /**
+     * 构造ListHostsReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ListHostsReplyBuilder() {
     }
@@ -105,6 +139,11 @@ public final class ListHostsReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public ListHostsReply build() {
       return new ListHostsReply(this.mode, this.sequenceNumber, this.hosts);
@@ -117,6 +156,13 @@ public final class ListHostsReply implements XReply {
     }
   }
 
+  /**
+   * 构造ListHostsReply实例
+   *
+   * @param mode 模式
+   * @param sequenceNumber sequence数值
+   * @param hosts hosts
+   */
   @java.lang.SuppressWarnings("all")
   ListHostsReply(final byte mode, final short sequenceNumber, final List<Host> hosts) {
     if (hosts == null) {
@@ -127,21 +173,41 @@ public final class ListHostsReply implements XReply {
     this.hosts = hosts;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static ListHostsReply.ListHostsReplyBuilder builder() {
     return new ListHostsReply.ListHostsReplyBuilder();
   }
 
+  /**
+   * 获取模式
+   *
+   * @return 获取到的模式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMode() {
     return this.mode;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Hosts
+   *
+   * @return 获取到的Hosts
+   */
   @java.lang.SuppressWarnings("all")
   public List<Host> getHosts() {
     return this.hosts;

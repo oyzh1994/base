@@ -39,6 +39,11 @@ public enum Gravity implements IntValue {
 
   private int value;
 
+  /**
+   * 构造Gravity实例
+   *
+   * @param value 值
+   */
   Gravity(int value) {
     this.value = value;
   }
@@ -48,6 +53,12 @@ public enum Gravity implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static Gravity getByCode(int code) {
     return byCode.get(code);
   }

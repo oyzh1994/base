@@ -43,6 +43,11 @@ class WatchManager {
     private final HashMap<Watcher, HashSet<String>> watch2Paths =
         new HashMap<Watcher, HashSet<String>>();
 
+    /**
+     * 获取元素数量
+     *
+     * @return 处理结果
+     */
     synchronized int size(){
         int result = 0;
         for(Set<Watcher> watches : watchTable.values()) {
@@ -51,6 +56,12 @@ class WatchManager {
         return result;
     }
 
+    /**
+     * 添加Watch
+     *
+     * @param path 路径
+     * @param watcher watcher
+     */
     synchronized void addWatch(String path, Watcher watcher) {
         HashSet<Watcher> list = watchTable.get(path);
         if (list == null) {
@@ -71,6 +82,11 @@ class WatchManager {
         paths.add(path);
     }
 
+    /**
+     * 删除Watcher
+     *
+     * @param watcher watcher
+     */
     synchronized void removeWatcher(Watcher watcher) {
         HashSet<String> paths = watch2Paths.remove(watcher);
         if (paths == null) {
@@ -87,10 +103,25 @@ class WatchManager {
         }
     }
 
+    /**
+     * 获取triggerWatch
+     *
+     * @param path 路径
+     * @param type 类型
+     * @return 结果集合
+     */
     Set<Watcher> triggerWatch(String path, EventType type) {
         return triggerWatch(path, type, null);
     }
 
+    /**
+     * 获取triggerWatch
+     *
+     * @param path 路径
+     * @param type 类型
+     * @param supress supress
+     * @return 结果集合
+     */
     Set<Watcher> triggerWatch(String path, EventType type, Set<Watcher> supress) {
         WatchedEvent e = new WatchedEvent(type,
                 KeeperState.SyncConnected, path);
@@ -121,9 +152,6 @@ class WatchManager {
         return watchers;
     }
 
-    /**
-     * Brief description of this object.
-     */
     @Override
     public synchronized String toString() {
         StringBuilder sb = new StringBuilder();

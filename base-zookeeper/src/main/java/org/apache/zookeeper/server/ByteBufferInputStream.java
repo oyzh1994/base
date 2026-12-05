@@ -28,6 +28,11 @@ import java.nio.ByteBuffer;
 public class ByteBufferInputStream extends InputStream {
     ByteBuffer bb;
 
+    /**
+     * 构造ByteBufferInputStream实例
+     *
+     * @param bb bb
+     */
     public ByteBufferInputStream(ByteBuffer bb) {
         this.bb = bb;
     }
@@ -72,6 +77,13 @@ public class ByteBufferInputStream extends InputStream {
         return n;
     }
 
+    /**
+     * 执行字节Buffer2记录处理
+     *
+     * @param bb bb
+     * @param record 记录
+     * @throws IOException 异常
+     */
     static public void byteBuffer2Record(ByteBuffer bb, Record record)
             throws IOException {
         BinaryInputArchive ia;

@@ -15,6 +15,11 @@ import java.io.File;
  * @since 2026-10-24
  */
 public class XmlUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private XmlUtil() {
+    }
 
     /**
      * 压缩xml。

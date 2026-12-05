@@ -24,6 +24,12 @@ import org.apache.zookeeper.server.ZooTrace;
 import java.io.PrintWriter;
 
 public class TraceMaskCommand extends AbstractFourLetterCommand {
+    /**
+     * 构造TraceMaskCommand实例
+     *
+     * @param pw pw
+     * @param serverCnxn 服务端连接
+     */
     TraceMaskCommand(PrintWriter pw, ServerCnxn serverCnxn) {
         super(pw, serverCnxn);
     }

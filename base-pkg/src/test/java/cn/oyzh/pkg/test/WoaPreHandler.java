@@ -17,6 +17,11 @@ public class WoaPreHandler {
 
     private boolean githubAction;
 
+    /**
+     * 执行运行逻辑
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void run() throws Exception {
         WinArmHandler handler = new WinArmHandler();
@@ -24,6 +29,11 @@ public class WoaPreHandler {
         handler.run();
     }
 
+    /**
+     * 执行run2处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void run2() throws Exception {
         WoaHandler handler = new WoaHandler();
@@ -31,6 +41,12 @@ public class WoaPreHandler {
         handler.run();
     }
 
+    /**
+     * 程序入口
+     *
+     * @param args 参数
+     * @throws Exception 异常
+     */
     public static void main(String[] args) throws Exception {
         WoaPreHandler pack = new WoaPreHandler();
         if (args != null && args.length > 0 && args[0] != null) {

@@ -12,6 +12,11 @@ public class X11LittleEndianInputStream implements X11InputStream {
 
   private final byte[] buffer = new byte[8];
 
+  /**
+   * 构造X11LittleEndianInputStream实例
+   *
+   * @param inputStream 输入流
+   */
   public X11LittleEndianInputStream(InputStream inputStream) {
     in = inputStream;
   }

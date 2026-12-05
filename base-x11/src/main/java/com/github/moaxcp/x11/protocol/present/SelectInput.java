@@ -12,10 +12,22 @@ public final class SelectInput implements OneWayRequest {
   private final int window;
   private final int eventMask;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取选择输入
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static SelectInput readSelectInput(X11Input in) throws IOException {
     SelectInput.SelectInputBuilder javaBuilder = SelectInput.builder();
     byte majorOpcode = in.readCard8();
@@ -39,6 +51,11 @@ public final class SelectInput implements OneWayRequest {
     out.writeCard32(eventMask);
   }
 
+  /**
+   * 判断是否为事件MaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isEventMaskEnabled(EventMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -56,6 +73,11 @@ public final class SelectInput implements OneWayRequest {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -69,6 +91,11 @@ public final class SelectInput implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int eventMask;
 
+    /**
+     * 判断是否为事件MaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isEventMaskEnabled(EventMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -81,6 +108,11 @@ public final class SelectInput implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取事件MaskEnable
+     *
+     * @return 处理结果
+     */
     public SelectInput.SelectInputBuilder eventMaskEnable(EventMask... maskEnums) {
       for (EventMask m : maskEnums) {
         eventMask((int) m.enableFor(eventMask));
@@ -88,6 +120,11 @@ public final class SelectInput implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取事件MaskDisable
+     *
+     * @return 处理结果
+     */
     public SelectInput.SelectInputBuilder eventMaskDisable(EventMask... maskEnums) {
       for (EventMask m : maskEnums) {
         eventMask((int) m.disableFor(eventMask));
@@ -95,10 +132,18 @@ public final class SelectInput implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造SelectInputBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SelectInputBuilder() {
     }
@@ -130,6 +175,11 @@ public final class SelectInput implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public SelectInput build() {
       return new SelectInput(this.eid, this.window, this.eventMask);
@@ -142,6 +192,13 @@ public final class SelectInput implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SelectInput实例
+   *
+   * @param eid eid
+   * @param window 窗口
+   * @param eventMask 事件Mask
+   */
   @java.lang.SuppressWarnings("all")
   SelectInput(final int eid, final int window, final int eventMask) {
     this.eid = eid;
@@ -149,21 +206,41 @@ public final class SelectInput implements OneWayRequest {
     this.eventMask = eventMask;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static SelectInput.SelectInputBuilder builder() {
     return new SelectInput.SelectInputBuilder();
   }
 
+  /**
+   * 获取Eid
+   *
+   * @return 获取到的Eid
+   */
   @java.lang.SuppressWarnings("all")
   public int getEid() {
     return this.eid;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取事件Mask
+   *
+   * @return 获取到的事件Mask
+   */
   @java.lang.SuppressWarnings("all")
   public int getEventMask() {
     return this.eventMask;

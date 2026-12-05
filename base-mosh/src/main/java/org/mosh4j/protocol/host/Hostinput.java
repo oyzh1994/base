@@ -7,6 +7,9 @@ package org.mosh4j.protocol.host;
 
 @com.google.protobuf.Generated
 public final class Hostinput extends com.google.protobuf.GeneratedFile {
+  /**
+   * 构造Hostinput实例
+   */
   private Hostinput() {}
   static {
     com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
@@ -17,6 +20,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       /* suffix= */ "",
       "Hostinput");
   }
+  /**
+   * 注册AllExtensions
+   *
+   * @param registry registry
+   */
   public static void registerAllExtensions(
       com.google.protobuf.ExtensionRegistryLite registry) {
     registry.add(Hostinput.hostbytes);
@@ -24,6 +32,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
     registry.add(Hostinput.echoack);
   }
 
+  /**
+   * 注册AllExtensions
+   *
+   * @param registry registry
+   */
   public static void registerAllExtensions(
       com.google.protobuf.ExtensionRegistry registry) {
     registerAllExtensions(
@@ -78,10 +91,18 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
     private HostMessage(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
     }
+    /**
+     * 构造HostMessage实例
+     */
     private HostMessage() {
       instruction_ = java.util.Collections.emptyList();
     }
 
+    /**
+     * 获取Descriptor
+     *
+     * @return 获取到的Descriptor
+     */
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Hostinput.internal_static_org_mosh4j_protocol_host_HostMessage_descriptor;
@@ -103,38 +124,28 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
     public static final int INSTRUCTION_FIELD_NUMBER = 1;
     @SuppressWarnings("serial")
     private java.util.List<Instruction> instruction_;
-    /**
-     * <code>repeated .org.mosh4j.protocol.host.Instruction instruction = 1;</code>
-     */
+
     @Override
     public java.util.List<Instruction> getInstructionList() {
       return instruction_;
     }
-    /**
-     * <code>repeated .org.mosh4j.protocol.host.Instruction instruction = 1;</code>
-     */
+
     @Override
     public java.util.List<? extends InstructionOrBuilder>
         getInstructionOrBuilderList() {
       return instruction_;
     }
-    /**
-     * <code>repeated .org.mosh4j.protocol.host.Instruction instruction = 1;</code>
-     */
+
     @Override
     public int getInstructionCount() {
       return instruction_.size();
     }
-    /**
-     * <code>repeated .org.mosh4j.protocol.host.Instruction instruction = 1;</code>
-     */
+
     @Override
     public Instruction getInstruction(int index) {
       return instruction_.get(index);
     }
-    /**
-     * <code>repeated .org.mosh4j.protocol.host.Instruction instruction = 1;</code>
-     */
+
     @Override
     public InstructionOrBuilder getInstructionOrBuilder(
         int index) {
@@ -166,6 +177,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       getUnknownFields().writeTo(output);
     }
+    /**
+     * 计算Serialized大小0
+     *
+     * @return 处理结果
+     */
     private int computeSerializedSize_0() {
       int size = 0;
 
@@ -223,43 +239,103 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       return hash;
     }
 
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static HostMessage parseFrom(
         java.nio.ByteBuffer data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static HostMessage parseFrom(
         java.nio.ByteBuffer data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static HostMessage parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static HostMessage parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static HostMessage parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static HostMessage parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static HostMessage parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessage
           .parseWithIOException(PARSER, input);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static HostMessage parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -268,12 +344,27 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
 
+    /**
+     * 解析DelimitedFrom
+     *
+     * @param input 输入
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static HostMessage parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessage
           .parseDelimitedWithIOException(PARSER, input);
     }
 
+    /**
+     * 解析DelimitedFrom
+     *
+     * @param input 输入
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static HostMessage parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -281,12 +372,27 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       return com.google.protobuf.GeneratedMessage
           .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static HostMessage parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessage
           .parseWithIOException(PARSER, input);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static HostMessage parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -297,9 +403,20 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
 
     @Override
     public Builder newBuilderForType() { return newBuilder(); }
+    /**
+     * 创建构建器
+     *
+     * @return 处理结果
+     */
     public static Builder newBuilder() {
       return DEFAULT_INSTANCE.toBuilder();
     }
+    /**
+     * 创建构建器
+     *
+     * @param prototype prototype
+     * @return 处理结果
+     */
     public static Builder newBuilder(HostMessage prototype) {
       return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
     }
@@ -322,6 +439,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
         // @@protoc_insertion_point(builder_implements:org.mosh4j.protocol.host.HostMessage)
         HostMessageOrBuilder {
+      /**
+       * 获取Descriptor
+       *
+       * @return 获取到的Descriptor
+       */
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
         return Hostinput.internal_static_org_mosh4j_protocol_host_HostMessage_descriptor;
@@ -340,6 +462,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
 
       }
 
+      /**
+       * 构造Builder实例
+       *
+       * @param parent 父级
+       */
       private Builder(
           BuilderParent parent) {
         super(parent);
@@ -388,6 +515,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
         return result;
       }
 
+      /**
+       * 构建PartialRepeatedFields
+       *
+       * @param result 结果
+       */
       private void buildPartialRepeatedFields(HostMessage result) {
         if (instructionBuilder_ == null) {
           if (((bitField0_ & 0x00000001) != 0)) {
@@ -400,6 +532,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
         }
       }
 
+      /**
+       * 构建Partial0
+       *
+       * @param result 结果
+       */
       private void buildPartial0(HostMessage result) {
         int from_bitField0_ = bitField0_;
       }
@@ -414,6 +551,12 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
         }
       }
 
+      /**
+       * 合并From
+       *
+       * @param other other
+       * @return 处理结果
+       */
       public Builder mergeFrom(HostMessage other) {
         if (other == HostMessage.getDefaultInstance()) return this;
         if (instructionBuilder_ == null) {
@@ -505,6 +648,9 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
 
       private java.util.List<Instruction> instruction_ =
         java.util.Collections.emptyList();
+      /**
+       * 确保InstructionIsMutable
+       */
       private void ensureInstructionIsMutable() {
         if (!((bitField0_ & 0x00000001) != 0)) {
           instruction_ = new java.util.ArrayList<Instruction>(instruction_);
@@ -728,6 +874,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
            getInstructionBuilderList() {
         return internalGetInstructionFieldBuilder().getBuilderList();
       }
+      /**
+       * 获取internalGetInstruction字段构建器
+       *
+       * @return 处理结果
+       */
       private com.google.protobuf.RepeatedFieldBuilder<
           Instruction, Instruction.Builder, InstructionOrBuilder>
           internalGetInstructionFieldBuilder() {
@@ -752,6 +903,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       DEFAULT_INSTANCE = new HostMessage();
     }
 
+    /**
+     * 获取默认值实例
+     *
+     * @return 获取到的默认值实例
+     */
     public static HostMessage getDefaultInstance() {
       return DEFAULT_INSTANCE;
     }
@@ -778,6 +934,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
     };
 
+    /**
+     * 获取parser
+     *
+     * @return 处理结果
+     */
     public static com.google.protobuf.Parser<HostMessage> parser() {
       return PARSER;
     }
@@ -821,9 +982,17 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
     private Instruction(ExtendableBuilder<Instruction, ?> builder) {
       super(builder);
     }
+    /**
+     * 构造Instruction实例
+     */
     private Instruction() {
     }
 
+    /**
+     * 获取Descriptor
+     *
+     * @return 获取到的Descriptor
+     */
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Hostinput.internal_static_org_mosh4j_protocol_host_Instruction_descriptor;
@@ -906,43 +1075,103 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       return hash;
     }
 
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static Instruction parseFrom(
         java.nio.ByteBuffer data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static Instruction parseFrom(
         java.nio.ByteBuffer data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static Instruction parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static Instruction parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static Instruction parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static Instruction parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static Instruction parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessage
           .parseWithIOException(PARSER, input);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static Instruction parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -951,12 +1180,27 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
 
+    /**
+     * 解析DelimitedFrom
+     *
+     * @param input 输入
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static Instruction parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessage
           .parseDelimitedWithIOException(PARSER, input);
     }
 
+    /**
+     * 解析DelimitedFrom
+     *
+     * @param input 输入
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static Instruction parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -964,12 +1208,27 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       return com.google.protobuf.GeneratedMessage
           .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static Instruction parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessage
           .parseWithIOException(PARSER, input);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static Instruction parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -980,9 +1239,20 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
 
     @Override
     public Builder newBuilderForType() { return newBuilder(); }
+    /**
+     * 创建构建器
+     *
+     * @return 处理结果
+     */
     public static Builder newBuilder() {
       return DEFAULT_INSTANCE.toBuilder();
     }
+    /**
+     * 创建构建器
+     *
+     * @param prototype prototype
+     * @return 处理结果
+     */
     public static Builder newBuilder(Instruction prototype) {
       return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
     }
@@ -1006,6 +1276,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
           Instruction, Builder> implements
         // @@protoc_insertion_point(builder_implements:org.mosh4j.protocol.host.Instruction)
         InstructionOrBuilder {
+      /**
+       * 获取Descriptor
+       *
+       * @return 获取到的Descriptor
+       */
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
         return Hostinput.internal_static_org_mosh4j_protocol_host_Instruction_descriptor;
@@ -1024,6 +1299,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
 
       }
 
+      /**
+       * 构造Builder实例
+       *
+       * @param parent 父级
+       */
       private Builder(
           BuilderParent parent) {
         super(parent);
@@ -1062,24 +1342,52 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
         return result;
       }
 
+      /**
+       * 设置Extension
+       *
+       * @param extension extension
+       * @param value 值
+       * @return 处理结果
+       */
       public <Type> Builder setExtension(
           GeneratedExtension<
               Instruction, Type> extension,
           Type value) {
         return super.setExtension(extension, value);
       }
+      /**
+       * 设置Extension
+       *
+       * @param extension extension
+       * @param index 索引
+       * @param value 值
+       * @return 处理结果
+       */
       public <Type> Builder setExtension(
           GeneratedExtension<
               Instruction, java.util.List<Type>> extension,
           int index, Type value) {
         return super.setExtension(extension, index, value);
       }
+      /**
+       * 添加Extension
+       *
+       * @param extension extension
+       * @param value 值
+       * @return 处理结果
+       */
       public <Type> Builder addExtension(
           GeneratedExtension<
               Instruction, java.util.List<Type>> extension,
           Type value) {
         return super.addExtension(extension, value);
       }
+      /**
+       * 清空Extension
+       *
+       * @param extension extension
+       * @return 处理结果
+       */
       public <Type> Builder clearExtension(
           GeneratedExtension<
               Instruction, Type> extension) {
@@ -1095,6 +1403,12 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
         }
       }
 
+      /**
+       * 合并From
+       *
+       * @param other other
+       * @return 处理结果
+       */
       public Builder mergeFrom(Instruction other) {
         if (other == Instruction.getDefaultInstance()) return this;
         this.mergeExtensionFields(other);
@@ -1152,6 +1466,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       DEFAULT_INSTANCE = new Instruction();
     }
 
+    /**
+     * 获取默认值实例
+     *
+     * @return 获取到的默认值实例
+     */
     public static Instruction getDefaultInstance() {
       return DEFAULT_INSTANCE;
     }
@@ -1178,6 +1497,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
     };
 
+    /**
+     * 获取parser
+     *
+     * @return 处理结果
+     */
     public static com.google.protobuf.Parser<Instruction> parser() {
       return PARSER;
     }
@@ -1230,10 +1554,18 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
     private HostBytes(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
     }
+    /**
+     * 构造HostBytes实例
+     */
     private HostBytes() {
       hoststring_ = com.google.protobuf.ByteString.EMPTY;
     }
 
+    /**
+     * 获取Descriptor
+     *
+     * @return 获取到的Descriptor
+     */
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Hostinput.internal_static_org_mosh4j_protocol_host_HostBytes_descriptor;
@@ -1255,18 +1587,12 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
     private int bitField0_;
     public static final int HOSTSTRING_FIELD_NUMBER = 4;
     private com.google.protobuf.ByteString hoststring_ = com.google.protobuf.ByteString.EMPTY;
-    /**
-     * <code>optional bytes hoststring = 4;</code>
-     * @return Whether the hoststring field is set.
-     */
+
     @Override
     public boolean hasHoststring() {
       return ((bitField0_ & 0x00000001) != 0);
     }
-    /**
-     * <code>optional bytes hoststring = 4;</code>
-     * @return The hoststring.
-     */
+
     @Override
     public com.google.protobuf.ByteString getHoststring() {
       return hoststring_;
@@ -1291,6 +1617,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       getUnknownFields().writeTo(output);
     }
+    /**
+     * 计算Serialized大小0
+     *
+     * @return 处理结果
+     */
     private int computeSerializedSize_0() {
       int size = 0;
       if (((bitField0_ & 0x00000001) != 0)) {
@@ -1346,43 +1677,103 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       return hash;
     }
 
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static HostBytes parseFrom(
         java.nio.ByteBuffer data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static HostBytes parseFrom(
         java.nio.ByteBuffer data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static HostBytes parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static HostBytes parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static HostBytes parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static HostBytes parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static HostBytes parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessage
           .parseWithIOException(PARSER, input);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static HostBytes parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -1391,12 +1782,27 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
 
+    /**
+     * 解析DelimitedFrom
+     *
+     * @param input 输入
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static HostBytes parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessage
           .parseDelimitedWithIOException(PARSER, input);
     }
 
+    /**
+     * 解析DelimitedFrom
+     *
+     * @param input 输入
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static HostBytes parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -1404,12 +1810,27 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       return com.google.protobuf.GeneratedMessage
           .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static HostBytes parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessage
           .parseWithIOException(PARSER, input);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static HostBytes parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -1420,9 +1841,20 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
 
     @Override
     public Builder newBuilderForType() { return newBuilder(); }
+    /**
+     * 创建构建器
+     *
+     * @return 处理结果
+     */
     public static Builder newBuilder() {
       return DEFAULT_INSTANCE.toBuilder();
     }
+    /**
+     * 创建构建器
+     *
+     * @param prototype prototype
+     * @return 处理结果
+     */
     public static Builder newBuilder(HostBytes prototype) {
       return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
     }
@@ -1445,6 +1877,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
         // @@protoc_insertion_point(builder_implements:org.mosh4j.protocol.host.HostBytes)
         HostBytesOrBuilder {
+      /**
+       * 获取Descriptor
+       *
+       * @return 获取到的Descriptor
+       */
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
         return Hostinput.internal_static_org_mosh4j_protocol_host_HostBytes_descriptor;
@@ -1463,6 +1900,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
 
       }
 
+      /**
+       * 构造Builder实例
+       *
+       * @param parent 父级
+       */
       private Builder(
           BuilderParent parent) {
         super(parent);
@@ -1504,6 +1946,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
         return result;
       }
 
+      /**
+       * 构建Partial0
+       *
+       * @param result 结果
+       */
       private void buildPartial0(HostBytes result) {
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
@@ -1524,6 +1971,12 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
         }
       }
 
+      /**
+       * 合并From
+       *
+       * @param other other
+       * @return 处理结果
+       */
       public Builder mergeFrom(HostBytes other) {
         if (other == HostBytes.getDefaultInstance()) return this;
         if (other.hasHoststring()) {
@@ -1578,18 +2031,12 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       private int bitField0_;
 
       private com.google.protobuf.ByteString hoststring_ = com.google.protobuf.ByteString.EMPTY;
-      /**
-       * <code>optional bytes hoststring = 4;</code>
-       * @return Whether the hoststring field is set.
-       */
+
       @Override
       public boolean hasHoststring() {
         return ((bitField0_ & 0x00000001) != 0);
       }
-      /**
-       * <code>optional bytes hoststring = 4;</code>
-       * @return The hoststring.
-       */
+
       @Override
       public com.google.protobuf.ByteString getHoststring() {
         return hoststring_;
@@ -1626,6 +2073,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       DEFAULT_INSTANCE = new HostBytes();
     }
 
+    /**
+     * 获取默认值实例
+     *
+     * @return 获取到的默认值实例
+     */
     public static HostBytes getDefaultInstance() {
       return DEFAULT_INSTANCE;
     }
@@ -1652,6 +2104,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
     };
 
+    /**
+     * 获取parser
+     *
+     * @return 处理结果
+     */
     public static com.google.protobuf.Parser<HostBytes> parser() {
       return PARSER;
     }
@@ -1715,9 +2172,17 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
     private ResizeMessage(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
     }
+    /**
+     * 构造ResizeMessage实例
+     */
     private ResizeMessage() {
     }
 
+    /**
+     * 获取Descriptor
+     *
+     * @return 获取到的Descriptor
+     */
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Hostinput.internal_static_org_mosh4j_protocol_host_ResizeMessage_descriptor;
@@ -1739,18 +2204,12 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
     private int bitField0_;
     public static final int WIDTH_FIELD_NUMBER = 5;
     private int width_ = 0;
-    /**
-     * <code>optional int32 width = 5;</code>
-     * @return Whether the width field is set.
-     */
+
     @Override
     public boolean hasWidth() {
       return ((bitField0_ & 0x00000001) != 0);
     }
-    /**
-     * <code>optional int32 width = 5;</code>
-     * @return The width.
-     */
+
     @Override
     public int getWidth() {
       return width_;
@@ -1758,18 +2217,12 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
 
     public static final int HEIGHT_FIELD_NUMBER = 6;
     private int height_ = 0;
-    /**
-     * <code>optional int32 height = 6;</code>
-     * @return Whether the height field is set.
-     */
+
     @Override
     public boolean hasHeight() {
       return ((bitField0_ & 0x00000002) != 0);
     }
-    /**
-     * <code>optional int32 height = 6;</code>
-     * @return The height.
-     */
+
     @Override
     public int getHeight() {
       return height_;
@@ -1797,6 +2250,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       getUnknownFields().writeTo(output);
     }
+    /**
+     * 计算Serialized大小0
+     *
+     * @return 处理结果
+     */
     private int computeSerializedSize_0() {
       int size = 0;
       if (((bitField0_ & 0x00000001) != 0)) {
@@ -1865,43 +2323,103 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       return hash;
     }
 
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static ResizeMessage parseFrom(
         java.nio.ByteBuffer data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static ResizeMessage parseFrom(
         java.nio.ByteBuffer data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static ResizeMessage parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static ResizeMessage parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static ResizeMessage parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static ResizeMessage parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static ResizeMessage parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessage
           .parseWithIOException(PARSER, input);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static ResizeMessage parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -1910,12 +2428,27 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
 
+    /**
+     * 解析DelimitedFrom
+     *
+     * @param input 输入
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static ResizeMessage parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessage
           .parseDelimitedWithIOException(PARSER, input);
     }
 
+    /**
+     * 解析DelimitedFrom
+     *
+     * @param input 输入
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static ResizeMessage parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -1923,12 +2456,27 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       return com.google.protobuf.GeneratedMessage
           .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static ResizeMessage parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessage
           .parseWithIOException(PARSER, input);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static ResizeMessage parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -1939,9 +2487,20 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
 
     @Override
     public Builder newBuilderForType() { return newBuilder(); }
+    /**
+     * 创建构建器
+     *
+     * @return 处理结果
+     */
     public static Builder newBuilder() {
       return DEFAULT_INSTANCE.toBuilder();
     }
+    /**
+     * 创建构建器
+     *
+     * @param prototype prototype
+     * @return 处理结果
+     */
     public static Builder newBuilder(ResizeMessage prototype) {
       return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
     }
@@ -1964,6 +2523,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
         // @@protoc_insertion_point(builder_implements:org.mosh4j.protocol.host.ResizeMessage)
         ResizeMessageOrBuilder {
+      /**
+       * 获取Descriptor
+       *
+       * @return 获取到的Descriptor
+       */
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
         return Hostinput.internal_static_org_mosh4j_protocol_host_ResizeMessage_descriptor;
@@ -1982,6 +2546,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
 
       }
 
+      /**
+       * 构造Builder实例
+       *
+       * @param parent 父级
+       */
       private Builder(
           BuilderParent parent) {
         super(parent);
@@ -2024,6 +2593,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
         return result;
       }
 
+      /**
+       * 构建Partial0
+       *
+       * @param result 结果
+       */
       private void buildPartial0(ResizeMessage result) {
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
@@ -2048,6 +2622,12 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
         }
       }
 
+      /**
+       * 合并From
+       *
+       * @param other other
+       * @return 处理结果
+       */
       public Builder mergeFrom(ResizeMessage other) {
         if (other == ResizeMessage.getDefaultInstance()) return this;
         if (other.hasWidth()) {
@@ -2110,18 +2690,12 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       private int bitField0_;
 
       private int width_ ;
-      /**
-       * <code>optional int32 width = 5;</code>
-       * @return Whether the width field is set.
-       */
+
       @Override
       public boolean hasWidth() {
         return ((bitField0_ & 0x00000001) != 0);
       }
-      /**
-       * <code>optional int32 width = 5;</code>
-       * @return The width.
-       */
+
       @Override
       public int getWidth() {
         return width_;
@@ -2150,18 +2724,12 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
 
       private int height_ ;
-      /**
-       * <code>optional int32 height = 6;</code>
-       * @return Whether the height field is set.
-       */
+
       @Override
       public boolean hasHeight() {
         return ((bitField0_ & 0x00000002) != 0);
       }
-      /**
-       * <code>optional int32 height = 6;</code>
-       * @return The height.
-       */
+
       @Override
       public int getHeight() {
         return height_;
@@ -2198,6 +2766,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       DEFAULT_INSTANCE = new ResizeMessage();
     }
 
+    /**
+     * 获取默认值实例
+     *
+     * @return 获取到的默认值实例
+     */
     public static ResizeMessage getDefaultInstance() {
       return DEFAULT_INSTANCE;
     }
@@ -2224,6 +2797,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
     };
 
+    /**
+     * 获取parser
+     *
+     * @return 处理结果
+     */
     public static com.google.protobuf.Parser<ResizeMessage> parser() {
       return PARSER;
     }
@@ -2276,9 +2854,17 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
     private EchoAck(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
     }
+    /**
+     * 构造EchoAck实例
+     */
     private EchoAck() {
     }
 
+    /**
+     * 获取Descriptor
+     *
+     * @return 获取到的Descriptor
+     */
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Hostinput.internal_static_org_mosh4j_protocol_host_EchoAck_descriptor;
@@ -2300,18 +2886,12 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
     private int bitField0_;
     public static final int ECHO_ACK_NUM_FIELD_NUMBER = 8;
     private long echoAckNum_ = 0L;
-    /**
-     * <code>optional uint64 echo_ack_num = 8;</code>
-     * @return Whether the echoAckNum field is set.
-     */
+
     @Override
     public boolean hasEchoAckNum() {
       return ((bitField0_ & 0x00000001) != 0);
     }
-    /**
-     * <code>optional uint64 echo_ack_num = 8;</code>
-     * @return The echoAckNum.
-     */
+
     @Override
     public long getEchoAckNum() {
       return echoAckNum_;
@@ -2336,6 +2916,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       getUnknownFields().writeTo(output);
     }
+    /**
+     * 计算Serialized大小0
+     *
+     * @return 处理结果
+     */
     private int computeSerializedSize_0() {
       int size = 0;
       if (((bitField0_ & 0x00000001) != 0)) {
@@ -2392,43 +2977,103 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       return hash;
     }
 
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static EchoAck parseFrom(
         java.nio.ByteBuffer data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static EchoAck parseFrom(
         java.nio.ByteBuffer data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static EchoAck parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static EchoAck parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static EchoAck parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static EchoAck parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static EchoAck parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessage
           .parseWithIOException(PARSER, input);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static EchoAck parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -2437,12 +3082,27 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
 
+    /**
+     * 解析DelimitedFrom
+     *
+     * @param input 输入
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static EchoAck parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessage
           .parseDelimitedWithIOException(PARSER, input);
     }
 
+    /**
+     * 解析DelimitedFrom
+     *
+     * @param input 输入
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static EchoAck parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -2450,12 +3110,27 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       return com.google.protobuf.GeneratedMessage
           .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static EchoAck parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessage
           .parseWithIOException(PARSER, input);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static EchoAck parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -2466,9 +3141,20 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
 
     @Override
     public Builder newBuilderForType() { return newBuilder(); }
+    /**
+     * 创建构建器
+     *
+     * @return 处理结果
+     */
     public static Builder newBuilder() {
       return DEFAULT_INSTANCE.toBuilder();
     }
+    /**
+     * 创建构建器
+     *
+     * @param prototype prototype
+     * @return 处理结果
+     */
     public static Builder newBuilder(EchoAck prototype) {
       return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
     }
@@ -2491,6 +3177,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
         // @@protoc_insertion_point(builder_implements:org.mosh4j.protocol.host.EchoAck)
         EchoAckOrBuilder {
+      /**
+       * 获取Descriptor
+       *
+       * @return 获取到的Descriptor
+       */
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
         return Hostinput.internal_static_org_mosh4j_protocol_host_EchoAck_descriptor;
@@ -2509,6 +3200,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
 
       }
 
+      /**
+       * 构造Builder实例
+       *
+       * @param parent 父级
+       */
       private Builder(
           BuilderParent parent) {
         super(parent);
@@ -2550,6 +3246,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
         return result;
       }
 
+      /**
+       * 构建Partial0
+       *
+       * @param result 结果
+       */
       private void buildPartial0(EchoAck result) {
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
@@ -2570,6 +3271,12 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
         }
       }
 
+      /**
+       * 合并From
+       *
+       * @param other other
+       * @return 处理结果
+       */
       public Builder mergeFrom(EchoAck other) {
         if (other == EchoAck.getDefaultInstance()) return this;
         if (other.hasEchoAckNum()) {
@@ -2624,18 +3331,12 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       private int bitField0_;
 
       private long echoAckNum_ ;
-      /**
-       * <code>optional uint64 echo_ack_num = 8;</code>
-       * @return Whether the echoAckNum field is set.
-       */
+
       @Override
       public boolean hasEchoAckNum() {
         return ((bitField0_ & 0x00000001) != 0);
       }
-      /**
-       * <code>optional uint64 echo_ack_num = 8;</code>
-       * @return The echoAckNum.
-       */
+
       @Override
       public long getEchoAckNum() {
         return echoAckNum_;
@@ -2672,6 +3373,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       DEFAULT_INSTANCE = new EchoAck();
     }
 
+    /**
+     * 获取默认值实例
+     *
+     * @return 获取到的默认值实例
+     */
     public static EchoAck getDefaultInstance() {
       return DEFAULT_INSTANCE;
     }
@@ -2698,6 +3404,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
     };
 
+    /**
+     * 获取parser
+     *
+     * @return 处理结果
+     */
     public static com.google.protobuf.Parser<EchoAck> parser() {
       return PARSER;
     }
@@ -2773,6 +3484,11 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_org_mosh4j_protocol_host_EchoAck_fieldAccessorTable;
 
+  /**
+   * 获取Descriptor
+   *
+   * @return 获取到的Descriptor
+   */
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
     return descriptor;

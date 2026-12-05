@@ -16,6 +16,11 @@ import java.io.InputStreamReader;
  * @since 2024-10-18
  */
 public class RuntimeUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private RuntimeUtil() {
+    }
 
     /**
      * 获取处理器数量

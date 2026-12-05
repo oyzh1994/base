@@ -28,18 +28,43 @@ import org.apache.jute.OutputArchive;
 import org.apache.jute.Record;
 public class MultiTxn implements Record {
   private java.util.List<Txn> txns;
+  /**
+   * 构造MultiTxn实例
+   */
   public MultiTxn() {
   }
+  /**
+   * 构造MultiTxn实例
+   *
+   * @param txns txns
+   */
   public MultiTxn(
         java.util.List<Txn> txns) {
     this.txns=txns;
   }
+  /**
+   * 获取Txns
+   *
+   * @return 获取到的Txns
+   */
   public java.util.List<Txn> getTxns() {
     return txns;
   }
+  /**
+   * 设置Txns
+   *
+   * @param m_ m
+   */
   public void setTxns(java.util.List<Txn> m_) {
     txns=m_;
   }
+  /**
+   * 序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void serialize(OutputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(this,tag);
     {
@@ -54,6 +79,13 @@ public class MultiTxn implements Record {
     }
     a_.endRecord(this,tag);
   }
+  /**
+   * 反序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void deserialize(InputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(tag);
     {
@@ -70,6 +102,11 @@ public class MultiTxn implements Record {
     }
     a_.endRecord(tag);
 }
+  /**
+   * 转换为字符串
+   *
+   * @return 结果字符串
+   */
   public String toString() {
     try {
       java.io.ByteArrayOutputStream s =
@@ -94,17 +131,42 @@ public class MultiTxn implements Record {
     }
     return "ERROR";
   }
+  /**
+   * 写入
+   *
+   * @param out out
+   * @throws java.io.IOException 异常
+   */
   public void write(java.io.DataOutput out) throws java.io.IOException {
     BinaryOutputArchive archive = new BinaryOutputArchive(out);
     serialize(archive, "");
   }
+  /**
+   * 读取Fields
+   *
+   * @param in in
+   * @throws java.io.IOException 异常
+   */
   public void readFields(java.io.DataInput in) throws java.io.IOException {
     BinaryInputArchive archive = new BinaryInputArchive(in);
     deserialize(archive, "");
   }
+  /**
+   * 比较大小
+   *
+   * @param peer_ peer
+   * @return 处理结果
+   * @throws ClassCastException 异常
+   */
   public int compareTo (Object peer_) throws ClassCastException {
     throw new UnsupportedOperationException("comparing MultiTxn is unimplemented");
   }
+  /**
+   * 比较对象是否相等
+   *
+   * @param peer_ peer
+   * @return 是否满足条件
+   */
   public boolean equals(Object peer_) {
     if (!(peer_ instanceof MultiTxn)) {
       return false;
@@ -118,6 +180,11 @@ public class MultiTxn implements Record {
     if (!ret) return ret;
      return ret;
   }
+  /**
+   * 获取哈希码
+   *
+   * @return 判断是否成立
+   */
   public int hashCode() {
     int result = 17;
     int ret;
@@ -125,6 +192,11 @@ public class MultiTxn implements Record {
     result = 37*result + ret;
     return result;
   }
+  /**
+   * 获取signature
+   *
+   * @return 结果字符串
+   */
   public static String signature() {
     return "LMultiTxn([LTxn(iB)])";
   }

@@ -50,6 +50,12 @@ public class ReadOnlyRequestProcessor extends ZooKeeperCriticalThread implements
 
     private final ZooKeeperServer zks;
 
+    /**
+     * 构造ReadOnlyRequestProcessor实例
+     *
+     * @param zks zks
+     * @param nextProcessor 下一个Processor
+     */
     public ReadOnlyRequestProcessor(ZooKeeperServer zks,
             RequestProcessor nextProcessor) {
         super("ReadOnlyRequestProcessor:" + zks.getServerId(), zks
@@ -58,6 +64,9 @@ public class ReadOnlyRequestProcessor extends ZooKeeperCriticalThread implements
         this.nextProcessor = nextProcessor;
     }
 
+    /**
+     * 执行运行逻辑
+     */
     public void run() {
         try {
             while (!finished) {

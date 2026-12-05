@@ -29,6 +29,12 @@ import java.util.Date;
 
 public class TraceFormatter {
 
+    /**
+     * 获取op2字符串
+     *
+     * @param op 操作
+     * @return 结果字符串
+     */
     public static String op2String(int op) {
         switch (op) {
         case OpCode.notification:

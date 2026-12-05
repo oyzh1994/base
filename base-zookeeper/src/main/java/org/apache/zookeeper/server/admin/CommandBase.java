@@ -34,6 +34,12 @@ public abstract class CommandBase implements Command {
         this(names, null);
     }
 
+    /**
+     * 构造CommandBase实例
+     *
+     * @param names names
+     * @param doc doc
+     */
     protected CommandBase(List<String> names, String doc) {
         this.primaryName = names.get(0);
         this.names = new HashSet<String>(names);

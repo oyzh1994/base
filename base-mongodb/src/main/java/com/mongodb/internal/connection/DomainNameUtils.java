@@ -21,9 +21,21 @@ import java.util.regex.Pattern;
  * <p>This class is not part of the public API and may be removed or changed at any time</p>
  */
 public class DomainNameUtils {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private DomainNameUtils() {
+    }
+
     private static final Pattern DOMAIN_PATTERN =
             Pattern.compile("^(?=.{1,255}$)((([a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,6}|localhost))$");
 
+    /**
+     * 判断是否为Domain名称
+     *
+     * @param domainName domain名称
+     * @return 是否满足条件
+     */
     static boolean isDomainName(final String domainName) {
         return DOMAIN_PATTERN.matcher(domainName).matches();
     }

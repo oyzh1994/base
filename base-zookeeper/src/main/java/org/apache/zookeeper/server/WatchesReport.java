@@ -41,6 +41,12 @@ public class WatchesReport {
         this.id2paths = Collections.unmodifiableMap(deepCopy(id2paths));
     }
 
+    /**
+     * 获取deep复制
+     *
+     * @param m m
+     * @return 结果字符串
+     */
     private static Map<Long, Set<String>> deepCopy(Map<Long, Set<String>> m) {
         Map<Long, Set<String>> m2 = new HashMap<Long, Set<String>>();
         for (Map.Entry<Long, Set<String>> e : m.entrySet()) {

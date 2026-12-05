@@ -12,6 +12,13 @@ public final class KeySymMap implements XStruct {
   private final byte width;
   private final int[] syms;
 
+  /**
+   * 读取键Sym映射
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static KeySymMap readKeySymMap(X11Input in) throws IOException {
     KeySymMap.KeySymMapBuilder javaBuilder = KeySymMap.builder();
     byte[] ktIndex = in.readCard8(4);
@@ -41,6 +48,11 @@ public final class KeySymMap implements XStruct {
     return 4 + 1 * ktIndex.length + 4 * syms.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -56,10 +68,18 @@ public final class KeySymMap implements XStruct {
     @java.lang.SuppressWarnings("all")
     private int[] syms;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 4 + 1 * ktIndex.length + 4 * syms.length;
     }
 
+    /**
+     * 构造KeySymMapBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     KeySymMapBuilder() {
     }
@@ -106,6 +126,11 @@ public final class KeySymMap implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public KeySymMap build() {
       return new KeySymMap(this.ktIndex, this.groupInfo, this.width, this.syms);
@@ -118,6 +143,14 @@ public final class KeySymMap implements XStruct {
     }
   }
 
+  /**
+   * 构造KeySymMap实例
+   *
+   * @param ktIndex kt索引
+   * @param groupInfo 组信息
+   * @param width 宽度
+   * @param syms syms
+   */
   @java.lang.SuppressWarnings("all")
   KeySymMap(final byte[] ktIndex, final byte groupInfo, final byte width, final int[] syms) {
     if (ktIndex == null) {
@@ -132,26 +165,51 @@ public final class KeySymMap implements XStruct {
     this.syms = syms;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static KeySymMap.KeySymMapBuilder builder() {
     return new KeySymMap.KeySymMapBuilder();
   }
 
+  /**
+   * 获取Kt索引
+   *
+   * @return 获取到的Kt索引
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getKtIndex() {
     return this.ktIndex;
   }
 
+  /**
+   * 获取组信息
+   *
+   * @return 获取到的组信息
+   */
   @java.lang.SuppressWarnings("all")
   public byte getGroupInfo() {
     return this.groupInfo;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public byte getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取Syms
+   *
+   * @return 获取到的Syms
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getSyms() {
     return this.syms;

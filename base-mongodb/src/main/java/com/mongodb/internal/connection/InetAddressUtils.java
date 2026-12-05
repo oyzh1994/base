@@ -35,6 +35,9 @@ final class InetAddressUtils {
     private static final char IPV4_DELIMITER = '.';
     private static final char IPV6_DELIMITER = ':';
 
+    /**
+     * 构造InetAddressUtils实例
+     */
     private InetAddressUtils() {
     }
 
@@ -126,6 +129,12 @@ final class InetAddressUtils {
         return null;
     }
 
+    /**
+     * 判断是否包含Correct数值Octets
+     *
+     * @param sequence sequence
+     * @return 是否满足条件
+     */
     private static boolean hasCorrectNumberOfOctets(final String sequence) {
         int matches = 3;
         int index = 0;
@@ -139,6 +148,13 @@ final class InetAddressUtils {
         return sequence.indexOf(IPV4_DELIMITER, index) == -1;
     }
 
+    /**
+     * 统计In
+     *
+     * @param sequence sequence
+     * @param character character
+     * @return 处理结果
+     */
     private static int countIn(final CharSequence sequence, final char character) {
         int count = 0;
         for (int i = 0; i < sequence.length(); i++) {
@@ -149,6 +165,12 @@ final class InetAddressUtils {
         return count;
     }
 
+    /**
+     * 将文本转换为Numeric格式V4
+     *
+     * @param ipString IP 地址字符串
+     * @return 结果集合
+     */
     @Nullable
     private static byte[] textToNumericFormatV4(final String ipString) {
         if (!hasCorrectNumberOfOctets(ipString)) {
@@ -175,6 +197,12 @@ final class InetAddressUtils {
         return bytes;
     }
 
+    /**
+     * 将文本转换为Numeric格式V6
+     *
+     * @param ipString IP 地址字符串
+     * @return 结果集合
+     */
     @Nullable
     private static byte[] textToNumericFormatV6(final String ipString) {
         // An address can have [2..8] colons.
@@ -246,6 +274,12 @@ final class InetAddressUtils {
         return rawBytes.array();
     }
 
+    /**
+     * 转换DottedQuadToHex
+     *
+     * @param ipString IP 地址字符串
+     * @return 结果字符串
+     */
     @Nullable
     private static String convertDottedQuadToHex(final String ipString) {
         int lastColon = ipString.lastIndexOf(':');
@@ -260,6 +294,14 @@ final class InetAddressUtils {
         return initialPart + penultimate + ":" + ultimate;
     }
 
+    /**
+     * 解析Octet
+     *
+     * @param ipString IP 地址字符串
+     * @param start start
+     * @param end end
+     * @return 处理结果
+     */
     private static byte parseOctet(final String ipString, final int start, final int end) {
         // Note: we already verified that this string contains only hex digits, but the string may still
         // contain non-decimal characters.

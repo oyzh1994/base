@@ -16,10 +16,22 @@ public final class Combine implements OneWayRequest {
   private final short yOffset;
   private final int sourceWindow;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Combine
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Combine readCombine(X11Input in) throws IOException {
     Combine.CombineBuilder javaBuilder = Combine.builder();
     byte majorOpcode = in.readCard8();
@@ -62,6 +74,11 @@ public final class Combine implements OneWayRequest {
     return 20;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -83,40 +100,84 @@ public final class Combine implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int sourceWindow;
 
+    /**
+     * 获取operation
+     *
+     * @param operation operation
+     * @return 处理结果
+     */
     public Combine.CombineBuilder operation(So operation) {
       this.operation = (byte) operation.getValue();
       return this;
     }
 
+    /**
+     * 获取operation
+     *
+     * @param operation operation
+     * @return 处理结果
+     */
     public Combine.CombineBuilder operation(byte operation) {
       this.operation = operation;
       return this;
     }
 
+    /**
+     * 获取destinationKind
+     *
+     * @param destinationKind destinationKind
+     * @return 处理结果
+     */
     public Combine.CombineBuilder destinationKind(Sk destinationKind) {
       this.destinationKind = (byte) destinationKind.getValue();
       return this;
     }
 
+    /**
+     * 获取destinationKind
+     *
+     * @param destinationKind destinationKind
+     * @return 处理结果
+     */
     public Combine.CombineBuilder destinationKind(byte destinationKind) {
       this.destinationKind = destinationKind;
       return this;
     }
 
+    /**
+     * 获取来源Kind
+     *
+     * @param sourceKind 来源Kind
+     * @return 处理结果
+     */
     public Combine.CombineBuilder sourceKind(Sk sourceKind) {
       this.sourceKind = (byte) sourceKind.getValue();
       return this;
     }
 
+    /**
+     * 获取来源Kind
+     *
+     * @param sourceKind 来源Kind
+     * @return 处理结果
+     */
     public Combine.CombineBuilder sourceKind(byte sourceKind) {
       this.sourceKind = sourceKind;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 20;
     }
 
+    /**
+     * 构造CombineBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CombineBuilder() {
     }
@@ -157,6 +218,11 @@ public final class Combine implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Combine build() {
       return new Combine(this.operation, this.destinationKind, this.sourceKind, this.destinationWindow, this.xOffset, this.yOffset, this.sourceWindow);
@@ -169,6 +235,17 @@ public final class Combine implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造Combine实例
+   *
+   * @param operation operation
+   * @param destinationKind destinationKind
+   * @param sourceKind 来源Kind
+   * @param destinationWindow destination窗口
+   * @param xOffset x偏移量
+   * @param yOffset y偏移量
+   * @param sourceWindow 来源窗口
+   */
   @java.lang.SuppressWarnings("all")
   Combine(final byte operation, final byte destinationKind, final byte sourceKind, final int destinationWindow, final short xOffset, final short yOffset, final int sourceWindow) {
     this.operation = operation;
@@ -180,41 +257,81 @@ public final class Combine implements OneWayRequest {
     this.sourceWindow = sourceWindow;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Combine.CombineBuilder builder() {
     return new Combine.CombineBuilder();
   }
 
+  /**
+   * 获取Operation
+   *
+   * @return 获取到的Operation
+   */
   @java.lang.SuppressWarnings("all")
   public byte getOperation() {
     return this.operation;
   }
 
+  /**
+   * 获取DestinationKind
+   *
+   * @return 获取到的DestinationKind
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDestinationKind() {
     return this.destinationKind;
   }
 
+  /**
+   * 获取来源Kind
+   *
+   * @return 获取到的来源Kind
+   */
   @java.lang.SuppressWarnings("all")
   public byte getSourceKind() {
     return this.sourceKind;
   }
 
+  /**
+   * 获取Destination窗口
+   *
+   * @return 获取到的Destination窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getDestinationWindow() {
     return this.destinationWindow;
   }
 
+  /**
+   * 获取X偏移量
+   *
+   * @return 获取到的X偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public short getXOffset() {
     return this.xOffset;
   }
 
+  /**
+   * 获取Y偏移量
+   *
+   * @return 获取到的Y偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public short getYOffset() {
     return this.yOffset;
   }
 
+  /**
+   * 获取来源窗口
+   *
+   * @return 获取到的来源窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getSourceWindow() {
     return this.sourceWindow;

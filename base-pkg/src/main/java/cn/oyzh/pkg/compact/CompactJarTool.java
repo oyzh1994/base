@@ -16,6 +16,9 @@ public final class CompactJarTool {
      */
     private static final int DEFAULT_XZ_PRESET = 9;
 
+    /**
+     * 构造CompactJarTool实例
+     */
     private CompactJarTool() {
     }
 

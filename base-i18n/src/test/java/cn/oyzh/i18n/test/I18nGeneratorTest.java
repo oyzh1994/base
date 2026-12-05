@@ -39,27 +39,45 @@ public class I18nGeneratorTest {
 //     private final String baseDir4 = "C:\\Users\\Administrator\\IdeaProjects\\easyshell\\src\\main\\resources";
 //       private final String baseDir4 = "C:\\Users\\oyzh\\Projects\\easyshell\\src\\main\\resources";
 
+    /**
+     * 测试base
+     */
     @Test
     public void test_base() {
         transLocales(baseDir1, "base_i18n");
         transLocales(baseDir1, "base_compound");
     }
 
+    /**
+     * 测试redis
+     */
     @Test
     public void test_redis() {
         transLocales(baseDir2, "i18n");
     }
 
+    /**
+     * 测试zk
+     */
     @Test
     public void test_zk() {
         transLocales(baseDir3, "i18n");
     }
 
+    /**
+     * 测试Shell
+     */
     @Test
     public void test_shell() {
         transLocales(baseDir4, "i18n");
     }
 
+    /**
+     * 执行transLocales处理
+     *
+     * @param path 路径
+     * @param filePrefix 文件前缀
+     */
     private void transLocales(String path, String filePrefix) {
         List<Runnable> tasks = new ArrayList<>();
         for (Locale locale : I18nLocales.locales()) {
@@ -72,6 +90,13 @@ public class I18nGeneratorTest {
         ThreadUtil.submit(tasks);
     }
 
+    /**
+     * 执行trans处理
+     *
+     * @param path 路径
+     * @param locale 区域设置
+     * @param filePrefix 文件前缀
+     */
     private void trans(String path, Locale locale, String filePrefix) {
         try {
             String name = locale.toString();

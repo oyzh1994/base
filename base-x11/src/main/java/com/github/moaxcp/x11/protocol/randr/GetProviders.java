@@ -11,14 +11,31 @@ public final class GetProviders implements TwoWayRequest<GetProvidersReply> {
   public static final byte OPCODE = 32;
   private final int window;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetProvidersReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetProvidersReply.readGetProvidersReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetProviders
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetProviders readGetProviders(X11Input in) throws IOException {
     GetProviders.GetProvidersBuilder javaBuilder = GetProviders.builder();
     byte majorOpcode = in.readCard8();
@@ -41,6 +58,11 @@ public final class GetProviders implements TwoWayRequest<GetProvidersReply> {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +72,18 @@ public final class GetProviders implements TwoWayRequest<GetProvidersReply> {
     @java.lang.SuppressWarnings("all")
     private int window;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造GetProvidersBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetProvidersBuilder() {
     }
@@ -67,6 +97,11 @@ public final class GetProviders implements TwoWayRequest<GetProvidersReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetProviders build() {
       return new GetProviders(this.window);
@@ -79,16 +114,31 @@ public final class GetProviders implements TwoWayRequest<GetProvidersReply> {
     }
   }
 
+  /**
+   * 构造GetProviders实例
+   *
+   * @param window 窗口
+   */
   @java.lang.SuppressWarnings("all")
   GetProviders(final int window) {
     this.window = window;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetProviders.GetProvidersBuilder builder() {
     return new GetProviders.GetProvidersBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;

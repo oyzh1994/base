@@ -26,14 +26,32 @@ import java.util.Map;
 public class DigestLoginModule implements LoginModule {
     private Subject subject;
 
+    /**
+     * 中止
+     *
+     * @return 是否满足条件
+     */
     public boolean abort() {
         return false;
     }
 
+    /**
+     * 判断是否commit
+     *
+     * @return 是否满足条件
+     */
     public boolean commit() {
         return true;
     }
 
+    /**
+     * 初始化
+     *
+     * @param subject subject
+     * @param callbackHandler 回调处理器
+     * @param sharedState shared状态
+     * @param options options
+     */
     public void initialize(Subject subject, CallbackHandler callbackHandler, Map<String,?> sharedState, Map<String,?> options) {
         if (options.containsKey("username")) {
             // Zookeeper client: get username and password from JAAS conf (only used if using DIGEST-MD5).
@@ -46,10 +64,20 @@ public class DigestLoginModule implements LoginModule {
         return;
     }
 
+    /**
+     * 判断是否logout
+     *
+     * @return 是否满足条件
+     */
     public boolean logout() {
         return true;
     }
 
+    /**
+     * 判断是否login
+     *
+     * @return 是否满足条件
+     */
     public boolean login() {
         // Unlike with Krb5LoginModule, we don't do any actual login or credential passing here: authentication to Zookeeper
         // is done later, through the SASLClient object.

@@ -16,14 +16,31 @@ public final class GetProperty implements TwoWayRequest<GetPropertyReply> {
   private final int longOffset;
   private final int longLength;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetPropertyReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetPropertyReply.readGetPropertyReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Get属性
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetProperty readGetProperty(X11Input in) throws IOException {
     GetProperty.GetPropertyBuilder javaBuilder = GetProperty.builder();
     boolean delete = in.readBool();
@@ -59,6 +76,11 @@ public final class GetProperty implements TwoWayRequest<GetPropertyReply> {
     return 24;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -78,10 +100,18 @@ public final class GetProperty implements TwoWayRequest<GetPropertyReply> {
     @java.lang.SuppressWarnings("all")
     private int longLength;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 24;
     }
 
+    /**
+     * 构造GetPropertyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetPropertyBuilder() {
     }
@@ -140,6 +170,11 @@ public final class GetProperty implements TwoWayRequest<GetPropertyReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetProperty build() {
       return new GetProperty(this.delete, this.window, this.property, this.type, this.longOffset, this.longLength);
@@ -152,6 +187,16 @@ public final class GetProperty implements TwoWayRequest<GetPropertyReply> {
     }
   }
 
+  /**
+   * 构造GetProperty实例
+   *
+   * @param delete 删除
+   * @param window 窗口
+   * @param property 属性
+   * @param type 类型
+   * @param longOffset long偏移量
+   * @param longLength long长度
+   */
   @java.lang.SuppressWarnings("all")
   GetProperty(final boolean delete, final int window, final int property, final int type, final int longOffset, final int longLength) {
     this.delete = delete;
@@ -162,36 +207,71 @@ public final class GetProperty implements TwoWayRequest<GetPropertyReply> {
     this.longLength = longLength;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetProperty.GetPropertyBuilder builder() {
     return new GetProperty.GetPropertyBuilder();
   }
 
+  /**
+   * 判断是否为删除
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isDelete() {
     return this.delete;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取属性
+   *
+   * @return 获取到的属性
+   */
   @java.lang.SuppressWarnings("all")
   public int getProperty() {
     return this.property;
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public int getType() {
     return this.type;
   }
 
+  /**
+   * 获取Long偏移量
+   *
+   * @return 获取到的Long偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public int getLongOffset() {
     return this.longOffset;
   }
 
+  /**
+   * 获取Long长度
+   *
+   * @return 获取到的Long长度
+   */
   @java.lang.SuppressWarnings("all")
   public int getLongLength() {
     return this.longLength;

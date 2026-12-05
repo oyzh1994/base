@@ -14,14 +14,31 @@ public final class QueryClientIds implements TwoWayRequest<QueryClientIdsReply> 
   public static final byte OPCODE = 4;
   private final List<ClientIdSpec> specs;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<QueryClientIdsReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> QueryClientIdsReply.readQueryClientIdsReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取查询客户端Ids
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryClientIds readQueryClientIds(X11Input in) throws IOException {
     QueryClientIds.QueryClientIdsBuilder javaBuilder = QueryClientIds.builder();
     byte majorOpcode = in.readCard8();
@@ -54,6 +71,11 @@ public final class QueryClientIds implements TwoWayRequest<QueryClientIdsReply> 
     return 8 + XObject.sizeOf(specs);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -63,10 +85,18 @@ public final class QueryClientIds implements TwoWayRequest<QueryClientIdsReply> 
     @java.lang.SuppressWarnings("all")
     private List<ClientIdSpec> specs;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8 + XObject.sizeOf(specs);
     }
 
+    /**
+     * 构造QueryClientIdsBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryClientIdsBuilder() {
     }
@@ -83,6 +113,11 @@ public final class QueryClientIds implements TwoWayRequest<QueryClientIdsReply> 
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryClientIds build() {
       return new QueryClientIds(this.specs);
@@ -95,6 +130,11 @@ public final class QueryClientIds implements TwoWayRequest<QueryClientIdsReply> 
     }
   }
 
+  /**
+   * 构造QueryClientIds实例
+   *
+   * @param specs specs
+   */
   @java.lang.SuppressWarnings("all")
   QueryClientIds(final List<ClientIdSpec> specs) {
     if (specs == null) {
@@ -103,11 +143,21 @@ public final class QueryClientIds implements TwoWayRequest<QueryClientIdsReply> 
     this.specs = specs;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryClientIds.QueryClientIdsBuilder builder() {
     return new QueryClientIds.QueryClientIdsBuilder();
   }
 
+  /**
+   * 获取Specs
+   *
+   * @return 获取到的Specs
+   */
   @java.lang.SuppressWarnings("all")
   public List<ClientIdSpec> getSpecs() {
     return this.specs;

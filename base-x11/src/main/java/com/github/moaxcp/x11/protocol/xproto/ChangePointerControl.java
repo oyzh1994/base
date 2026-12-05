@@ -14,10 +14,22 @@ public final class ChangePointerControl implements OneWayRequest {
   private final boolean doAcceleration;
   private final boolean doThreshold;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取ChangePointer控件
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ChangePointerControl readChangePointerControl(X11Input in) throws IOException {
     ChangePointerControl.ChangePointerControlBuilder javaBuilder = ChangePointerControl.builder();
     byte[] pad1 = in.readPad(1);
@@ -52,6 +64,11 @@ public final class ChangePointerControl implements OneWayRequest {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -69,10 +86,18 @@ public final class ChangePointerControl implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private boolean doThreshold;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造ChangePointerControlBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ChangePointerControlBuilder() {
     }
@@ -122,6 +147,11 @@ public final class ChangePointerControl implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ChangePointerControl build() {
       return new ChangePointerControl(this.accelerationNumerator, this.accelerationDenominator, this.threshold, this.doAcceleration, this.doThreshold);
@@ -134,6 +164,15 @@ public final class ChangePointerControl implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造ChangePointerControl实例
+   *
+   * @param accelerationNumerator accelerationNumerator
+   * @param accelerationDenominator accelerationDenominator
+   * @param threshold threshold
+   * @param doAcceleration doAcceleration
+   * @param doThreshold doThreshold
+   */
   @java.lang.SuppressWarnings("all")
   ChangePointerControl(final short accelerationNumerator, final short accelerationDenominator, final short threshold, final boolean doAcceleration, final boolean doThreshold) {
     this.accelerationNumerator = accelerationNumerator;
@@ -143,31 +182,61 @@ public final class ChangePointerControl implements OneWayRequest {
     this.doThreshold = doThreshold;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ChangePointerControl.ChangePointerControlBuilder builder() {
     return new ChangePointerControl.ChangePointerControlBuilder();
   }
 
+  /**
+   * 获取AccelerationNumerator
+   *
+   * @return 获取到的AccelerationNumerator
+   */
   @java.lang.SuppressWarnings("all")
   public short getAccelerationNumerator() {
     return this.accelerationNumerator;
   }
 
+  /**
+   * 获取AccelerationDenominator
+   *
+   * @return 获取到的AccelerationDenominator
+   */
   @java.lang.SuppressWarnings("all")
   public short getAccelerationDenominator() {
     return this.accelerationDenominator;
   }
 
+  /**
+   * 获取Threshold
+   *
+   * @return 获取到的Threshold
+   */
   @java.lang.SuppressWarnings("all")
   public short getThreshold() {
     return this.threshold;
   }
 
+  /**
+   * 判断是否为DoAcceleration
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isDoAcceleration() {
     return this.doAcceleration;
   }
 
+  /**
+   * 判断是否为DoThreshold
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isDoThreshold() {
     return this.doThreshold;

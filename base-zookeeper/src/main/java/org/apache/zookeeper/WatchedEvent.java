@@ -50,14 +50,29 @@ public class WatchedEvent {
         path = eventMessage.getPath();
     }
 
+    /**
+     * 获取状态
+     *
+     * @return 获取到的状态
+     */
     public KeeperState getState() {
         return keeperState;
     }
 
+    /**
+     * 获取类型
+     *
+     * @return 获取到的类型
+     */
     public EventType getType() {
         return eventType;
     }
 
+    /**
+     * 获取路径
+     *
+     * @return 获取到的路径
+     */
     public String getPath() {
         return path;
     }

@@ -132,11 +132,21 @@ public class DataNode implements Record {
         return Collections.unmodifiableSet(children);
     }
 
+    /**
+     * 获取Approximate数据大小
+     *
+     * @return 获取到的Approximate数据大小
+     */
     public synchronized long getApproximateDataSize() {
         if(null==data) return 0;
         return data.length;
     }
 
+    /**
+     * 复制Stat
+     *
+     * @param to to
+     */
     synchronized public void copyStat(Stat to) {
         to.setAversion(stat.getAversion());
         to.setCtime(stat.getCtime());
@@ -158,11 +168,24 @@ public class DataNode implements Record {
         to.setNumChildren(numChildren);
     }
 
+    /**
+     * 获取客户端EphemeralOwner
+     *
+     * @param stat stat
+     * @return 获取到的客户端EphemeralOwner
+     */
     private static long getClientEphemeralOwner(StatPersisted stat) {
         return (stat.getEphemeralOwner() == DataTree.CONTAINER_EPHEMERAL_OWNER)
                 ? 0 : stat.getEphemeralOwner();
     }
 
+    /**
+     * 反序列化
+     *
+     * @param archive archive
+     * @param tag tag
+     * @throws IOException 异常
+     */
     synchronized public void deserialize(InputArchive archive, String tag)
             throws IOException {
         archive.startRecord("node");
@@ -173,6 +196,13 @@ public class DataNode implements Record {
         archive.endRecord("node");
     }
 
+    /**
+     * 序列化
+     *
+     * @param archive archive
+     * @param tag tag
+     * @throws IOException 异常
+     */
     synchronized public void serialize(OutputArchive archive, String tag)
             throws IOException {
         archive.startRecord(this, "node");

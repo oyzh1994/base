@@ -26,10 +26,22 @@ public final class ChangeWindowAttributes implements OneWayRequest {
   private final int colormap;
   private final int cursor;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Change窗口属性
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ChangeWindowAttributes readChangeWindowAttributes(X11Input in) throws IOException {
     ChangeWindowAttributes.ChangeWindowAttributesBuilder javaBuilder = ChangeWindowAttributes.builder();
     byte[] pad1 = in.readPad(1);
@@ -172,6 +184,11 @@ public final class ChangeWindowAttributes implements OneWayRequest {
     out.writePadAlign(getSize());
   }
 
+  /**
+   * 判断是否为值MaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isValueMaskEnabled(Cw... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -184,6 +201,11 @@ public final class ChangeWindowAttributes implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为事件MaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isEventMaskEnabled(EventMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -196,6 +218,11 @@ public final class ChangeWindowAttributes implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为DoNotPropogateMaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isDoNotPropogateMaskEnabled(EventMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -213,6 +240,11 @@ public final class ChangeWindowAttributes implements OneWayRequest {
     return 12 + (Cw.BACK_PIXMAP.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.BACK_PIXEL.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.BORDER_PIXMAP.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.BORDER_PIXEL.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.BIT_GRAVITY.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.WIN_GRAVITY.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.BACKING_STORE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.BACKING_PLANES.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.BACKING_PIXEL.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.OVERRIDE_REDIRECT.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.SAVE_UNDER.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.EVENT_MASK.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.DONT_PROPAGATE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.COLORMAP.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.CURSOR.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -254,11 +286,22 @@ public final class ChangeWindowAttributes implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int cursor;
 
+    /**
+     * 获取值Mask
+     *
+     * @param valueMask 值Mask
+     * @return 处理结果
+     */
     private ChangeWindowAttributes.ChangeWindowAttributesBuilder valueMask(int valueMask) {
       this.valueMask = valueMask;
       return this;
     }
 
+    /**
+     * 判断是否为值MaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isValueMaskEnabled(Cw... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -271,6 +314,11 @@ public final class ChangeWindowAttributes implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取值MaskEnable
+     *
+     * @return 处理结果
+     */
     private ChangeWindowAttributes.ChangeWindowAttributesBuilder valueMaskEnable(Cw... maskEnums) {
       for (Cw m : maskEnums) {
         valueMask((int) m.enableFor(valueMask));
@@ -278,6 +326,11 @@ public final class ChangeWindowAttributes implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取值MaskDisable
+     *
+     * @return 处理结果
+     */
     private ChangeWindowAttributes.ChangeWindowAttributesBuilder valueMaskDisable(Cw... maskEnums) {
       for (Cw m : maskEnums) {
         valueMask((int) m.disableFor(valueMask));
@@ -285,96 +338,191 @@ public final class ChangeWindowAttributes implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取backgroundPixmap
+     *
+     * @param backgroundPixmap backgroundPixmap
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder backgroundPixmap(int backgroundPixmap) {
       this.backgroundPixmap = backgroundPixmap;
       valueMaskEnable(Cw.BACK_PIXMAP);
       return this;
     }
 
+    /**
+     * 获取backgroundPixel
+     *
+     * @param backgroundPixel backgroundPixel
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder backgroundPixel(int backgroundPixel) {
       this.backgroundPixel = backgroundPixel;
       valueMaskEnable(Cw.BACK_PIXEL);
       return this;
     }
 
+    /**
+     * 获取borderPixmap
+     *
+     * @param borderPixmap borderPixmap
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder borderPixmap(int borderPixmap) {
       this.borderPixmap = borderPixmap;
       valueMaskEnable(Cw.BORDER_PIXMAP);
       return this;
     }
 
+    /**
+     * 获取borderPixel
+     *
+     * @param borderPixel borderPixel
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder borderPixel(int borderPixel) {
       this.borderPixel = borderPixel;
       valueMaskEnable(Cw.BORDER_PIXEL);
       return this;
     }
 
+    /**
+     * 获取bitGravity
+     *
+     * @param bitGravity bitGravity
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder bitGravity(int bitGravity) {
       this.bitGravity = bitGravity;
       valueMaskEnable(Cw.BIT_GRAVITY);
       return this;
     }
 
+    /**
+     * 获取bitGravity
+     *
+     * @param bitGravity bitGravity
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder bitGravity(Gravity bitGravity) {
       this.bitGravity = (int) bitGravity.getValue();
       valueMaskEnable(Cw.BIT_GRAVITY);
       return this;
     }
 
+    /**
+     * 获取winGravity
+     *
+     * @param winGravity winGravity
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder winGravity(int winGravity) {
       this.winGravity = winGravity;
       valueMaskEnable(Cw.WIN_GRAVITY);
       return this;
     }
 
+    /**
+     * 获取winGravity
+     *
+     * @param winGravity winGravity
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder winGravity(Gravity winGravity) {
       this.winGravity = (int) winGravity.getValue();
       valueMaskEnable(Cw.WIN_GRAVITY);
       return this;
     }
 
+    /**
+     * 获取backingStore
+     *
+     * @param backingStore backingStore
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder backingStore(int backingStore) {
       this.backingStore = backingStore;
       valueMaskEnable(Cw.BACKING_STORE);
       return this;
     }
 
+    /**
+     * 获取backingStore
+     *
+     * @param backingStore backingStore
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder backingStore(BackingStore backingStore) {
       this.backingStore = (int) backingStore.getValue();
       valueMaskEnable(Cw.BACKING_STORE);
       return this;
     }
 
+    /**
+     * 获取backingPlanes
+     *
+     * @param backingPlanes backingPlanes
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder backingPlanes(int backingPlanes) {
       this.backingPlanes = backingPlanes;
       valueMaskEnable(Cw.BACKING_PLANES);
       return this;
     }
 
+    /**
+     * 获取backingPixel
+     *
+     * @param backingPixel backingPixel
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder backingPixel(int backingPixel) {
       this.backingPixel = backingPixel;
       valueMaskEnable(Cw.BACKING_PIXEL);
       return this;
     }
 
+    /**
+     * 获取overrideRedirect
+     *
+     * @param overrideRedirect overrideRedirect
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder overrideRedirect(int overrideRedirect) {
       this.overrideRedirect = overrideRedirect;
       valueMaskEnable(Cw.OVERRIDE_REDIRECT);
       return this;
     }
 
+    /**
+     * 保存Under
+     *
+     * @param saveUnder 保存Under
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder saveUnder(int saveUnder) {
       this.saveUnder = saveUnder;
       valueMaskEnable(Cw.SAVE_UNDER);
       return this;
     }
 
+    /**
+     * 获取事件Mask
+     *
+     * @param eventMask 事件Mask
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder eventMask(int eventMask) {
       this.eventMask = eventMask;
       valueMaskEnable(Cw.EVENT_MASK);
       return this;
     }
 
+    /**
+     * 判断是否为事件MaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isEventMaskEnabled(EventMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -387,6 +535,11 @@ public final class ChangeWindowAttributes implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取事件MaskEnable
+     *
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder eventMaskEnable(EventMask... maskEnums) {
       for (EventMask m : maskEnums) {
         eventMask((int) m.enableFor(eventMask));
@@ -394,6 +547,11 @@ public final class ChangeWindowAttributes implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取事件MaskDisable
+     *
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder eventMaskDisable(EventMask... maskEnums) {
       for (EventMask m : maskEnums) {
         eventMask((int) m.disableFor(eventMask));
@@ -401,12 +559,23 @@ public final class ChangeWindowAttributes implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 执行NotPropogateMask
+     *
+     * @param doNotPropogateMask doNotPropogateMask
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder doNotPropogateMask(int doNotPropogateMask) {
       this.doNotPropogateMask = doNotPropogateMask;
       valueMaskEnable(Cw.DONT_PROPAGATE);
       return this;
     }
 
+    /**
+     * 判断是否为DoNotPropogateMaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isDoNotPropogateMaskEnabled(EventMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -419,6 +588,11 @@ public final class ChangeWindowAttributes implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 执行NotPropogateMaskEnable
+     *
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder doNotPropogateMaskEnable(EventMask... maskEnums) {
       for (EventMask m : maskEnums) {
         doNotPropogateMask((int) m.enableFor(doNotPropogateMask));
@@ -426,6 +600,11 @@ public final class ChangeWindowAttributes implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 执行NotPropogateMaskDisable
+     *
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder doNotPropogateMaskDisable(EventMask... maskEnums) {
       for (EventMask m : maskEnums) {
         doNotPropogateMask((int) m.disableFor(doNotPropogateMask));
@@ -433,22 +612,42 @@ public final class ChangeWindowAttributes implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取colormap
+     *
+     * @param colormap colormap
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder colormap(int colormap) {
       this.colormap = colormap;
       valueMaskEnable(Cw.COLORMAP);
       return this;
     }
 
+    /**
+     * 获取cursor
+     *
+     * @param cursor cursor
+     * @return 处理结果
+     */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder cursor(int cursor) {
       this.cursor = cursor;
       valueMaskEnable(Cw.CURSOR);
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12 + (Cw.BACK_PIXMAP.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.BACK_PIXEL.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.BORDER_PIXMAP.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.BORDER_PIXEL.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.BIT_GRAVITY.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.WIN_GRAVITY.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.BACKING_STORE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.BACKING_PLANES.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.BACKING_PIXEL.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.OVERRIDE_REDIRECT.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.SAVE_UNDER.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.EVENT_MASK.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.DONT_PROPAGATE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.COLORMAP.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cw.CURSOR.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0);
     }
 
+    /**
+     * 构造ChangeWindowAttributesBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ChangeWindowAttributesBuilder() {
     }
@@ -462,6 +661,11 @@ public final class ChangeWindowAttributes implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ChangeWindowAttributes build() {
       return new ChangeWindowAttributes(this.window, this.valueMask, this.backgroundPixmap, this.backgroundPixel, this.borderPixmap, this.borderPixel, this.bitGravity, this.winGravity, this.backingStore, this.backingPlanes, this.backingPixel, this.overrideRedirect, this.saveUnder, this.eventMask, this.doNotPropogateMask, this.colormap, this.cursor);
@@ -474,6 +678,27 @@ public final class ChangeWindowAttributes implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造ChangeWindowAttributes实例
+   *
+   * @param window 窗口
+   * @param valueMask 值Mask
+   * @param backgroundPixmap backgroundPixmap
+   * @param backgroundPixel backgroundPixel
+   * @param borderPixmap borderPixmap
+   * @param borderPixel borderPixel
+   * @param bitGravity bitGravity
+   * @param winGravity winGravity
+   * @param backingStore backingStore
+   * @param backingPlanes backingPlanes
+   * @param backingPixel backingPixel
+   * @param overrideRedirect overrideRedirect
+   * @param saveUnder 保存Under
+   * @param eventMask 事件Mask
+   * @param doNotPropogateMask doNotPropogateMask
+   * @param colormap colormap
+   * @param cursor cursor
+   */
   @java.lang.SuppressWarnings("all")
   ChangeWindowAttributes(final int window, final int valueMask, final int backgroundPixmap, final int backgroundPixel, final int borderPixmap, final int borderPixel, final int bitGravity, final int winGravity, final int backingStore, final int backingPlanes, final int backingPixel, final int overrideRedirect, final int saveUnder, final int eventMask, final int doNotPropogateMask, final int colormap, final int cursor) {
     this.window = window;
@@ -495,91 +720,181 @@ public final class ChangeWindowAttributes implements OneWayRequest {
     this.cursor = cursor;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ChangeWindowAttributes.ChangeWindowAttributesBuilder builder() {
     return new ChangeWindowAttributes.ChangeWindowAttributesBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取值Mask
+   *
+   * @return 获取到的值Mask
+   */
   @java.lang.SuppressWarnings("all")
   public int getValueMask() {
     return this.valueMask;
   }
 
+  /**
+   * 获取BackgroundPixmap
+   *
+   * @return 获取到的BackgroundPixmap
+   */
   @java.lang.SuppressWarnings("all")
   public int getBackgroundPixmap() {
     return this.backgroundPixmap;
   }
 
+  /**
+   * 获取BackgroundPixel
+   *
+   * @return 获取到的BackgroundPixel
+   */
   @java.lang.SuppressWarnings("all")
   public int getBackgroundPixel() {
     return this.backgroundPixel;
   }
 
+  /**
+   * 获取BorderPixmap
+   *
+   * @return 获取到的BorderPixmap
+   */
   @java.lang.SuppressWarnings("all")
   public int getBorderPixmap() {
     return this.borderPixmap;
   }
 
+  /**
+   * 获取BorderPixel
+   *
+   * @return 获取到的BorderPixel
+   */
   @java.lang.SuppressWarnings("all")
   public int getBorderPixel() {
     return this.borderPixel;
   }
 
+  /**
+   * 获取BitGravity
+   *
+   * @return 获取到的BitGravity
+   */
   @java.lang.SuppressWarnings("all")
   public int getBitGravity() {
     return this.bitGravity;
   }
 
+  /**
+   * 获取WinGravity
+   *
+   * @return 获取到的WinGravity
+   */
   @java.lang.SuppressWarnings("all")
   public int getWinGravity() {
     return this.winGravity;
   }
 
+  /**
+   * 获取BackingStore
+   *
+   * @return 获取到的BackingStore
+   */
   @java.lang.SuppressWarnings("all")
   public int getBackingStore() {
     return this.backingStore;
   }
 
+  /**
+   * 获取BackingPlanes
+   *
+   * @return 获取到的BackingPlanes
+   */
   @java.lang.SuppressWarnings("all")
   public int getBackingPlanes() {
     return this.backingPlanes;
   }
 
+  /**
+   * 获取BackingPixel
+   *
+   * @return 获取到的BackingPixel
+   */
   @java.lang.SuppressWarnings("all")
   public int getBackingPixel() {
     return this.backingPixel;
   }
 
+  /**
+   * 获取OverrideRedirect
+   *
+   * @return 获取到的OverrideRedirect
+   */
   @java.lang.SuppressWarnings("all")
   public int getOverrideRedirect() {
     return this.overrideRedirect;
   }
 
+  /**
+   * 获取保存Under
+   *
+   * @return 获取到的保存Under
+   */
   @java.lang.SuppressWarnings("all")
   public int getSaveUnder() {
     return this.saveUnder;
   }
 
+  /**
+   * 获取事件Mask
+   *
+   * @return 获取到的事件Mask
+   */
   @java.lang.SuppressWarnings("all")
   public int getEventMask() {
     return this.eventMask;
   }
 
+  /**
+   * 获取DoNotPropogateMask
+   *
+   * @return 获取到的DoNotPropogateMask
+   */
   @java.lang.SuppressWarnings("all")
   public int getDoNotPropogateMask() {
     return this.doNotPropogateMask;
   }
 
+  /**
+   * 获取Colormap
+   *
+   * @return 获取到的Colormap
+   */
   @java.lang.SuppressWarnings("all")
   public int getColormap() {
     return this.colormap;
   }
 
+  /**
+   * 获取Cursor
+   *
+   * @return 获取到的Cursor
+   */
   @java.lang.SuppressWarnings("all")
   public int getCursor() {
     return this.cursor;

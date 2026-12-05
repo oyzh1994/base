@@ -23,6 +23,11 @@ public enum NotifyMode implements IntValue {
 
   private int value;
 
+  /**
+   * 构造NotifyMode实例
+   *
+   * @param value 值
+   */
   NotifyMode(int value) {
     this.value = value;
   }
@@ -32,6 +37,12 @@ public enum NotifyMode implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static NotifyMode getByCode(int code) {
     return byCode.get(code);
   }

@@ -19,6 +19,11 @@ public enum SubwindowMode implements IntValue {
 
   private int value;
 
+  /**
+   * 构造SubwindowMode实例
+   *
+   * @param value 值
+   */
   SubwindowMode(int value) {
     this.value = value;
   }
@@ -28,6 +33,12 @@ public enum SubwindowMode implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static SubwindowMode getByCode(int code) {
     return byCode.get(code);
   }

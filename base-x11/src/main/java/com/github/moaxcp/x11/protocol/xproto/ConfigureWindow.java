@@ -18,10 +18,22 @@ public final class ConfigureWindow implements OneWayRequest {
   private final int sibling;
   private final int stackMode;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Configure窗口
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ConfigureWindow readConfigureWindow(X11Input in) throws IOException {
     ConfigureWindow.ConfigureWindowBuilder javaBuilder = ConfigureWindow.builder();
     byte[] pad1 = in.readPad(1);
@@ -102,6 +114,11 @@ public final class ConfigureWindow implements OneWayRequest {
     out.writePadAlign(getSize());
   }
 
+  /**
+   * 判断是否为值MaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isValueMaskEnabled(ConfigWindow... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -119,6 +136,11 @@ public final class ConfigureWindow implements OneWayRequest {
     return 12 + (ConfigWindow.X.isEnabled(Short.toUnsignedInt(valueMask)) ? 4 : 0) + (ConfigWindow.Y.isEnabled(Short.toUnsignedInt(valueMask)) ? 4 : 0) + (ConfigWindow.WIDTH.isEnabled(Short.toUnsignedInt(valueMask)) ? 4 : 0) + (ConfigWindow.HEIGHT.isEnabled(Short.toUnsignedInt(valueMask)) ? 4 : 0) + (ConfigWindow.BORDER_WIDTH.isEnabled(Short.toUnsignedInt(valueMask)) ? 4 : 0) + (ConfigWindow.SIBLING.isEnabled(Short.toUnsignedInt(valueMask)) ? 4 : 0) + (ConfigWindow.STACK_MODE.isEnabled(Short.toUnsignedInt(valueMask)) ? 4 : 0);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -144,11 +166,22 @@ public final class ConfigureWindow implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int stackMode;
 
+    /**
+     * 获取值Mask
+     *
+     * @param valueMask 值Mask
+     * @return 处理结果
+     */
     private ConfigureWindow.ConfigureWindowBuilder valueMask(short valueMask) {
       this.valueMask = valueMask;
       return this;
     }
 
+    /**
+     * 判断是否为值MaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isValueMaskEnabled(ConfigWindow... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -161,6 +194,11 @@ public final class ConfigureWindow implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取值MaskEnable
+     *
+     * @return 处理结果
+     */
     private ConfigureWindow.ConfigureWindowBuilder valueMaskEnable(ConfigWindow... maskEnums) {
       for (ConfigWindow m : maskEnums) {
         valueMask((short) m.enableFor(valueMask));
@@ -168,6 +206,11 @@ public final class ConfigureWindow implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取值MaskDisable
+     *
+     * @return 处理结果
+     */
     private ConfigureWindow.ConfigureWindowBuilder valueMaskDisable(ConfigWindow... maskEnums) {
       for (ConfigWindow m : maskEnums) {
         valueMask((short) m.disableFor(valueMask));
@@ -175,58 +218,114 @@ public final class ConfigureWindow implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取x
+     *
+     * @param x 参数
+     * @return 处理结果
+     */
     public ConfigureWindow.ConfigureWindowBuilder x(int x) {
       this.x = x;
       valueMaskEnable(ConfigWindow.X);
       return this;
     }
 
+    /**
+     * 获取y
+     *
+     * @param y 参数
+     * @return 处理结果
+     */
     public ConfigureWindow.ConfigureWindowBuilder y(int y) {
       this.y = y;
       valueMaskEnable(ConfigWindow.Y);
       return this;
     }
 
+    /**
+     * 获取宽度
+     *
+     * @param width 宽度
+     * @return 处理结果
+     */
     public ConfigureWindow.ConfigureWindowBuilder width(int width) {
       this.width = width;
       valueMaskEnable(ConfigWindow.WIDTH);
       return this;
     }
 
+    /**
+     * 获取高度
+     *
+     * @param height 高度
+     * @return 处理结果
+     */
     public ConfigureWindow.ConfigureWindowBuilder height(int height) {
       this.height = height;
       valueMaskEnable(ConfigWindow.HEIGHT);
       return this;
     }
 
+    /**
+     * 获取border宽度
+     *
+     * @param borderWidth border宽度
+     * @return 处理结果
+     */
     public ConfigureWindow.ConfigureWindowBuilder borderWidth(int borderWidth) {
       this.borderWidth = borderWidth;
       valueMaskEnable(ConfigWindow.BORDER_WIDTH);
       return this;
     }
 
+    /**
+     * 获取sibling
+     *
+     * @param sibling sibling
+     * @return 处理结果
+     */
     public ConfigureWindow.ConfigureWindowBuilder sibling(int sibling) {
       this.sibling = sibling;
       valueMaskEnable(ConfigWindow.SIBLING);
       return this;
     }
 
+    /**
+     * 获取stack模式
+     *
+     * @param stackMode stack模式
+     * @return 处理结果
+     */
     public ConfigureWindow.ConfigureWindowBuilder stackMode(int stackMode) {
       this.stackMode = stackMode;
       valueMaskEnable(ConfigWindow.STACK_MODE);
       return this;
     }
 
+    /**
+     * 获取stack模式
+     *
+     * @param stackMode stack模式
+     * @return 处理结果
+     */
     public ConfigureWindow.ConfigureWindowBuilder stackMode(StackMode stackMode) {
       this.stackMode = (int) stackMode.getValue();
       valueMaskEnable(ConfigWindow.STACK_MODE);
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12 + (ConfigWindow.X.isEnabled(Short.toUnsignedInt(valueMask)) ? 4 : 0) + (ConfigWindow.Y.isEnabled(Short.toUnsignedInt(valueMask)) ? 4 : 0) + (ConfigWindow.WIDTH.isEnabled(Short.toUnsignedInt(valueMask)) ? 4 : 0) + (ConfigWindow.HEIGHT.isEnabled(Short.toUnsignedInt(valueMask)) ? 4 : 0) + (ConfigWindow.BORDER_WIDTH.isEnabled(Short.toUnsignedInt(valueMask)) ? 4 : 0) + (ConfigWindow.SIBLING.isEnabled(Short.toUnsignedInt(valueMask)) ? 4 : 0) + (ConfigWindow.STACK_MODE.isEnabled(Short.toUnsignedInt(valueMask)) ? 4 : 0);
     }
 
+    /**
+     * 构造ConfigureWindowBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ConfigureWindowBuilder() {
     }
@@ -240,6 +339,11 @@ public final class ConfigureWindow implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ConfigureWindow build() {
       return new ConfigureWindow(this.window, this.valueMask, this.x, this.y, this.width, this.height, this.borderWidth, this.sibling, this.stackMode);
@@ -252,6 +356,19 @@ public final class ConfigureWindow implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造ConfigureWindow实例
+   *
+   * @param window 窗口
+   * @param valueMask 值Mask
+   * @param x 参数
+   * @param y 参数
+   * @param width 宽度
+   * @param height 高度
+   * @param borderWidth border宽度
+   * @param sibling sibling
+   * @param stackMode stack模式
+   */
   @java.lang.SuppressWarnings("all")
   ConfigureWindow(final int window, final short valueMask, final int x, final int y, final int width, final int height, final int borderWidth, final int sibling, final int stackMode) {
     this.window = window;
@@ -265,51 +382,101 @@ public final class ConfigureWindow implements OneWayRequest {
     this.stackMode = stackMode;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ConfigureWindow.ConfigureWindowBuilder builder() {
     return new ConfigureWindow.ConfigureWindowBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取值Mask
+   *
+   * @return 获取到的值Mask
+   */
   @java.lang.SuppressWarnings("all")
   public short getValueMask() {
     return this.valueMask;
   }
 
+  /**
+   * 获取X
+   *
+   * @return 获取到的X
+   */
   @java.lang.SuppressWarnings("all")
   public int getX() {
     return this.x;
   }
 
+  /**
+   * 获取Y
+   *
+   * @return 获取到的Y
+   */
   @java.lang.SuppressWarnings("all")
   public int getY() {
     return this.y;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public int getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public int getHeight() {
     return this.height;
   }
 
+  /**
+   * 获取Border宽度
+   *
+   * @return 获取到的Border宽度
+   */
   @java.lang.SuppressWarnings("all")
   public int getBorderWidth() {
     return this.borderWidth;
   }
 
+  /**
+   * 获取Sibling
+   *
+   * @return 获取到的Sibling
+   */
   @java.lang.SuppressWarnings("all")
   public int getSibling() {
     return this.sibling;
   }
 
+  /**
+   * 获取Stack模式
+   *
+   * @return 获取到的Stack模式
+   */
   @java.lang.SuppressWarnings("all")
   public int getStackMode() {
     return this.stackMode;

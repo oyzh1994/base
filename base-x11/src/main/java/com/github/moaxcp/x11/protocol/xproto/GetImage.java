@@ -17,14 +17,31 @@ public final class GetImage implements TwoWayRequest<GetImageReply> {
   private final short height;
   private final int planeMask;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetImageReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetImageReply.readGetImageReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Get图片
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetImage readGetImage(X11Input in) throws IOException {
     GetImage.GetImageBuilder javaBuilder = GetImage.builder();
     byte format = in.readCard8();
@@ -63,6 +80,11 @@ public final class GetImage implements TwoWayRequest<GetImageReply> {
     return 20;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -84,20 +106,40 @@ public final class GetImage implements TwoWayRequest<GetImageReply> {
     @java.lang.SuppressWarnings("all")
     private int planeMask;
 
+    /**
+     * 格式化
+     *
+     * @param format 格式
+     * @return 处理结果
+     */
     public GetImage.GetImageBuilder format(ImageFormat format) {
       this.format = (byte) format.getValue();
       return this;
     }
 
+    /**
+     * 格式化
+     *
+     * @param format 格式
+     * @return 处理结果
+     */
     public GetImage.GetImageBuilder format(byte format) {
       this.format = format;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 20;
     }
 
+    /**
+     * 构造GetImageBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetImageBuilder() {
     }
@@ -156,6 +198,11 @@ public final class GetImage implements TwoWayRequest<GetImageReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetImage build() {
       return new GetImage(this.format, this.drawable, this.x, this.y, this.width, this.height, this.planeMask);
@@ -168,6 +215,17 @@ public final class GetImage implements TwoWayRequest<GetImageReply> {
     }
   }
 
+  /**
+   * 构造GetImage实例
+   *
+   * @param format 格式
+   * @param drawable drawable
+   * @param x 参数
+   * @param y 参数
+   * @param width 宽度
+   * @param height 高度
+   * @param planeMask planeMask
+   */
   @java.lang.SuppressWarnings("all")
   GetImage(final byte format, final int drawable, final short x, final short y, final short width, final short height, final int planeMask) {
     this.format = format;
@@ -179,41 +237,81 @@ public final class GetImage implements TwoWayRequest<GetImageReply> {
     this.planeMask = planeMask;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetImage.GetImageBuilder builder() {
     return new GetImage.GetImageBuilder();
   }
 
+  /**
+   * 获取格式
+   *
+   * @return 获取到的格式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFormat() {
     return this.format;
   }
 
+  /**
+   * 获取Drawable
+   *
+   * @return 获取到的Drawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDrawable() {
     return this.drawable;
   }
 
+  /**
+   * 获取X
+   *
+   * @return 获取到的X
+   */
   @java.lang.SuppressWarnings("all")
   public short getX() {
     return this.x;
   }
 
+  /**
+   * 获取Y
+   *
+   * @return 获取到的Y
+   */
   @java.lang.SuppressWarnings("all")
   public short getY() {
     return this.y;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;
   }
 
+  /**
+   * 获取PlaneMask
+   *
+   * @return 获取到的PlaneMask
+   */
   @java.lang.SuppressWarnings("all")
   public int getPlaneMask() {
     return this.planeMask;

@@ -13,6 +13,15 @@ public final class GetMotionEventsReply implements XReply {
   private final short sequenceNumber;
   private final List<Timecoord> events;
 
+  /**
+   * 读取GetMotionEventsReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetMotionEventsReply readGetMotionEventsReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     GetMotionEventsReply.GetMotionEventsReplyBuilder javaBuilder = GetMotionEventsReply.builder();
     int length = in.readCard32();
@@ -51,6 +60,11 @@ public final class GetMotionEventsReply implements XReply {
     return 32 + XObject.sizeOf(events);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -62,10 +76,18 @@ public final class GetMotionEventsReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private List<Timecoord> events;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + XObject.sizeOf(events);
     }
 
+    /**
+     * 构造GetMotionEventsReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetMotionEventsReplyBuilder() {
     }
@@ -91,6 +113,11 @@ public final class GetMotionEventsReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetMotionEventsReply build() {
       return new GetMotionEventsReply(this.sequenceNumber, this.events);
@@ -103,6 +130,12 @@ public final class GetMotionEventsReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetMotionEventsReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param events events
+   */
   @java.lang.SuppressWarnings("all")
   GetMotionEventsReply(final short sequenceNumber, final List<Timecoord> events) {
     if (events == null) {
@@ -112,16 +145,31 @@ public final class GetMotionEventsReply implements XReply {
     this.events = events;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetMotionEventsReply.GetMotionEventsReplyBuilder builder() {
     return new GetMotionEventsReply.GetMotionEventsReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Events
+   *
+   * @return 获取到的Events
+   */
   @java.lang.SuppressWarnings("all")
   public List<Timecoord> getEvents() {
     return this.events;

@@ -16,6 +16,9 @@ import static org.junit.Assert.assertTrue;
  */
 public class SqlSplitterTest {
 
+    /**
+     * 执行splitsCommonStatementsIgnoresLiteralSemicolons处理
+     */
     @Test
     public void splitsCommonStatementsAndIgnoresLiteralSemicolons() {
         String sql = """
@@ -32,6 +35,9 @@ public class SqlSplitterTest {
         assertTrue(statements.get(2).startsWith("DELETE FROM"));
     }
 
+    /**
+     * 执行splitsNestedSubqueriesWithoutBreakingParentheses处理
+     */
     @Test
     public void splitsNestedSubqueriesWithoutBreakingParentheses() {
         String sql = """
@@ -54,6 +60,9 @@ public class SqlSplitterTest {
         assertTrue(statements.get(1).startsWith("UPDATE"));
     }
 
+    /**
+     * 执行ignores行CommentsNestedBlockComments处理
+     */
     @Test
     public void ignoresLineCommentsAndNestedBlockComments() {
         String sql = """
@@ -70,6 +79,9 @@ public class SqlSplitterTest {
         assertTrue(statements.get(1).contains("-- comment; with semicolon"));
     }
 
+    /**
+     * 执行supportsMySQL分隔符DirectiveProcedure内容处理
+     */
     @Test
     public void supportsMySqlDelimiterDirectiveAndProcedureBody() {
         String sql = """
@@ -92,6 +104,9 @@ public class SqlSplitterTest {
         assertEquals("SELECT 3", statements.get(1));
     }
 
+    /**
+     * 执行preserves分隔符文本InsideLiteralsComments处理
+     */
     @Test
     public void preservesDelimiterTextInsideLiteralsAndComments() {
         String sql = """
@@ -110,6 +125,9 @@ public class SqlSplitterTest {
         assertTrue(statements.get(1).startsWith("UPDATE"));
     }
 
+    /**
+     * 执行supportsEscapedDoubleQuotedLiteral处理
+     */
     @Test
     public void supportsEscapedDoubleQuotedLiteral() {
         String sql = "SELECT \"a\\\\\\\"; b\"; SELECT 2;";
@@ -121,6 +139,9 @@ public class SqlSplitterTest {
         assertEquals("SELECT 2", statements.get(1));
     }
 
+    /**
+     * 执行supportsPostgreSQLDollarQuotedBodies处理
+     */
     @Test
     public void supportsPostgreSqlDollarQuotedBodies() {
         String sql = """
@@ -140,6 +161,9 @@ public class SqlSplitterTest {
         assertEquals("SELECT 2", statements.get(1));
     }
 
+    /**
+     * 执行supportsOracleQQuotesSlashTerminator处理
+     */
     @Test
     public void supportsOracleQQuotesAndSlashTerminator() {
         String sql = """
@@ -162,6 +186,9 @@ public class SqlSplitterTest {
         assertEquals("SELECT 1", statements.get(1));
     }
 
+    /**
+     * 执行keepsOracle类型SpecSeparateFromFollowingBlock处理
+     */
     @Test
     public void keepsOracleTypeSpecSeparateFromFollowingBlock() {
         String sql = """
@@ -184,6 +211,9 @@ public class SqlSplitterTest {
         assertEquals("CREATE TABLE \"T\" (\"ID\" NUMBER)", statements.get(2));
     }
 
+    /**
+     * 执行supportsSQL服务端GoBatches处理
+     */
     @Test
     public void supportsSqlServerGoBatches() {
         String sql = """
@@ -204,6 +234,9 @@ public class SqlSplitterTest {
         assertEquals("SELECT 2", statements.get(1));
     }
 
+    /**
+     * 执行supportsDmPlSQLQQuotes处理
+     */
     @Test
     public void supportsDmPlSqlAndQQuotes() {
         String sql = """
@@ -288,6 +321,9 @@ public class SqlSplitterTest {
         assertEquals("SELECT 1 FROM SYSIBM.SYSDUMMY1", statements.get(2));
     }
 
+    /**
+     * 执行supportsSqliteTransactionTriggerBodies处理
+     */
     @Test
     public void supportsSqliteTransactionAndTriggerBodies() {
         String transactionSql = """
@@ -340,6 +376,9 @@ public class SqlSplitterTest {
         assertEquals("COMMIT", viewRenameStatements.get(6));
     }
 
+    /**
+     * 执行ignoresEmptyTrailingSegments处理
+     */
     @Test
     public void ignoresEmptyAndTrailingSegments() {
         List<String> statements = SqlUtil.split(" ;;\nSELECT 1;;\n ", SqlDatabase.ANSI);

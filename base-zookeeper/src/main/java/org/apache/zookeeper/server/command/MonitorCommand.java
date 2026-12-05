@@ -30,6 +30,12 @@ import java.io.PrintWriter;
 
 public class MonitorCommand extends AbstractFourLetterCommand {
 
+    /**
+     * 构造MonitorCommand实例
+     *
+     * @param pw pw
+     * @param serverCnxn 服务端连接
+     */
     MonitorCommand(PrintWriter pw, ServerCnxn serverCnxn) {
         super(pw, serverCnxn);
     }
@@ -77,10 +83,22 @@ public class MonitorCommand extends AbstractFourLetterCommand {
         }
     }
 
+    /**
+     * 打印
+     *
+     * @param key 键
+     * @param number 数值
+     */
     private void print(String key, long number) {
         print(key, "" + number);
     }
 
+    /**
+     * 打印
+     *
+     * @param key 键
+     * @param value 值
+     */
     private void print(String key, String value) {
         pw.print("zk_");
         pw.print(key);

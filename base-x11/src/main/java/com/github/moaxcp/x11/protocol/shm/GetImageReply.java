@@ -12,6 +12,15 @@ public final class GetImageReply implements XReply {
   private final int visual;
   private final int size;
 
+  /**
+   * 读取Get图片Reply
+   *
+   * @param depth depth
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetImageReply readGetImageReply(byte depth, short sequenceNumber, X11Input in) throws IOException {
     GetImageReply.GetImageReplyBuilder javaBuilder = GetImageReply.builder();
     int length = in.readCard32();
@@ -40,6 +49,11 @@ public final class GetImageReply implements XReply {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -55,10 +69,18 @@ public final class GetImageReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int size;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造GetImageReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetImageReplyBuilder() {
     }
@@ -99,6 +121,11 @@ public final class GetImageReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetImageReply build() {
       return new GetImageReply(this.depth, this.sequenceNumber, this.visual, this.size);
@@ -111,6 +138,14 @@ public final class GetImageReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetImageReply实例
+   *
+   * @param depth depth
+   * @param sequenceNumber sequence数值
+   * @param visual visual
+   * @param size 大小
+   */
   @java.lang.SuppressWarnings("all")
   GetImageReply(final byte depth, final short sequenceNumber, final int visual, final int size) {
     this.depth = depth;
@@ -119,21 +154,41 @@ public final class GetImageReply implements XReply {
     this.size = size;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetImageReply.GetImageReplyBuilder builder() {
     return new GetImageReply.GetImageReplyBuilder();
   }
 
+  /**
+   * 获取Depth
+   *
+   * @return 获取到的Depth
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDepth() {
     return this.depth;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Visual
+   *
+   * @return 获取到的Visual
+   */
   @java.lang.SuppressWarnings("all")
   public int getVisual() {
     return this.visual;

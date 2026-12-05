@@ -12,14 +12,31 @@ public final class QueryProviderProperty implements TwoWayRequest<QueryProviderP
   private final int provider;
   private final int property;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<QueryProviderPropertyReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> QueryProviderPropertyReply.readQueryProviderPropertyReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取查询Provider属性
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryProviderProperty readQueryProviderProperty(X11Input in) throws IOException {
     QueryProviderProperty.QueryProviderPropertyBuilder javaBuilder = QueryProviderProperty.builder();
     byte majorOpcode = in.readCard8();
@@ -45,6 +62,11 @@ public final class QueryProviderProperty implements TwoWayRequest<QueryProviderP
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -56,10 +78,18 @@ public final class QueryProviderProperty implements TwoWayRequest<QueryProviderP
     @java.lang.SuppressWarnings("all")
     private int property;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造QueryProviderPropertyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryProviderPropertyBuilder() {
     }
@@ -82,6 +112,11 @@ public final class QueryProviderProperty implements TwoWayRequest<QueryProviderP
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryProviderProperty build() {
       return new QueryProviderProperty(this.provider, this.property);
@@ -94,22 +129,43 @@ public final class QueryProviderProperty implements TwoWayRequest<QueryProviderP
     }
   }
 
+  /**
+   * 构造QueryProviderProperty实例
+   *
+   * @param provider provider
+   * @param property 属性
+   */
   @java.lang.SuppressWarnings("all")
   QueryProviderProperty(final int provider, final int property) {
     this.provider = provider;
     this.property = property;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryProviderProperty.QueryProviderPropertyBuilder builder() {
     return new QueryProviderProperty.QueryProviderPropertyBuilder();
   }
 
+  /**
+   * 获取Provider
+   *
+   * @return 获取到的Provider
+   */
   @java.lang.SuppressWarnings("all")
   public int getProvider() {
     return this.provider;
   }
 
+  /**
+   * 获取属性
+   *
+   * @return 获取到的属性
+   */
   @java.lang.SuppressWarnings("all")
   public int getProperty() {
     return this.property;

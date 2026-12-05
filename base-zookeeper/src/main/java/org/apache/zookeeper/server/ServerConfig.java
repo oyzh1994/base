@@ -100,15 +100,45 @@ public class ServerConfig {
         maxSessionTimeout = config.getMaxSessionTimeout();
     }
 
+    /**
+     * 获取客户端端口地址
+     *
+     * @return 获取到的客户端端口地址
+     */
     public InetSocketAddress getClientPortAddress() {
         return clientPortAddress;
     }
+    /**
+     * 获取Secure客户端端口地址
+     *
+     * @return 获取到的Secure客户端端口地址
+     */
     public InetSocketAddress getSecureClientPortAddress() {
         return secureClientPortAddress;
     }
+    /**
+     * 获取数据目录
+     *
+     * @return 获取到的数据目录
+     */
     public File getDataDir() { return dataDir; }
+    /**
+     * 获取数据日志目录
+     *
+     * @return 获取到的数据日志目录
+     */
     public File getDataLogDir() { return dataLogDir; }
+    /**
+     * 获取Tick时间
+     *
+     * @return 获取到的Tick时间
+     */
     public int getTickTime() { return tickTime; }
+    /**
+     * 获取最大值客户端Cnxns
+     *
+     * @return 获取到的最大值客户端Cnxns
+     */
     public int getMaxClientCnxns() { return maxClientCnxns; }
     /** minimum session timeout in milliseconds, -1 if unset */
     public int getMinSessionTimeout() { return minSessionTimeout; }

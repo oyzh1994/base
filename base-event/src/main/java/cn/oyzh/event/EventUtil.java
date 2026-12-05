@@ -10,6 +10,11 @@ import java.util.function.Consumer;
  * @since 2024-11-01
  */
 public class EventUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private EventUtil() {
+    }
 
     /**
      * 事件总线对象

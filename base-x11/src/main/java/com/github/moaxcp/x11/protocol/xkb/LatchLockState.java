@@ -18,10 +18,22 @@ public final class LatchLockState implements OneWayRequest {
   private final boolean latchGroup;
   private final short groupLatch;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Latch锁状态
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static LatchLockState readLatchLockState(X11Input in) throws IOException {
     LatchLockState.LatchLockStateBuilder javaBuilder = LatchLockState.builder();
     byte majorOpcode = in.readCard8();
@@ -64,6 +76,11 @@ public final class LatchLockState implements OneWayRequest {
     out.writeCard16(groupLatch);
   }
 
+  /**
+   * 判断是否为AffectModLocksEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAffectModLocksEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -76,6 +93,11 @@ public final class LatchLockState implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为ModLocksEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isModLocksEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -88,6 +110,11 @@ public final class LatchLockState implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为AffectModLatchesEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAffectModLatchesEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -105,6 +132,11 @@ public final class LatchLockState implements OneWayRequest {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -128,6 +160,11 @@ public final class LatchLockState implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private short groupLatch;
 
+    /**
+     * 判断是否为AffectModLocksEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAffectModLocksEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -140,6 +177,11 @@ public final class LatchLockState implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取affectModLocksEnable
+     *
+     * @return 处理结果
+     */
     public LatchLockState.LatchLockStateBuilder affectModLocksEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         affectModLocks((byte) m.enableFor(affectModLocks));
@@ -147,6 +189,11 @@ public final class LatchLockState implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取affectModLocksDisable
+     *
+     * @return 处理结果
+     */
     public LatchLockState.LatchLockStateBuilder affectModLocksDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         affectModLocks((byte) m.disableFor(affectModLocks));
@@ -154,6 +201,11 @@ public final class LatchLockState implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为ModLocksEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isModLocksEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -166,6 +218,11 @@ public final class LatchLockState implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取modLocksEnable
+     *
+     * @return 处理结果
+     */
     public LatchLockState.LatchLockStateBuilder modLocksEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         modLocks((byte) m.enableFor(modLocks));
@@ -173,6 +230,11 @@ public final class LatchLockState implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取modLocksDisable
+     *
+     * @return 处理结果
+     */
     public LatchLockState.LatchLockStateBuilder modLocksDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         modLocks((byte) m.disableFor(modLocks));
@@ -180,16 +242,33 @@ public final class LatchLockState implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取组锁
+     *
+     * @param groupLock 组锁
+     * @return 处理结果
+     */
     public LatchLockState.LatchLockStateBuilder groupLock(Group groupLock) {
       this.groupLock = (byte) groupLock.getValue();
       return this;
     }
 
+    /**
+     * 获取组锁
+     *
+     * @param groupLock 组锁
+     * @return 处理结果
+     */
     public LatchLockState.LatchLockStateBuilder groupLock(byte groupLock) {
       this.groupLock = groupLock;
       return this;
     }
 
+    /**
+     * 判断是否为AffectModLatchesEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAffectModLatchesEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -202,6 +281,11 @@ public final class LatchLockState implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取affectModLatchesEnable
+     *
+     * @return 处理结果
+     */
     public LatchLockState.LatchLockStateBuilder affectModLatchesEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         affectModLatches((byte) m.enableFor(affectModLatches));
@@ -209,6 +293,11 @@ public final class LatchLockState implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取affectModLatchesDisable
+     *
+     * @return 处理结果
+     */
     public LatchLockState.LatchLockStateBuilder affectModLatchesDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         affectModLatches((byte) m.disableFor(affectModLatches));
@@ -216,10 +305,18 @@ public final class LatchLockState implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造LatchLockStateBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     LatchLockStateBuilder() {
     }
@@ -287,6 +384,11 @@ public final class LatchLockState implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public LatchLockState build() {
       return new LatchLockState(this.deviceSpec, this.affectModLocks, this.modLocks, this.lockGroup, this.groupLock, this.affectModLatches, this.latchGroup, this.groupLatch);
@@ -299,6 +401,18 @@ public final class LatchLockState implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造LatchLockState实例
+   *
+   * @param deviceSpec deviceSpec
+   * @param affectModLocks affectModLocks
+   * @param modLocks modLocks
+   * @param lockGroup 锁组
+   * @param groupLock 组锁
+   * @param affectModLatches affectModLatches
+   * @param latchGroup latch组
+   * @param groupLatch 组Latch
+   */
   @java.lang.SuppressWarnings("all")
   LatchLockState(final short deviceSpec, final byte affectModLocks, final byte modLocks, final boolean lockGroup, final byte groupLock, final byte affectModLatches, final boolean latchGroup, final short groupLatch) {
     this.deviceSpec = deviceSpec;
@@ -311,46 +425,91 @@ public final class LatchLockState implements OneWayRequest {
     this.groupLatch = groupLatch;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static LatchLockState.LatchLockStateBuilder builder() {
     return new LatchLockState.LatchLockStateBuilder();
   }
 
+  /**
+   * 获取DeviceSpec
+   *
+   * @return 获取到的DeviceSpec
+   */
   @java.lang.SuppressWarnings("all")
   public short getDeviceSpec() {
     return this.deviceSpec;
   }
 
+  /**
+   * 获取AffectModLocks
+   *
+   * @return 获取到的AffectModLocks
+   */
   @java.lang.SuppressWarnings("all")
   public byte getAffectModLocks() {
     return this.affectModLocks;
   }
 
+  /**
+   * 获取ModLocks
+   *
+   * @return 获取到的ModLocks
+   */
   @java.lang.SuppressWarnings("all")
   public byte getModLocks() {
     return this.modLocks;
   }
 
+  /**
+   * 判断是否为锁组
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isLockGroup() {
     return this.lockGroup;
   }
 
+  /**
+   * 获取组锁
+   *
+   * @return 获取到的组锁
+   */
   @java.lang.SuppressWarnings("all")
   public byte getGroupLock() {
     return this.groupLock;
   }
 
+  /**
+   * 获取AffectModLatches
+   *
+   * @return 获取到的AffectModLatches
+   */
   @java.lang.SuppressWarnings("all")
   public byte getAffectModLatches() {
     return this.affectModLatches;
   }
 
+  /**
+   * 判断是否为Latch组
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isLatchGroup() {
     return this.latchGroup;
   }
 
+  /**
+   * 获取组Latch
+   *
+   * @return 获取到的组Latch
+   */
   @java.lang.SuppressWarnings("all")
   public short getGroupLatch() {
     return this.groupLatch;

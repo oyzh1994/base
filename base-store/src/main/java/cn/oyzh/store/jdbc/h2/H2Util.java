@@ -19,6 +19,11 @@ import java.util.List;
  * @since 2024-10-18
  */
 public class H2Util {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private H2Util() {
+    }
 
     /**
      * 包装标识符，转为大写并加上反引号

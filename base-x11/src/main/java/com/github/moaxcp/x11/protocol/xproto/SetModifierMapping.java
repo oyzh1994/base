@@ -11,14 +11,31 @@ public final class SetModifierMapping implements TwoWayRequest<SetModifierMappin
   public static final byte OPCODE = 118;
   private final byte[] keycodes;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<SetModifierMappingReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> SetModifierMappingReply.readSetModifierMappingReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetModifierMapping
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetModifierMapping readSetModifierMapping(X11Input in) throws IOException {
     SetModifierMapping.SetModifierMappingBuilder javaBuilder = SetModifierMapping.builder();
     byte keycodesPerModifier = in.readCard8();
@@ -44,6 +61,11 @@ public final class SetModifierMapping implements TwoWayRequest<SetModifierMappin
     return 4 + 1 * keycodes.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -53,10 +75,18 @@ public final class SetModifierMapping implements TwoWayRequest<SetModifierMappin
     @java.lang.SuppressWarnings("all")
     private byte[] keycodes;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 4 + 1 * keycodes.length;
     }
 
+    /**
+     * 构造SetModifierMappingBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetModifierMappingBuilder() {
     }
@@ -73,6 +103,11 @@ public final class SetModifierMapping implements TwoWayRequest<SetModifierMappin
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetModifierMapping build() {
       return new SetModifierMapping(this.keycodes);
@@ -85,6 +120,11 @@ public final class SetModifierMapping implements TwoWayRequest<SetModifierMappin
     }
   }
 
+  /**
+   * 构造SetModifierMapping实例
+   *
+   * @param keycodes keycodes
+   */
   @java.lang.SuppressWarnings("all")
   SetModifierMapping(final byte[] keycodes) {
     if (keycodes == null) {
@@ -93,11 +133,21 @@ public final class SetModifierMapping implements TwoWayRequest<SetModifierMappin
     this.keycodes = keycodes;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetModifierMapping.SetModifierMappingBuilder builder() {
     return new SetModifierMapping.SetModifierMappingBuilder();
   }
 
+  /**
+   * 获取Keycodes
+   *
+   * @return 获取到的Keycodes
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getKeycodes() {
     return this.keycodes;

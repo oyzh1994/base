@@ -19,6 +19,11 @@ public enum LockDeviceFlags implements IntValue {
 
   private int value;
 
+  /**
+   * 构造LockDeviceFlags实例
+   *
+   * @param value 值
+   */
   LockDeviceFlags(int value) {
     this.value = value;
   }
@@ -28,6 +33,12 @@ public enum LockDeviceFlags implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static LockDeviceFlags getByCode(int code) {
     return byCode.get(code);
   }

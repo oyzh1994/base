@@ -22,6 +22,11 @@ import java.util.regex.Pattern;
  * @since 2024-10-18
  */
 public class SSHUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private SSHUtil() {
+    }
 
     /**
      * 排除端口

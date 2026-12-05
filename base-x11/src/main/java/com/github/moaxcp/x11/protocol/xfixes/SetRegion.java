@@ -15,10 +15,22 @@ public final class SetRegion implements OneWayRequest {
   private final int region;
   private final List<Rectangle> rectangles;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetRegion
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetRegion readSetRegion(X11Input in) throws IOException {
     SetRegion.SetRegionBuilder javaBuilder = SetRegion.builder();
     int javaStart = 1;
@@ -57,6 +69,11 @@ public final class SetRegion implements OneWayRequest {
     return 8 + XObject.sizeOf(rectangles);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -68,10 +85,18 @@ public final class SetRegion implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private List<Rectangle> rectangles;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8 + XObject.sizeOf(rectangles);
     }
 
+    /**
+     * 构造SetRegionBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetRegionBuilder() {
     }
@@ -97,6 +122,11 @@ public final class SetRegion implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetRegion build() {
       return new SetRegion(this.region, this.rectangles);
@@ -109,6 +139,12 @@ public final class SetRegion implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetRegion实例
+   *
+   * @param region region
+   * @param rectangles rectangles
+   */
   @java.lang.SuppressWarnings("all")
   SetRegion(final int region, final List<Rectangle> rectangles) {
     if (rectangles == null) {
@@ -118,16 +154,31 @@ public final class SetRegion implements OneWayRequest {
     this.rectangles = rectangles;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetRegion.SetRegionBuilder builder() {
     return new SetRegion.SetRegionBuilder();
   }
 
+  /**
+   * 获取Region
+   *
+   * @return 获取到的Region
+   */
   @java.lang.SuppressWarnings("all")
   public int getRegion() {
     return this.region;
   }
 
+  /**
+   * 获取Rectangles
+   *
+   * @return 获取到的Rectangles
+   */
   @java.lang.SuppressWarnings("all")
   public List<Rectangle> getRectangles() {
     return this.rectangles;

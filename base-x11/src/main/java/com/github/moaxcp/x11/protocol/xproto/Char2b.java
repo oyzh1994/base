@@ -10,6 +10,13 @@ public final class Char2b implements XStruct {
   private final byte byte1;
   private final byte byte2;
 
+  /**
+   * 读取Char2b
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Char2b readChar2b(X11Input in) throws IOException {
     Char2b.Char2bBuilder javaBuilder = Char2b.builder();
     byte byte1 = in.readCard8();
@@ -30,6 +37,11 @@ public final class Char2b implements XStruct {
     return 2;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -41,10 +53,18 @@ public final class Char2b implements XStruct {
     @java.lang.SuppressWarnings("all")
     private byte byte2;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 2;
     }
 
+    /**
+     * 构造Char2bBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     Char2bBuilder() {
     }
@@ -67,6 +87,11 @@ public final class Char2b implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Char2b build() {
       return new Char2b(this.byte1, this.byte2);
@@ -79,22 +104,43 @@ public final class Char2b implements XStruct {
     }
   }
 
+  /**
+   * 构造Char2b实例
+   *
+   * @param byte1 byte1
+   * @param byte2 byte2
+   */
   @java.lang.SuppressWarnings("all")
   Char2b(final byte byte1, final byte byte2) {
     this.byte1 = byte1;
     this.byte2 = byte2;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Char2b.Char2bBuilder builder() {
     return new Char2b.Char2bBuilder();
   }
 
+  /**
+   * 获取Byte1
+   *
+   * @return 获取到的Byte1
+   */
   @java.lang.SuppressWarnings("all")
   public byte getByte1() {
     return this.byte1;
   }
 
+  /**
+   * 获取Byte2
+   *
+   * @return 获取到的Byte2
+   */
   @java.lang.SuppressWarnings("all")
   public byte getByte2() {
     return this.byte2;

@@ -35,24 +35,58 @@ public class AtomicFileWritingIdiom {
 
     public static interface OutputStreamStatement {
 
+        /**
+         * 写入
+         *
+         * @param os os
+         * @throws IOException 异常
+         */
         public void write(OutputStream os) throws IOException;
 
     }
 
     public static interface WriterStatement {
 
+        /**
+         * 写入
+         *
+         * @param os os
+         * @throws IOException 异常
+         */
         public void write(Writer os) throws IOException;
 
     }
 
+    /**
+     * 构造AtomicFileWritingIdiom实例
+     *
+     * @param targetFile 目标文件
+     * @param osStmt osStmt
+     * @throws IOException 异常
+     */
     public AtomicFileWritingIdiom(File targetFile, OutputStreamStatement osStmt)  throws IOException {
         this(targetFile, osStmt, null);
     }
 
+    /**
+     * 构造AtomicFileWritingIdiom实例
+     *
+     * @param targetFile 目标文件
+     * @param wStmt wStmt
+     * @throws IOException 异常
+     */
     public AtomicFileWritingIdiom(File targetFile, WriterStatement wStmt)  throws IOException {
         this(targetFile, null, wStmt);
     }
 
+    /**
+     * 构造AtomicFileWritingIdiom实例
+     *
+     * @param targetFile 目标文件
+     * @param osStmt osStmt
+     * @param wStmt wStmt
+     * @throws IOException 异常
+     */
     private AtomicFileWritingIdiom(File targetFile, OutputStreamStatement osStmt, WriterStatement wStmt)  throws IOException {
         AtomicFileOutputStream out = null;
         boolean error = true;

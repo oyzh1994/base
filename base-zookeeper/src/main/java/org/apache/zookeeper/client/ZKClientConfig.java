@@ -55,14 +55,29 @@ public class ZKClientConfig extends ZKConfig {
     public static final String SECURE_CLIENT = ZooKeeper.SECURE_CLIENT;
     public static final int CLIENT_MAX_PACKET_LENGTH_DEFAULT = 4096 * 1024; /* 4 MB */
 
+    /**
+     * 构造ZKClientConfig实例
+     */
     public ZKClientConfig() {
         super();
     }
 
+    /**
+     * 构造ZKClientConfig实例
+     *
+     * @param configFile 配置文件
+     * @throws ConfigException 异常
+     */
     public ZKClientConfig(File configFile) throws ConfigException {
         super(configFile);
     }
 
+    /**
+     * 构造ZKClientConfig实例
+     *
+     * @param configPath 配置路径
+     * @throws ConfigException 异常
+     */
     public ZKClientConfig(String configPath) throws ConfigException {
         super(configPath);
     }

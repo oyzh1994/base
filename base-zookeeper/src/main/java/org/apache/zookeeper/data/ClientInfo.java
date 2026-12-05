@@ -28,38 +28,86 @@ import org.apache.jute.Record;
 public class ClientInfo implements Record {
   private String authScheme;
   private String user;
+  /**
+   * 构造ClientInfo实例
+   */
   public ClientInfo() {
   }
+  /**
+   * 构造ClientInfo实例
+   *
+   * @param authScheme authScheme
+   * @param user 用户
+   */
   public ClientInfo(
         String authScheme,
         String user) {
     this.authScheme=authScheme;
     this.user=user;
   }
+  /**
+   * 获取AuthScheme
+   *
+   * @return 获取到的AuthScheme
+   */
   public String getAuthScheme() {
     return authScheme;
   }
+  /**
+   * 设置AuthScheme
+   *
+   * @param m_ m
+   */
   public void setAuthScheme(String m_) {
     authScheme=m_;
   }
+  /**
+   * 获取用户
+   *
+   * @return 获取到的用户
+   */
   public String getUser() {
     return user;
   }
+  /**
+   * 设置用户
+   *
+   * @param m_ m
+   */
   public void setUser(String m_) {
     user=m_;
   }
+  /**
+   * 序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void serialize(OutputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(this,tag);
     a_.writeString(authScheme,"authScheme");
     a_.writeString(user,"user");
     a_.endRecord(this,tag);
   }
+  /**
+   * 反序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void deserialize(InputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(tag);
     authScheme=a_.readString("authScheme");
     user=a_.readString("user");
     a_.endRecord(tag);
 }
+  /**
+   * 转换为字符串
+   *
+   * @return 结果字符串
+   */
   public String toString() {
     try {
       java.io.ByteArrayOutputStream s =
@@ -76,14 +124,33 @@ public class ClientInfo implements Record {
     }
     return "ERROR";
   }
+  /**
+   * 写入
+   *
+   * @param out out
+   * @throws java.io.IOException 异常
+   */
   public void write(java.io.DataOutput out) throws java.io.IOException {
     BinaryOutputArchive archive = new BinaryOutputArchive(out);
     serialize(archive, "");
   }
+  /**
+   * 读取Fields
+   *
+   * @param in in
+   * @throws java.io.IOException 异常
+   */
   public void readFields(java.io.DataInput in) throws java.io.IOException {
     BinaryInputArchive archive = new BinaryInputArchive(in);
     deserialize(archive, "");
   }
+  /**
+   * 比较大小
+   *
+   * @param peer_ peer
+   * @return 处理结果
+   * @throws ClassCastException 异常
+   */
   public int compareTo (Object peer_) throws ClassCastException {
     if (!(peer_ instanceof ClientInfo)) {
       throw new ClassCastException("Comparing different types of records.");
@@ -96,6 +163,12 @@ public class ClientInfo implements Record {
     if (ret != 0) return ret;
      return ret;
   }
+  /**
+   * 比较对象是否相等
+   *
+   * @param peer_ peer
+   * @return 是否满足条件
+   */
   public boolean equals(Object peer_) {
     if (!(peer_ instanceof ClientInfo)) {
       return false;
@@ -111,6 +184,11 @@ public class ClientInfo implements Record {
     if (!ret) return ret;
      return ret;
   }
+  /**
+   * 获取哈希码
+   *
+   * @return 判断是否成立
+   */
   public int hashCode() {
     int result = 17;
     int ret;
@@ -120,6 +198,11 @@ public class ClientInfo implements Record {
     result = 37*result + ret;
     return result;
   }
+  /**
+   * 获取signature
+   *
+   * @return 结果字符串
+   */
   public static String signature() {
     return "LClientInfo(ss)";
   }

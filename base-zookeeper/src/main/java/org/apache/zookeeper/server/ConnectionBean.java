@@ -42,6 +42,12 @@ public class ConnectionBean implements ConnectionMXBean, ZKMBeanInfo {
     private final String remoteIP;
     private final long sessionId;
 
+    /**
+     * 构造ConnectionBean实例
+     *
+     * @param connection 连接
+     * @param zk zk
+     */
     public ConnectionBean(ServerCnxn connection,ZooKeeperServer zk){
         this.connection = connection;
         this.stats = connection;
@@ -61,10 +67,20 @@ public class ConnectionBean implements ConnectionMXBean, ZKMBeanInfo {
         sessionId = connection.getSessionId();
     }
 
+    /**
+     * 获取会话标识
+     *
+     * @return 获取到的会话标识
+     */
     public String getSessionId() {
         return "0x" + Long.toHexString(sessionId);
     }
 
+    /**
+     * 获取来源IP 地址
+     *
+     * @return 获取到的来源IP 地址
+     */
     public String getSourceIP() {
         InetSocketAddress sockAddr = connection.getRemoteSocketAddress();
         if (sockAddr == null) {
@@ -74,15 +90,30 @@ public class ConnectionBean implements ConnectionMXBean, ZKMBeanInfo {
             + ":" + sockAddr.getPort();
     }
 
+    /**
+     * 获取名称
+     *
+     * @return 获取到的名称
+     */
     public String getName() {
         return MBeanRegistry.getInstance().makeFullPath("Connections", remoteIP,
                 getSessionId());
     }
 
+    /**
+     * 判断是否为Hidden
+     *
+     * @return 是否满足条件
+     */
     public boolean isHidden() {
         return false;
     }
 
+    /**
+     * 获取EphemeralNodes
+     *
+     * @return 获取到的EphemeralNodes
+     */
     public String[] getEphemeralNodes() {
         if(zk.getZKDatabase()  !=null){
             String[] res = zk.getZKDatabase().getEphemerals(sessionId)
@@ -93,10 +124,18 @@ public class ConnectionBean implements ConnectionMXBean, ZKMBeanInfo {
         return null;
     }
 
+    /**
+     * 获取Started时间
+     *
+     * @return 获取到的Started时间
+     */
     public String getStartedTime() {
         return stats.getEstablished().toString();
     }
 
+    /**
+     * 终止会话
+     */
     public void terminateSession() {
         try {
             zk.closeSession(sessionId);
@@ -106,10 +145,16 @@ public class ConnectionBean implements ConnectionMXBean, ZKMBeanInfo {
         }
     }
 
+    /**
+     * 终止连接
+     */
     public void terminateConnection() {
         connection.sendCloseSession();
     }
 
+    /**
+     * 重置Counters
+     */
     public void resetCounters() {
         stats.resetStats();
     }
@@ -120,50 +165,110 @@ public class ConnectionBean implements ConnectionMXBean, ZKMBeanInfo {
             + ",SessionId=0x" + getSessionId() + "}";
     }
 
+    /**
+     * 获取OutstandingRequests
+     *
+     * @return 获取到的OutstandingRequests
+     */
     public long getOutstandingRequests() {
         return stats.getOutstandingRequests();
     }
 
+    /**
+     * 获取PacketsReceived
+     *
+     * @return 获取到的PacketsReceived
+     */
     public long getPacketsReceived() {
         return stats.getPacketsReceived();
     }
 
+    /**
+     * 获取PacketsSent
+     *
+     * @return 获取到的PacketsSent
+     */
     public long getPacketsSent() {
         return stats.getPacketsSent();
     }
 
+    /**
+     * 获取会话超时时间
+     *
+     * @return 获取到的会话超时时间
+     */
     public int getSessionTimeout() {
         return connection.getSessionTimeout();
     }
 
+    /**
+     * 获取最小值Latency
+     *
+     * @return 获取到的最小值Latency
+     */
     public long getMinLatency() {
         return stats.getMinLatency();
     }
 
+    /**
+     * 获取AvgLatency
+     *
+     * @return 获取到的AvgLatency
+     */
     public long getAvgLatency() {
         return stats.getAvgLatency();
     }
 
+    /**
+     * 获取最大值Latency
+     *
+     * @return 获取到的最大值Latency
+     */
     public long getMaxLatency() {
         return stats.getMaxLatency();
     }
 
+    /**
+     * 获取LastOperation
+     *
+     * @return 获取到的LastOperation
+     */
     public String getLastOperation() {
         return stats.getLastOperation();
     }
 
+    /**
+     * 获取LastCxid
+     *
+     * @return 获取到的LastCxid
+     */
     public String getLastCxid() {
         return "0x" + Long.toHexString(stats.getLastCxid());
     }
 
+    /**
+     * 获取LastZXID
+     *
+     * @return 获取到的LastZXID
+     */
     public String getLastZxid() {
         return "0x" + Long.toHexString(stats.getLastZxid());
     }
 
+    /**
+     * 获取Last响应时间
+     *
+     * @return 获取到的Last响应时间
+     */
     public String getLastResponseTime() {
         return Time.elapsedTimeToDate(stats.getLastResponseTime()).toString();
     }
 
+    /**
+     * 获取LastLatency
+     *
+     * @return 获取到的LastLatency
+     */
     public long getLastLatency() {
         return stats.getLastLatency();
     }

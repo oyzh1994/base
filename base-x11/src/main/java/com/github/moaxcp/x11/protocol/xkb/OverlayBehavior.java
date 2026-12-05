@@ -10,6 +10,13 @@ public final class OverlayBehavior implements BehaviorUnion, XStruct {
   private final byte type;
   private final byte key;
 
+  /**
+   * 读取OverlayBehavior
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static OverlayBehavior readOverlayBehavior(X11Input in) throws IOException {
     OverlayBehavior.OverlayBehaviorBuilder javaBuilder = OverlayBehavior.builder();
     byte type = in.readCard8();
@@ -30,6 +37,11 @@ public final class OverlayBehavior implements BehaviorUnion, XStruct {
     return 2;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -41,10 +53,18 @@ public final class OverlayBehavior implements BehaviorUnion, XStruct {
     @java.lang.SuppressWarnings("all")
     private byte key;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 2;
     }
 
+    /**
+     * 构造OverlayBehaviorBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     OverlayBehaviorBuilder() {
     }
@@ -67,6 +87,11 @@ public final class OverlayBehavior implements BehaviorUnion, XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public OverlayBehavior build() {
       return new OverlayBehavior(this.type, this.key);
@@ -79,22 +104,43 @@ public final class OverlayBehavior implements BehaviorUnion, XStruct {
     }
   }
 
+  /**
+   * 构造OverlayBehavior实例
+   *
+   * @param type 类型
+   * @param key 键
+   */
   @java.lang.SuppressWarnings("all")
   OverlayBehavior(final byte type, final byte key) {
     this.type = type;
     this.key = key;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static OverlayBehavior.OverlayBehaviorBuilder builder() {
     return new OverlayBehavior.OverlayBehaviorBuilder();
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getType() {
     return this.type;
   }
 
+  /**
+   * 获取键
+   *
+   * @return 获取到的键
+   */
   @java.lang.SuppressWarnings("all")
   public byte getKey() {
     return this.key;

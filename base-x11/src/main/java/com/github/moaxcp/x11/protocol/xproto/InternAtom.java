@@ -12,14 +12,31 @@ public final class InternAtom implements TwoWayRequest<InternAtomReply> {
   private final boolean onlyIfExists;
   private final byte[] name;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<InternAtomReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> InternAtomReply.readInternAtomReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取InternAtom
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static InternAtom readInternAtom(X11Input in) throws IOException {
     InternAtom.InternAtomBuilder javaBuilder = InternAtom.builder();
     boolean onlyIfExists = in.readBool();
@@ -50,6 +67,11 @@ public final class InternAtom implements TwoWayRequest<InternAtomReply> {
     return 8 + 1 * name.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -61,10 +83,18 @@ public final class InternAtom implements TwoWayRequest<InternAtomReply> {
     @java.lang.SuppressWarnings("all")
     private byte[] name;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8 + 1 * name.length;
     }
 
+    /**
+     * 构造InternAtomBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     InternAtomBuilder() {
     }
@@ -90,6 +120,11 @@ public final class InternAtom implements TwoWayRequest<InternAtomReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public InternAtom build() {
       return new InternAtom(this.onlyIfExists, this.name);
@@ -102,6 +137,12 @@ public final class InternAtom implements TwoWayRequest<InternAtomReply> {
     }
   }
 
+  /**
+   * 构造InternAtom实例
+   *
+   * @param onlyIfExists onlyIfExists
+   * @param name 名称
+   */
   @java.lang.SuppressWarnings("all")
   InternAtom(final boolean onlyIfExists, final byte[] name) {
     if (name == null) {
@@ -111,16 +152,31 @@ public final class InternAtom implements TwoWayRequest<InternAtomReply> {
     this.name = name;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static InternAtom.InternAtomBuilder builder() {
     return new InternAtom.InternAtomBuilder();
   }
 
+  /**
+   * 判断是否为OnlyIfExists
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isOnlyIfExists() {
     return this.onlyIfExists;
   }
 
+  /**
+   * 获取名称
+   *
+   * @return 获取到的名称
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getName() {
     return this.name;

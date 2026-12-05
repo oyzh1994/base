@@ -11,14 +11,31 @@ public final class GetCrtcGamma implements TwoWayRequest<GetCrtcGammaReply> {
   public static final byte OPCODE = 23;
   private final int crtc;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetCrtcGammaReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetCrtcGammaReply.readGetCrtcGammaReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetCrtcGamma
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetCrtcGamma readGetCrtcGamma(X11Input in) throws IOException {
     GetCrtcGamma.GetCrtcGammaBuilder javaBuilder = GetCrtcGamma.builder();
     byte majorOpcode = in.readCard8();
@@ -41,6 +58,11 @@ public final class GetCrtcGamma implements TwoWayRequest<GetCrtcGammaReply> {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +72,18 @@ public final class GetCrtcGamma implements TwoWayRequest<GetCrtcGammaReply> {
     @java.lang.SuppressWarnings("all")
     private int crtc;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造GetCrtcGammaBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetCrtcGammaBuilder() {
     }
@@ -67,6 +97,11 @@ public final class GetCrtcGamma implements TwoWayRequest<GetCrtcGammaReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetCrtcGamma build() {
       return new GetCrtcGamma(this.crtc);
@@ -79,16 +114,31 @@ public final class GetCrtcGamma implements TwoWayRequest<GetCrtcGammaReply> {
     }
   }
 
+  /**
+   * 构造GetCrtcGamma实例
+   *
+   * @param crtc crtc
+   */
   @java.lang.SuppressWarnings("all")
   GetCrtcGamma(final int crtc) {
     this.crtc = crtc;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetCrtcGamma.GetCrtcGammaBuilder builder() {
     return new GetCrtcGamma.GetCrtcGammaBuilder();
   }
 
+  /**
+   * 获取Crtc
+   *
+   * @return 获取到的Crtc
+   */
   @java.lang.SuppressWarnings("all")
   public int getCrtc() {
     return this.crtc;

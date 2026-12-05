@@ -10,6 +10,11 @@ import java.util.List;
  * @since 2026-09-18
  */
 public class JFXUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private JFXUtil() {
+    }
 
     /**
      * Windows平台所需的微软运行时动态库名称（不含扩展名）

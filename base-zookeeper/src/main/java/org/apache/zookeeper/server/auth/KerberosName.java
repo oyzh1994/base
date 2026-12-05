@@ -132,9 +132,6 @@ public class KerberosName {
     return defaultRealm;
   }
 
-  /**
-   * Put the name back together from the parts.
-   */
   @Override
   public String toString() {
     StringBuilder result = new StringBuilder();
@@ -186,6 +183,9 @@ public class KerberosName {
     private final String toPattern;
     private final boolean repeat;
 
+    /**
+     * 构造Rule实例
+     */
     Rule() {
       isDefault = true;
       numOfComponents = 0;
@@ -196,6 +196,16 @@ public class KerberosName {
       repeat = false;
     }
 
+    /**
+     * 构造Rule实例
+     *
+     * @param numOfComponents 数值Components
+     * @param format 格式
+     * @param match match
+     * @param fromPattern from模式
+     * @param toPattern to模式
+     * @param repeat repeat
+     */
     Rule(int numOfComponents, String format, String match, String fromPattern,
          String toPattern, boolean repeat) {
       isDefault = false;
@@ -326,6 +336,12 @@ public class KerberosName {
     }
   }
 
+  /**
+   * 解析Rules
+   *
+   * @param rules rules
+   * @return 结果集合
+   */
   static List<Rule> parseRules(String rules) {
     List<Rule> result = new ArrayList<Rule>();
     String remaining = rules.trim();
@@ -361,9 +377,20 @@ public class KerberosName {
 
   @SuppressWarnings("serial")
   public static class BadFormatString extends IOException {
+    /**
+     * 构造BadFormatString实例
+     *
+     * @param msg 消息
+     */
     BadFormatString(String msg) {
       super(msg);
     }
+    /**
+     * 构造BadFormatString实例
+     *
+     * @param msg 消息
+     * @param err 异常
+     */
     BadFormatString(String msg, Throwable err) {
       super(msg, err);
     }
@@ -371,6 +398,11 @@ public class KerberosName {
 
   @SuppressWarnings("serial")
   public static class NoMatchingRule extends IOException {
+    /**
+     * 构造NoMatchingRule实例
+     *
+     * @param msg 消息
+     */
     NoMatchingRule(String msg) {
       super(msg);
     }
@@ -402,6 +434,11 @@ public class KerberosName {
     throw new NoMatchingRule("No rules applied to " + toString());
   }
 
+  /**
+   * 打印Rules
+   *
+   * @throws IOException 异常
+   */
   static void printRules() throws IOException {
     int i = 0;
     for(Rule r: rules) {
@@ -409,6 +446,12 @@ public class KerberosName {
     }
   }
 
+  /**
+   * 程序入口
+   *
+   * @param args 参数
+   * @throws Exception 异常
+   */
   public static void main(String[] args) throws Exception {
     for(String arg: args) {
       KerberosName name = new KerberosName(arg);

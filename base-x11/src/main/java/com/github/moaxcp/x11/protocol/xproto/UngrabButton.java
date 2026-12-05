@@ -12,10 +12,22 @@ public final class UngrabButton implements OneWayRequest {
   private final int grabWindow;
   private final short modifiers;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取UngrabButton
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static UngrabButton readUngrabButton(X11Input in) throws IOException {
     UngrabButton.UngrabButtonBuilder javaBuilder = UngrabButton.builder();
     byte button = in.readCard8();
@@ -39,6 +51,11 @@ public final class UngrabButton implements OneWayRequest {
     out.writePad(2);
   }
 
+  /**
+   * 判断是否为ModifiersEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isModifiersEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -56,6 +73,11 @@ public final class UngrabButton implements OneWayRequest {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -69,16 +91,33 @@ public final class UngrabButton implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private short modifiers;
 
+    /**
+     * 获取button
+     *
+     * @param button button
+     * @return 处理结果
+     */
     public UngrabButton.UngrabButtonBuilder button(ButtonIndex button) {
       this.button = (byte) button.getValue();
       return this;
     }
 
+    /**
+     * 获取button
+     *
+     * @param button button
+     * @return 处理结果
+     */
     public UngrabButton.UngrabButtonBuilder button(byte button) {
       this.button = button;
       return this;
     }
 
+    /**
+     * 判断是否为ModifiersEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isModifiersEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -91,6 +130,11 @@ public final class UngrabButton implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取modifiersEnable
+     *
+     * @return 处理结果
+     */
     public UngrabButton.UngrabButtonBuilder modifiersEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         modifiers((short) m.enableFor(modifiers));
@@ -98,6 +142,11 @@ public final class UngrabButton implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取modifiersDisable
+     *
+     * @return 处理结果
+     */
     public UngrabButton.UngrabButtonBuilder modifiersDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         modifiers((short) m.disableFor(modifiers));
@@ -105,10 +154,18 @@ public final class UngrabButton implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造UngrabButtonBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     UngrabButtonBuilder() {
     }
@@ -131,6 +188,11 @@ public final class UngrabButton implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public UngrabButton build() {
       return new UngrabButton(this.button, this.grabWindow, this.modifiers);
@@ -143,6 +205,13 @@ public final class UngrabButton implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造UngrabButton实例
+   *
+   * @param button button
+   * @param grabWindow grab窗口
+   * @param modifiers modifiers
+   */
   @java.lang.SuppressWarnings("all")
   UngrabButton(final byte button, final int grabWindow, final short modifiers) {
     this.button = button;
@@ -150,21 +219,41 @@ public final class UngrabButton implements OneWayRequest {
     this.modifiers = modifiers;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static UngrabButton.UngrabButtonBuilder builder() {
     return new UngrabButton.UngrabButtonBuilder();
   }
 
+  /**
+   * 获取Button
+   *
+   * @return 获取到的Button
+   */
   @java.lang.SuppressWarnings("all")
   public byte getButton() {
     return this.button;
   }
 
+  /**
+   * 获取Grab窗口
+   *
+   * @return 获取到的Grab窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getGrabWindow() {
     return this.grabWindow;
   }
 
+  /**
+   * 获取Modifiers
+   *
+   * @return 获取到的Modifiers
+   */
   @java.lang.SuppressWarnings("all")
   public short getModifiers() {
     return this.modifiers;

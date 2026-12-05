@@ -12,14 +12,31 @@ public final class GetVersion implements TwoWayRequest<GetVersionReply> {
   private final byte majorVersion;
   private final short minorVersion;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetVersionReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetVersionReply.readGetVersionReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Get版本
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetVersion readGetVersion(X11Input in) throws IOException {
     GetVersion.GetVersionBuilder javaBuilder = GetVersion.builder();
     byte majorOpcode = in.readCard8();
@@ -47,6 +64,11 @@ public final class GetVersion implements TwoWayRequest<GetVersionReply> {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -58,10 +80,18 @@ public final class GetVersion implements TwoWayRequest<GetVersionReply> {
     @java.lang.SuppressWarnings("all")
     private short minorVersion;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造GetVersionBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetVersionBuilder() {
     }
@@ -84,6 +114,11 @@ public final class GetVersion implements TwoWayRequest<GetVersionReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetVersion build() {
       return new GetVersion(this.majorVersion, this.minorVersion);
@@ -96,22 +131,43 @@ public final class GetVersion implements TwoWayRequest<GetVersionReply> {
     }
   }
 
+  /**
+   * 构造GetVersion实例
+   *
+   * @param majorVersion major版本
+   * @param minorVersion minor版本
+   */
   @java.lang.SuppressWarnings("all")
   GetVersion(final byte majorVersion, final short minorVersion) {
     this.majorVersion = majorVersion;
     this.minorVersion = minorVersion;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetVersion.GetVersionBuilder builder() {
     return new GetVersion.GetVersionBuilder();
   }
 
+  /**
+   * 获取Major版本
+   *
+   * @return 获取到的Major版本
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMajorVersion() {
     return this.majorVersion;
   }
 
+  /**
+   * 获取Minor版本
+   *
+   * @return 获取到的Minor版本
+   */
   @java.lang.SuppressWarnings("all")
   public short getMinorVersion() {
     return this.minorVersion;

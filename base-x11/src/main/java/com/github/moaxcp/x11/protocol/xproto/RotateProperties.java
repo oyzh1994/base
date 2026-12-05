@@ -12,10 +12,22 @@ public final class RotateProperties implements OneWayRequest {
   private final short delta;
   private final int[] atoms;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取RotateProperties
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static RotateProperties readRotateProperties(X11Input in) throws IOException {
     RotateProperties.RotatePropertiesBuilder javaBuilder = RotateProperties.builder();
     byte[] pad1 = in.readPad(1);
@@ -49,6 +61,11 @@ public final class RotateProperties implements OneWayRequest {
     return 12 + 4 * atoms.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -62,10 +79,18 @@ public final class RotateProperties implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int[] atoms;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12 + 4 * atoms.length;
     }
 
+    /**
+     * 构造RotatePropertiesBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     RotatePropertiesBuilder() {
     }
@@ -100,6 +125,11 @@ public final class RotateProperties implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public RotateProperties build() {
       return new RotateProperties(this.window, this.delta, this.atoms);
@@ -112,6 +142,13 @@ public final class RotateProperties implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造RotateProperties实例
+   *
+   * @param window 窗口
+   * @param delta delta
+   * @param atoms atoms
+   */
   @java.lang.SuppressWarnings("all")
   RotateProperties(final int window, final short delta, final int[] atoms) {
     if (atoms == null) {
@@ -122,21 +159,41 @@ public final class RotateProperties implements OneWayRequest {
     this.atoms = atoms;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static RotateProperties.RotatePropertiesBuilder builder() {
     return new RotateProperties.RotatePropertiesBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Delta
+   *
+   * @return 获取到的Delta
+   */
   @java.lang.SuppressWarnings("all")
   public short getDelta() {
     return this.delta;
   }
 
+  /**
+   * 获取Atoms
+   *
+   * @return 获取到的Atoms
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getAtoms() {
     return this.atoms;

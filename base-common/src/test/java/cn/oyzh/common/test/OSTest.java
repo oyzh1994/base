@@ -12,6 +12,9 @@ import java.util.Properties;
  */
 public class OSTest {
 
+    /**
+     * 执行test1处理
+     */
     @Test
     public void test1() {
         Properties properties = System.getProperties();

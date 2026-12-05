@@ -68,6 +68,12 @@ public class FileTxnSnapLog {
      * restored.
      */
     public interface PlayBackListener {
+        /**
+         * 执行onTxnLoaded处理
+         *
+         * @param hdr hdr
+         * @param rec rec
+         */
         void onTxnLoaded(TxnHeader hdr, Record rec);
     }
 
@@ -396,10 +402,21 @@ public class FileTxnSnapLog {
 
     @SuppressWarnings("serial")
     public static class DatadirException extends IOException {
+        /**
+         * 构造DatadirException实例
+         *
+         * @param msg 消息
+         */
         public DatadirException(String msg) {
             super(msg);
         }
 
+        /**
+         * 构造DatadirException实例
+         *
+         * @param msg 消息
+         * @param e 异常
+         */
         public DatadirException(String msg, Exception e) {
             super(msg, e);
         }

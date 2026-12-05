@@ -27,18 +27,43 @@ public class QuorumStats {
         static public final String LEADING_STATE = "leading";
         static public final String FOLLOWING_STATE = "following";
         static public final String OBSERVING_STATE = "observing";
+        /**
+         * 获取QuorumPeers
+         *
+         * @return 获取到的QuorumPeers
+         */
         public String[] getQuorumPeers();
+        /**
+         * 获取服务端状态
+         *
+         * @return 获取到的服务端状态
+         */
         public String getServerState();
     }
     
+    /**
+     * 构造QuorumStats实例
+     *
+     * @param provider provider
+     */
     protected QuorumStats(Provider provider) {
         this.provider = provider;
     }
     
+    /**
+     * 获取服务端状态
+     *
+     * @return 获取到的服务端状态
+     */
     public String getServerState(){
         return provider.getServerState();
     }
     
+    /**
+     * 获取QuorumPeers
+     *
+     * @return 获取到的QuorumPeers
+     */
     public String[] getQuorumPeers(){
         return provider.getQuorumPeers();
     }

@@ -87,6 +87,12 @@ public class SqliteKeyValueOperator extends JdbcKeyValueOperator {
         }
     }
 
+    /**
+     * 执行rebuild表处理
+     *
+     * @param connection 连接
+     * @throws SQLException 异常
+     */
     private void rebuildTable(JdbcConn connection) throws SQLException {
         try {
             connection.setAutoCommit(false);

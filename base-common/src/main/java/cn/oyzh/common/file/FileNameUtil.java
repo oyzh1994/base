@@ -13,6 +13,11 @@ import java.nio.file.Path;
  * @since 2024-10-18
  */
 public class FileNameUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private FileNameUtil() {
+    }
 
     /**
      * 判断名称的扩展名是否属于指定类型之一（忽略大小写）

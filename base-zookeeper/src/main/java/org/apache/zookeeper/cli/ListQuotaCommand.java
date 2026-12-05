@@ -35,6 +35,9 @@ public class ListQuotaCommand extends CliCommand {
     private static Options options = new Options();
     private String[] args;
 
+    /**
+     * 构造ListQuotaCommand实例
+     */
     public ListQuotaCommand() {
         super("listquota", "path");
     }

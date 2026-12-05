@@ -14,6 +14,13 @@ public final class Arc implements XStruct {
   private final short angle1;
   private final short angle2;
 
+  /**
+   * 读取Arc
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Arc readArc(X11Input in) throws IOException {
     Arc.ArcBuilder javaBuilder = Arc.builder();
     short x = in.readInt16();
@@ -46,6 +53,11 @@ public final class Arc implements XStruct {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -65,10 +77,18 @@ public final class Arc implements XStruct {
     @java.lang.SuppressWarnings("all")
     private short angle2;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造ArcBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ArcBuilder() {
     }
@@ -127,6 +147,11 @@ public final class Arc implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Arc build() {
       return new Arc(this.x, this.y, this.width, this.height, this.angle1, this.angle2);
@@ -139,6 +164,16 @@ public final class Arc implements XStruct {
     }
   }
 
+  /**
+   * 构造Arc实例
+   *
+   * @param x 参数
+   * @param y 参数
+   * @param width 宽度
+   * @param height 高度
+   * @param angle1 angle1
+   * @param angle2 angle2
+   */
   @java.lang.SuppressWarnings("all")
   Arc(final short x, final short y, final short width, final short height, final short angle1, final short angle2) {
     this.x = x;
@@ -149,36 +184,71 @@ public final class Arc implements XStruct {
     this.angle2 = angle2;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Arc.ArcBuilder builder() {
     return new Arc.ArcBuilder();
   }
 
+  /**
+   * 获取X
+   *
+   * @return 获取到的X
+   */
   @java.lang.SuppressWarnings("all")
   public short getX() {
     return this.x;
   }
 
+  /**
+   * 获取Y
+   *
+   * @return 获取到的Y
+   */
   @java.lang.SuppressWarnings("all")
   public short getY() {
     return this.y;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;
   }
 
+  /**
+   * 获取Angle1
+   *
+   * @return 获取到的Angle1
+   */
   @java.lang.SuppressWarnings("all")
   public short getAngle1() {
     return this.angle1;
   }
 
+  /**
+   * 获取Angle2
+   *
+   * @return 获取到的Angle2
+   */
   @java.lang.SuppressWarnings("all")
   public short getAngle2() {
     return this.angle2;

@@ -29,6 +29,19 @@ public final class IdleNotifyEvent implements XGenericEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取IdleNotify事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param extension extension
+   * @param sequenceNumber sequence数值
+   * @param length 长度
+   * @param eventType 事件类型
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static IdleNotifyEvent readIdleNotifyEvent(byte firstEventOffset, boolean sentEvent, byte extension, short sequenceNumber, int length, short eventType, X11Input in) throws IOException {
     IdleNotifyEvent.IdleNotifyEventBuilder javaBuilder = IdleNotifyEvent.builder();
     byte[] pad5 = in.readPad(2);
@@ -70,6 +83,11 @@ public final class IdleNotifyEvent implements XGenericEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -97,10 +115,18 @@ public final class IdleNotifyEvent implements XGenericEvent {
     @java.lang.SuppressWarnings("all")
     private int idleFence;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造IdleNotifyEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     IdleNotifyEventBuilder() {
     }
@@ -195,6 +221,11 @@ public final class IdleNotifyEvent implements XGenericEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public IdleNotifyEvent build() {
       return new IdleNotifyEvent(this.firstEventOffset, this.sentEvent, this.extension, this.sequenceNumber, this.eventType, this.event, this.window, this.serial, this.pixmap, this.idleFence);
@@ -207,6 +238,20 @@ public final class IdleNotifyEvent implements XGenericEvent {
     }
   }
 
+  /**
+   * 构造IdleNotifyEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param extension extension
+   * @param sequenceNumber sequence数值
+   * @param eventType 事件类型
+   * @param event 事件
+   * @param window 窗口
+   * @param serial serial
+   * @param pixmap pixmap
+   * @param idleFence idleFence
+   */
   @java.lang.SuppressWarnings("all")
   IdleNotifyEvent(final byte firstEventOffset, final boolean sentEvent, final byte extension, final short sequenceNumber, final short eventType, final int event, final int window, final int serial, final int pixmap, final int idleFence) {
     this.firstEventOffset = firstEventOffset;
@@ -221,56 +266,111 @@ public final class IdleNotifyEvent implements XGenericEvent {
     this.idleFence = idleFence;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static IdleNotifyEvent.IdleNotifyEventBuilder builder() {
     return new IdleNotifyEvent.IdleNotifyEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Extension
+   *
+   * @return 获取到的Extension
+   */
   @java.lang.SuppressWarnings("all")
   public byte getExtension() {
     return this.extension;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取事件类型
+   *
+   * @return 获取到的事件类型
+   */
   @java.lang.SuppressWarnings("all")
   public short getEventType() {
     return this.eventType;
   }
 
+  /**
+   * 获取事件
+   *
+   * @return 获取到的事件
+   */
   @java.lang.SuppressWarnings("all")
   public int getEvent() {
     return this.event;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Serial
+   *
+   * @return 获取到的Serial
+   */
   @java.lang.SuppressWarnings("all")
   public int getSerial() {
     return this.serial;
   }
 
+  /**
+   * 获取Pixmap
+   *
+   * @return 获取到的Pixmap
+   */
   @java.lang.SuppressWarnings("all")
   public int getPixmap() {
     return this.pixmap;
   }
 
+  /**
+   * 获取IdleFence
+   *
+   * @return 获取到的IdleFence
+   */
   @java.lang.SuppressWarnings("all")
   public int getIdleFence() {
     return this.idleFence;

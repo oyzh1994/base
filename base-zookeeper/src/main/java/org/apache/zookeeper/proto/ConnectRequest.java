@@ -33,8 +33,20 @@ public class ConnectRequest implements Record {
   private int timeOut;
   private long sessionId;
   private byte[] passwd;
+  /**
+   * 构造ConnectRequest实例
+   */
   public ConnectRequest() {
   }
+  /**
+   * 构造ConnectRequest实例
+   *
+   * @param protocolVersion protocol版本
+   * @param lastZxidSeen lastZXIDSeen
+   * @param timeOut 时间Out
+   * @param sessionId 会话标识
+   * @param passwd passwd
+   */
   public ConnectRequest(
         int protocolVersion,
         long lastZxidSeen,
@@ -47,36 +59,93 @@ public class ConnectRequest implements Record {
     this.sessionId=sessionId;
     this.passwd=passwd;
   }
+  /**
+   * 获取Protocol版本
+   *
+   * @return 获取到的Protocol版本
+   */
   public int getProtocolVersion() {
     return protocolVersion;
   }
+  /**
+   * 设置Protocol版本
+   *
+   * @param m_ m
+   */
   public void setProtocolVersion(int m_) {
     protocolVersion=m_;
   }
+  /**
+   * 获取LastZXIDSeen
+   *
+   * @return 获取到的LastZXIDSeen
+   */
   public long getLastZxidSeen() {
     return lastZxidSeen;
   }
+  /**
+   * 设置LastZXIDSeen
+   *
+   * @param m_ m
+   */
   public void setLastZxidSeen(long m_) {
     lastZxidSeen=m_;
   }
+  /**
+   * 获取时间Out
+   *
+   * @return 获取到的时间Out
+   */
   public int getTimeOut() {
     return timeOut;
   }
+  /**
+   * 设置时间Out
+   *
+   * @param m_ m
+   */
   public void setTimeOut(int m_) {
     timeOut=m_;
   }
+  /**
+   * 获取会话标识
+   *
+   * @return 获取到的会话标识
+   */
   public long getSessionId() {
     return sessionId;
   }
+  /**
+   * 设置会话标识
+   *
+   * @param m_ m
+   */
   public void setSessionId(long m_) {
     sessionId=m_;
   }
+  /**
+   * 获取Passwd
+   *
+   * @return 获取到的Passwd
+   */
   public byte[] getPasswd() {
     return passwd;
   }
+  /**
+   * 设置Passwd
+   *
+   * @param m_ m
+   */
   public void setPasswd(byte[] m_) {
     passwd=m_;
   }
+  /**
+   * 序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void serialize(OutputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(this,tag);
     a_.writeInt(protocolVersion,"protocolVersion");
@@ -86,6 +155,13 @@ public class ConnectRequest implements Record {
     a_.writeBuffer(passwd,"passwd");
     a_.endRecord(this,tag);
   }
+  /**
+   * 反序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void deserialize(InputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(tag);
     protocolVersion=a_.readInt("protocolVersion");
@@ -95,6 +171,11 @@ public class ConnectRequest implements Record {
     passwd=a_.readBuffer("passwd");
     a_.endRecord(tag);
 }
+  /**
+   * 转换为字符串
+   *
+   * @return 结果字符串
+   */
   public String toString() {
     try {
       java.io.ByteArrayOutputStream s =
@@ -114,14 +195,33 @@ public class ConnectRequest implements Record {
     }
     return "ERROR";
   }
+  /**
+   * 写入
+   *
+   * @param out out
+   * @throws java.io.IOException 异常
+   */
   public void write(java.io.DataOutput out) throws java.io.IOException {
     BinaryOutputArchive archive = new BinaryOutputArchive(out);
     serialize(archive, "");
   }
+  /**
+   * 读取Fields
+   *
+   * @param in in
+   * @throws java.io.IOException 异常
+   */
   public void readFields(java.io.DataInput in) throws java.io.IOException {
     BinaryInputArchive archive = new BinaryInputArchive(in);
     deserialize(archive, "");
   }
+  /**
+   * 比较大小
+   *
+   * @param peer_ peer
+   * @return 处理结果
+   * @throws ClassCastException 异常
+   */
   public int compareTo (Object peer_) throws ClassCastException {
     if (!(peer_ instanceof ConnectRequest)) {
       throw new ClassCastException("Comparing different types of records.");
@@ -144,6 +244,12 @@ public class ConnectRequest implements Record {
     if (ret != 0) return ret;
      return ret;
   }
+  /**
+   * 比较对象是否相等
+   *
+   * @param peer_ peer
+   * @return 是否满足条件
+   */
   public boolean equals(Object peer_) {
     if (!(peer_ instanceof ConnectRequest)) {
       return false;
@@ -165,6 +271,11 @@ public class ConnectRequest implements Record {
     if (!ret) return ret;
      return ret;
   }
+  /**
+   * 获取哈希码
+   *
+   * @return 判断是否成立
+   */
   public int hashCode() {
     int result = 17;
     int ret;
@@ -180,6 +291,11 @@ public class ConnectRequest implements Record {
     result = 37*result + ret;
     return result;
   }
+  /**
+   * 获取signature
+   *
+   * @return 结果字符串
+   */
   public static String signature() {
     return "LConnectRequest(ililB)";
   }

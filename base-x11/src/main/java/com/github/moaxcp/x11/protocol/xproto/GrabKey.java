@@ -15,10 +15,22 @@ public final class GrabKey implements OneWayRequest {
   private final byte pointerMode;
   private final byte keyboardMode;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Grab键
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GrabKey readGrabKey(X11Input in) throws IOException {
     GrabKey.GrabKeyBuilder javaBuilder = GrabKey.builder();
     boolean ownerEvents = in.readBool();
@@ -51,6 +63,11 @@ public final class GrabKey implements OneWayRequest {
     out.writePad(3);
   }
 
+  /**
+   * 判断是否为ModifiersEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isModifiersEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -68,6 +85,11 @@ public final class GrabKey implements OneWayRequest {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -87,6 +109,11 @@ public final class GrabKey implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte keyboardMode;
 
+    /**
+     * 判断是否为ModifiersEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isModifiersEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -99,6 +126,11 @@ public final class GrabKey implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取modifiersEnable
+     *
+     * @return 处理结果
+     */
     public GrabKey.GrabKeyBuilder modifiersEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         modifiers((short) m.enableFor(modifiers));
@@ -106,6 +138,11 @@ public final class GrabKey implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取modifiersDisable
+     *
+     * @return 处理结果
+     */
     public GrabKey.GrabKeyBuilder modifiersDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         modifiers((short) m.disableFor(modifiers));
@@ -113,30 +150,62 @@ public final class GrabKey implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取pointer模式
+     *
+     * @param pointerMode pointer模式
+     * @return 处理结果
+     */
     public GrabKey.GrabKeyBuilder pointerMode(GrabMode pointerMode) {
       this.pointerMode = (byte) pointerMode.getValue();
       return this;
     }
 
+    /**
+     * 获取pointer模式
+     *
+     * @param pointerMode pointer模式
+     * @return 处理结果
+     */
     public GrabKey.GrabKeyBuilder pointerMode(byte pointerMode) {
       this.pointerMode = pointerMode;
       return this;
     }
 
+    /**
+     * 获取keyboard模式
+     *
+     * @param keyboardMode keyboard模式
+     * @return 处理结果
+     */
     public GrabKey.GrabKeyBuilder keyboardMode(GrabMode keyboardMode) {
       this.keyboardMode = (byte) keyboardMode.getValue();
       return this;
     }
 
+    /**
+     * 获取keyboard模式
+     *
+     * @param keyboardMode keyboard模式
+     * @return 处理结果
+     */
     public GrabKey.GrabKeyBuilder keyboardMode(byte keyboardMode) {
       this.keyboardMode = keyboardMode;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造GrabKeyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GrabKeyBuilder() {
     }
@@ -177,6 +246,11 @@ public final class GrabKey implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GrabKey build() {
       return new GrabKey(this.ownerEvents, this.grabWindow, this.modifiers, this.key, this.pointerMode, this.keyboardMode);
@@ -189,6 +263,16 @@ public final class GrabKey implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造GrabKey实例
+   *
+   * @param ownerEvents ownerEvents
+   * @param grabWindow grab窗口
+   * @param modifiers modifiers
+   * @param key 键
+   * @param pointerMode pointer模式
+   * @param keyboardMode keyboard模式
+   */
   @java.lang.SuppressWarnings("all")
   GrabKey(final boolean ownerEvents, final int grabWindow, final short modifiers, final byte key, final byte pointerMode, final byte keyboardMode) {
     this.ownerEvents = ownerEvents;
@@ -199,36 +283,71 @@ public final class GrabKey implements OneWayRequest {
     this.keyboardMode = keyboardMode;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GrabKey.GrabKeyBuilder builder() {
     return new GrabKey.GrabKeyBuilder();
   }
 
+  /**
+   * 判断是否为OwnerEvents
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isOwnerEvents() {
     return this.ownerEvents;
   }
 
+  /**
+   * 获取Grab窗口
+   *
+   * @return 获取到的Grab窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getGrabWindow() {
     return this.grabWindow;
   }
 
+  /**
+   * 获取Modifiers
+   *
+   * @return 获取到的Modifiers
+   */
   @java.lang.SuppressWarnings("all")
   public short getModifiers() {
     return this.modifiers;
   }
 
+  /**
+   * 获取键
+   *
+   * @return 获取到的键
+   */
   @java.lang.SuppressWarnings("all")
   public byte getKey() {
     return this.key;
   }
 
+  /**
+   * 获取Pointer模式
+   *
+   * @return 获取到的Pointer模式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getPointerMode() {
     return this.pointerMode;
   }
 
+  /**
+   * 获取Keyboard模式
+   *
+   * @return 获取到的Keyboard模式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getKeyboardMode() {
     return this.keyboardMode;

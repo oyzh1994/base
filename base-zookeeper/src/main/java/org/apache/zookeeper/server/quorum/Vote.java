@@ -23,6 +23,12 @@ import org.apache.zookeeper.server.quorum.QuorumPeer.ServerState;
 
 public class Vote {
     
+    /**
+     * 构造Vote实例
+     *
+     * @param id 标识
+     * @param zxid ZXID
+     */
     public Vote(long id,
                     long zxid) {
         this.version = 0x0;
@@ -33,6 +39,13 @@ public class Vote {
         this.state = ServerState.LOOKING;
     }
     
+    /**
+     * 构造Vote实例
+     *
+     * @param id 标识
+     * @param zxid ZXID
+     * @param peerEpoch peer纪元
+     */
     public Vote(long id,
                     long zxid,
                     long peerEpoch) {
@@ -44,6 +57,14 @@ public class Vote {
         this.state = ServerState.LOOKING;
     }
 
+    /**
+     * 构造Vote实例
+     *
+     * @param id 标识
+     * @param zxid ZXID
+     * @param electionEpoch election纪元
+     * @param peerEpoch peer纪元
+     */
     public Vote(long id,
                     long zxid,
                     long electionEpoch,
@@ -56,6 +77,16 @@ public class Vote {
         this.state = ServerState.LOOKING;
     }
     
+    /**
+     * 构造Vote实例
+     *
+     * @param version 版本
+     * @param id 标识
+     * @param zxid ZXID
+     * @param electionEpoch election纪元
+     * @param peerEpoch peer纪元
+     * @param state 状态
+     */
     public Vote(int version,
                     long id,
                     long zxid,
@@ -70,6 +101,15 @@ public class Vote {
         this.peerEpoch = peerEpoch;
     }
     
+    /**
+     * 构造Vote实例
+     *
+     * @param id 标识
+     * @param zxid ZXID
+     * @param electionEpoch election纪元
+     * @param peerEpoch peer纪元
+     * @param state 状态
+     */
     public Vote(long id,
                     long zxid,
                     long electionEpoch,
@@ -93,26 +133,56 @@ public class Vote {
     
     final private long peerEpoch;
     
+    /**
+     * 获取版本
+     *
+     * @return 获取到的版本
+     */
     public int getVersion() {
         return version;
     }
 
+    /**
+     * 获取标识
+     *
+     * @return 获取到的标识
+     */
     public long getId() {
         return id;
     }
 
+    /**
+     * 获取ZXID
+     *
+     * @return 获取到的ZXID
+     */
     public long getZxid() {
         return zxid;
     }
 
+    /**
+     * 获取Election纪元
+     *
+     * @return 获取到的Election纪元
+     */
     public long getElectionEpoch() {
         return electionEpoch;
     }
 
+    /**
+     * 获取Peer纪元
+     *
+     * @return 获取到的Peer纪元
+     */
     public long getPeerEpoch() {
         return peerEpoch;
     }
 
+    /**
+     * 获取状态
+     *
+     * @return 获取到的状态
+     */
     public ServerState getState() {
         return state;
     }
@@ -137,6 +207,11 @@ public class Vote {
         return (int) (id & zxid);
     }
 
+    /**
+     * 转换为字符串
+     *
+     * @return 结果字符串
+     */
     public String toString() {
         return "(" + id + ", " + Long.toHexString(zxid) + ", " + Long.toHexString(peerEpoch) + ")";
     }

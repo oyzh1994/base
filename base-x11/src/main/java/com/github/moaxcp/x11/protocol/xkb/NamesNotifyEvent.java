@@ -37,6 +37,15 @@ public final class NamesNotifyEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取NamesNotify事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static NamesNotifyEvent readNamesNotifyEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     NamesNotifyEvent.NamesNotifyEventBuilder javaBuilder = NamesNotifyEvent.builder();
     byte xkbType = in.readCard8();
@@ -103,6 +112,11 @@ public final class NamesNotifyEvent implements XEvent {
     out.writePad(4);
   }
 
+  /**
+   * 判断是否为ChangedEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isChangedEnabled(NameDetail... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -115,6 +129,11 @@ public final class NamesNotifyEvent implements XEvent {
     return true;
   }
 
+  /**
+   * 判断是否为Changed组NamesEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isChangedGroupNamesEnabled(SetOfGroup... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -127,6 +146,11 @@ public final class NamesNotifyEvent implements XEvent {
     return true;
   }
 
+  /**
+   * 判断是否为ChangedVirtualModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isChangedVirtualModsEnabled(VMod... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -144,6 +168,11 @@ public final class NamesNotifyEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -187,6 +216,11 @@ public final class NamesNotifyEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private int changedIndicators;
 
+    /**
+     * 判断是否为ChangedEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isChangedEnabled(NameDetail... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -199,6 +233,11 @@ public final class NamesNotifyEvent implements XEvent {
       return true;
     }
 
+    /**
+     * 获取changedEnable
+     *
+     * @return 处理结果
+     */
     public NamesNotifyEvent.NamesNotifyEventBuilder changedEnable(NameDetail... maskEnums) {
       for (NameDetail m : maskEnums) {
         changed((short) m.enableFor(changed));
@@ -206,6 +245,11 @@ public final class NamesNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取changedDisable
+     *
+     * @return 处理结果
+     */
     public NamesNotifyEvent.NamesNotifyEventBuilder changedDisable(NameDetail... maskEnums) {
       for (NameDetail m : maskEnums) {
         changed((short) m.disableFor(changed));
@@ -213,6 +257,11 @@ public final class NamesNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 判断是否为Changed组NamesEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isChangedGroupNamesEnabled(SetOfGroup... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -225,6 +274,11 @@ public final class NamesNotifyEvent implements XEvent {
       return true;
     }
 
+    /**
+     * 获取changed组NamesEnable
+     *
+     * @return 处理结果
+     */
     public NamesNotifyEvent.NamesNotifyEventBuilder changedGroupNamesEnable(SetOfGroup... maskEnums) {
       for (SetOfGroup m : maskEnums) {
         changedGroupNames((byte) m.enableFor(changedGroupNames));
@@ -232,6 +286,11 @@ public final class NamesNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取changed组NamesDisable
+     *
+     * @return 处理结果
+     */
     public NamesNotifyEvent.NamesNotifyEventBuilder changedGroupNamesDisable(SetOfGroup... maskEnums) {
       for (SetOfGroup m : maskEnums) {
         changedGroupNames((byte) m.disableFor(changedGroupNames));
@@ -239,6 +298,11 @@ public final class NamesNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 判断是否为ChangedVirtualModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isChangedVirtualModsEnabled(VMod... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -251,6 +315,11 @@ public final class NamesNotifyEvent implements XEvent {
       return true;
     }
 
+    /**
+     * 获取changedVirtualModsEnable
+     *
+     * @return 处理结果
+     */
     public NamesNotifyEvent.NamesNotifyEventBuilder changedVirtualModsEnable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         changedVirtualMods((short) m.enableFor(changedVirtualMods));
@@ -258,6 +327,11 @@ public final class NamesNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取changedVirtualModsDisable
+     *
+     * @return 处理结果
+     */
     public NamesNotifyEvent.NamesNotifyEventBuilder changedVirtualModsDisable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         changedVirtualMods((short) m.disableFor(changedVirtualMods));
@@ -265,10 +339,18 @@ public final class NamesNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造NamesNotifyEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     NamesNotifyEventBuilder() {
     }
@@ -435,6 +517,11 @@ public final class NamesNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public NamesNotifyEvent build() {
       return new NamesNotifyEvent(this.firstEventOffset, this.sentEvent, this.xkbType, this.sequenceNumber, this.time, this.deviceID, this.changed, this.firstType, this.nTypes, this.firstLevelName, this.nLevelNames, this.nRadioGroups, this.nKeyAliases, this.changedGroupNames, this.changedVirtualMods, this.firstKey, this.nKeys, this.changedIndicators);
@@ -447,6 +534,28 @@ public final class NamesNotifyEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造NamesNotifyEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param xkbType xkb类型
+   * @param sequenceNumber sequence数值
+   * @param time 时间
+   * @param deviceID device标识
+   * @param changed changed
+   * @param firstType first类型
+   * @param nTypes nTypes
+   * @param firstLevelName first级别名称
+   * @param nLevelNames n级别Names
+   * @param nRadioGroups nRadioGroups
+   * @param nKeyAliases n键Aliases
+   * @param changedGroupNames changed组Names
+   * @param changedVirtualMods changedVirtualMods
+   * @param firstKey first键
+   * @param nKeys nKeys
+   * @param changedIndicators changedIndicators
+   */
   @java.lang.SuppressWarnings("all")
   NamesNotifyEvent(final byte firstEventOffset, final boolean sentEvent, final byte xkbType, final short sequenceNumber, final int time, final byte deviceID, final short changed, final byte firstType, final byte nTypes, final byte firstLevelName, final byte nLevelNames, final byte nRadioGroups, final byte nKeyAliases, final byte changedGroupNames, final short changedVirtualMods, final byte firstKey, final byte nKeys, final int changedIndicators) {
     this.firstEventOffset = firstEventOffset;
@@ -469,96 +578,191 @@ public final class NamesNotifyEvent implements XEvent {
     this.changedIndicators = changedIndicators;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static NamesNotifyEvent.NamesNotifyEventBuilder builder() {
     return new NamesNotifyEvent.NamesNotifyEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Xkb类型
+   *
+   * @return 获取到的Xkb类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getXkbType() {
     return this.xkbType;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取时间
+   *
+   * @return 获取到的时间
+   */
   @java.lang.SuppressWarnings("all")
   public int getTime() {
     return this.time;
   }
 
+  /**
+   * 获取Device标识
+   *
+   * @return 获取到的Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceID() {
     return this.deviceID;
   }
 
+  /**
+   * 获取Changed
+   *
+   * @return 获取到的Changed
+   */
   @java.lang.SuppressWarnings("all")
   public short getChanged() {
     return this.changed;
   }
 
+  /**
+   * 获取First类型
+   *
+   * @return 获取到的First类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstType() {
     return this.firstType;
   }
 
+  /**
+   * 获取NTypes
+   *
+   * @return 获取到的NTypes
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNTypes() {
     return this.nTypes;
   }
 
+  /**
+   * 获取First级别名称
+   *
+   * @return 获取到的First级别名称
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstLevelName() {
     return this.firstLevelName;
   }
 
+  /**
+   * 获取N级别Names
+   *
+   * @return 获取到的N级别Names
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNLevelNames() {
     return this.nLevelNames;
   }
 
+  /**
+   * 获取NRadioGroups
+   *
+   * @return 获取到的NRadioGroups
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNRadioGroups() {
     return this.nRadioGroups;
   }
 
+  /**
+   * 获取N键Aliases
+   *
+   * @return 获取到的N键Aliases
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNKeyAliases() {
     return this.nKeyAliases;
   }
 
+  /**
+   * 获取Changed组Names
+   *
+   * @return 获取到的Changed组Names
+   */
   @java.lang.SuppressWarnings("all")
   public byte getChangedGroupNames() {
     return this.changedGroupNames;
   }
 
+  /**
+   * 获取ChangedVirtualMods
+   *
+   * @return 获取到的ChangedVirtualMods
+   */
   @java.lang.SuppressWarnings("all")
   public short getChangedVirtualMods() {
     return this.changedVirtualMods;
   }
 
+  /**
+   * 获取First键
+   *
+   * @return 获取到的First键
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstKey() {
     return this.firstKey;
   }
 
+  /**
+   * 获取NKeys
+   *
+   * @return 获取到的NKeys
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNKeys() {
     return this.nKeys;
   }
 
+  /**
+   * 获取ChangedIndicators
+   *
+   * @return 获取到的ChangedIndicators
+   */
   @java.lang.SuppressWarnings("all")
   public int getChangedIndicators() {
     return this.changedIndicators;

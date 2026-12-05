@@ -11,6 +11,15 @@ public final class GetIndicatorStateReply implements XReply {
   private final short sequenceNumber;
   private final int state;
 
+  /**
+   * 读取GetIndicator状态Reply
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetIndicatorStateReply readGetIndicatorStateReply(byte deviceID, short sequenceNumber, X11Input in) throws IOException {
     GetIndicatorStateReply.GetIndicatorStateReplyBuilder javaBuilder = GetIndicatorStateReply.builder();
     int length = in.readCard32();
@@ -37,6 +46,11 @@ public final class GetIndicatorStateReply implements XReply {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +64,18 @@ public final class GetIndicatorStateReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int state;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造GetIndicatorStateReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetIndicatorStateReplyBuilder() {
     }
@@ -85,6 +107,11 @@ public final class GetIndicatorStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetIndicatorStateReply build() {
       return new GetIndicatorStateReply(this.deviceID, this.sequenceNumber, this.state);
@@ -97,6 +124,13 @@ public final class GetIndicatorStateReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetIndicatorStateReply实例
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param state 状态
+   */
   @java.lang.SuppressWarnings("all")
   GetIndicatorStateReply(final byte deviceID, final short sequenceNumber, final int state) {
     this.deviceID = deviceID;
@@ -104,21 +138,41 @@ public final class GetIndicatorStateReply implements XReply {
     this.state = state;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetIndicatorStateReply.GetIndicatorStateReplyBuilder builder() {
     return new GetIndicatorStateReply.GetIndicatorStateReplyBuilder();
   }
 
+  /**
+   * 获取Device标识
+   *
+   * @return 获取到的Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceID() {
     return this.deviceID;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取状态
+   *
+   * @return 获取到的状态
+   */
   @java.lang.SuppressWarnings("all")
   public int getState() {
     return this.state;

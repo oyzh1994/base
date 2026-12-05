@@ -79,6 +79,11 @@ public class ZooKeeperMain {
     protected ZooKeeper zk;
     protected String host = "";
 
+    /**
+     * 获取打印Watches
+     *
+     * @return 是否满足条件
+     */
     public boolean getPrintWatches( ) {
         return printWatches;
     }
@@ -118,6 +123,9 @@ public class ZooKeeperMain {
     }
     }
 
+    /**
+     * 执行usage处理
+     */
     static void usage() {
         System.err.println("ZooKeeper -server host:port cmd args");
         List<String> cmdList = new ArrayList<String>(commandMap.keySet());
@@ -128,6 +136,11 @@ public class ZooKeeperMain {
     }
 
     private class MyWatcher implements Watcher {
+        /**
+         * 处理
+         *
+         * @param event 事件
+         */
         public void process(WatchedEvent event) {
             if (getPrintWatches()) {
                 ZooKeeperMain.printMessage("WATCHER::");
@@ -148,27 +161,57 @@ public class ZooKeeperMain {
         public static final Pattern ARGS_PATTERN = Pattern.compile("\\s*([^\"\']\\S*|\"[^\"]*\"|'[^']*')\\s*");
         public static final Pattern QUOTED_PATTERN = Pattern.compile("^([\'\"])(.*)(\\1)$");
 
+        /**
+         * 构造MyCommandOptions实例
+         */
         public MyCommandOptions() {
           options.put("server", "localhost:2181");
           options.put("timeout", "30000");
         }
 
+        /**
+         * 获取选项
+         *
+         * @param opt opt
+         * @return 获取到的选项
+         */
         public String getOption(String opt) {
             return options.get(opt);
         }
 
+        /**
+         * 获取命令
+         *
+         * @return 获取到的命令
+         */
         public String getCommand( ) {
             return command;
         }
 
+        /**
+         * 获取命令Argument
+         *
+         * @param index 索引
+         * @return 获取到的命令Argument
+         */
         public String getCmdArgument( int index ) {
             return cmdArgs.get(index);
         }
 
+        /**
+         * 获取数值Arguments
+         *
+         * @return 获取到的数值Arguments
+         */
         public int getNumArguments( ) {
             return cmdArgs.size();
         }
 
+        /**
+         * 获取参数数组
+         *
+         * @return 获取到的参数数组
+         */
         public String[] getArgArray() {
             return cmdArgs.toArray(new String[0]);
         }
@@ -250,20 +293,42 @@ public class ZooKeeperMain {
         history.put(i, cmd);
     }
 
+    /**
+     * 获取Commands
+     *
+     * @return 获取到的Commands
+     */
     public static List<String> getCommands() {
         List<String> cmdList = new ArrayList<String>(commandMap.keySet());
         Collections.sort(cmdList);
         return cmdList;
     }
 
+    /**
+     * 获取Prompt
+     *
+     * @return 获取到的Prompt
+     */
     protected String getPrompt() {
         return "[zk: " + host + "("+zk.getState()+")" + " " + commandCount + "] ";
     }
 
+    /**
+     * 打印消息
+     *
+     * @param msg 消息
+     */
     public static void printMessage(String msg) {
         System.out.println("\n"+msg);
     }
 
+    /**
+     * 连接ToZK
+     *
+     * @param newHost new主机
+     * @throws InterruptedException 异常
+     * @throws IOException 异常
+     */
     protected void connectToZK(String newHost) throws InterruptedException, IOException {
         if (zk != null && zk.getState().isAlive()) {
             zk.close();
@@ -279,6 +344,14 @@ public class ZooKeeperMain {
                  new MyWatcher(), readOnly);
     }
 
+    /**
+     * 程序入口
+     *
+     * @param args 参数
+     * @throws KeeperException 异常
+     * @throws IOException 异常
+     * @throws InterruptedException 异常
+     */
     public static void main(String args[])
         throws KeeperException, IOException, InterruptedException
     {
@@ -286,6 +359,13 @@ public class ZooKeeperMain {
         main.run();
     }
 
+    /**
+     * 构造ZooKeeperMain实例
+     *
+     * @param args 参数
+     * @throws IOException 异常
+     * @throws InterruptedException 异常
+     */
     public ZooKeeperMain(String args[]) throws IOException, InterruptedException {
         cl.parseOptions(args);
         System.out.println("Connecting to " + cl.getOption("server"));
@@ -294,10 +374,22 @@ public class ZooKeeperMain {
 //                Integer.parseInt(cl.getOption("timeout")), new MyWatcher());
     }
 
+    /**
+     * 构造ZooKeeperMain实例
+     *
+     * @param zk zk
+     */
     public ZooKeeperMain(ZooKeeper zk) {
       this.zk = zk;
     }
 
+    /**
+     * 执行运行逻辑
+     *
+     * @throws KeeperException 异常
+     * @throws IOException 异常
+     * @throws InterruptedException 异常
+     */
     void run() throws KeeperException, IOException, InterruptedException {
         if (cl.getCommand() == null) {
             System.out.println("Welcome to ZooKeeper!");
@@ -358,6 +450,14 @@ public class ZooKeeperMain {
         }
     }
 
+    /**
+     * 执行行
+     *
+     * @param line 行
+     * @throws InterruptedException 异常
+     * @throws IOException 异常
+     * @throws KeeperException 异常
+     */
     public void executeLine(String line)
     throws InterruptedException, IOException, KeeperException {
       if (!line.equals("")) {
@@ -446,6 +546,14 @@ public class ZooKeeperMain {
         return true;
     }
 
+    /**
+     * 检查If父级Quota
+     *
+     * @param zk zk
+     * @param path 路径
+     * @throws InterruptedException 异常
+     * @throws KeeperException 异常
+     */
     private static void checkIfParentQuota(ZooKeeper zk, String path)
         throws InterruptedException, KeeperException
     {
@@ -576,6 +684,15 @@ public class ZooKeeperMain {
         return true;
     }
 
+    /**
+     * 处理命令
+     *
+     * @param co co
+     * @return 是否满足条件
+     * @throws KeeperException 异常
+     * @throws IOException 异常
+     * @throws InterruptedException 异常
+     */
     protected boolean processCmd(MyCommandOptions co)
         throws KeeperException, IOException, InterruptedException
     {
@@ -613,6 +730,15 @@ public class ZooKeeperMain {
         return false;
     }
 
+    /**
+     * 处理ZK命令
+     *
+     * @param co co
+     * @return 是否满足条件
+     * @throws KeeperException 异常
+     * @throws IOException 异常
+     * @throws InterruptedException 异常
+     */
     protected boolean processZKCmd(MyCommandOptions co)
         throws KeeperException, IOException, InterruptedException
     {

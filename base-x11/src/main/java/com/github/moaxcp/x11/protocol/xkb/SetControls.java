@@ -40,10 +40,22 @@ public final class SetControls implements OneWayRequest {
   private final short accessXTimeoutOptionsValues;
   private final byte[] perKeyRepeat;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetControls
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetControls readSetControls(X11Input in) throws IOException {
     SetControls.SetControlsBuilder javaBuilder = SetControls.builder();
     byte majorOpcode = in.readCard8();
@@ -152,6 +164,11 @@ public final class SetControls implements OneWayRequest {
     out.writePadAlign(getSize());
   }
 
+  /**
+   * 判断是否为AffectInternalRealModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAffectInternalRealModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -164,6 +181,11 @@ public final class SetControls implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为InternalRealModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isInternalRealModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -176,6 +198,11 @@ public final class SetControls implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为AffectIgnore锁RealModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAffectIgnoreLockRealModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -188,6 +215,11 @@ public final class SetControls implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为Ignore锁RealModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isIgnoreLockRealModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -200,6 +232,11 @@ public final class SetControls implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为AffectInternalVirtualModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAffectInternalVirtualModsEnabled(VMod... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -212,6 +249,11 @@ public final class SetControls implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为InternalVirtualModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isInternalVirtualModsEnabled(VMod... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -224,6 +266,11 @@ public final class SetControls implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为AffectIgnore锁VirtualModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAffectIgnoreLockVirtualModsEnabled(VMod... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -236,6 +283,11 @@ public final class SetControls implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为Ignore锁VirtualModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isIgnoreLockVirtualModsEnabled(VMod... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -248,6 +300,11 @@ public final class SetControls implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为AccessXOptionsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAccessXOptionsEnabled(AXOption... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -260,6 +317,11 @@ public final class SetControls implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为AffectEnabledControlsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAffectEnabledControlsEnabled(BoolCtrl... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -272,6 +334,11 @@ public final class SetControls implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为EnabledControlsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isEnabledControlsEnabled(BoolCtrl... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -284,6 +351,11 @@ public final class SetControls implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为ChangeControlsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isChangeControlsEnabled(Control... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -296,6 +368,11 @@ public final class SetControls implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为AccessX超时时间MaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAccessXTimeoutMaskEnabled(BoolCtrl... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -308,6 +385,11 @@ public final class SetControls implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为AccessX超时时间值列表Enabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAccessXTimeoutValuesEnabled(BoolCtrl... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -320,6 +402,11 @@ public final class SetControls implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为AccessX超时时间OptionsMaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAccessXTimeoutOptionsMaskEnabled(AXOption... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -332,6 +419,11 @@ public final class SetControls implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为AccessX超时时间Options值列表Enabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAccessXTimeoutOptionsValuesEnabled(AXOption... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -349,6 +441,11 @@ public final class SetControls implements OneWayRequest {
     return 68 + 1 * perKeyRepeat.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -416,6 +513,11 @@ public final class SetControls implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte[] perKeyRepeat;
 
+    /**
+     * 判断是否为AffectInternalRealModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAffectInternalRealModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -428,6 +530,11 @@ public final class SetControls implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取affectInternalRealModsEnable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder affectInternalRealModsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         affectInternalRealMods((byte) m.enableFor(affectInternalRealMods));
@@ -435,6 +542,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取affectInternalRealModsDisable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder affectInternalRealModsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         affectInternalRealMods((byte) m.disableFor(affectInternalRealMods));
@@ -442,6 +554,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为InternalRealModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isInternalRealModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -454,6 +571,11 @@ public final class SetControls implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取internalRealModsEnable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder internalRealModsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         internalRealMods((byte) m.enableFor(internalRealMods));
@@ -461,6 +583,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取internalRealModsDisable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder internalRealModsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         internalRealMods((byte) m.disableFor(internalRealMods));
@@ -468,6 +595,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为AffectIgnore锁RealModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAffectIgnoreLockRealModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -480,6 +612,11 @@ public final class SetControls implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取affectIgnore锁RealModsEnable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder affectIgnoreLockRealModsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         affectIgnoreLockRealMods((byte) m.enableFor(affectIgnoreLockRealMods));
@@ -487,6 +624,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取affectIgnore锁RealModsDisable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder affectIgnoreLockRealModsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         affectIgnoreLockRealMods((byte) m.disableFor(affectIgnoreLockRealMods));
@@ -494,6 +636,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为Ignore锁RealModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isIgnoreLockRealModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -506,6 +653,11 @@ public final class SetControls implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 忽略锁RealModsEnable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder ignoreLockRealModsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         ignoreLockRealMods((byte) m.enableFor(ignoreLockRealMods));
@@ -513,6 +665,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 忽略锁RealModsDisable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder ignoreLockRealModsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         ignoreLockRealMods((byte) m.disableFor(ignoreLockRealMods));
@@ -520,6 +677,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为AffectInternalVirtualModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAffectInternalVirtualModsEnabled(VMod... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -532,6 +694,11 @@ public final class SetControls implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取affectInternalVirtualModsEnable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder affectInternalVirtualModsEnable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         affectInternalVirtualMods((short) m.enableFor(affectInternalVirtualMods));
@@ -539,6 +706,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取affectInternalVirtualModsDisable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder affectInternalVirtualModsDisable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         affectInternalVirtualMods((short) m.disableFor(affectInternalVirtualMods));
@@ -546,6 +718,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为InternalVirtualModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isInternalVirtualModsEnabled(VMod... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -558,6 +735,11 @@ public final class SetControls implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取internalVirtualModsEnable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder internalVirtualModsEnable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         internalVirtualMods((short) m.enableFor(internalVirtualMods));
@@ -565,6 +747,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取internalVirtualModsDisable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder internalVirtualModsDisable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         internalVirtualMods((short) m.disableFor(internalVirtualMods));
@@ -572,6 +759,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为AffectIgnore锁VirtualModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAffectIgnoreLockVirtualModsEnabled(VMod... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -584,6 +776,11 @@ public final class SetControls implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取affectIgnore锁VirtualModsEnable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder affectIgnoreLockVirtualModsEnable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         affectIgnoreLockVirtualMods((short) m.enableFor(affectIgnoreLockVirtualMods));
@@ -591,6 +788,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取affectIgnore锁VirtualModsDisable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder affectIgnoreLockVirtualModsDisable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         affectIgnoreLockVirtualMods((short) m.disableFor(affectIgnoreLockVirtualMods));
@@ -598,6 +800,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为Ignore锁VirtualModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isIgnoreLockVirtualModsEnabled(VMod... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -610,6 +817,11 @@ public final class SetControls implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 忽略锁VirtualModsEnable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder ignoreLockVirtualModsEnable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         ignoreLockVirtualMods((short) m.enableFor(ignoreLockVirtualMods));
@@ -617,6 +829,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 忽略锁VirtualModsDisable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder ignoreLockVirtualModsDisable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         ignoreLockVirtualMods((short) m.disableFor(ignoreLockVirtualMods));
@@ -624,6 +841,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为AccessXOptionsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAccessXOptionsEnabled(AXOption... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -636,6 +858,11 @@ public final class SetControls implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取accessXOptionsEnable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder accessXOptionsEnable(AXOption... maskEnums) {
       for (AXOption m : maskEnums) {
         accessXOptions((short) m.enableFor(accessXOptions));
@@ -643,6 +870,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取accessXOptionsDisable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder accessXOptionsDisable(AXOption... maskEnums) {
       for (AXOption m : maskEnums) {
         accessXOptions((short) m.disableFor(accessXOptions));
@@ -650,6 +882,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为AffectEnabledControlsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAffectEnabledControlsEnabled(BoolCtrl... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -662,6 +899,11 @@ public final class SetControls implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取affectEnabledControlsEnable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder affectEnabledControlsEnable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         affectEnabledControls((int) m.enableFor(affectEnabledControls));
@@ -669,6 +911,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取affectEnabledControlsDisable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder affectEnabledControlsDisable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         affectEnabledControls((int) m.disableFor(affectEnabledControls));
@@ -676,6 +923,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为EnabledControlsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isEnabledControlsEnabled(BoolCtrl... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -688,6 +940,11 @@ public final class SetControls implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取enabledControlsEnable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder enabledControlsEnable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         enabledControls((int) m.enableFor(enabledControls));
@@ -695,6 +952,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取enabledControlsDisable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder enabledControlsDisable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         enabledControls((int) m.disableFor(enabledControls));
@@ -702,6 +964,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为ChangeControlsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isChangeControlsEnabled(Control... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -714,6 +981,11 @@ public final class SetControls implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取changeControlsEnable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder changeControlsEnable(Control... maskEnums) {
       for (Control m : maskEnums) {
         changeControls((int) m.enableFor(changeControls));
@@ -721,6 +993,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取changeControlsDisable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder changeControlsDisable(Control... maskEnums) {
       for (Control m : maskEnums) {
         changeControls((int) m.disableFor(changeControls));
@@ -728,6 +1005,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为AccessX超时时间MaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAccessXTimeoutMaskEnabled(BoolCtrl... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -740,6 +1022,11 @@ public final class SetControls implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取accessX超时时间MaskEnable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder accessXTimeoutMaskEnable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         accessXTimeoutMask((int) m.enableFor(accessXTimeoutMask));
@@ -747,6 +1034,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取accessX超时时间MaskDisable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder accessXTimeoutMaskDisable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         accessXTimeoutMask((int) m.disableFor(accessXTimeoutMask));
@@ -754,6 +1046,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为AccessX超时时间值列表Enabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAccessXTimeoutValuesEnabled(BoolCtrl... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -766,6 +1063,11 @@ public final class SetControls implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取accessX超时时间值列表Enable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder accessXTimeoutValuesEnable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         accessXTimeoutValues((int) m.enableFor(accessXTimeoutValues));
@@ -773,6 +1075,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取accessX超时时间值列表Disable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder accessXTimeoutValuesDisable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         accessXTimeoutValues((int) m.disableFor(accessXTimeoutValues));
@@ -780,6 +1087,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为AccessX超时时间OptionsMaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAccessXTimeoutOptionsMaskEnabled(AXOption... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -792,6 +1104,11 @@ public final class SetControls implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取accessX超时时间OptionsMaskEnable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder accessXTimeoutOptionsMaskEnable(AXOption... maskEnums) {
       for (AXOption m : maskEnums) {
         accessXTimeoutOptionsMask((short) m.enableFor(accessXTimeoutOptionsMask));
@@ -799,6 +1116,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取accessX超时时间OptionsMaskDisable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder accessXTimeoutOptionsMaskDisable(AXOption... maskEnums) {
       for (AXOption m : maskEnums) {
         accessXTimeoutOptionsMask((short) m.disableFor(accessXTimeoutOptionsMask));
@@ -806,6 +1128,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为AccessX超时时间Options值列表Enabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAccessXTimeoutOptionsValuesEnabled(AXOption... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -818,6 +1145,11 @@ public final class SetControls implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取accessX超时时间Options值列表Enable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder accessXTimeoutOptionsValuesEnable(AXOption... maskEnums) {
       for (AXOption m : maskEnums) {
         accessXTimeoutOptionsValues((short) m.enableFor(accessXTimeoutOptionsValues));
@@ -825,6 +1157,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取accessX超时时间Options值列表Disable
+     *
+     * @return 结果集合
+     */
     public SetControls.SetControlsBuilder accessXTimeoutOptionsValuesDisable(AXOption... maskEnums) {
       for (AXOption m : maskEnums) {
         accessXTimeoutOptionsValues((short) m.disableFor(accessXTimeoutOptionsValues));
@@ -832,10 +1169,18 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 68 + 1 * perKeyRepeat.length;
     }
 
+    /**
+     * 构造SetControlsBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetControlsBuilder() {
     }
@@ -1113,6 +1458,11 @@ public final class SetControls implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetControls build() {
       return new SetControls(this.deviceSpec, this.affectInternalRealMods, this.internalRealMods, this.affectIgnoreLockRealMods, this.ignoreLockRealMods, this.affectInternalVirtualMods, this.internalVirtualMods, this.affectIgnoreLockVirtualMods, this.ignoreLockVirtualMods, this.mouseKeysDfltBtn, this.groupsWrap, this.accessXOptions, this.affectEnabledControls, this.enabledControls, this.changeControls, this.repeatDelay, this.repeatInterval, this.slowKeysDelay, this.debounceDelay, this.mouseKeysDelay, this.mouseKeysInterval, this.mouseKeysTimeToMax, this.mouseKeysMaxSpeed, this.mouseKeysCurve, this.accessXTimeout, this.accessXTimeoutMask, this.accessXTimeoutValues, this.accessXTimeoutOptionsMask, this.accessXTimeoutOptionsValues, this.perKeyRepeat);
@@ -1125,6 +1475,40 @@ public final class SetControls implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetControls实例
+   *
+   * @param deviceSpec deviceSpec
+   * @param affectInternalRealMods affectInternalRealMods
+   * @param internalRealMods internalRealMods
+   * @param affectIgnoreLockRealMods affectIgnore锁RealMods
+   * @param ignoreLockRealMods ignore锁RealMods
+   * @param affectInternalVirtualMods affectInternalVirtualMods
+   * @param internalVirtualMods internalVirtualMods
+   * @param affectIgnoreLockVirtualMods affectIgnore锁VirtualMods
+   * @param ignoreLockVirtualMods ignore锁VirtualMods
+   * @param mouseKeysDfltBtn 鼠标KeysDfltBtn
+   * @param groupsWrap groupsWrap
+   * @param accessXOptions accessXOptions
+   * @param affectEnabledControls affectEnabledControls
+   * @param enabledControls enabledControls
+   * @param changeControls changeControls
+   * @param repeatDelay repeat延迟
+   * @param repeatInterval repeat间隔
+   * @param slowKeysDelay slowKeys延迟
+   * @param debounceDelay debounce延迟
+   * @param mouseKeysDelay 鼠标Keys延迟
+   * @param mouseKeysInterval 鼠标Keys间隔
+   * @param mouseKeysTimeToMax 鼠标Keys时间To最大值
+   * @param mouseKeysMaxSpeed 鼠标Keys最大值速度
+   * @param mouseKeysCurve 鼠标KeysCurve
+   * @param accessXTimeout accessX超时时间
+   * @param accessXTimeoutMask accessX超时时间Mask
+   * @param accessXTimeoutValues accessX超时时间值列表
+   * @param accessXTimeoutOptionsMask accessX超时时间OptionsMask
+   * @param accessXTimeoutOptionsValues accessX超时时间Options值列表
+   * @param perKeyRepeat per键Repeat
+   */
   @java.lang.SuppressWarnings("all")
   SetControls(final short deviceSpec, final byte affectInternalRealMods, final byte internalRealMods, final byte affectIgnoreLockRealMods, final byte ignoreLockRealMods, final short affectInternalVirtualMods, final short internalVirtualMods, final short affectIgnoreLockVirtualMods, final short ignoreLockVirtualMods, final byte mouseKeysDfltBtn, final byte groupsWrap, final short accessXOptions, final int affectEnabledControls, final int enabledControls, final int changeControls, final short repeatDelay, final short repeatInterval, final short slowKeysDelay, final short debounceDelay, final short mouseKeysDelay, final short mouseKeysInterval, final short mouseKeysTimeToMax, final short mouseKeysMaxSpeed, final short mouseKeysCurve, final short accessXTimeout, final int accessXTimeoutMask, final int accessXTimeoutValues, final short accessXTimeoutOptionsMask, final short accessXTimeoutOptionsValues, final byte[] perKeyRepeat) {
     if (perKeyRepeat == null) {
@@ -1162,156 +1546,311 @@ public final class SetControls implements OneWayRequest {
     this.perKeyRepeat = perKeyRepeat;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetControls.SetControlsBuilder builder() {
     return new SetControls.SetControlsBuilder();
   }
 
+  /**
+   * 获取DeviceSpec
+   *
+   * @return 获取到的DeviceSpec
+   */
   @java.lang.SuppressWarnings("all")
   public short getDeviceSpec() {
     return this.deviceSpec;
   }
 
+  /**
+   * 获取AffectInternalRealMods
+   *
+   * @return 获取到的AffectInternalRealMods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getAffectInternalRealMods() {
     return this.affectInternalRealMods;
   }
 
+  /**
+   * 获取InternalRealMods
+   *
+   * @return 获取到的InternalRealMods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getInternalRealMods() {
     return this.internalRealMods;
   }
 
+  /**
+   * 获取AffectIgnore锁RealMods
+   *
+   * @return 获取到的AffectIgnore锁RealMods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getAffectIgnoreLockRealMods() {
     return this.affectIgnoreLockRealMods;
   }
 
+  /**
+   * 获取Ignore锁RealMods
+   *
+   * @return 获取到的Ignore锁RealMods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getIgnoreLockRealMods() {
     return this.ignoreLockRealMods;
   }
 
+  /**
+   * 获取AffectInternalVirtualMods
+   *
+   * @return 获取到的AffectInternalVirtualMods
+   */
   @java.lang.SuppressWarnings("all")
   public short getAffectInternalVirtualMods() {
     return this.affectInternalVirtualMods;
   }
 
+  /**
+   * 获取InternalVirtualMods
+   *
+   * @return 获取到的InternalVirtualMods
+   */
   @java.lang.SuppressWarnings("all")
   public short getInternalVirtualMods() {
     return this.internalVirtualMods;
   }
 
+  /**
+   * 获取AffectIgnore锁VirtualMods
+   *
+   * @return 获取到的AffectIgnore锁VirtualMods
+   */
   @java.lang.SuppressWarnings("all")
   public short getAffectIgnoreLockVirtualMods() {
     return this.affectIgnoreLockVirtualMods;
   }
 
+  /**
+   * 获取Ignore锁VirtualMods
+   *
+   * @return 获取到的Ignore锁VirtualMods
+   */
   @java.lang.SuppressWarnings("all")
   public short getIgnoreLockVirtualMods() {
     return this.ignoreLockVirtualMods;
   }
 
+  /**
+   * 获取鼠标KeysDfltBtn
+   *
+   * @return 获取到的鼠标KeysDfltBtn
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMouseKeysDfltBtn() {
     return this.mouseKeysDfltBtn;
   }
 
+  /**
+   * 获取GroupsWrap
+   *
+   * @return 获取到的GroupsWrap
+   */
   @java.lang.SuppressWarnings("all")
   public byte getGroupsWrap() {
     return this.groupsWrap;
   }
 
+  /**
+   * 获取AccessXOptions
+   *
+   * @return 获取到的AccessXOptions
+   */
   @java.lang.SuppressWarnings("all")
   public short getAccessXOptions() {
     return this.accessXOptions;
   }
 
+  /**
+   * 获取AffectEnabledControls
+   *
+   * @return 获取到的AffectEnabledControls
+   */
   @java.lang.SuppressWarnings("all")
   public int getAffectEnabledControls() {
     return this.affectEnabledControls;
   }
 
+  /**
+   * 获取EnabledControls
+   *
+   * @return 获取到的EnabledControls
+   */
   @java.lang.SuppressWarnings("all")
   public int getEnabledControls() {
     return this.enabledControls;
   }
 
+  /**
+   * 获取ChangeControls
+   *
+   * @return 获取到的ChangeControls
+   */
   @java.lang.SuppressWarnings("all")
   public int getChangeControls() {
     return this.changeControls;
   }
 
+  /**
+   * 获取Repeat延迟
+   *
+   * @return 获取到的Repeat延迟
+   */
   @java.lang.SuppressWarnings("all")
   public short getRepeatDelay() {
     return this.repeatDelay;
   }
 
+  /**
+   * 获取Repeat间隔
+   *
+   * @return 获取到的Repeat间隔
+   */
   @java.lang.SuppressWarnings("all")
   public short getRepeatInterval() {
     return this.repeatInterval;
   }
 
+  /**
+   * 获取SlowKeys延迟
+   *
+   * @return 获取到的SlowKeys延迟
+   */
   @java.lang.SuppressWarnings("all")
   public short getSlowKeysDelay() {
     return this.slowKeysDelay;
   }
 
+  /**
+   * 获取Debounce延迟
+   *
+   * @return 获取到的Debounce延迟
+   */
   @java.lang.SuppressWarnings("all")
   public short getDebounceDelay() {
     return this.debounceDelay;
   }
 
+  /**
+   * 获取鼠标Keys延迟
+   *
+   * @return 获取到的鼠标Keys延迟
+   */
   @java.lang.SuppressWarnings("all")
   public short getMouseKeysDelay() {
     return this.mouseKeysDelay;
   }
 
+  /**
+   * 获取鼠标Keys间隔
+   *
+   * @return 获取到的鼠标Keys间隔
+   */
   @java.lang.SuppressWarnings("all")
   public short getMouseKeysInterval() {
     return this.mouseKeysInterval;
   }
 
+  /**
+   * 获取鼠标Keys时间To最大值
+   *
+   * @return 获取到的鼠标Keys时间To最大值
+   */
   @java.lang.SuppressWarnings("all")
   public short getMouseKeysTimeToMax() {
     return this.mouseKeysTimeToMax;
   }
 
+  /**
+   * 获取鼠标Keys最大值速度
+   *
+   * @return 获取到的鼠标Keys最大值速度
+   */
   @java.lang.SuppressWarnings("all")
   public short getMouseKeysMaxSpeed() {
     return this.mouseKeysMaxSpeed;
   }
 
+  /**
+   * 获取鼠标KeysCurve
+   *
+   * @return 获取到的鼠标KeysCurve
+   */
   @java.lang.SuppressWarnings("all")
   public short getMouseKeysCurve() {
     return this.mouseKeysCurve;
   }
 
+  /**
+   * 获取AccessX超时时间
+   *
+   * @return 获取到的AccessX超时时间
+   */
   @java.lang.SuppressWarnings("all")
   public short getAccessXTimeout() {
     return this.accessXTimeout;
   }
 
+  /**
+   * 获取AccessX超时时间Mask
+   *
+   * @return 获取到的AccessX超时时间Mask
+   */
   @java.lang.SuppressWarnings("all")
   public int getAccessXTimeoutMask() {
     return this.accessXTimeoutMask;
   }
 
+  /**
+   * 获取AccessX超时时间值列表
+   *
+   * @return 获取到的AccessX超时时间值列表
+   */
   @java.lang.SuppressWarnings("all")
   public int getAccessXTimeoutValues() {
     return this.accessXTimeoutValues;
   }
 
+  /**
+   * 获取AccessX超时时间OptionsMask
+   *
+   * @return 获取到的AccessX超时时间OptionsMask
+   */
   @java.lang.SuppressWarnings("all")
   public short getAccessXTimeoutOptionsMask() {
     return this.accessXTimeoutOptionsMask;
   }
 
+  /**
+   * 获取AccessX超时时间Options值列表
+   *
+   * @return 获取到的AccessX超时时间Options值列表
+   */
   @java.lang.SuppressWarnings("all")
   public short getAccessXTimeoutOptionsValues() {
     return this.accessXTimeoutOptionsValues;
   }
 
+  /**
+   * 获取Per键Repeat
+   *
+   * @return 获取到的Per键Repeat
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getPerKeyRepeat() {
     return this.perKeyRepeat;

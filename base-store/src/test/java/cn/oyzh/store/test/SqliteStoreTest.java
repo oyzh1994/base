@@ -54,6 +54,11 @@ public class SqliteStoreTest {
     private Path databaseDir;
     private Path databaseFile;
 
+    /**
+     * 初始化测试环境
+     *
+     * @throws IOException 异常
+     */
     @Before
     public void setUp() throws IOException {
         JdbcManager.destroy();
@@ -64,6 +69,11 @@ public class SqliteStoreTest {
         JdbcManager.dialect = JdbcDialect.SQLITE;
     }
 
+    /**
+     * 清理测试环境
+     *
+     * @throws IOException 异常
+     */
     @After
     public void tearDown() throws IOException {
         JdbcManager.destroy();
@@ -72,6 +82,9 @@ public class SqliteStoreTest {
         }
     }
 
+    /**
+     * 执行standardStoreSupportsCrudQueriesReservedColumns处理
+     */
     @Test
     public void standardStoreSupportsCrudQueriesAndReservedColumns() {
         UserStore store = new UserStore();
@@ -115,6 +128,11 @@ public class SqliteStoreTest {
         assertEquals(0L, store.selectCount(List.of()));
     }
 
+    /**
+     * 执行standardStoreRebuildsChangedSchemaKeepsCommon数据处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void standardStoreRebuildsChangedSchemaAndKeepsCommonData() throws Exception {
         LegacyMigrationStore legacyStore = new LegacyMigrationStore();
@@ -142,6 +160,9 @@ public class SqliteStoreTest {
         }
     }
 
+    /**
+     * 执行键值StoreReplacesClears数据处理
+     */
     @Test
     public void keyValueStoreReplacesAndClearsData() {
         TestKeyValueStore store = new TestKeyValueStore();
@@ -160,6 +181,9 @@ public class SqliteStoreTest {
         assertTrue(store.select().isEmpty());
     }
 
+    /**
+     * 执行standardStoreRoundTrips日期时间值列表处理
+     */
     @Test
     public void standardStoreRoundTripsDateAndTimeValues() {
         TemporalStore store = new TemporalStore();
@@ -179,6 +203,11 @@ public class SqliteStoreTest {
         assertEquals(1L, store.selectOne(QueryParam.of("created_at", createdAt)).id);
     }
 
+    /**
+     * 删除Quietly
+     *
+     * @param path 路径
+     */
     private void deleteQuietly(Path path) {
         try {
             Files.deleteIfExists(path);
@@ -205,9 +234,21 @@ public class SqliteStoreTest {
         @Column("payload")
         private byte[] payload;
 
+        /**
+         * 构造User实例
+         */
         public User() {
         }
 
+        /**
+         * 构造User实例
+         *
+         * @param id 标识
+         * @param name 名称
+         * @param description description
+         * @param active active
+         * @param payload 负载
+         */
         public User(long id, String name, String description, boolean active, byte[] payload) {
             this.id = id;
             this.name = name;
@@ -216,30 +257,65 @@ public class SqliteStoreTest {
             this.payload = payload;
         }
 
+        /**
+         * 获取标识
+         *
+         * @return 获取到的标识
+         */
         public long getId() {
             return this.id;
         }
 
+        /**
+         * 获取名称
+         *
+         * @return 获取到的名称
+         */
         public String getName() {
             return this.name;
         }
 
+        /**
+         * 设置名称
+         *
+         * @param name 名称
+         */
         public void setName(String name) {
             this.name = name;
         }
 
+        /**
+         * 获取Description
+         *
+         * @return 获取到的Description
+         */
         public String getDescription() {
             return this.description;
         }
 
+        /**
+         * 设置Description
+         *
+         * @param description description
+         */
         public void setDescription(String description) {
             this.description = description;
         }
 
+        /**
+         * 判断是否为Active
+         *
+         * @return 是否满足条件
+         */
         public boolean isActive() {
             return this.active;
         }
 
+        /**
+         * 获取负载
+         *
+         * @return 获取到的负载
+         */
         public byte[] getPayload() {
             return this.payload;
         }
@@ -272,9 +348,21 @@ public class SqliteStoreTest {
         @Column("zoned_at")
         private ZonedDateTime zonedAt;
 
+        /**
+         * 构造TemporalRecord实例
+         */
         public TemporalRecord() {
         }
 
+        /**
+         * 构造TemporalRecord实例
+         *
+         * @param id 标识
+         * @param createdAt created位置
+         * @param birthday birthday
+         * @param alarm alarm
+         * @param zonedAt zoned位置
+         */
         public TemporalRecord(long id, LocalDateTime createdAt, LocalDate birthday,
                               LocalTime alarm, ZonedDateTime zonedAt) {
             this.id = id;
@@ -350,6 +438,14 @@ public class SqliteStoreTest {
         }
     }
 
+    /**
+     * 获取列
+     *
+     * @param name 名称
+     * @param type 类型
+     * @param primaryKey primary键
+     * @return 处理结果
+     */
     private static ColumnDefinition column(String name, String type, boolean primaryKey) {
         ColumnDefinition definition = new ColumnDefinition();
         definition.setColumnName(name);

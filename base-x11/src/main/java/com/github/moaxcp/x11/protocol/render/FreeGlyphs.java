@@ -11,10 +11,22 @@ public final class FreeGlyphs implements OneWayRequest {
   private final int glyphset;
   private final int[] glyphs;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取FreeGlyphs
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static FreeGlyphs readFreeGlyphs(X11Input in) throws IOException {
     FreeGlyphs.FreeGlyphsBuilder javaBuilder = FreeGlyphs.builder();
     int javaStart = 1;
@@ -46,6 +58,11 @@ public final class FreeGlyphs implements OneWayRequest {
     return 8 + 4 * glyphs.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -57,10 +74,18 @@ public final class FreeGlyphs implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int[] glyphs;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8 + 4 * glyphs.length;
     }
 
+    /**
+     * 构造FreeGlyphsBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     FreeGlyphsBuilder() {
     }
@@ -86,6 +111,11 @@ public final class FreeGlyphs implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public FreeGlyphs build() {
       return new FreeGlyphs(this.glyphset, this.glyphs);
@@ -98,6 +128,12 @@ public final class FreeGlyphs implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造FreeGlyphs实例
+   *
+   * @param glyphset glyphset
+   * @param glyphs glyphs
+   */
   @java.lang.SuppressWarnings("all")
   FreeGlyphs(final int glyphset, final int[] glyphs) {
     if (glyphs == null) {
@@ -107,16 +143,31 @@ public final class FreeGlyphs implements OneWayRequest {
     this.glyphs = glyphs;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static FreeGlyphs.FreeGlyphsBuilder builder() {
     return new FreeGlyphs.FreeGlyphsBuilder();
   }
 
+  /**
+   * 获取Glyphset
+   *
+   * @return 获取到的Glyphset
+   */
   @java.lang.SuppressWarnings("all")
   public int getGlyphset() {
     return this.glyphset;
   }
 
+  /**
+   * 获取Glyphs
+   *
+   * @return 获取到的Glyphs
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getGlyphs() {
     return this.glyphs;

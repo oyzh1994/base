@@ -21,6 +21,11 @@ import java.security.KeyPair;
  * @since 2025-06-22
  */
 public class SSHKeyUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private SSHKeyUtil() {
+    }
 
     /**
      * 生成ed25519密钥

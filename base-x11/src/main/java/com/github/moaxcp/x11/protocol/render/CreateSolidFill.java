@@ -11,10 +11,22 @@ public final class CreateSolidFill implements OneWayRequest {
   private final int picture;
   private final Color color;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取创建SolidFill
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CreateSolidFill readCreateSolidFill(X11Input in) throws IOException {
     CreateSolidFill.CreateSolidFillBuilder javaBuilder = CreateSolidFill.builder();
     byte majorOpcode = in.readCard8();
@@ -40,6 +52,11 @@ public final class CreateSolidFill implements OneWayRequest {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -51,10 +68,18 @@ public final class CreateSolidFill implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private Color color;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造CreateSolidFillBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CreateSolidFillBuilder() {
     }
@@ -80,6 +105,11 @@ public final class CreateSolidFill implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CreateSolidFill build() {
       return new CreateSolidFill(this.picture, this.color);
@@ -92,6 +122,12 @@ public final class CreateSolidFill implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造CreateSolidFill实例
+   *
+   * @param picture picture
+   * @param color 颜色
+   */
   @java.lang.SuppressWarnings("all")
   CreateSolidFill(final int picture, final Color color) {
     if (color == null) {
@@ -101,16 +137,31 @@ public final class CreateSolidFill implements OneWayRequest {
     this.color = color;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CreateSolidFill.CreateSolidFillBuilder builder() {
     return new CreateSolidFill.CreateSolidFillBuilder();
   }
 
+  /**
+   * 获取Picture
+   *
+   * @return 获取到的Picture
+   */
   @java.lang.SuppressWarnings("all")
   public int getPicture() {
     return this.picture;
   }
 
+  /**
+   * 获取颜色
+   *
+   * @return 获取到的颜色
+   */
   @java.lang.SuppressWarnings("all")
   public Color getColor() {
     return this.color;

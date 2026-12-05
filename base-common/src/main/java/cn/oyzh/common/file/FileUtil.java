@@ -44,6 +44,11 @@ import java.util.function.Function;
  * @since 2024-10-18
  */
 public class FileUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private FileUtil() {
+    }
 
     /**
      * 创建文件
@@ -1388,6 +1393,12 @@ public class FileUtil {
         return Path.of(path).getParent().toString();
     }
 
+    /**
+     * 判断是否为MacMetadata
+     *
+     * @param name 名称
+     * @return 是否满足条件
+     */
     public static boolean isMacMetadata(String name) {
         if(StringUtil.isBlank(name)){
             return false;

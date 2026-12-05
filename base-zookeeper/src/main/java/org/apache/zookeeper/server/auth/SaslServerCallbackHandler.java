@@ -43,6 +43,12 @@ public class SaslServerCallbackHandler implements CallbackHandler {
     private String userName;
     private final Map<String,String> credentials = new HashMap<String,String>();
 
+    /**
+     * 构造SaslServerCallbackHandler实例
+     *
+     * @param configuration 配置
+     * @throws IOException 异常
+     */
     public SaslServerCallbackHandler(Configuration configuration) throws IOException {
         String serverSection = System.getProperty(ZooKeeperSaslServer.LOGIN_CONTEXT_NAME_KEY,
                                                   ZooKeeperSaslServer.DEFAULT_LOGIN_CONTEXT_NAME);
@@ -68,6 +74,12 @@ public class SaslServerCallbackHandler implements CallbackHandler {
         }
     }
 
+    /**
+     * 处理
+     *
+     * @param callbacks callbacks
+     * @throws UnsupportedCallbackException 异常
+     */
     public void handle(Callback[] callbacks) throws UnsupportedCallbackException {
         for (Callback callback : callbacks) {
             if (callback instanceof NameCallback) {
@@ -82,6 +94,11 @@ public class SaslServerCallbackHandler implements CallbackHandler {
         }
     }
 
+    /**
+     * 处理名称回调
+     *
+     * @param nc nc
+     */
     private void handleNameCallback(NameCallback nc) {
         // check to see if this user is in the user password database.
         if (credentials.get(nc.getDefaultName()) == null) {
@@ -92,6 +109,11 @@ public class SaslServerCallbackHandler implements CallbackHandler {
         userName = nc.getDefaultName();
     }
 
+    /**
+     * 处理密码回调
+     *
+     * @param pc pc
+     */
     private void handlePasswordCallback(PasswordCallback pc) {
         if ("super".equals(this.userName) && System.getProperty(SYSPROP_SUPER_PASSWORD) != null) {
             // superuser: use Java system property for password, if available.
@@ -103,11 +125,21 @@ public class SaslServerCallbackHandler implements CallbackHandler {
         }
     }
 
+    /**
+     * 处理Realm回调
+     *
+     * @param rc rc
+     */
     private void handleRealmCallback(RealmCallback rc) {
         JulLog.debug("client supplied realm: " + rc.getDefaultText());
         rc.setText(rc.getDefaultText());
     }
 
+    /**
+     * 处理Authorize回调
+     *
+     * @param ac ac
+     */
     private void handleAuthorizeCallback(AuthorizeCallback ac) {
         String authenticationID = ac.getAuthenticationID();
         String authorizationID = ac.getAuthorizationID();
@@ -135,14 +167,32 @@ public class SaslServerCallbackHandler implements CallbackHandler {
         }
     }
 
+    /**
+     * 判断是否应当AppendRealm
+     *
+     * @param kerberosName kerberos名称
+     * @return 是否满足条件
+     */
     private boolean shouldAppendRealm(KerberosName kerberosName) {
         return !isSystemPropertyTrue(SYSPROP_REMOVE_REALM) && kerberosName.getRealm() != null;
     }
 
+    /**
+     * 判断是否应当Append主机
+     *
+     * @param kerberosName kerberos名称
+     * @return 是否满足条件
+     */
     private boolean shouldAppendHost(KerberosName kerberosName) {
         return !isSystemPropertyTrue(SYSPROP_REMOVE_HOST) && kerberosName.getHostName() != null;
     }
 
+    /**
+     * 判断是否为System属性True
+     *
+     * @param propertyName 属性名称
+     * @return 是否满足条件
+     */
     private boolean isSystemPropertyTrue(String propertyName) {
         return "true".equals(System.getProperty(propertyName));
     }

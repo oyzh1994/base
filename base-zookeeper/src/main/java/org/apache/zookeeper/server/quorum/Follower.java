@@ -41,6 +41,12 @@ public class Follower extends Learner{
     // This is the same object as this.zk, but we cache the downcast op
     final FollowerZooKeeperServer fzk;
 
+    /**
+     * 构造Follower实例
+     *
+     * @param self self
+     * @param zk zk
+     */
     Follower(QuorumPeer self,FollowerZooKeeperServer zk) {
         this.self = self;
         this.zk=zk;

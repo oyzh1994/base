@@ -19,10 +19,22 @@ public final class Bell implements OneWayRequest {
   private final int name;
   private final int window;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Bell
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Bell readBell(X11Input in) throws IOException {
     Bell.BellBuilder javaBuilder = Bell.builder();
     byte majorOpcode = in.readCard8();
@@ -76,6 +88,11 @@ public final class Bell implements OneWayRequest {
     return 28;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -103,10 +120,18 @@ public final class Bell implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int window;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 28;
     }
 
+    /**
+     * 构造BellBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     BellBuilder() {
     }
@@ -201,6 +226,11 @@ public final class Bell implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Bell build() {
       return new Bell(this.deviceSpec, this.bellClass, this.bellID, this.percent, this.forceSound, this.eventOnly, this.pitch, this.duration, this.name, this.window);
@@ -213,6 +243,20 @@ public final class Bell implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造Bell实例
+   *
+   * @param deviceSpec deviceSpec
+   * @param bellClass bell类
+   * @param bellID bell标识
+   * @param percent percent
+   * @param forceSound forceSound
+   * @param eventOnly 事件Only
+   * @param pitch pitch
+   * @param duration 时长
+   * @param name 名称
+   * @param window 窗口
+   */
   @java.lang.SuppressWarnings("all")
   Bell(final short deviceSpec, final short bellClass, final short bellID, final byte percent, final boolean forceSound, final boolean eventOnly, final short pitch, final short duration, final int name, final int window) {
     this.deviceSpec = deviceSpec;
@@ -227,56 +271,111 @@ public final class Bell implements OneWayRequest {
     this.window = window;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Bell.BellBuilder builder() {
     return new Bell.BellBuilder();
   }
 
+  /**
+   * 获取DeviceSpec
+   *
+   * @return 获取到的DeviceSpec
+   */
   @java.lang.SuppressWarnings("all")
   public short getDeviceSpec() {
     return this.deviceSpec;
   }
 
+  /**
+   * 获取Bell类
+   *
+   * @return 获取到的Bell类
+   */
   @java.lang.SuppressWarnings("all")
   public short getBellClass() {
     return this.bellClass;
   }
 
+  /**
+   * 获取Bell标识
+   *
+   * @return 获取到的Bell标识
+   */
   @java.lang.SuppressWarnings("all")
   public short getBellID() {
     return this.bellID;
   }
 
+  /**
+   * 获取Percent
+   *
+   * @return 获取到的Percent
+   */
   @java.lang.SuppressWarnings("all")
   public byte getPercent() {
     return this.percent;
   }
 
+  /**
+   * 判断是否为ForceSound
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isForceSound() {
     return this.forceSound;
   }
 
+  /**
+   * 判断是否为事件Only
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isEventOnly() {
     return this.eventOnly;
   }
 
+  /**
+   * 获取Pitch
+   *
+   * @return 获取到的Pitch
+   */
   @java.lang.SuppressWarnings("all")
   public short getPitch() {
     return this.pitch;
   }
 
+  /**
+   * 获取时长
+   *
+   * @return 获取到的时长
+   */
   @java.lang.SuppressWarnings("all")
   public short getDuration() {
     return this.duration;
   }
 
+  /**
+   * 获取名称
+   *
+   * @return 获取到的名称
+   */
   @java.lang.SuppressWarnings("all")
   public int getName() {
     return this.name;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;

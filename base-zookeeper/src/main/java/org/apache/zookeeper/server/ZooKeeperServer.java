@@ -117,6 +117,11 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
 
     private final ServerStats serverStats;
     private final ZooKeeperServerListener listener = new ZooKeeperServerListenerImpl();
+    /**
+     * 删除连接
+     *
+     * @param cnxn 连接
+     */
     void removeCnxn(ServerCnxn cnxn) {
         zkDb.removeCnxn(cnxn);
     }
@@ -164,10 +169,20 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         this(txnLogFactory, tickTime, -1, -1, new ZKDatabase(txnLogFactory));
     }
 
+    /**
+     * 获取服务端统计信息
+     *
+     * @return 处理结果
+     */
     public ServerStats serverStats() {
         return serverStats;
     }
 
+    /**
+     * 输出配置
+     *
+     * @param pwriter 打印写入器
+     */
     public void dumpConf(PrintWriter pwriter) {
         pwriter.print("clientPort=");
         pwriter.println(getClientPort());
@@ -194,6 +209,11 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         pwriter.println(getServerId());
     }
 
+    /**
+     * 获取配置
+     *
+     * @return 获取到的配置
+     */
     public ZooKeeperServerConf getConf() {
         return new ZooKeeperServerConf
             (getClientPort(),
@@ -290,6 +310,9 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         takeSnapshot();
     }
 
+    /**
+     * 获取快照
+     */
     public void takeSnapshot(){
         try {
             txnLogFactory.save(zkDb.getDataTree(), zkDb.getSessionWithTimeOuts());
@@ -319,6 +342,12 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         return getDirSize(path);
     }
 
+    /**
+     * 获取目录大小
+     *
+     * @param file 文件
+     * @return 获取到的目录大小
+     */
     private long getDirSize(File file) {
         long size = 0L;
         if (file.isDirectory()) {
@@ -331,28 +360,58 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         return size;
     }
 
+    /**
+     * 获取ZXID
+     *
+     * @return 获取到的ZXID
+     */
     public long getZxid() {
         return hzxid.get();
     }
 
+    /**
+     * 获取会话跟踪器
+     *
+     * @return 获取到的会话跟踪器
+     */
     public SessionTracker getSessionTracker() {
         return sessionTracker;
     }
 
+    /**
+     * 获取下一个ZXID
+     *
+     * @return 获取到的下一个ZXID
+     */
     long getNextZxid() {
         return hzxid.incrementAndGet();
     }
 
+    /**
+     * 设置ZXID
+     *
+     * @param zxid ZXID
+     */
     public void setZxid(long zxid) {
         hzxid.set(zxid);
     }
 
+    /**
+     * 关闭
+     *
+     * @param sessionId 会话标识
+     */
     private void close(long sessionId) {
         Request si = new Request(null, sessionId, 0, OpCode.closeSession, null, null);
         setLocalSessionFlag(si);
         submitRequest(si);
     }
 
+    /**
+     * 关闭会话
+     *
+     * @param sessionId 会话标识
+     */
     public void closeSession(long sessionId) {
         JulLog.info("Closing session 0x" + Long.toHexString(sessionId));
 
@@ -361,6 +420,12 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         close(sessionId);
     }
 
+    /**
+     * 执行kill会话处理
+     *
+     * @param sessionId 会话标识
+     * @param zxid ZXID
+     */
     protected void killSession(long sessionId, long zxid) {
         zkDb.killSession(sessionId, zxid);
         if (JulLog.isTraceEnabled()) {
@@ -373,6 +438,11 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         }
     }
 
+    /**
+     * 执行expire处理
+     *
+     * @param session 会话
+     */
     public void expire(Session session) {
         long sessionId = session.getSessionId();
         JulLog.info("Expiring session 0x" + Long.toHexString(sessionId)
@@ -383,11 +453,22 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
     public static class MissingSessionException extends IOException {
         private static final long serialVersionUID = 7467414635467261007L;
 
+        /**
+         * 构造MissingSessionException实例
+         *
+         * @param msg 消息
+         */
         public MissingSessionException(String msg) {
             super(msg);
         }
     }
 
+    /**
+     * 执行touch处理
+     *
+     * @param cnxn 连接
+     * @throws MissingSessionException 异常
+     */
     void touch(ServerCnxn cnxn) throws MissingSessionException {
         if (cnxn == null) {
             return;
@@ -401,6 +482,9 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         }
     }
 
+    /**
+     * 注册JMX
+     */
     protected void registerJMX() {
         // register with JMX
         try {
@@ -420,6 +504,12 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         }
     }
 
+    /**
+     * 执行startdata处理
+     *
+     * @throws IOException 异常
+     * @throws InterruptedException 异常
+     */
     public void startdata()
     throws IOException, InterruptedException {
         //check to see if zkDb is not null
@@ -431,6 +521,9 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         }
     }
 
+    /**
+     * 执行startup处理
+     */
     public synchronized void startup() {
         if (sessionTracker == null) {
             createSessionTracker();
@@ -444,6 +537,9 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         notifyAll();
     }
 
+    /**
+     * 初始化请求Processors
+     */
     protected void setupRequestProcessors() {
         RequestProcessor finalProcessor = new FinalRequestProcessor(this);
         RequestProcessor syncProcessor = new SyncRequestProcessor(this,
@@ -453,6 +549,11 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         ((PrepRequestProcessor)firstProcessor).start();
     }
 
+    /**
+     * 获取ZooKeeper服务端监听器
+     *
+     * @return 获取到的ZooKeeper服务端监听器
+     */
     public ZooKeeperServerListener getZooKeeperServerListener() {
         return listener;
     }
@@ -471,19 +572,33 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         }
     }
 
+    /**
+     * 创建会话跟踪器
+     */
     protected void createSessionTracker() {
         sessionTracker = new SessionTrackerImpl(this, zkDb.getSessionWithTimeOuts(),
                 tickTime, 1, getZooKeeperServerListener());
     }
 
+    /**
+     * 启动会话跟踪器
+     */
     protected void startSessionTracker() {
         ((SessionTrackerImpl)sessionTracker).start();
     }
 
+    /**
+     * 判断是否为Running
+     *
+     * @return 是否满足条件
+     */
     public boolean isRunning() {
         return state == State.RUNNING;
     }
 
+    /**
+     * 关闭
+     */
     public synchronized void shutdown() {
         if (!isRunning()) {
             JulLog.debug("ZooKeeper server is not running, so not proceeding to shutdown!");
@@ -509,6 +624,9 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         unregisterJMX();
     }
 
+    /**
+     * 注销JMX
+     */
     protected void unregisterJMX() {
         // unregister from JMX
         try {
@@ -529,14 +647,25 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         jmxDataTreeBean = null;
     }
 
+    /**
+     * 执行incInProcess处理
+     */
     public void incInProcess() {
         requestsInProcess.incrementAndGet();
     }
 
+    /**
+     * 执行decInProcess处理
+     */
     public void decInProcess() {
         requestsInProcess.decrementAndGet();
     }
 
+    /**
+     * 获取InProcess
+     *
+     * @return 获取到的InProcess
+     */
     public int getInProcess() {
         return requestsInProcess.get();
     }
@@ -546,6 +675,15 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
      * and FinalRP.
      */
     static class ChangeRecord {
+        /**
+         * 构造ChangeRecord实例
+         *
+         * @param zxid ZXID
+         * @param path 路径
+         * @param stat stat
+         * @param childCount 子级数量
+         * @param acl acl
+         */
         ChangeRecord(long zxid, String path, StatPersisted stat, int childCount,
                 List<ACL> acl) {
             this.zxid = zxid;
@@ -565,6 +703,12 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
 
         List<ACL> acl; /* Make sure to create a new object when changing */
 
+        /**
+         * 获取duplicate
+         *
+         * @param zxid ZXID
+         * @return 处理结果
+         */
         ChangeRecord duplicate(long zxid) {
             StatPersisted stat = new StatPersisted();
             if (this.stat != null) {
@@ -575,6 +719,12 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         }
     }
 
+    /**
+     * 获取generatePasswd
+     *
+     * @param id 标识
+     * @return 结果集合
+     */
     byte[] generatePasswd(long id) {
         Random r = new Random(id ^ superSecret);
         byte p[] = new byte[16];
@@ -582,11 +732,26 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         return p;
     }
 
+    /**
+     * 检查Passwd
+     *
+     * @param sessionId 会话标识
+     * @param passwd passwd
+     * @return 是否满足条件
+     */
     protected boolean checkPasswd(long sessionId, byte[] passwd) {
         return sessionId != 0
                 && Arrays.equals(passwd, generatePasswd(sessionId));
     }
 
+    /**
+     * 创建会话
+     *
+     * @param cnxn 连接
+     * @param passwd passwd
+     * @param timeout 超时时间
+     * @return 处理结果
+     */
     long createSession(ServerCnxn cnxn, byte passwd[], int timeout) {
         if (passwd == null) {
             // Possible since it's just deserialized from a packet on the wire.
@@ -614,6 +779,14 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         sessionTracker.setOwner(id, owner);
     }
 
+    /**
+     * 执行revalidate会话处理
+     *
+     * @param cnxn 连接
+     * @param sessionId 会话标识
+     * @param sessionTimeout 会话超时时间
+     * @throws IOException 异常
+     */
     protected void revalidateSession(ServerCnxn cnxn, long sessionId,
             int sessionTimeout) throws IOException {
         boolean rc = sessionTracker.touchSession(sessionId, sessionTimeout);
@@ -625,6 +798,15 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         finishSessionInit(cnxn, rc);
     }
 
+    /**
+     * 执行reopen会话处理
+     *
+     * @param cnxn 连接
+     * @param sessionId 会话标识
+     * @param passwd passwd
+     * @param sessionTimeout 会话超时时间
+     * @throws IOException 异常
+     */
     public void reopenSession(ServerCnxn cnxn, long sessionId, byte[] passwd,
             int sessionTimeout) throws IOException {
         if (checkPasswd(sessionId, passwd)) {
@@ -636,6 +818,12 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         }
     }
 
+    /**
+     * 执行finish会话Init处理
+     *
+     * @param cnxn 连接
+     * @param valid valid
+     */
     public void finishSessionInit(ServerCnxn cnxn, boolean valid) {
         // register with JMX
         try {
@@ -691,10 +879,21 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         }
     }
 
+    /**
+     * 关闭会话
+     *
+     * @param cnxn 连接
+     * @param requestHeader 请求头信息
+     */
     public void closeSession(ServerCnxn cnxn, RequestHeader requestHeader) {
         closeSession(cnxn.getSessionId());
     }
 
+    /**
+     * 获取服务端标识
+     *
+     * @return 获取到的服务端标识
+     */
     public long getServerId() {
         return 0;
     }
@@ -709,6 +908,11 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
     protected void setLocalSessionFlag(Request si) {
     }
 
+    /**
+     * 提交请求
+     *
+     * @param si si
+     */
     public void submitRequest(Request si) {
         if (firstProcessor == null) {
             synchronized (this) {
@@ -749,6 +953,11 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         }
     }
 
+    /**
+     * 获取Snap数量
+     *
+     * @return 获取到的Snap数量
+     */
     public static int getSnapCount() {
         String sc = System.getProperty("zookeeper.snapCount");
         try {
@@ -765,6 +974,11 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         }
     }
 
+    /**
+     * 获取GlobalOutstanding限制
+     *
+     * @return 获取到的GlobalOutstanding限制
+     */
     public int getGlobalOutstandingLimit() {
         String sc = System.getProperty("zookeeper.globalOutstandingLimit");
         int limit;
@@ -776,14 +990,29 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         return limit;
     }
 
+    /**
+     * 设置服务端连接工厂
+     *
+     * @param factory 工厂
+     */
     public void setServerCnxnFactory(ServerCnxnFactory factory) {
         serverCnxnFactory = factory;
     }
 
+    /**
+     * 获取服务端连接工厂
+     *
+     * @return 获取到的服务端连接工厂
+     */
     public ServerCnxnFactory getServerCnxnFactory() {
         return serverCnxnFactory;
     }
 
+    /**
+     * 设置Secure服务端连接工厂
+     *
+     * @param factory 工厂
+     */
     public void setSecureServerCnxnFactory(ServerCnxnFactory factory) {
         secureServerCnxnFactory = factory;
     }
@@ -834,37 +1063,77 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         this.zkDb.truncateLog(zxid);
     }
 
+    /**
+     * 获取Tick时间
+     *
+     * @return 获取到的Tick时间
+     */
     public int getTickTime() {
         return tickTime;
     }
 
+    /**
+     * 设置Tick时间
+     *
+     * @param tickTime tick时间
+     */
     public void setTickTime(int tickTime) {
         JulLog.info("tickTime set to " + tickTime);
         this.tickTime = tickTime;
     }
 
+    /**
+     * 获取最小值会话超时时间
+     *
+     * @return 获取到的最小值会话超时时间
+     */
     public int getMinSessionTimeout() {
         return minSessionTimeout;
     }
 
+    /**
+     * 设置最小值会话超时时间
+     *
+     * @param min 最小值
+     */
     public void setMinSessionTimeout(int min) {
         this.minSessionTimeout = min == -1 ? tickTime * 2 : min;
         JulLog.info("minSessionTimeout set to {}", this.minSessionTimeout);
     }
 
+    /**
+     * 获取最大值会话超时时间
+     *
+     * @return 获取到的最大值会话超时时间
+     */
     public int getMaxSessionTimeout() {
         return maxSessionTimeout;
     }
 
+    /**
+     * 设置最大值会话超时时间
+     *
+     * @param max 最大值
+     */
     public void setMaxSessionTimeout(int max) {
         this.maxSessionTimeout = max == -1 ? tickTime * 20 : max;
         JulLog.info("maxSessionTimeout set to {}", this.maxSessionTimeout);
     }
 
+    /**
+     * 获取客户端端口
+     *
+     * @return 获取到的客户端端口
+     */
     public int getClientPort() {
         return serverCnxnFactory != null ? serverCnxnFactory.getLocalPort() : -1;
     }
 
+    /**
+     * 获取Secure客户端端口
+     *
+     * @return 获取到的Secure客户端端口
+     */
     public int getSecureClientPort() {
         return secureServerCnxnFactory != null ? secureServerCnxnFactory.getLocalPort() : -1;
     }
@@ -880,26 +1149,58 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         return -1;
     }
 
+    /**
+     * 设置Txn日志工厂
+     *
+     * @param txnLog txn日志
+     */
     public void setTxnLogFactory(FileTxnSnapLog txnLog) {
         this.txnLogFactory = txnLog;
     }
 
+    /**
+     * 获取Txn日志工厂
+     *
+     * @return 获取到的Txn日志工厂
+     */
     public FileTxnSnapLog getTxnLogFactory() {
         return this.txnLogFactory;
     }
 
+    /**
+     * 获取状态
+     *
+     * @return 获取到的状态
+     */
     public String getState() {
         return "standalone";
     }
 
+    /**
+     * 输出Ephemerals
+     *
+     * @param pwriter 打印写入器
+     */
     public void dumpEphemerals(PrintWriter pwriter) {
         zkDb.dumpEphemerals(pwriter);
     }
 
+    /**
+     * 获取Ephemerals
+     *
+     * @return 获取到的Ephemerals
+     */
     public Map<Long, Set<String>> getEphemerals() {
         return zkDb.getEphemerals();
     }
 
+    /**
+     * 处理Connect请求
+     *
+     * @param cnxn 连接
+     * @param incomingBuffer incoming缓冲区
+     * @throws IOException 异常
+     */
     public void processConnectRequest(ServerCnxn cnxn, ByteBuffer incomingBuffer) throws IOException {
         BinaryInputArchive bia = BinaryInputArchive.getArchive(new ByteBufferInputStream(incomingBuffer));
         ConnectRequest connReq = new ConnectRequest();
@@ -974,6 +1275,12 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         }
     }
 
+    /**
+     * 判断是否应当Throttle
+     *
+     * @param outStandingCount outStanding数量
+     * @return 是否满足条件
+     */
     public boolean shouldThrottle(long outStandingCount) {
         if (getGlobalOutstandingLimit() < getInProcess()) {
             return outStandingCount > 0;
@@ -981,6 +1288,13 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         return false;
     }
 
+    /**
+     * 处理数据包
+     *
+     * @param cnxn 连接
+     * @param incomingBuffer incoming缓冲区
+     * @throws IOException 异常
+     */
     public void processPacket(ServerCnxn cnxn, ByteBuffer incomingBuffer) throws IOException {
         // We have the request, now process and setup for next
         InputStream bais = new ByteBufferInputStream(incomingBuffer);
@@ -1050,6 +1364,14 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         cnxn.incrOutstandingRequests(h);
     }
 
+    /**
+     * 处理Sasl
+     *
+     * @param incomingBuffer incoming缓冲区
+     * @param cnxn 连接
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     private Record processSasl(ByteBuffer incomingBuffer, ServerCnxn cnxn) throws IOException {
         JulLog.debug("Responding to client SASL token.");
         GetSASLRequest clientTokenRecord = new GetSASLRequest();
@@ -1102,6 +1424,14 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         return processTxn(request, request.getHdr(), request.getTxn());
     }
 
+    /**
+     * 处理Txn
+     *
+     * @param request 请求
+     * @param hdr hdr
+     * @param txn txn
+     * @return 处理结果
+     */
     private ProcessTxnResult processTxn(Request request, TxnHeader hdr,
                                         Record txn) {
         ProcessTxnResult rc;
@@ -1132,6 +1462,11 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         return rc;
     }
 
+    /**
+     * 获取会话Expiry映射
+     *
+     * @return 获取到的会话Expiry映射
+     */
     public Map<Long, Set<Long>> getSessionExpiryMap() {
         return sessionTracker.getSessionExpiryMap();
     }

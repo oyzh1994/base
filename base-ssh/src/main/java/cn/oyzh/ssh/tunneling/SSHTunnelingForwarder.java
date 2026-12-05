@@ -60,6 +60,17 @@ public class SSHTunnelingForwarder extends SSHForwarder {
         }
     }
 
+    /**
+     * 解析Remote端口
+     *
+     * @param session 会话
+     * @param existing existing
+     * @param requestedPort requested端口
+     * @param host 主机
+     * @param localPort local端口
+     * @return 处理结果
+     * @throws JSchException 异常
+     */
     private int resolveRemotePort(Session session, Set<String> existing, int requestedPort, String host, int localPort) throws JSchException {
         if (requestedPort != 0) {
             return requestedPort;

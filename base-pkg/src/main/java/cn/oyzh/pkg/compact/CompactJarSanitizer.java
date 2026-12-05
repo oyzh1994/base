@@ -19,18 +19,38 @@ final class CompactJarSanitizer {
     private static final String META_INF_PREFIX = "META-INF/";
     private static final String MANIFEST_ENTRY = "META-INF/MANIFEST.MF";
 
+    /**
+     * 构造CompactJarSanitizer实例
+     */
     private CompactJarSanitizer() {
     }
 
+    /**
+     * 判断是否为Enabled
+     *
+     * @return 是否满足条件
+     */
     static boolean isEnabled() {
         String value = System.getProperty(ENABLED_PROPERTY);
         return value == null || value.isBlank() || Boolean.parseBoolean(value.trim());
     }
 
+    /**
+     * 判断是否为Manifest条目
+     *
+     * @param name 名称
+     * @return 是否满足条件
+     */
     static boolean isManifestEntry(String name) {
         return MANIFEST_ENTRY.equalsIgnoreCase(name);
     }
 
+    /**
+     * 判断是否为Signature条目
+     *
+     * @param name 名称
+     * @return 是否满足条件
+     */
     static boolean isSignatureEntry(String name) {
         if (!name.regionMatches(true, 0, META_INF_PREFIX, 0, META_INF_PREFIX.length())) {
             return false;
@@ -45,6 +65,13 @@ final class CompactJarSanitizer {
                 || upper.endsWith(".EC");
     }
 
+    /**
+     * 读取Manifest
+     *
+     * @param input 输入
+     * @return 结果集合
+     * @throws IOException 异常
+     */
     static byte[] readManifest(InputStream input) throws IOException {
         return input.readAllBytes();
     }
@@ -77,6 +104,12 @@ final class CompactJarSanitizer {
         return result.toString().getBytes(StandardCharsets.UTF_8);
     }
 
+    /**
+     * 判断是否为ManifestDigest属性
+     *
+     * @param line 行
+     * @return 是否满足条件
+     */
     private static boolean isManifestDigestAttribute(String line) {
         int colon = line.indexOf(':');
         String name = (colon < 0 ? line : line.substring(0, colon)).toUpperCase(Locale.ROOT);

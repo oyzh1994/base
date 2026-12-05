@@ -11,10 +11,22 @@ public final class DeleteProperty implements OneWayRequest {
   private final int window;
   private final int property;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取删除属性
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static DeleteProperty readDeleteProperty(X11Input in) throws IOException {
     DeleteProperty.DeletePropertyBuilder javaBuilder = DeleteProperty.builder();
     byte[] pad1 = in.readPad(1);
@@ -40,6 +52,11 @@ public final class DeleteProperty implements OneWayRequest {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -51,10 +68,18 @@ public final class DeleteProperty implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int property;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造DeletePropertyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     DeletePropertyBuilder() {
     }
@@ -77,6 +102,11 @@ public final class DeleteProperty implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public DeleteProperty build() {
       return new DeleteProperty(this.window, this.property);
@@ -89,22 +119,43 @@ public final class DeleteProperty implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造DeleteProperty实例
+   *
+   * @param window 窗口
+   * @param property 属性
+   */
   @java.lang.SuppressWarnings("all")
   DeleteProperty(final int window, final int property) {
     this.window = window;
     this.property = property;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static DeleteProperty.DeletePropertyBuilder builder() {
     return new DeleteProperty.DeletePropertyBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取属性
+   *
+   * @return 获取到的属性
+   */
   @java.lang.SuppressWarnings("all")
   public int getProperty() {
     return this.property;

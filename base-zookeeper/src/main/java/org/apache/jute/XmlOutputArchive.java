@@ -36,6 +36,9 @@ class XmlOutputArchive implements OutputArchive {
     
     private Stack<String> compoundStack;
     
+    /**
+     * 放入Indent
+     */
     private void putIndent() {
         StringBuilder sb = new StringBuilder("");
         for (int idx = 0; idx < indent; idx++) {
@@ -44,14 +47,25 @@ class XmlOutputArchive implements OutputArchive {
         stream.print(sb.toString());
     }
     
+    /**
+     * 添加Indent
+     */
     private void addIndent() {
         indent++;
     }
     
+    /**
+     * 关闭Indent
+     */
     private void closeIndent() {
         indent--;
     }
     
+    /**
+     * 打印BeginEnvelope
+     *
+     * @param tag tag
+     */
     private void printBeginEnvelope(String tag) {
         if (!compoundStack.empty()) {
             String s = compoundStack.peek();
@@ -73,6 +87,11 @@ class XmlOutputArchive implements OutputArchive {
         }
     }
     
+    /**
+     * 打印EndEnvelope
+     *
+     * @param tag tag
+     */
     private void printEndEnvelope(String tag) {
         if (!compoundStack.empty()) {
             String s = compoundStack.peek();
@@ -91,11 +110,22 @@ class XmlOutputArchive implements OutputArchive {
         }
     }
     
+    /**
+     * 执行insideVector处理
+     *
+     * @param tag tag
+     */
     private void insideVector(String tag) {
         printBeginEnvelope(tag);
         compoundStack.push("vector");
     }
     
+    /**
+     * 执行outsideVector处理
+     *
+     * @param tag tag
+     * @throws IOException 异常
+     */
     private void outsideVector(String tag) throws IOException {
         String s = compoundStack.pop();
         if (!"vector".equals(s)) {
@@ -104,11 +134,22 @@ class XmlOutputArchive implements OutputArchive {
         printEndEnvelope(tag);
     }
     
+    /**
+     * 执行inside映射处理
+     *
+     * @param tag tag
+     */
     private void insideMap(String tag) {
         printBeginEnvelope(tag);
         compoundStack.push("map");
     }
     
+    /**
+     * 执行outside映射处理
+     *
+     * @param tag tag
+     * @throws IOException 异常
+     */
     private void outsideMap(String tag) throws IOException {
         String s = compoundStack.pop();
         if (!"map".equals(s)) {
@@ -117,11 +158,22 @@ class XmlOutputArchive implements OutputArchive {
         printEndEnvelope(tag);
     }
     
+    /**
+     * 执行inside记录处理
+     *
+     * @param tag tag
+     */
     private void insideRecord(String tag) {
         printBeginEnvelope(tag);
         compoundStack.push("struct");
     }
     
+    /**
+     * 执行outside记录处理
+     *
+     * @param tag tag
+     * @throws IOException 异常
+     */
     private void outsideRecord(String tag) throws IOException {
         String s = compoundStack.pop();
         if (!"struct".equals(s)) {
@@ -130,6 +182,12 @@ class XmlOutputArchive implements OutputArchive {
         printEndEnvelope(tag);
     }
     
+    /**
+     * 获取Archive
+     *
+     * @param strm strm
+     * @return 获取到的Archive
+     */
     static XmlOutputArchive getArchive(OutputStream strm) {
         return new XmlOutputArchive(strm);
     }
@@ -140,6 +198,13 @@ class XmlOutputArchive implements OutputArchive {
         compoundStack = new Stack<String>();
     }
     
+    /**
+     * 写入字节
+     *
+     * @param b 参数
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void writeByte(byte b, String tag) throws IOException {
         printBeginEnvelope(tag);
         stream.print("<ex:i1>");
@@ -148,6 +213,13 @@ class XmlOutputArchive implements OutputArchive {
         printEndEnvelope(tag);
     }
     
+    /**
+     * 写入Bool
+     *
+     * @param b 参数
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void writeBool(boolean b, String tag) throws IOException {
         printBeginEnvelope(tag);
         stream.print("<boolean>");
@@ -156,6 +228,13 @@ class XmlOutputArchive implements OutputArchive {
         printEndEnvelope(tag);
     }
     
+    /**
+     * 写入Int
+     *
+     * @param i 参数
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void writeInt(int i, String tag) throws IOException {
         printBeginEnvelope(tag);
         stream.print("<i4>");
@@ -164,6 +243,13 @@ class XmlOutputArchive implements OutputArchive {
         printEndEnvelope(tag);
     }
     
+    /**
+     * 写入Long
+     *
+     * @param l l
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void writeLong(long l, String tag) throws IOException {
         printBeginEnvelope(tag);
         stream.print("<ex:i8>");
@@ -172,6 +258,13 @@ class XmlOutputArchive implements OutputArchive {
         printEndEnvelope(tag);
     }
     
+    /**
+     * 写入Float
+     *
+     * @param f f
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void writeFloat(float f, String tag) throws IOException {
         printBeginEnvelope(tag);
         stream.print("<ex:float>");
@@ -180,6 +273,13 @@ class XmlOutputArchive implements OutputArchive {
         printEndEnvelope(tag);
     }
     
+    /**
+     * 写入Double
+     *
+     * @param d d
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void writeDouble(double d, String tag) throws IOException {
         printBeginEnvelope(tag);
         stream.print("<double>");
@@ -188,6 +288,13 @@ class XmlOutputArchive implements OutputArchive {
         printEndEnvelope(tag);
     }
     
+    /**
+     * 写入字符串
+     *
+     * @param s 参数
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void writeString(String s, String tag) throws IOException {
         printBeginEnvelope(tag);
         stream.print("<string>");
@@ -196,6 +303,13 @@ class XmlOutputArchive implements OutputArchive {
         printEndEnvelope(tag);
     }
     
+    /**
+     * 写入缓冲区
+     *
+     * @param buf buf
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void writeBuffer(byte buf[], String tag)
     throws IOException {
         printBeginEnvelope(tag);
@@ -205,16 +319,37 @@ class XmlOutputArchive implements OutputArchive {
         printEndEnvelope(tag);
     }
     
+    /**
+     * 写入记录
+     *
+     * @param r r
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void writeRecord(Record r, String tag) throws IOException {
         r.serialize(this, tag);
     }
     
+    /**
+     * 启动记录
+     *
+     * @param r r
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void startRecord(Record r, String tag) throws IOException {
         insideRecord(tag);
         stream.print("<struct>\n");
         addIndent();
     }
     
+    /**
+     * 执行end记录处理
+     *
+     * @param r r
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void endRecord(Record r, String tag) throws IOException {
         closeIndent();
         putIndent();
@@ -222,12 +357,26 @@ class XmlOutputArchive implements OutputArchive {
         outsideRecord(tag);
     }
     
+    /**
+     * 启动Vector
+     *
+     * @param v v
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void startVector(List<?> v, String tag) throws IOException {
         insideVector(tag);
         stream.print("<array>\n");
         addIndent();
     }
     
+    /**
+     * 执行endVector处理
+     *
+     * @param v v
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void endVector(List<?> v, String tag) throws IOException {
         closeIndent();
         putIndent();
@@ -235,12 +384,26 @@ class XmlOutputArchive implements OutputArchive {
         outsideVector(tag);
     }
     
+    /**
+     * 启动映射
+     *
+     * @param v v
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void startMap(TreeMap<?,?> v, String tag) throws IOException {
         insideMap(tag);
         stream.print("<array>\n");
         addIndent();
     }
     
+    /**
+     * 执行end映射处理
+     *
+     * @param v v
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void endMap(TreeMap<?,?> v, String tag) throws IOException {
         closeIndent();
         putIndent();

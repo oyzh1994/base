@@ -12,6 +12,13 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
   private final byte affect;
   private final byte value;
 
+  /**
+   * 读取SASetPtrDflt
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SASetPtrDflt readSASetPtrDflt(X11Input in) throws IOException {
     SASetPtrDflt.SASetPtrDfltBuilder javaBuilder = SASetPtrDflt.builder();
     byte type = in.readCard8();
@@ -35,6 +42,11 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
     out.writePad(4);
   }
 
+  /**
+   * 判断是否为FlagsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isFlagsEnabled(SASetPtrDfltFlag... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -47,6 +59,11 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为AffectEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAffectEnabled(SASetPtrDfltFlag... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -64,6 +81,11 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -79,16 +101,33 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
     @java.lang.SuppressWarnings("all")
     private byte value;
 
+    /**
+     * 获取类型
+     *
+     * @param type 类型
+     * @return 结果集合
+     */
     public SASetPtrDflt.SASetPtrDfltBuilder type(SAType type) {
       this.type = (byte) type.getValue();
       return this;
     }
 
+    /**
+     * 获取类型
+     *
+     * @param type 类型
+     * @return 结果集合
+     */
     public SASetPtrDflt.SASetPtrDfltBuilder type(byte type) {
       this.type = type;
       return this;
     }
 
+    /**
+     * 判断是否为FlagsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isFlagsEnabled(SASetPtrDfltFlag... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -101,6 +140,11 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取flagsEnable
+     *
+     * @return 结果集合
+     */
     public SASetPtrDflt.SASetPtrDfltBuilder flagsEnable(SASetPtrDfltFlag... maskEnums) {
       for (SASetPtrDfltFlag m : maskEnums) {
         flags((byte) m.enableFor(flags));
@@ -108,6 +152,11 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取flagsDisable
+     *
+     * @return 结果集合
+     */
     public SASetPtrDflt.SASetPtrDfltBuilder flagsDisable(SASetPtrDfltFlag... maskEnums) {
       for (SASetPtrDfltFlag m : maskEnums) {
         flags((byte) m.disableFor(flags));
@@ -115,6 +164,11 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为AffectEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAffectEnabled(SASetPtrDfltFlag... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -127,6 +181,11 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取affectEnable
+     *
+     * @return 结果集合
+     */
     public SASetPtrDflt.SASetPtrDfltBuilder affectEnable(SASetPtrDfltFlag... maskEnums) {
       for (SASetPtrDfltFlag m : maskEnums) {
         affect((byte) m.enableFor(affect));
@@ -134,6 +193,11 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取affectDisable
+     *
+     * @return 结果集合
+     */
     public SASetPtrDflt.SASetPtrDfltBuilder affectDisable(SASetPtrDfltFlag... maskEnums) {
       for (SASetPtrDfltFlag m : maskEnums) {
         affect((byte) m.disableFor(affect));
@@ -141,10 +205,18 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造SASetPtrDfltBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SASetPtrDfltBuilder() {
     }
@@ -176,6 +248,11 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SASetPtrDflt build() {
       return new SASetPtrDflt(this.type, this.flags, this.affect, this.value);
@@ -188,6 +265,14 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
     }
   }
 
+  /**
+   * 构造SASetPtrDflt实例
+   *
+   * @param type 类型
+   * @param flags flags
+   * @param affect affect
+   * @param value 值
+   */
   @java.lang.SuppressWarnings("all")
   SASetPtrDflt(final byte type, final byte flags, final byte affect, final byte value) {
     this.type = type;
@@ -196,26 +281,51 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
     this.value = value;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SASetPtrDflt.SASetPtrDfltBuilder builder() {
     return new SASetPtrDflt.SASetPtrDfltBuilder();
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getType() {
     return this.type;
   }
 
+  /**
+   * 获取Flags
+   *
+   * @return 获取到的Flags
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFlags() {
     return this.flags;
   }
 
+  /**
+   * 获取Affect
+   *
+   * @return 获取到的Affect
+   */
   @java.lang.SuppressWarnings("all")
   public byte getAffect() {
     return this.affect;
   }
 
+  /**
+   * 获取值
+   *
+   * @return 获取到的值
+   */
   @java.lang.SuppressWarnings("all")
   public byte getValue() {
     return this.value;

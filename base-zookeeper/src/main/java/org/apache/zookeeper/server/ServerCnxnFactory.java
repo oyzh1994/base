@@ -51,14 +51,34 @@ public abstract class ServerCnxnFactory {
      */
     static final ByteBuffer closeConn = ByteBuffer.allocate(0);
 
+    /**
+     * 获取Local端口
+     *
+     * @return 获取到的Local端口
+     */
     public abstract int getLocalPort();
 
+    /**
+     * 获取Connections
+     *
+     * @return 获取到的Connections
+     */
     public abstract Iterable<ServerCnxn> getConnections();
 
+    /**
+     * 获取数值AliveConnections
+     *
+     * @return 获取到的数值AliveConnections
+     */
     public int getNumAliveConnections() {
         return cnxns.size();
     }
 
+    /**
+     * 获取ZooKeeper服务端
+     *
+     * @return 获取到的ZooKeeper服务端
+     */
     public ZooKeeperServer getZooKeeperServer() {
         return zkServer;
     }
@@ -69,13 +89,33 @@ public abstract class ServerCnxnFactory {
      */
     public abstract boolean closeSession(long sessionId);
 
+    /**
+     * 执行configure处理
+     *
+     * @param addr addr
+     * @param maxcc maxcc
+     * @throws IOException 异常
+     */
     public void configure(InetSocketAddress addr, int maxcc) throws IOException {
         configure(addr, maxcc, false);
     }
 
+    /**
+     * 执行configure处理
+     *
+     * @param addr addr
+     * @param maxcc maxcc
+     * @param secure secure
+     * @throws IOException 异常
+     */
     public abstract void configure(InetSocketAddress addr, int maxcc, boolean secure)
             throws IOException;
 
+    /**
+     * 执行reconfigure处理
+     *
+     * @param addr addr
+     */
     public abstract void reconfigure(InetSocketAddress addr);
 
     protected SaslServerCallbackHandler saslServerCallbackHandler;
@@ -87,10 +127,22 @@ public abstract class ServerCnxnFactory {
     /** Maximum number of connections allowed from particular host (ip) */
     public abstract void setMaxClientCnxnsPerHost(int max);
 
+    /**
+     * 判断是否为Secure
+     *
+     * @return 是否满足条件
+     */
     public boolean isSecure() {
         return secure;
     }
 
+    /**
+     * 执行startup处理
+     *
+     * @param zkServer zk服务端
+     * @throws IOException 异常
+     * @throws InterruptedException 异常
+     */
     public void startup(ZooKeeperServer zkServer) throws IOException, InterruptedException {
         startup(zkServer, true);
     }
@@ -100,13 +152,29 @@ public abstract class ServerCnxnFactory {
     public abstract void startup(ZooKeeperServer zkServer, boolean startServer)
             throws IOException, InterruptedException;
 
+    /**
+     * 拼接
+     *
+     * @throws InterruptedException 异常
+     */
     public abstract void join() throws InterruptedException;
 
+    /**
+     * 关闭
+     */
     public abstract void shutdown();
 
+    /**
+     * 启动
+     */
     public abstract void start();
 
     protected ZooKeeperServer zkServer;
+    /**
+     * 设置ZooKeeper服务端
+     *
+     * @param zks zks
+     */
     final public void setZooKeeperServer(ZooKeeperServer zks) {
         this.zkServer = zks;
         if (zks != null) {
@@ -118,8 +186,17 @@ public abstract class ServerCnxnFactory {
         }
     }
 
+    /**
+     * 关闭All
+     */
     public abstract void closeAll();
 
+    /**
+     * 创建工厂
+     *
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     static public ServerCnxnFactory createFactory() throws IOException {
         String serverCnxnFactoryName =
             System.getProperty(ZOOKEEPER_SERVER_CNXN_FACTORY);
@@ -137,12 +214,28 @@ public abstract class ServerCnxnFactory {
         }
     }
 
+    /**
+     * 创建工厂
+     *
+     * @param clientPort 客户端端口
+     * @param maxClientCnxns 最大值客户端Cnxns
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     static public ServerCnxnFactory createFactory(int clientPort,
             int maxClientCnxns) throws IOException
     {
         return createFactory(new InetSocketAddress(clientPort), maxClientCnxns);
     }
 
+    /**
+     * 创建工厂
+     *
+     * @param addr addr
+     * @param maxClientCnxns 最大值客户端Cnxns
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     static public ServerCnxnFactory createFactory(InetSocketAddress addr,
             int maxClientCnxns) throws IOException
     {
@@ -151,10 +244,24 @@ public abstract class ServerCnxnFactory {
         return factory;
     }
 
+    /**
+     * 获取Local地址
+     *
+     * @return 获取到的Local地址
+     */
     public abstract InetSocketAddress getLocalAddress();
 
+    /**
+     * 重置All连接统计信息
+     */
     public abstract void resetAllConnectionStats();
 
+    /**
+     * 获取All连接信息
+     *
+     * @param brief brief
+     * @return 获取到的All连接信息
+     */
     public abstract Iterable<Map<String, Object>> getAllConnectionInfo(boolean brief);
 
     private final ConcurrentHashMap<ServerCnxn, ConnectionBean> connectionBeans =
@@ -164,6 +271,11 @@ public abstract class ServerCnxnFactory {
     // Construct a ConcurrentHashSet using a ConcurrentHashMap
     protected final Set<ServerCnxn> cnxns = Collections.newSetFromMap(
         new ConcurrentHashMap<ServerCnxn, Boolean>());
+    /**
+     * 注销连接
+     *
+     * @param serverCnxn 服务端连接
+     */
     public void unregisterConnection(ServerCnxn serverCnxn) {
         ConnectionBean jmxConnectionBean = connectionBeans.remove(serverCnxn);
         if (jmxConnectionBean != null){
@@ -171,6 +283,11 @@ public abstract class ServerCnxnFactory {
         }
     }
 
+    /**
+     * 注册连接
+     *
+     * @param serverCnxn 服务端连接
+     */
     public void registerConnection(ServerCnxn serverCnxn) {
         if (zkServer != null) {
             ConnectionBean jmxConnectionBean = new ConnectionBean(serverCnxn, zkServer);

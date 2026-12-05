@@ -8,6 +8,12 @@ public final class AtomValue {
   private final int id;
   private final String name;
 
+  /**
+   * 构造AtomValue实例
+   *
+   * @param id 标识
+   * @param name 名称
+   */
   @java.lang.SuppressWarnings("all")
   public AtomValue(final int id, final String name) {
     if (name == null) {
@@ -17,11 +23,21 @@ public final class AtomValue {
     this.name = name;
   }
 
+  /**
+   * 获取标识
+   *
+   * @return 获取到的标识
+   */
   @java.lang.SuppressWarnings("all")
   public int getId() {
     return this.id;
   }
 
+  /**
+   * 获取名称
+   *
+   * @return 获取到的名称
+   */
   @java.lang.SuppressWarnings("all")
   public String getName() {
     return this.name;

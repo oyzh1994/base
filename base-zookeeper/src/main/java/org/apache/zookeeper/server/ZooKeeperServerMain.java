@@ -78,6 +78,14 @@ public class ZooKeeperServerMain {
         System.exit(0);
     }
 
+    /**
+     * 初始化Run
+     *
+     * @param args 参数
+     * @throws ConfigException 异常
+     * @throws IOException 异常
+     * @throws AdminServerException 异常
+     */
     protected void initializeAndRun(String[] args)
         throws ConfigException, IOException, AdminServerException
     {

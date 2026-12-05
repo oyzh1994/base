@@ -22,11 +22,21 @@ import java.util.Arrays;
  * @since 2025-07-03
  */
 public class JschUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private JschUtil() {
+    }
 
     public static final String PAGEANT_IDENTITY_AGENT = "\\\\.\\pageant";
 
     public static final String UNIX_IDENTITY_AGENT = "SSH_AUTH_SOCK";
 
+    /**
+     * 获取默认值IdentityAgent
+     *
+     * @return 结果字符串
+     */
     public static String defaultIdentityAgent() {
         return OSUtil.isWindows() ? PAGEANT_IDENTITY_AGENT : UNIX_IDENTITY_AGENT;
     }
@@ -41,6 +51,13 @@ public class JschUtil {
         return initAgentIdentityRepository(defaultIdentityAgent());
     }
 
+    /**
+     * 初始化AgentIdentityRepository
+     *
+     * @param identityAgent identityAgent
+     * @return 处理结果
+     * @throws AgentProxyException 异常
+     */
     public static AgentIdentityRepository initAgentIdentityRepository(String identityAgent) throws AgentProxyException {
         AgentConnector connector;
         if (OSUtil.isWindows()) {
@@ -112,6 +129,12 @@ public class JschUtil {
         appendConfig(session, "PubkeyAcceptedAlgorithms", "ssh-rsa", "ssh-dss");
     }
 
+    /**
+     * 追加配置
+     *
+     * @param session 会话
+     * @param key 键
+     */
     private static void appendConfig(Session session, String key, String... algorithms) {
         String current = session.getConfig(key);
         StringBuilder value = new StringBuilder(current == null ? "" : current);

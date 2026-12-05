@@ -11,6 +11,15 @@ public final class GetXIDRangeReply implements XReply {
   private final int startId;
   private final int count;
 
+  /**
+   * 读取GetXID范围Reply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetXIDRangeReply readGetXIDRangeReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     GetXIDRangeReply.GetXIDRangeReplyBuilder javaBuilder = GetXIDRangeReply.builder();
     int length = in.readCard32();
@@ -38,6 +47,11 @@ public final class GetXIDRangeReply implements XReply {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -51,10 +65,18 @@ public final class GetXIDRangeReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int count;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造GetXIDRangeReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetXIDRangeReplyBuilder() {
     }
@@ -86,6 +108,11 @@ public final class GetXIDRangeReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetXIDRangeReply build() {
       return new GetXIDRangeReply(this.sequenceNumber, this.startId, this.count);
@@ -98,6 +125,13 @@ public final class GetXIDRangeReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetXIDRangeReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param startId start标识
+   * @param count 数量
+   */
   @java.lang.SuppressWarnings("all")
   GetXIDRangeReply(final short sequenceNumber, final int startId, final int count) {
     this.sequenceNumber = sequenceNumber;
@@ -105,21 +139,41 @@ public final class GetXIDRangeReply implements XReply {
     this.count = count;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetXIDRangeReply.GetXIDRangeReplyBuilder builder() {
     return new GetXIDRangeReply.GetXIDRangeReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Start标识
+   *
+   * @return 获取到的Start标识
+   */
   @java.lang.SuppressWarnings("all")
   public int getStartId() {
     return this.startId;
   }
 
+  /**
+   * 获取数量
+   *
+   * @return 获取到的数量
+   */
   @java.lang.SuppressWarnings("all")
   public int getCount() {
     return this.count;

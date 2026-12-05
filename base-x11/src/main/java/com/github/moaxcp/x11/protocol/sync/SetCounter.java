@@ -11,10 +11,22 @@ public final class SetCounter implements OneWayRequest {
   private final int counter;
   private final Int64 value;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Set计数器
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetCounter readSetCounter(X11Input in) throws IOException {
     SetCounter.SetCounterBuilder javaBuilder = SetCounter.builder();
     byte majorOpcode = in.readCard8();
@@ -40,6 +52,11 @@ public final class SetCounter implements OneWayRequest {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -51,10 +68,18 @@ public final class SetCounter implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private Int64 value;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造SetCounterBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetCounterBuilder() {
     }
@@ -80,6 +105,11 @@ public final class SetCounter implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetCounter build() {
       return new SetCounter(this.counter, this.value);
@@ -92,6 +122,12 @@ public final class SetCounter implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetCounter实例
+   *
+   * @param counter 计数器
+   * @param value 值
+   */
   @java.lang.SuppressWarnings("all")
   SetCounter(final int counter, final Int64 value) {
     if (value == null) {
@@ -101,16 +137,31 @@ public final class SetCounter implements OneWayRequest {
     this.value = value;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetCounter.SetCounterBuilder builder() {
     return new SetCounter.SetCounterBuilder();
   }
 
+  /**
+   * 获取计数器
+   *
+   * @return 获取到的计数器
+   */
   @java.lang.SuppressWarnings("all")
   public int getCounter() {
     return this.counter;
   }
 
+  /**
+   * 获取值
+   *
+   * @return 获取到的值
+   */
   @java.lang.SuppressWarnings("all")
   public Int64 getValue() {
     return this.value;

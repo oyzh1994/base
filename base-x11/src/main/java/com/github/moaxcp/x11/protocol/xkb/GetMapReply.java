@@ -38,6 +38,15 @@ public final class GetMapReply implements XReply {
   private final List<KeyModMap> modmapRtrn;
   private final List<KeyVModMap> vmodmapRtrn;
 
+  /**
+   * 读取Get映射Reply
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static GetMapReply readGetMapReply(byte deviceID, short sequenceNumber, X11Input in) throws IOException {
     GetMapReply.GetMapReplyBuilder javaBuilder = GetMapReply.builder();
     int length = in.readCard32();
@@ -232,6 +241,11 @@ public final class GetMapReply implements XReply {
     out.writePadAlign(getSize());
   }
 
+  /**
+   * 判断是否为PresentEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isPresentEnabled(MapPart... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -249,6 +263,11 @@ public final class GetMapReply implements XReply {
     return 40 + (MapPart.KEY_TYPES.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(typesRtrn) : 0) + (MapPart.KEY_SYMS.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(symsRtrn) : 0) + (MapPart.KEY_ACTIONS.isEnabled(Short.toUnsignedInt(present)) ? 1 * actsRtrnCount.length : 0) + XObject.getSizeForPadAlign(4, (MapPart.KEY_ACTIONS.isEnabled(Short.toUnsignedInt(present)) ? 1 * actsRtrnCount.length : 0)) + (MapPart.KEY_ACTIONS.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(actsRtrnActs) : 0) + (MapPart.KEY_BEHAVIORS.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(behaviorsRtrn) : 0) + (MapPart.VIRTUAL_MODS.isEnabled(Short.toUnsignedInt(present)) ? 1 * vmodsRtrn.length : 0) + XObject.getSizeForPadAlign(4, (MapPart.VIRTUAL_MODS.isEnabled(Short.toUnsignedInt(present)) ? 1 * vmodsRtrn.length : 0)) + (MapPart.EXPLICIT_COMPONENTS.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(explicitRtrn) : 0) + XObject.getSizeForPadAlign(4, (MapPart.EXPLICIT_COMPONENTS.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(explicitRtrn) : 0)) + (MapPart.MODIFIER_MAP.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(modmapRtrn) : 0) + XObject.getSizeForPadAlign(4, (MapPart.MODIFIER_MAP.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(modmapRtrn) : 0)) + (MapPart.VIRTUAL_MOD_MAP.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(vmodmapRtrn) : 0);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -310,6 +329,11 @@ public final class GetMapReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private List<KeyVModMap> vmodmapRtrn;
 
+    /**
+     * 判断是否为PresentEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isPresentEnabled(MapPart... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -322,6 +346,11 @@ public final class GetMapReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取presentEnable
+     *
+     * @return 结果集合
+     */
     public GetMapReply.GetMapReplyBuilder presentEnable(MapPart... maskEnums) {
       for (MapPart m : maskEnums) {
         present((short) m.enableFor(present));
@@ -329,6 +358,11 @@ public final class GetMapReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取presentDisable
+     *
+     * @return 结果集合
+     */
     public GetMapReply.GetMapReplyBuilder presentDisable(MapPart... maskEnums) {
       for (MapPart m : maskEnums) {
         present((short) m.disableFor(present));
@@ -336,64 +370,126 @@ public final class GetMapReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取typesRtrn
+     *
+     * @param typesRtrn typesRtrn
+     * @return 结果集合
+     */
     public GetMapReply.GetMapReplyBuilder typesRtrn(List<KeyType> typesRtrn) {
       this.typesRtrn = typesRtrn;
       presentEnable(MapPart.KEY_TYPES);
       return this;
     }
 
+    /**
+     * 获取symsRtrn
+     *
+     * @param symsRtrn symsRtrn
+     * @return 结果集合
+     */
     public GetMapReply.GetMapReplyBuilder symsRtrn(List<KeySymMap> symsRtrn) {
       this.symsRtrn = symsRtrn;
       presentEnable(MapPart.KEY_SYMS);
       return this;
     }
 
+    /**
+     * 获取actsRtrn数量
+     *
+     * @param actsRtrnCount actsRtrn数量
+     * @return 结果集合
+     */
     public GetMapReply.GetMapReplyBuilder actsRtrnCount(byte[] actsRtrnCount) {
       this.actsRtrnCount = actsRtrnCount;
       presentEnable(MapPart.KEY_ACTIONS);
       return this;
     }
 
+    /**
+     * 获取actsRtrnActs
+     *
+     * @param actsRtrnActs actsRtrnActs
+     * @return 结果集合
+     */
     public GetMapReply.GetMapReplyBuilder actsRtrnActs(List<ActionUnion> actsRtrnActs) {
       this.actsRtrnActs = actsRtrnActs;
       presentEnable(MapPart.KEY_ACTIONS);
       return this;
     }
 
+    /**
+     * 获取behaviorsRtrn
+     *
+     * @param behaviorsRtrn behaviorsRtrn
+     * @return 结果集合
+     */
     public GetMapReply.GetMapReplyBuilder behaviorsRtrn(List<SetBehavior> behaviorsRtrn) {
       this.behaviorsRtrn = behaviorsRtrn;
       presentEnable(MapPart.KEY_BEHAVIORS);
       return this;
     }
 
+    /**
+     * 获取vmodsRtrn
+     *
+     * @param vmodsRtrn vmodsRtrn
+     * @return 结果集合
+     */
     public GetMapReply.GetMapReplyBuilder vmodsRtrn(byte[] vmodsRtrn) {
       this.vmodsRtrn = vmodsRtrn;
       presentEnable(MapPart.VIRTUAL_MODS);
       return this;
     }
 
+    /**
+     * 获取explicitRtrn
+     *
+     * @param explicitRtrn explicitRtrn
+     * @return 结果集合
+     */
     public GetMapReply.GetMapReplyBuilder explicitRtrn(List<SetExplicit> explicitRtrn) {
       this.explicitRtrn = explicitRtrn;
       presentEnable(MapPart.EXPLICIT_COMPONENTS);
       return this;
     }
 
+    /**
+     * 获取modmapRtrn
+     *
+     * @param modmapRtrn modmapRtrn
+     * @return 结果集合
+     */
     public GetMapReply.GetMapReplyBuilder modmapRtrn(List<KeyModMap> modmapRtrn) {
       this.modmapRtrn = modmapRtrn;
       presentEnable(MapPart.MODIFIER_MAP);
       return this;
     }
 
+    /**
+     * 获取vmodmapRtrn
+     *
+     * @param vmodmapRtrn vmodmapRtrn
+     * @return 结果集合
+     */
     public GetMapReply.GetMapReplyBuilder vmodmapRtrn(List<KeyVModMap> vmodmapRtrn) {
       this.vmodmapRtrn = vmodmapRtrn;
       presentEnable(MapPart.VIRTUAL_MOD_MAP);
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 40 + (MapPart.KEY_TYPES.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(typesRtrn) : 0) + (MapPart.KEY_SYMS.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(symsRtrn) : 0) + (MapPart.KEY_ACTIONS.isEnabled(Short.toUnsignedInt(present)) ? 1 * actsRtrnCount.length : 0) + XObject.getSizeForPadAlign(4, (MapPart.KEY_ACTIONS.isEnabled(Short.toUnsignedInt(present)) ? 1 * actsRtrnCount.length : 0)) + (MapPart.KEY_ACTIONS.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(actsRtrnActs) : 0) + (MapPart.KEY_BEHAVIORS.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(behaviorsRtrn) : 0) + (MapPart.VIRTUAL_MODS.isEnabled(Short.toUnsignedInt(present)) ? 1 * vmodsRtrn.length : 0) + XObject.getSizeForPadAlign(4, (MapPart.VIRTUAL_MODS.isEnabled(Short.toUnsignedInt(present)) ? 1 * vmodsRtrn.length : 0)) + (MapPart.EXPLICIT_COMPONENTS.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(explicitRtrn) : 0) + XObject.getSizeForPadAlign(4, (MapPart.EXPLICIT_COMPONENTS.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(explicitRtrn) : 0)) + (MapPart.MODIFIER_MAP.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(modmapRtrn) : 0) + XObject.getSizeForPadAlign(4, (MapPart.MODIFIER_MAP.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(modmapRtrn) : 0)) + (MapPart.VIRTUAL_MOD_MAP.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(vmodmapRtrn) : 0);
     }
 
+    /**
+     * 构造GetMapReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetMapReplyBuilder() {
     }
@@ -560,6 +656,11 @@ public final class GetMapReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public GetMapReply build() {
       return new GetMapReply(this.deviceID, this.sequenceNumber, this.minKeyCode, this.maxKeyCode, this.present, this.firstType, this.totalTypes, this.firstKeySym, this.totalSyms, this.firstKeyAction, this.firstKeyBehavior, this.nKeyBehaviors, this.firstKeyExplicit, this.nKeyExplicit, this.firstModMapKey, this.nModMapKeys, this.firstVModMapKey, this.nVModMapKeys, this.typesRtrn, this.symsRtrn, this.actsRtrnCount, this.actsRtrnActs, this.behaviorsRtrn, this.vmodsRtrn, this.explicitRtrn, this.modmapRtrn, this.vmodmapRtrn);
@@ -572,6 +673,37 @@ public final class GetMapReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetMapReply实例
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param minKeyCode 最小值键代码
+   * @param maxKeyCode 最大值键代码
+   * @param present present
+   * @param firstType first类型
+   * @param totalTypes 总数Types
+   * @param firstKeySym first键Sym
+   * @param totalSyms 总数Syms
+   * @param firstKeyAction first键Action
+   * @param firstKeyBehavior first键Behavior
+   * @param nKeyBehaviors n键Behaviors
+   * @param firstKeyExplicit first键Explicit
+   * @param nKeyExplicit n键Explicit
+   * @param firstModMapKey firstMod映射键
+   * @param nModMapKeys nMod映射Keys
+   * @param firstVModMapKey firstVMod映射键
+   * @param nVModMapKeys nVMod映射Keys
+   * @param typesRtrn typesRtrn
+   * @param symsRtrn symsRtrn
+   * @param actsRtrnCount actsRtrn数量
+   * @param actsRtrnActs actsRtrnActs
+   * @param behaviorsRtrn behaviorsRtrn
+   * @param vmodsRtrn vmodsRtrn
+   * @param explicitRtrn explicitRtrn
+   * @param modmapRtrn modmapRtrn
+   * @param vmodmapRtrn vmodmapRtrn
+   */
   @java.lang.SuppressWarnings("all")
   GetMapReply(final byte deviceID, final short sequenceNumber, final byte minKeyCode, final byte maxKeyCode, final short present, final byte firstType, final byte totalTypes, final byte firstKeySym, final short totalSyms, final byte firstKeyAction, final byte firstKeyBehavior, final byte nKeyBehaviors, final byte firstKeyExplicit, final byte nKeyExplicit, final byte firstModMapKey, final byte nModMapKeys, final byte firstVModMapKey, final byte nVModMapKeys, final List<KeyType> typesRtrn, final List<KeySymMap> symsRtrn, final byte[] actsRtrnCount, final List<ActionUnion> actsRtrnActs, final List<SetBehavior> behaviorsRtrn, final byte[] vmodsRtrn, final List<SetExplicit> explicitRtrn, final List<KeyModMap> modmapRtrn, final List<KeyVModMap> vmodmapRtrn) {
     if (typesRtrn == null) {
@@ -630,141 +762,281 @@ public final class GetMapReply implements XReply {
     this.vmodmapRtrn = vmodmapRtrn;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static GetMapReply.GetMapReplyBuilder builder() {
     return new GetMapReply.GetMapReplyBuilder();
   }
 
+  /**
+   * 获取Device标识
+   *
+   * @return 获取到的Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceID() {
     return this.deviceID;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取最小值键代码
+   *
+   * @return 获取到的最小值键代码
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMinKeyCode() {
     return this.minKeyCode;
   }
 
+  /**
+   * 获取最大值键代码
+   *
+   * @return 获取到的最大值键代码
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMaxKeyCode() {
     return this.maxKeyCode;
   }
 
+  /**
+   * 获取Present
+   *
+   * @return 获取到的Present
+   */
   @java.lang.SuppressWarnings("all")
   public short getPresent() {
     return this.present;
   }
 
+  /**
+   * 获取First类型
+   *
+   * @return 获取到的First类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstType() {
     return this.firstType;
   }
 
+  /**
+   * 获取总数Types
+   *
+   * @return 获取到的总数Types
+   */
   @java.lang.SuppressWarnings("all")
   public byte getTotalTypes() {
     return this.totalTypes;
   }
 
+  /**
+   * 获取First键Sym
+   *
+   * @return 获取到的First键Sym
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstKeySym() {
     return this.firstKeySym;
   }
 
+  /**
+   * 获取总数Syms
+   *
+   * @return 获取到的总数Syms
+   */
   @java.lang.SuppressWarnings("all")
   public short getTotalSyms() {
     return this.totalSyms;
   }
 
+  /**
+   * 获取First键Action
+   *
+   * @return 获取到的First键Action
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstKeyAction() {
     return this.firstKeyAction;
   }
 
+  /**
+   * 获取First键Behavior
+   *
+   * @return 获取到的First键Behavior
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstKeyBehavior() {
     return this.firstKeyBehavior;
   }
 
+  /**
+   * 获取N键Behaviors
+   *
+   * @return 获取到的N键Behaviors
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNKeyBehaviors() {
     return this.nKeyBehaviors;
   }
 
+  /**
+   * 获取First键Explicit
+   *
+   * @return 获取到的First键Explicit
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstKeyExplicit() {
     return this.firstKeyExplicit;
   }
 
+  /**
+   * 获取N键Explicit
+   *
+   * @return 获取到的N键Explicit
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNKeyExplicit() {
     return this.nKeyExplicit;
   }
 
+  /**
+   * 获取FirstMod映射键
+   *
+   * @return 获取到的FirstMod映射键
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstModMapKey() {
     return this.firstModMapKey;
   }
 
+  /**
+   * 获取NMod映射Keys
+   *
+   * @return 获取到的NMod映射Keys
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNModMapKeys() {
     return this.nModMapKeys;
   }
 
+  /**
+   * 获取FirstVMod映射键
+   *
+   * @return 获取到的FirstVMod映射键
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstVModMapKey() {
     return this.firstVModMapKey;
   }
 
+  /**
+   * 获取NVMod映射Keys
+   *
+   * @return 获取到的NVMod映射Keys
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNVModMapKeys() {
     return this.nVModMapKeys;
   }
 
+  /**
+   * 获取TypesRtrn
+   *
+   * @return 获取到的TypesRtrn
+   */
   @java.lang.SuppressWarnings("all")
   public List<KeyType> getTypesRtrn() {
     return this.typesRtrn;
   }
 
+  /**
+   * 获取SymsRtrn
+   *
+   * @return 获取到的SymsRtrn
+   */
   @java.lang.SuppressWarnings("all")
   public List<KeySymMap> getSymsRtrn() {
     return this.symsRtrn;
   }
 
+  /**
+   * 获取ActsRtrn数量
+   *
+   * @return 获取到的ActsRtrn数量
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getActsRtrnCount() {
     return this.actsRtrnCount;
   }
 
+  /**
+   * 获取ActsRtrnActs
+   *
+   * @return 获取到的ActsRtrnActs
+   */
   @java.lang.SuppressWarnings("all")
   public List<ActionUnion> getActsRtrnActs() {
     return this.actsRtrnActs;
   }
 
+  /**
+   * 获取BehaviorsRtrn
+   *
+   * @return 获取到的BehaviorsRtrn
+   */
   @java.lang.SuppressWarnings("all")
   public List<SetBehavior> getBehaviorsRtrn() {
     return this.behaviorsRtrn;
   }
 
+  /**
+   * 获取VmodsRtrn
+   *
+   * @return 获取到的VmodsRtrn
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getVmodsRtrn() {
     return this.vmodsRtrn;
   }
 
+  /**
+   * 获取ExplicitRtrn
+   *
+   * @return 获取到的ExplicitRtrn
+   */
   @java.lang.SuppressWarnings("all")
   public List<SetExplicit> getExplicitRtrn() {
     return this.explicitRtrn;
   }
 
+  /**
+   * 获取ModmapRtrn
+   *
+   * @return 获取到的ModmapRtrn
+   */
   @java.lang.SuppressWarnings("all")
   public List<KeyModMap> getModmapRtrn() {
     return this.modmapRtrn;
   }
 
+  /**
+   * 获取VmodmapRtrn
+   *
+   * @return 获取到的VmodmapRtrn
+   */
   @java.lang.SuppressWarnings("all")
   public List<KeyVModMap> getVmodmapRtrn() {
     return this.vmodmapRtrn;

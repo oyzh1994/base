@@ -12,6 +12,15 @@ public final class GetCrtcGammaReply implements XReply {
   private final short[] green;
   private final short[] blue;
 
+  /**
+   * 读取GetCrtcGammaReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetCrtcGammaReply readGetCrtcGammaReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     GetCrtcGammaReply.GetCrtcGammaReplyBuilder javaBuilder = GetCrtcGammaReply.builder();
     int length = in.readCard32();
@@ -51,6 +60,11 @@ public final class GetCrtcGammaReply implements XReply {
     return 32 + 2 * red.length + 2 * green.length + 2 * blue.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -66,10 +80,18 @@ public final class GetCrtcGammaReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private short[] blue;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + 2 * red.length + 2 * green.length + 2 * blue.length;
     }
 
+    /**
+     * 构造GetCrtcGammaReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetCrtcGammaReplyBuilder() {
     }
@@ -119,6 +141,11 @@ public final class GetCrtcGammaReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetCrtcGammaReply build() {
       return new GetCrtcGammaReply(this.sequenceNumber, this.red, this.green, this.blue);
@@ -131,6 +158,14 @@ public final class GetCrtcGammaReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetCrtcGammaReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param red red
+   * @param green green
+   * @param blue blue
+   */
   @java.lang.SuppressWarnings("all")
   GetCrtcGammaReply(final short sequenceNumber, final short[] red, final short[] green, final short[] blue) {
     if (red == null) {
@@ -148,26 +183,51 @@ public final class GetCrtcGammaReply implements XReply {
     this.blue = blue;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetCrtcGammaReply.GetCrtcGammaReplyBuilder builder() {
     return new GetCrtcGammaReply.GetCrtcGammaReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Red
+   *
+   * @return 获取到的Red
+   */
   @java.lang.SuppressWarnings("all")
   public short[] getRed() {
     return this.red;
   }
 
+  /**
+   * 获取Green
+   *
+   * @return 获取到的Green
+   */
   @java.lang.SuppressWarnings("all")
   public short[] getGreen() {
     return this.green;
   }
 
+  /**
+   * 获取Blue
+   *
+   * @return 获取到的Blue
+   */
   @java.lang.SuppressWarnings("all")
   public short[] getBlue() {
     return this.blue;

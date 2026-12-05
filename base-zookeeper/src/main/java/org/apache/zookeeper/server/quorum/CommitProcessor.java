@@ -108,6 +108,14 @@ public class CommitProcessor extends ZooKeeperCriticalThread implements
      */
     boolean matchSyncs;
 
+    /**
+     * 构造CommitProcessor实例
+     *
+     * @param nextProcessor 下一个Processor
+     * @param id 标识
+     * @param matchSyncs matchSyncs
+     * @param listener 监听器
+     */
     public CommitProcessor(RequestProcessor nextProcessor, String id,
                            boolean matchSyncs, ZooKeeperServerListener listener) {
         super("CommitProcessor:" + id, listener);
@@ -115,18 +123,39 @@ public class CommitProcessor extends ZooKeeperCriticalThread implements
         this.matchSyncs = matchSyncs;
     }
 
+    /**
+     * 判断是否为Processing请求
+     *
+     * @return 是否满足条件
+     */
     private boolean isProcessingRequest() {
         return numRequestsProcessing.get() != 0;
     }
 
+    /**
+     * 判断是否为WaitingForCommit
+     *
+     * @return 是否满足条件
+     */
     private boolean isWaitingForCommit() {
         return nextPending.get() != null;
     }
 
+    /**
+     * 判断是否为ProcessingCommit
+     *
+     * @return 是否满足条件
+     */
     private boolean isProcessingCommit() {
         return currentlyCommitting.get() != null;
     }
 
+    /**
+     * 判断是否needCommit
+     *
+     * @param request 请求
+     * @return 是否满足条件
+     */
     protected boolean needCommit(Request request) {
         switch (request.type) {
             case OpCode.create:
@@ -276,6 +305,11 @@ public class CommitProcessor extends ZooKeeperCriticalThread implements
     private class CommitWorkRequest extends WorkerService.WorkRequest {
         private final Request request;
 
+        /**
+         * 构造CommitWorkRequest实例
+         *
+         * @param request 请求
+         */
         CommitWorkRequest(Request request) {
             this.request = request;
         }
@@ -289,6 +323,11 @@ public class CommitProcessor extends ZooKeeperCriticalThread implements
             }
         }
 
+        /**
+         * 执行Work
+         *
+         * @throws RequestProcessorException 异常
+         */
         public void doWork() throws RequestProcessorException {
             try {
                 nextProcessor.processRequest(request);
@@ -313,10 +352,18 @@ public class CommitProcessor extends ZooKeeperCriticalThread implements
         }
     }
 
+    /**
+     * 执行wakeup处理
+     */
     synchronized private void wakeup() {
         notifyAll();
     }
 
+    /**
+     * 执行commit处理
+     *
+     * @param request 请求
+     */
     public void commit(Request request) {
         if (stopped || request == null) {
             return;
@@ -330,6 +377,11 @@ public class CommitProcessor extends ZooKeeperCriticalThread implements
         }
     }
 
+    /**
+     * 处理请求
+     *
+     * @param request 请求
+     */
     public void processRequest(Request request) {
         if (stopped) {
             return;
@@ -343,6 +395,9 @@ public class CommitProcessor extends ZooKeeperCriticalThread implements
         }
     }
 
+    /**
+     * 执行halt处理
+     */
     private void halt() {
         stopped = true;
         wakeup();
@@ -352,6 +407,9 @@ public class CommitProcessor extends ZooKeeperCriticalThread implements
         }
     }
 
+    /**
+     * 关闭
+     */
     public void shutdown() {
         JulLog.info("Shutting down");
 

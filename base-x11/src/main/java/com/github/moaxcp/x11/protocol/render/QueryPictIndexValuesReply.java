@@ -13,6 +13,15 @@ public final class QueryPictIndexValuesReply implements XReply {
   private final short sequenceNumber;
   private final List<Indexvalue> values;
 
+  /**
+   * 读取查询Pict索引值列表Reply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryPictIndexValuesReply readQueryPictIndexValuesReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     QueryPictIndexValuesReply.QueryPictIndexValuesReplyBuilder javaBuilder = QueryPictIndexValuesReply.builder();
     int length = in.readCard32();
@@ -51,6 +60,11 @@ public final class QueryPictIndexValuesReply implements XReply {
     return 32 + XObject.sizeOf(values);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -62,10 +76,18 @@ public final class QueryPictIndexValuesReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private List<Indexvalue> values;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + XObject.sizeOf(values);
     }
 
+    /**
+     * 构造QueryPictIndexValuesReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryPictIndexValuesReplyBuilder() {
     }
@@ -91,6 +113,11 @@ public final class QueryPictIndexValuesReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryPictIndexValuesReply build() {
       return new QueryPictIndexValuesReply(this.sequenceNumber, this.values);
@@ -103,6 +130,12 @@ public final class QueryPictIndexValuesReply implements XReply {
     }
   }
 
+  /**
+   * 构造QueryPictIndexValuesReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param values 值列表
+   */
   @java.lang.SuppressWarnings("all")
   QueryPictIndexValuesReply(final short sequenceNumber, final List<Indexvalue> values) {
     if (values == null) {
@@ -112,16 +145,31 @@ public final class QueryPictIndexValuesReply implements XReply {
     this.values = values;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryPictIndexValuesReply.QueryPictIndexValuesReplyBuilder builder() {
     return new QueryPictIndexValuesReply.QueryPictIndexValuesReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取值列表
+   *
+   * @return 获取到的值列表
+   */
   @java.lang.SuppressWarnings("all")
   public List<Indexvalue> getValues() {
     return this.values;

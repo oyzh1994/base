@@ -127,6 +127,13 @@ public class FourLetterWordMain {
         }
     }
 
+    /**
+     * 程序入口
+     *
+     * @param args 参数
+     * @throws IOException 异常
+     * @throws SSLContextException 异常
+     */
     public static void main(String[] args)
             throws IOException, SSLContextException
     {

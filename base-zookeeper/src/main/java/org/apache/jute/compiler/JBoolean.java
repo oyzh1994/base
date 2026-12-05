@@ -28,22 +28,51 @@ public class JBoolean extends JType {
         super("int32_t", "bool", "bool", "boolean", "Bool", "Boolean", "bool", "toBoolean");
     }
     
+    /**
+     * 获取Signature
+     *
+     * @return 获取到的Signature
+     */
     public String getSignature() {
         return "z";
     }
     
+    /**
+     * 获取genJavaCompareTo
+     *
+     * @param fname fname
+     * @return 结果字符串
+     */
     public String genJavaCompareTo(String fname) {
         return "    ret = ("+fname+" == peer."+fname+")? 0 : ("+fname+"?1:-1);\n";
     }
     
+    /**
+     * 获取genJavaHash代码
+     *
+     * @param fname fname
+     * @return 结果字符串
+     */
     public String genJavaHashCode(String fname) {
         return "     ret = ("+fname+")?0:1;\n";
     }
 
+    /**
+     * 获取genCsharpHash代码
+     *
+     * @param fname fname
+     * @return 结果字符串
+     */
     String genCsharpHashCode(String fname) {
         return "     ret = ("+capitalize(fname)+")?0:1;\n";
     }
 
+    /**
+     * 获取genCsharpCompareTo
+     *
+     * @param name 名称
+     * @return 结果字符串
+     */
     String genCsharpCompareTo(String name) {
         return "    ret = ("+capitalize(name)+" == peer."+capitalize(name)+")? 0 : ("+capitalize(name)+"?1:-1);\n";
     }

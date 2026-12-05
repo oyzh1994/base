@@ -58,6 +58,11 @@ public class LearnerHandler extends ZooKeeperThread {
 
     protected final Socket sock;
 
+    /**
+     * 获取Socket
+     *
+     * @return 获取到的Socket
+     */
     public Socket getSocket() {
         return sock;
     }
@@ -75,12 +80,22 @@ public class LearnerHandler extends ZooKeeperThread {
      */
     protected long sid = 0;
 
+    /**
+     * 获取Sid
+     *
+     * @return 获取到的Sid
+     */
     long getSid(){
         return sid;
     }
 
     protected int version = 0x1;
 
+    /**
+     * 获取版本
+     *
+     * @return 获取到的版本
+     */
     int getVersion() {
     	return version;
     }
@@ -106,10 +121,19 @@ public class LearnerHandler extends ZooKeeperThread {
         private long nextZxid = 0;
         private long nextTime = 0;
 
+        /**
+         * 启动
+         */
         public synchronized void start() {
             started = true;
         }
 
+        /**
+         * 更新Proposal
+         *
+         * @param zxid ZXID
+         * @param time 时间
+         */
         public synchronized void updateProposal(long zxid, long time) {
             if (!started) {
                 return;
@@ -123,6 +147,11 @@ public class LearnerHandler extends ZooKeeperThread {
             }
         }
 
+        /**
+         * 更新Ack
+         *
+         * @param zxid ZXID
+         */
         public synchronized void updateAck(long zxid) {
              if (currentZxid == zxid) {
                  currentTime = nextTime;
@@ -136,6 +165,12 @@ public class LearnerHandler extends ZooKeeperThread {
              }
         }
 
+        /**
+         * 检查
+         *
+         * @param time 时间
+         * @return 是否满足条件
+         */
         public synchronized boolean check(long time) {
             if (currentTime == 0) {
                 return true;
@@ -176,6 +211,13 @@ public class LearnerHandler extends ZooKeeperThread {
      */
     private long leaderLastZxid;
 
+    /**
+     * 构造LearnerHandler实例
+     *
+     * @param sock sock
+     * @param leader leader
+     * @throws IOException 异常
+     */
     LearnerHandler(Socket sock, Leader leader) throws IOException {
         super("LearnerHandler-" + sock.getRemoteSocketAddress());
         this.sock = sock;
@@ -199,6 +241,11 @@ public class LearnerHandler extends ZooKeeperThread {
     final QuorumPacket proposalOfDeath = new QuorumPacket();
 
     private LearnerType  learnerType = LearnerType.PARTICIPANT;
+    /**
+     * 获取Learner类型
+     *
+     * @return 获取到的Learner类型
+     */
     public LearnerType getLearnerType() {
         return learnerType;
     }
@@ -251,6 +298,12 @@ public class LearnerHandler extends ZooKeeperThread {
         }
     }
 
+    /**
+     * 将数据包转换为字符串
+     *
+     * @param p p
+     * @return 结果字符串
+     */
     static public String packetToString(QuorumPacket p) {
         String type;
         String mess = null;
@@ -333,10 +386,6 @@ public class LearnerHandler extends ZooKeeperThread {
         return entry;
     }
 
-    /**
-     * This thread will receive packets from the peer and process them and
-     * also listen to new connections from new peers.
-     */
     @Override
     public void run() {
         try {
@@ -627,6 +676,9 @@ public class LearnerHandler extends ZooKeeperThread {
         if (!sendingThreadStarted) {
             // Start sending packets
             new Thread() {
+                /**
+                 * 执行运行逻辑
+                 */
                 public void run() {
                     Thread.currentThread().setName(
                             "Sender-" + sock.getRemoteSocketAddress());
@@ -892,6 +944,9 @@ public class LearnerHandler extends ZooKeeperThread {
         return queuedZxid;
     }
 
+    /**
+     * 关闭
+     */
     public void shutdown() {
         // Send the packet of death
         try {
@@ -910,6 +965,11 @@ public class LearnerHandler extends ZooKeeperThread {
         leader.removeLearnerHandler(this);
     }
 
+    /**
+     * 获取tick下一个AckDeadline
+     *
+     * @return 处理结果
+     */
     public long tickOfNextAckDeadline() {
         return tickOfNextAckDeadline;
     }
@@ -946,10 +1006,20 @@ public class LearnerHandler extends ZooKeeperThread {
         queuePacket(packet);
     }
 
+    /**
+     * 执行队列数据包处理
+     *
+     * @param p p
+     */
     void queuePacket(QuorumPacket p) {
         queuedPackets.add(p);
     }
 
+    /**
+     * 判断是否synced
+     *
+     * @return 是否满足条件
+     */
     public boolean synced() {
         return isAlive()
         && leader.self.tick.get() <= tickOfNextAckDeadline;

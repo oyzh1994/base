@@ -12,6 +12,13 @@ public final class ResourceSizeSpec implements XStruct {
   private final int refCount;
   private final int useCount;
 
+  /**
+   * 读取Resource大小Spec
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ResourceSizeSpec readResourceSizeSpec(X11Input in) throws IOException {
     ResourceSizeSpec.ResourceSizeSpecBuilder javaBuilder = ResourceSizeSpec.builder();
     ResourceIdSpec spec = ResourceIdSpec.readResourceIdSpec(in);
@@ -38,6 +45,11 @@ public final class ResourceSizeSpec implements XStruct {
     return 20;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -53,10 +65,18 @@ public final class ResourceSizeSpec implements XStruct {
     @java.lang.SuppressWarnings("all")
     private int useCount;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 20;
     }
 
+    /**
+     * 构造ResourceSizeSpecBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ResourceSizeSpecBuilder() {
     }
@@ -100,6 +120,11 @@ public final class ResourceSizeSpec implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ResourceSizeSpec build() {
       return new ResourceSizeSpec(this.spec, this.bytes, this.refCount, this.useCount);
@@ -112,6 +137,14 @@ public final class ResourceSizeSpec implements XStruct {
     }
   }
 
+  /**
+   * 构造ResourceSizeSpec实例
+   *
+   * @param spec spec
+   * @param bytes 字节数组
+   * @param refCount ref数量
+   * @param useCount use数量
+   */
   @java.lang.SuppressWarnings("all")
   ResourceSizeSpec(final ResourceIdSpec spec, final int bytes, final int refCount, final int useCount) {
     if (spec == null) {
@@ -123,26 +156,51 @@ public final class ResourceSizeSpec implements XStruct {
     this.useCount = useCount;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ResourceSizeSpec.ResourceSizeSpecBuilder builder() {
     return new ResourceSizeSpec.ResourceSizeSpecBuilder();
   }
 
+  /**
+   * 获取Spec
+   *
+   * @return 获取到的Spec
+   */
   @java.lang.SuppressWarnings("all")
   public ResourceIdSpec getSpec() {
     return this.spec;
   }
 
+  /**
+   * 获取字节数组
+   *
+   * @return 获取到的字节数组
+   */
   @java.lang.SuppressWarnings("all")
   public int getBytes() {
     return this.bytes;
   }
 
+  /**
+   * 获取Ref数量
+   *
+   * @return 获取到的Ref数量
+   */
   @java.lang.SuppressWarnings("all")
   public int getRefCount() {
     return this.refCount;
   }
 
+  /**
+   * 获取Use数量
+   *
+   * @return 获取到的Use数量
+   */
   @java.lang.SuppressWarnings("all")
   public int getUseCount() {
     return this.useCount;

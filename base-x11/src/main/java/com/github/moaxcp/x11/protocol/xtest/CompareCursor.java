@@ -12,14 +12,31 @@ public final class CompareCursor implements TwoWayRequest<CompareCursorReply> {
   private final int window;
   private final int cursor;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<CompareCursorReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> CompareCursorReply.readCompareCursorReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取CompareCursor
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CompareCursor readCompareCursor(X11Input in) throws IOException {
     CompareCursor.CompareCursorBuilder javaBuilder = CompareCursor.builder();
     byte majorOpcode = in.readCard8();
@@ -45,6 +62,11 @@ public final class CompareCursor implements TwoWayRequest<CompareCursorReply> {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -56,10 +78,18 @@ public final class CompareCursor implements TwoWayRequest<CompareCursorReply> {
     @java.lang.SuppressWarnings("all")
     private int cursor;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造CompareCursorBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CompareCursorBuilder() {
     }
@@ -82,6 +112,11 @@ public final class CompareCursor implements TwoWayRequest<CompareCursorReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CompareCursor build() {
       return new CompareCursor(this.window, this.cursor);
@@ -94,22 +129,43 @@ public final class CompareCursor implements TwoWayRequest<CompareCursorReply> {
     }
   }
 
+  /**
+   * 构造CompareCursor实例
+   *
+   * @param window 窗口
+   * @param cursor cursor
+   */
   @java.lang.SuppressWarnings("all")
   CompareCursor(final int window, final int cursor) {
     this.window = window;
     this.cursor = cursor;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CompareCursor.CompareCursorBuilder builder() {
     return new CompareCursor.CompareCursorBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Cursor
+   *
+   * @return 获取到的Cursor
+   */
   @java.lang.SuppressWarnings("all")
   public int getCursor() {
     return this.cursor;

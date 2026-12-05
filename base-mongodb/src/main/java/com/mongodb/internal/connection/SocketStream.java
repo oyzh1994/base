@@ -63,6 +63,15 @@ public class SocketStream implements Stream {
     private volatile InputStream inputStream;
     private volatile boolean isClosed;
 
+    /**
+     * 构造SocketStream实例
+     *
+     * @param address 地址
+     * @param settings settings
+     * @param sslSettings sslSettings
+     * @param socketFactory socket工厂
+     * @param bufferProvider 缓冲区Provider
+     */
     public SocketStream(final ServerAddress address, final SocketSettings settings, final SslSettings sslSettings,
                         final SocketFactory socketFactory, final BufferProvider bufferProvider) {
         this.address = notNull("address", address);
@@ -85,6 +94,12 @@ public class SocketStream implements Stream {
         }
     }
 
+    /**
+     * 初始化Socket
+     *
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     @SuppressWarnings("deprecation")
     protected Socket initializeSocket() throws IOException {
         ProxySettings proxySettings = settings.getProxySettings();
@@ -113,6 +128,13 @@ public class SocketStream implements Stream {
         throw new MongoSocketException("Exception opening socket", getAddress());
     }
 
+    /**
+     * 初始化SslSocketOverSocksProxy
+     *
+     * @param sslSocketFactory sslSocket工厂
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     private SSLSocket initializeSslSocketOverSocksProxy(final SSLSocketFactory sslSocketFactory) throws IOException {
         final String serverHost = address.getHost();
         final int serverPort = address.getPort();
@@ -138,6 +160,12 @@ public class SocketStream implements Stream {
         return InetSocketAddress.createUnresolved(serverHost, serverPort);
     }
 
+    /**
+     * 初始化SocketOverSocksProxy
+     *
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     private Socket initializeSocketOverSocksProxy() throws IOException {
         Socket createdSocket = socketFactory.createSocket();
         configureSocket(createdSocket, settings);

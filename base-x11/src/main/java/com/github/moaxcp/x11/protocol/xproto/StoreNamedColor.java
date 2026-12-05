@@ -13,10 +13,22 @@ public final class StoreNamedColor implements OneWayRequest {
   private final int pixel;
   private final byte[] name;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取StoreNamed颜色
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static StoreNamedColor readStoreNamedColor(X11Input in) throws IOException {
     StoreNamedColor.StoreNamedColorBuilder javaBuilder = StoreNamedColor.builder();
     byte flags = in.readCard8();
@@ -48,6 +60,11 @@ public final class StoreNamedColor implements OneWayRequest {
     out.writePadAlign(getSize());
   }
 
+  /**
+   * 判断是否为FlagsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isFlagsEnabled(ColorFlag... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -65,6 +82,11 @@ public final class StoreNamedColor implements OneWayRequest {
     return 16 + 1 * name.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -80,6 +102,11 @@ public final class StoreNamedColor implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte[] name;
 
+    /**
+     * 判断是否为FlagsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isFlagsEnabled(ColorFlag... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -92,6 +119,11 @@ public final class StoreNamedColor implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取flagsEnable
+     *
+     * @return 处理结果
+     */
     public StoreNamedColor.StoreNamedColorBuilder flagsEnable(ColorFlag... maskEnums) {
       for (ColorFlag m : maskEnums) {
         flags((byte) m.enableFor(flags));
@@ -99,6 +131,11 @@ public final class StoreNamedColor implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取flagsDisable
+     *
+     * @return 处理结果
+     */
     public StoreNamedColor.StoreNamedColorBuilder flagsDisable(ColorFlag... maskEnums) {
       for (ColorFlag m : maskEnums) {
         flags((byte) m.disableFor(flags));
@@ -106,10 +143,18 @@ public final class StoreNamedColor implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16 + 1 * name.length;
     }
 
+    /**
+     * 构造StoreNamedColorBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     StoreNamedColorBuilder() {
     }
@@ -153,6 +198,11 @@ public final class StoreNamedColor implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public StoreNamedColor build() {
       return new StoreNamedColor(this.flags, this.cmap, this.pixel, this.name);
@@ -165,6 +215,14 @@ public final class StoreNamedColor implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造StoreNamedColor实例
+   *
+   * @param flags flags
+   * @param cmap cmap
+   * @param pixel pixel
+   * @param name 名称
+   */
   @java.lang.SuppressWarnings("all")
   StoreNamedColor(final byte flags, final int cmap, final int pixel, final byte[] name) {
     if (name == null) {
@@ -176,26 +234,51 @@ public final class StoreNamedColor implements OneWayRequest {
     this.name = name;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static StoreNamedColor.StoreNamedColorBuilder builder() {
     return new StoreNamedColor.StoreNamedColorBuilder();
   }
 
+  /**
+   * 获取Flags
+   *
+   * @return 获取到的Flags
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFlags() {
     return this.flags;
   }
 
+  /**
+   * 获取Cmap
+   *
+   * @return 获取到的Cmap
+   */
   @java.lang.SuppressWarnings("all")
   public int getCmap() {
     return this.cmap;
   }
 
+  /**
+   * 获取Pixel
+   *
+   * @return 获取到的Pixel
+   */
   @java.lang.SuppressWarnings("all")
   public int getPixel() {
     return this.pixel;
   }
 
+  /**
+   * 获取名称
+   *
+   * @return 获取到的名称
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getName() {
     return this.name;

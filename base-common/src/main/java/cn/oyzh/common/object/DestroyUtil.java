@@ -9,6 +9,11 @@ import java.util.Collection;
  * @since 2024-10-18
  */
 public class DestroyUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private DestroyUtil() {
+    }
 
     /**
      * 销毁对象

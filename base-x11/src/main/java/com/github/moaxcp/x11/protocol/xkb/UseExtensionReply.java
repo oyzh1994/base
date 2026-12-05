@@ -12,6 +12,15 @@ public final class UseExtensionReply implements XReply {
   private final short serverMajor;
   private final short serverMinor;
 
+  /**
+   * 读取UseExtensionReply
+   *
+   * @param supported supported
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static UseExtensionReply readUseExtensionReply(byte supported, short sequenceNumber, X11Input in) throws IOException {
     UseExtensionReply.UseExtensionReplyBuilder javaBuilder = UseExtensionReply.builder();
     int length = in.readCard32();
@@ -41,6 +50,11 @@ public final class UseExtensionReply implements XReply {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -56,10 +70,18 @@ public final class UseExtensionReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private short serverMinor;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造UseExtensionReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     UseExtensionReplyBuilder() {
     }
@@ -100,6 +122,11 @@ public final class UseExtensionReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public UseExtensionReply build() {
       return new UseExtensionReply(this.supported, this.sequenceNumber, this.serverMajor, this.serverMinor);
@@ -112,6 +139,14 @@ public final class UseExtensionReply implements XReply {
     }
   }
 
+  /**
+   * 构造UseExtensionReply实例
+   *
+   * @param supported supported
+   * @param sequenceNumber sequence数值
+   * @param serverMajor 服务端Major
+   * @param serverMinor 服务端Minor
+   */
   @java.lang.SuppressWarnings("all")
   UseExtensionReply(final boolean supported, final short sequenceNumber, final short serverMajor, final short serverMinor) {
     this.supported = supported;
@@ -120,26 +155,51 @@ public final class UseExtensionReply implements XReply {
     this.serverMinor = serverMinor;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static UseExtensionReply.UseExtensionReplyBuilder builder() {
     return new UseExtensionReply.UseExtensionReplyBuilder();
   }
 
+  /**
+   * 判断是否为Supported
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSupported() {
     return this.supported;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取服务端Major
+   *
+   * @return 获取到的服务端Major
+   */
   @java.lang.SuppressWarnings("all")
   public short getServerMajor() {
     return this.serverMajor;
   }
 
+  /**
+   * 获取服务端Minor
+   *
+   * @return 获取到的服务端Minor
+   */
   @java.lang.SuppressWarnings("all")
   public short getServerMinor() {
     return this.serverMinor;

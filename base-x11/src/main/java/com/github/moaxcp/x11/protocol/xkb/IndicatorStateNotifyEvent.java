@@ -27,6 +27,15 @@ public final class IndicatorStateNotifyEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取Indicator状态Notify事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static IndicatorStateNotifyEvent readIndicatorStateNotifyEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     IndicatorStateNotifyEvent.IndicatorStateNotifyEventBuilder javaBuilder = IndicatorStateNotifyEvent.builder();
     byte xkbType = in.readCard8();
@@ -66,6 +75,11 @@ public final class IndicatorStateNotifyEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -89,10 +103,18 @@ public final class IndicatorStateNotifyEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private int stateChanged;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造IndicatorStateNotifyEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     IndicatorStateNotifyEventBuilder() {
     }
@@ -169,6 +191,11 @@ public final class IndicatorStateNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public IndicatorStateNotifyEvent build() {
       return new IndicatorStateNotifyEvent(this.firstEventOffset, this.sentEvent, this.xkbType, this.sequenceNumber, this.time, this.deviceID, this.state, this.stateChanged);
@@ -181,6 +208,18 @@ public final class IndicatorStateNotifyEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造IndicatorStateNotifyEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param xkbType xkb类型
+   * @param sequenceNumber sequence数值
+   * @param time 时间
+   * @param deviceID device标识
+   * @param state 状态
+   * @param stateChanged 状态Changed
+   */
   @java.lang.SuppressWarnings("all")
   IndicatorStateNotifyEvent(final byte firstEventOffset, final boolean sentEvent, final byte xkbType, final short sequenceNumber, final int time, final byte deviceID, final int state, final int stateChanged) {
     this.firstEventOffset = firstEventOffset;
@@ -193,46 +232,91 @@ public final class IndicatorStateNotifyEvent implements XEvent {
     this.stateChanged = stateChanged;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static IndicatorStateNotifyEvent.IndicatorStateNotifyEventBuilder builder() {
     return new IndicatorStateNotifyEvent.IndicatorStateNotifyEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Xkb类型
+   *
+   * @return 获取到的Xkb类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getXkbType() {
     return this.xkbType;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取时间
+   *
+   * @return 获取到的时间
+   */
   @java.lang.SuppressWarnings("all")
   public int getTime() {
     return this.time;
   }
 
+  /**
+   * 获取Device标识
+   *
+   * @return 获取到的Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceID() {
     return this.deviceID;
   }
 
+  /**
+   * 获取状态
+   *
+   * @return 获取到的状态
+   */
   @java.lang.SuppressWarnings("all")
   public int getState() {
     return this.state;
   }
 
+  /**
+   * 获取状态Changed
+   *
+   * @return 获取到的状态Changed
+   */
   @java.lang.SuppressWarnings("all")
   public int getStateChanged() {
     return this.stateChanged;

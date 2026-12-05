@@ -24,6 +24,12 @@ import org.apache.zookeeper.server.ServerCnxn;
 import java.io.PrintWriter;
 
 public class DumpCommand extends AbstractFourLetterCommand {
+    /**
+     * 构造DumpCommand实例
+     *
+     * @param pw pw
+     * @param serverCnxn 服务端连接
+     */
     public DumpCommand(PrintWriter pw, ServerCnxn serverCnxn) {
         super(pw, serverCnxn);
     }

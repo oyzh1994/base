@@ -20,6 +20,9 @@ import static org.junit.Assert.assertTrue;
  */
 public class NetworkUtilTest {
 
+    /**
+     * 执行detectsResetInNestedCause处理
+     */
     @Test
     public void detectsResetInNestedCause() {
         Exception error = new IllegalStateException("stream failed",
@@ -28,6 +31,9 @@ public class NetworkUtilTest {
         assertTrue(NetworkUtil.isConnectionReset(error));
     }
 
+    /**
+     * 执行detectsLocalized连接ResetMessages处理
+     */
     @Test
     public void detectsLocalizedConnectionResetMessages() {
         assertReset("java.net.SocketException: 远程主机强迫关闭了一个现有的连接。");
@@ -41,6 +47,9 @@ public class NetworkUtilTest {
         assertReset("连接\u00A0被\u3000重置");
     }
 
+    /**
+     * 执行detectsOtherDisconnectedTransportVariants处理
+     */
     @Test
     public void detectsOtherDisconnectedTransportVariants() {
         assertReset("Broken pipe");
@@ -53,6 +62,9 @@ public class NetworkUtilTest {
         assertReset("管道破裂");
     }
 
+    /**
+     * 执行detectsKnownTransient异常Types处理
+     */
     @Test
     public void detectsKnownTransientExceptionTypes() {
         assertTrue(NetworkUtil.isConnectionReset(
@@ -61,6 +73,9 @@ public class NetworkUtilTest {
                 new PrematureChannelClosureException("channel closed")));
     }
 
+    /**
+     * 执行detectsWindowsSocket错误Codes处理
+     */
     @Test
     public void detectsWindowsSocketErrorCodes() {
         assertReset("[WinError 10054]");
@@ -69,6 +84,9 @@ public class NetworkUtilTest {
         assertReset("WSAENETRESET");
     }
 
+    /**
+     * 执行ignoresNonRetryableFailures处理
+     */
     @Test
     public void ignoresNonRetryableFailures() {
         assertFalse(NetworkUtil.isConnectionReset(
@@ -88,6 +106,11 @@ public class NetworkUtilTest {
         assertFalse(NetworkUtil.isConnectionReset(new EOFException()));
     }
 
+    /**
+     * 断言Reset
+     *
+     * @param message 消息
+     */
     private static void assertReset(String message) {
         assertTrue("Expected reset for: " + message,
                 NetworkUtil.isConnectionReset(new IOException(message)));
@@ -95,6 +118,11 @@ public class NetworkUtilTest {
 
     private static final class NoHttpResponseException extends IOException {
 
+        /**
+         * 构造NoHttpResponseException实例
+         *
+         * @param message 消息
+         */
         private NoHttpResponseException(String message) {
             super(message);
         }
@@ -102,6 +130,11 @@ public class NetworkUtilTest {
 
     private static final class PrematureChannelClosureException extends IOException {
 
+        /**
+         * 构造PrematureChannelClosureException实例
+         *
+         * @param message 消息
+         */
         private PrematureChannelClosureException(String message) {
             super(message);
         }

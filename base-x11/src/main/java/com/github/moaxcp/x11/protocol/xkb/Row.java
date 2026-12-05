@@ -15,6 +15,13 @@ public final class Row implements XStruct {
   private final boolean vertical;
   private final List<Key> keys;
 
+  /**
+   * 读取行
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Row readRow(X11Input in) throws IOException {
     Row.RowBuilder javaBuilder = Row.builder();
     short top = in.readInt16();
@@ -51,6 +58,11 @@ public final class Row implements XStruct {
     return 8 + XObject.sizeOf(keys);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -66,10 +78,18 @@ public final class Row implements XStruct {
     @java.lang.SuppressWarnings("all")
     private List<Key> keys;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8 + XObject.sizeOf(keys);
     }
 
+    /**
+     * 构造RowBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     RowBuilder() {
     }
@@ -113,6 +133,11 @@ public final class Row implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Row build() {
       return new Row(this.top, this.left, this.vertical, this.keys);
@@ -125,6 +150,14 @@ public final class Row implements XStruct {
     }
   }
 
+  /**
+   * 构造Row实例
+   *
+   * @param top top
+   * @param left left
+   * @param vertical vertical
+   * @param keys keys
+   */
   @java.lang.SuppressWarnings("all")
   Row(final short top, final short left, final boolean vertical, final List<Key> keys) {
     if (keys == null) {
@@ -136,26 +169,51 @@ public final class Row implements XStruct {
     this.keys = keys;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Row.RowBuilder builder() {
     return new Row.RowBuilder();
   }
 
+  /**
+   * 获取Top
+   *
+   * @return 获取到的Top
+   */
   @java.lang.SuppressWarnings("all")
   public short getTop() {
     return this.top;
   }
 
+  /**
+   * 获取Left
+   *
+   * @return 获取到的Left
+   */
   @java.lang.SuppressWarnings("all")
   public short getLeft() {
     return this.left;
   }
 
+  /**
+   * 判断是否为Vertical
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isVertical() {
     return this.vertical;
   }
 
+  /**
+   * 获取Keys
+   *
+   * @return 获取到的Keys
+   */
   @java.lang.SuppressWarnings("all")
   public List<Key> getKeys() {
     return this.keys;

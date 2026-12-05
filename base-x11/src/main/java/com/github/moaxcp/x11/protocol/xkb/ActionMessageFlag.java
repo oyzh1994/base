@@ -21,6 +21,11 @@ public enum ActionMessageFlag implements IntValue {
 
   private int value;
 
+  /**
+   * 构造ActionMessageFlag实例
+   *
+   * @param value 值
+   */
   ActionMessageFlag(int value) {
     this.value = value;
   }
@@ -30,6 +35,12 @@ public enum ActionMessageFlag implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static ActionMessageFlag getByCode(int code) {
     return byCode.get(code);
   }

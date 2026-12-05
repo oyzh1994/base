@@ -35,6 +35,12 @@ public class SSHForwarder implements AutoCloseable {
      */
     private final Set<AutoCloseable> resources = ConcurrentHashMap.newKeySet();
 
+    /**
+     * 注册会话
+     *
+     * @param session 会话
+     * @param owned owned
+     */
     protected void registerSession(Session session, boolean owned) {
         this.sessions.add(session);
         if (owned) {
@@ -42,22 +48,54 @@ public class SSHForwarder implements AutoCloseable {
         }
     }
 
+    /**
+     * 注册Local
+     *
+     * @param session 会话
+     * @param bindAddress bind地址
+     * @param port 端口
+     */
     protected void registerLocal(Session session, String bindAddress, int port) {
         this.registerForwarding(session, new Forwarding(ForwardingType.LOCAL, bindAddress, port));
     }
 
+    /**
+     * 注册Remote
+     *
+     * @param session 会话
+     * @param bindAddress bind地址
+     * @param port 端口
+     */
     protected void registerRemote(Session session, String bindAddress, int port) {
         this.registerForwarding(session, new Forwarding(ForwardingType.REMOTE, bindAddress, port));
     }
 
+    /**
+     * 注册Dynamic
+     *
+     * @param session 会话
+     * @param bindAddress bind地址
+     * @param port 端口
+     */
     protected void registerDynamic(Session session, String bindAddress, int port) {
         this.registerForwarding(session, new Forwarding(ForwardingType.DYNAMIC, bindAddress, port));
     }
 
+    /**
+     * 注册Resource
+     *
+     * @param resource resource
+     */
     protected void registerResource(AutoCloseable resource) {
         this.resources.add(resource);
     }
 
+    /**
+     * 注册Forwarding
+     *
+     * @param session 会话
+     * @param forwarding forwarding
+     */
     private void registerForwarding(Session session, Forwarding forwarding) {
         this.sessions.add(session);
         this.forwardings.computeIfAbsent(session, key -> ConcurrentHashMap.newKeySet()).add(forwarding);

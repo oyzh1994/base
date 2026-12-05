@@ -20,10 +20,22 @@ public final class CreateCursor implements OneWayRequest {
   private final short x;
   private final short y;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取创建Cursor
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CreateCursor readCreateCursor(X11Input in) throws IOException {
     CreateCursor.CreateCursorBuilder javaBuilder = CreateCursor.builder();
     byte[] pad1 = in.readPad(1);
@@ -76,6 +88,11 @@ public final class CreateCursor implements OneWayRequest {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -105,10 +122,18 @@ public final class CreateCursor implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private short y;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造CreateCursorBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CreateCursorBuilder() {
     }
@@ -212,6 +237,11 @@ public final class CreateCursor implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CreateCursor build() {
       return new CreateCursor(this.cid, this.source, this.mask, this.foreRed, this.foreGreen, this.foreBlue, this.backRed, this.backGreen, this.backBlue, this.x, this.y);
@@ -224,6 +254,21 @@ public final class CreateCursor implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造CreateCursor实例
+   *
+   * @param cid cid
+   * @param source 来源
+   * @param mask mask
+   * @param foreRed foreRed
+   * @param foreGreen foreGreen
+   * @param foreBlue foreBlue
+   * @param backRed backRed
+   * @param backGreen backGreen
+   * @param backBlue backBlue
+   * @param x 参数
+   * @param y 参数
+   */
   @java.lang.SuppressWarnings("all")
   CreateCursor(final int cid, final int source, final int mask, final short foreRed, final short foreGreen, final short foreBlue, final short backRed, final short backGreen, final short backBlue, final short x, final short y) {
     this.cid = cid;
@@ -239,61 +284,121 @@ public final class CreateCursor implements OneWayRequest {
     this.y = y;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CreateCursor.CreateCursorBuilder builder() {
     return new CreateCursor.CreateCursorBuilder();
   }
 
+  /**
+   * 获取Cid
+   *
+   * @return 获取到的Cid
+   */
   @java.lang.SuppressWarnings("all")
   public int getCid() {
     return this.cid;
   }
 
+  /**
+   * 获取来源
+   *
+   * @return 获取到的来源
+   */
   @java.lang.SuppressWarnings("all")
   public int getSource() {
     return this.source;
   }
 
+  /**
+   * 获取Mask
+   *
+   * @return 获取到的Mask
+   */
   @java.lang.SuppressWarnings("all")
   public int getMask() {
     return this.mask;
   }
 
+  /**
+   * 获取ForeRed
+   *
+   * @return 获取到的ForeRed
+   */
   @java.lang.SuppressWarnings("all")
   public short getForeRed() {
     return this.foreRed;
   }
 
+  /**
+   * 获取ForeGreen
+   *
+   * @return 获取到的ForeGreen
+   */
   @java.lang.SuppressWarnings("all")
   public short getForeGreen() {
     return this.foreGreen;
   }
 
+  /**
+   * 获取ForeBlue
+   *
+   * @return 获取到的ForeBlue
+   */
   @java.lang.SuppressWarnings("all")
   public short getForeBlue() {
     return this.foreBlue;
   }
 
+  /**
+   * 获取BackRed
+   *
+   * @return 获取到的BackRed
+   */
   @java.lang.SuppressWarnings("all")
   public short getBackRed() {
     return this.backRed;
   }
 
+  /**
+   * 获取BackGreen
+   *
+   * @return 获取到的BackGreen
+   */
   @java.lang.SuppressWarnings("all")
   public short getBackGreen() {
     return this.backGreen;
   }
 
+  /**
+   * 获取BackBlue
+   *
+   * @return 获取到的BackBlue
+   */
   @java.lang.SuppressWarnings("all")
   public short getBackBlue() {
     return this.backBlue;
   }
 
+  /**
+   * 获取X
+   *
+   * @return 获取到的X
+   */
   @java.lang.SuppressWarnings("all")
   public short getX() {
     return this.x;
   }
 
+  /**
+   * 获取Y
+   *
+   * @return 获取到的Y
+   */
   @java.lang.SuppressWarnings("all")
   public short getY() {
     return this.y;

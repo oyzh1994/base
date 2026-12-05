@@ -13,10 +13,22 @@ public final class SendEvent implements OneWayRequest {
   private final int eventMask;
   private final byte[] event;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Send事件
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static SendEvent readSendEvent(X11Input in) throws IOException {
     SendEvent.SendEventBuilder javaBuilder = SendEvent.builder();
     boolean propagate = in.readBool();
@@ -43,6 +55,11 @@ public final class SendEvent implements OneWayRequest {
     out.writePadAlign(getSize());
   }
 
+  /**
+   * 判断是否为事件MaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isEventMaskEnabled(EventMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -60,6 +77,11 @@ public final class SendEvent implements OneWayRequest {
     return 12 + 1 * event.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -75,6 +97,11 @@ public final class SendEvent implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte[] event;
 
+    /**
+     * 判断是否为事件MaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isEventMaskEnabled(EventMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -87,6 +114,11 @@ public final class SendEvent implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取事件MaskEnable
+     *
+     * @return 处理结果
+     */
     public SendEvent.SendEventBuilder eventMaskEnable(EventMask... maskEnums) {
       for (EventMask m : maskEnums) {
         eventMask((int) m.enableFor(eventMask));
@@ -94,6 +126,11 @@ public final class SendEvent implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取事件MaskDisable
+     *
+     * @return 处理结果
+     */
     public SendEvent.SendEventBuilder eventMaskDisable(EventMask... maskEnums) {
       for (EventMask m : maskEnums) {
         eventMask((int) m.disableFor(eventMask));
@@ -101,10 +138,18 @@ public final class SendEvent implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12 + 1 * event.length;
     }
 
+    /**
+     * 构造SendEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SendEventBuilder() {
     }
@@ -148,6 +193,11 @@ public final class SendEvent implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public SendEvent build() {
       return new SendEvent(this.propagate, this.destination, this.eventMask, this.event);
@@ -160,6 +210,14 @@ public final class SendEvent implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SendEvent实例
+   *
+   * @param propagate propagate
+   * @param destination destination
+   * @param eventMask 事件Mask
+   * @param event 事件
+   */
   @java.lang.SuppressWarnings("all")
   SendEvent(final boolean propagate, final int destination, final int eventMask, final byte[] event) {
     if (event == null) {
@@ -171,26 +229,51 @@ public final class SendEvent implements OneWayRequest {
     this.event = event;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static SendEvent.SendEventBuilder builder() {
     return new SendEvent.SendEventBuilder();
   }
 
+  /**
+   * 判断是否为Propagate
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isPropagate() {
     return this.propagate;
   }
 
+  /**
+   * 获取Destination
+   *
+   * @return 获取到的Destination
+   */
   @java.lang.SuppressWarnings("all")
   public int getDestination() {
     return this.destination;
   }
 
+  /**
+   * 获取事件Mask
+   *
+   * @return 获取到的事件Mask
+   */
   @java.lang.SuppressWarnings("all")
   public int getEventMask() {
     return this.eventMask;
   }
 
+  /**
+   * 获取事件
+   *
+   * @return 获取到的事件
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getEvent() {
     return this.event;

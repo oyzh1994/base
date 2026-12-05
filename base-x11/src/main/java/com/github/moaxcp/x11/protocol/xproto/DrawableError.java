@@ -19,6 +19,14 @@ public final class DrawableError implements XError {
     return (byte) (firstErrorOffset + CODE);
   }
 
+  /**
+   * 读取Drawable错误
+   *
+   * @param firstErrorOffset first错误偏移量
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static DrawableError readDrawableError(byte firstErrorOffset, X11Input in) throws IOException {
     DrawableError.DrawableErrorBuilder javaBuilder = DrawableError.builder();
     short sequenceNumber = in.readCard16();
@@ -52,6 +60,11 @@ public final class DrawableError implements XError {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -69,10 +82,18 @@ public final class DrawableError implements XError {
     @java.lang.SuppressWarnings("all")
     private byte majorOpcode;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造DrawableErrorBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     DrawableErrorBuilder() {
     }
@@ -122,6 +143,11 @@ public final class DrawableError implements XError {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public DrawableError build() {
       return new DrawableError(this.firstErrorOffset, this.sequenceNumber, this.badValue, this.minorOpcode, this.majorOpcode);
@@ -134,6 +160,15 @@ public final class DrawableError implements XError {
     }
   }
 
+  /**
+   * 构造DrawableError实例
+   *
+   * @param firstErrorOffset first错误偏移量
+   * @param sequenceNumber sequence数值
+   * @param badValue bad值
+   * @param minorOpcode minorOpcode
+   * @param majorOpcode majorOpcode
+   */
   @java.lang.SuppressWarnings("all")
   DrawableError(final byte firstErrorOffset, final short sequenceNumber, final int badValue, final short minorOpcode, final byte majorOpcode) {
     this.firstErrorOffset = firstErrorOffset;
@@ -143,31 +178,61 @@ public final class DrawableError implements XError {
     this.majorOpcode = majorOpcode;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static DrawableError.DrawableErrorBuilder builder() {
     return new DrawableError.DrawableErrorBuilder();
   }
 
+  /**
+   * 获取First错误偏移量
+   *
+   * @return 获取到的First错误偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstErrorOffset() {
     return this.firstErrorOffset;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Bad值
+   *
+   * @return 获取到的Bad值
+   */
   @java.lang.SuppressWarnings("all")
   public int getBadValue() {
     return this.badValue;
   }
 
+  /**
+   * 获取MinorOpcode
+   *
+   * @return 获取到的MinorOpcode
+   */
   @java.lang.SuppressWarnings("all")
   public short getMinorOpcode() {
     return this.minorOpcode;
   }
 
+  /**
+   * 获取MajorOpcode
+   *
+   * @return 获取到的MajorOpcode
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMajorOpcode() {
     return this.majorOpcode;

@@ -16,6 +16,13 @@ public final class SADeviceValuator implements ActionUnion, XStruct {
   private final byte val2index;
   private final byte val2value;
 
+  /**
+   * 读取SADeviceValuator
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static SADeviceValuator readSADeviceValuator(X11Input in) throws IOException {
     SADeviceValuator.SADeviceValuatorBuilder javaBuilder = SADeviceValuator.builder();
     byte type = in.readCard8();
@@ -54,6 +61,11 @@ public final class SADeviceValuator implements ActionUnion, XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -77,40 +89,84 @@ public final class SADeviceValuator implements ActionUnion, XStruct {
     @java.lang.SuppressWarnings("all")
     private byte val2value;
 
+    /**
+     * 获取类型
+     *
+     * @param type 类型
+     * @return 处理结果
+     */
     public SADeviceValuator.SADeviceValuatorBuilder type(SAType type) {
       this.type = (byte) type.getValue();
       return this;
     }
 
+    /**
+     * 获取类型
+     *
+     * @param type 类型
+     * @return 处理结果
+     */
     public SADeviceValuator.SADeviceValuatorBuilder type(byte type) {
       this.type = type;
       return this;
     }
 
+    /**
+     * 获取val1what
+     *
+     * @param val1what val1what
+     * @return 处理结果
+     */
     public SADeviceValuator.SADeviceValuatorBuilder val1what(SAValWhat val1what) {
       this.val1what = (byte) val1what.getValue();
       return this;
     }
 
+    /**
+     * 获取val1what
+     *
+     * @param val1what val1what
+     * @return 处理结果
+     */
     public SADeviceValuator.SADeviceValuatorBuilder val1what(byte val1what) {
       this.val1what = val1what;
       return this;
     }
 
+    /**
+     * 获取val2what
+     *
+     * @param val2what val2what
+     * @return 处理结果
+     */
     public SADeviceValuator.SADeviceValuatorBuilder val2what(SAValWhat val2what) {
       this.val2what = (byte) val2what.getValue();
       return this;
     }
 
+    /**
+     * 获取val2what
+     *
+     * @param val2what val2what
+     * @return 处理结果
+     */
     public SADeviceValuator.SADeviceValuatorBuilder val2what(byte val2what) {
       this.val2what = val2what;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造SADeviceValuatorBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SADeviceValuatorBuilder() {
     }
@@ -160,6 +216,11 @@ public final class SADeviceValuator implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public SADeviceValuator build() {
       return new SADeviceValuator(this.type, this.device, this.val1what, this.val1index, this.val1value, this.val2what, this.val2index, this.val2value);
@@ -172,6 +233,18 @@ public final class SADeviceValuator implements ActionUnion, XStruct {
     }
   }
 
+  /**
+   * 构造SADeviceValuator实例
+   *
+   * @param type 类型
+   * @param device device
+   * @param val1what val1what
+   * @param val1index val1index
+   * @param val1value val1value
+   * @param val2what val2what
+   * @param val2index val2index
+   * @param val2value val2value
+   */
   @java.lang.SuppressWarnings("all")
   SADeviceValuator(final byte type, final byte device, final byte val1what, final byte val1index, final byte val1value, final byte val2what, final byte val2index, final byte val2value) {
     this.type = type;
@@ -184,46 +257,91 @@ public final class SADeviceValuator implements ActionUnion, XStruct {
     this.val2value = val2value;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static SADeviceValuator.SADeviceValuatorBuilder builder() {
     return new SADeviceValuator.SADeviceValuatorBuilder();
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getType() {
     return this.type;
   }
 
+  /**
+   * 获取Device
+   *
+   * @return 获取到的Device
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDevice() {
     return this.device;
   }
 
+  /**
+   * 获取Val1what
+   *
+   * @return 获取到的Val1what
+   */
   @java.lang.SuppressWarnings("all")
   public byte getVal1what() {
     return this.val1what;
   }
 
+  /**
+   * 获取Val1index
+   *
+   * @return 获取到的Val1index
+   */
   @java.lang.SuppressWarnings("all")
   public byte getVal1index() {
     return this.val1index;
   }
 
+  /**
+   * 获取Val1value
+   *
+   * @return 获取到的Val1value
+   */
   @java.lang.SuppressWarnings("all")
   public byte getVal1value() {
     return this.val1value;
   }
 
+  /**
+   * 获取Val2what
+   *
+   * @return 获取到的Val2what
+   */
   @java.lang.SuppressWarnings("all")
   public byte getVal2what() {
     return this.val2what;
   }
 
+  /**
+   * 获取Val2index
+   *
+   * @return 获取到的Val2index
+   */
   @java.lang.SuppressWarnings("all")
   public byte getVal2index() {
     return this.val2index;
   }
 
+  /**
+   * 获取Val2value
+   *
+   * @return 获取到的Val2value
+   */
   @java.lang.SuppressWarnings("all")
   public byte getVal2value() {
     return this.val2value;

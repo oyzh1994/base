@@ -14,6 +14,13 @@ public final class Charinfo implements XStruct {
   private final short descent;
   private final short attributes;
 
+  /**
+   * 读取Charinfo
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Charinfo readCharinfo(X11Input in) throws IOException {
     Charinfo.CharinfoBuilder javaBuilder = Charinfo.builder();
     short leftSideBearing = in.readInt16();
@@ -46,6 +53,11 @@ public final class Charinfo implements XStruct {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -65,10 +77,18 @@ public final class Charinfo implements XStruct {
     @java.lang.SuppressWarnings("all")
     private short attributes;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造CharinfoBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CharinfoBuilder() {
     }
@@ -127,6 +147,11 @@ public final class Charinfo implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Charinfo build() {
       return new Charinfo(this.leftSideBearing, this.rightSideBearing, this.characterWidth, this.ascent, this.descent, this.attributes);
@@ -139,6 +164,16 @@ public final class Charinfo implements XStruct {
     }
   }
 
+  /**
+   * 构造Charinfo实例
+   *
+   * @param leftSideBearing leftSideBearing
+   * @param rightSideBearing rightSideBearing
+   * @param characterWidth character宽度
+   * @param ascent ascent
+   * @param descent descent
+   * @param attributes 属性
+   */
   @java.lang.SuppressWarnings("all")
   Charinfo(final short leftSideBearing, final short rightSideBearing, final short characterWidth, final short ascent, final short descent, final short attributes) {
     this.leftSideBearing = leftSideBearing;
@@ -149,36 +184,71 @@ public final class Charinfo implements XStruct {
     this.attributes = attributes;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Charinfo.CharinfoBuilder builder() {
     return new Charinfo.CharinfoBuilder();
   }
 
+  /**
+   * 获取LeftSideBearing
+   *
+   * @return 获取到的LeftSideBearing
+   */
   @java.lang.SuppressWarnings("all")
   public short getLeftSideBearing() {
     return this.leftSideBearing;
   }
 
+  /**
+   * 获取RightSideBearing
+   *
+   * @return 获取到的RightSideBearing
+   */
   @java.lang.SuppressWarnings("all")
   public short getRightSideBearing() {
     return this.rightSideBearing;
   }
 
+  /**
+   * 获取Character宽度
+   *
+   * @return 获取到的Character宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getCharacterWidth() {
     return this.characterWidth;
   }
 
+  /**
+   * 获取Ascent
+   *
+   * @return 获取到的Ascent
+   */
   @java.lang.SuppressWarnings("all")
   public short getAscent() {
     return this.ascent;
   }
 
+  /**
+   * 获取Descent
+   *
+   * @return 获取到的Descent
+   */
   @java.lang.SuppressWarnings("all")
   public short getDescent() {
     return this.descent;
   }
 
+  /**
+   * 获取属性
+   *
+   * @return 获取到的属性
+   */
   @java.lang.SuppressWarnings("all")
   public short getAttributes() {
     return this.attributes;

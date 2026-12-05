@@ -26,18 +26,27 @@ public class AotCacheManagerTest {
     @Rule
     public final TemporaryFolder temporaryFolder = new TemporaryFolder();
 
+    /**
+     * 初始化测试环境
+     */
     @Before
     public void setUp() {
         System.setProperty("compact.jar.aot", "true");
         System.setProperty("compact.jar.aot.assembly", "one-step");
     }
 
+    /**
+     * 清理测试环境
+     */
     @After
     public void tearDown() {
         System.clearProperty("compact.jar.aot");
         System.clearProperty("compact.jar.aot.assembly");
     }
 
+    /**
+     * 执行disabledBy默认值处理
+     */
     @Test
     public void disabledByDefault() {
         assumeTrue(Runtime.version().feature() >= 24);
@@ -60,6 +69,11 @@ public class AotCacheManagerTest {
         }
     }
 
+    /**
+     * 打开SkipsAotWhen属性IsAbsent
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void openSkipsAotWhenPropertyIsAbsent() throws Exception {
         assumeTrue(Runtime.version().feature() >= 24);
@@ -76,6 +90,9 @@ public class AotCacheManagerTest {
         assertFalse(Files.exists(runtimeCache.resolve("aot")));
     }
 
+    /**
+     * 执行disabled会话RemovesInheritedAotArguments处理
+     */
     @Test
     public void disabledSessionRemovesInheritedAotArguments() {
         try (AotCacheManager.Session session = AotCacheManager.Session.disabled(List.of(
@@ -88,6 +105,9 @@ public class AotCacheManagerTest {
         }
     }
 
+    /**
+     * 执行detectsClassicCdsArgumentsIgnoringCase处理
+     */
     @Test
     public void detectsClassicCdsArgumentsIgnoringCase() {
         assertTrue(AotCacheManager.isDisabledByArguments(List.of("-XShare:Auto")));
@@ -101,6 +121,9 @@ public class AotCacheManagerTest {
         assertFalse(AotCacheManager.isDisabledByArguments(List.of("-Dapp.env=prod")));
     }
 
+    /**
+     * 执行detectsConflictsInJvm选项EnvironmentVariables处理
+     */
     @Test
     public void detectsConflictsInJvmOptionEnvironmentVariables() {
         assertTrue(AotCacheManager.hasConflictingEnvironment(Map.of("JAVA_TOOL_OPTIONS", "-Xshare:off")));
@@ -115,6 +138,9 @@ public class AotCacheManagerTest {
         assertFalse(AotCacheManager.hasConflictingEnvironment(Map.of("OTHER_OPTIONS", "-Xshare:off")));
     }
 
+    /**
+     * 执行recognizesOnlySupportedVirtualMachines处理
+     */
     @Test
     public void recognizesOnlySupportedVirtualMachines() {
         assertTrue(AotCacheManager.isSupportedVm("OpenJDK 64-Bit Server VM"));
@@ -124,6 +150,11 @@ public class AotCacheManagerTest {
         assertFalse(AotCacheManager.isSupportedVm("Substrate VM"));
     }
 
+    /**
+     * 执行validatesMarkerWithoutUnboundedReads处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void validatesMarkerWithoutUnboundedReads() throws Exception {
         Path root = temporaryFolder.newFolder("aot marker").toPath();
@@ -137,6 +168,11 @@ public class AotCacheManagerTest {
         assertFalse(AotCacheManager.isValid(cache, marker, signature));
     }
 
+    /**
+     * 执行concurrentTraining会话FallsBackWithoutBlocking处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void concurrentTrainingSessionFallsBackWithoutBlocking() throws Exception {
         assumeTrue(Runtime.version().feature() >= 24);
@@ -155,6 +191,11 @@ public class AotCacheManagerTest {
         }
     }
 
+    /**
+     * 执行two步骤TrainingRecords配置CleansAborted状态处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void twoStepTrainingRecordsConfigurationAndCleansAbortedState() throws Exception {
         assumeTrue(Runtime.version().feature() >= 24);

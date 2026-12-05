@@ -42,6 +42,9 @@ public class RemoveWatchesCommand extends CliCommand {
                 "remove locally when there is no server connection");
     }
 
+    /**
+     * 构造RemoveWatchesCommand实例
+     */
     public RemoveWatchesCommand() {
         super("removewatches", "path [-c|-d|-a] [-l]");
     }

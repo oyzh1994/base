@@ -17,10 +17,22 @@ public final class CreateLinearGradient implements OneWayRequest {
   private final int[] stops;
   private final List<Color> colors;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取创建LinearGradient
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CreateLinearGradient readCreateLinearGradient(X11Input in) throws IOException {
     CreateLinearGradient.CreateLinearGradientBuilder javaBuilder = CreateLinearGradient.builder();
     byte majorOpcode = in.readCard8();
@@ -65,6 +77,11 @@ public final class CreateLinearGradient implements OneWayRequest {
     return 28 + 4 * stops.length + XObject.sizeOf(colors);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -82,10 +99,18 @@ public final class CreateLinearGradient implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private List<Color> colors;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 28 + 4 * stops.length + XObject.sizeOf(colors);
     }
 
+    /**
+     * 构造CreateLinearGradientBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CreateLinearGradientBuilder() {
     }
@@ -147,6 +172,11 @@ public final class CreateLinearGradient implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CreateLinearGradient build() {
       return new CreateLinearGradient(this.picture, this.p1, this.p2, this.stops, this.colors);
@@ -159,6 +189,15 @@ public final class CreateLinearGradient implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造CreateLinearGradient实例
+   *
+   * @param picture picture
+   * @param p1 p1
+   * @param p2 p2
+   * @param stops stops
+   * @param colors colors
+   */
   @java.lang.SuppressWarnings("all")
   CreateLinearGradient(final int picture, final Pointfix p1, final Pointfix p2, final int[] stops, final List<Color> colors) {
     if (p1 == null) {
@@ -180,31 +219,61 @@ public final class CreateLinearGradient implements OneWayRequest {
     this.colors = colors;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CreateLinearGradient.CreateLinearGradientBuilder builder() {
     return new CreateLinearGradient.CreateLinearGradientBuilder();
   }
 
+  /**
+   * 获取Picture
+   *
+   * @return 获取到的Picture
+   */
   @java.lang.SuppressWarnings("all")
   public int getPicture() {
     return this.picture;
   }
 
+  /**
+   * 获取P1
+   *
+   * @return 获取到的P1
+   */
   @java.lang.SuppressWarnings("all")
   public Pointfix getP1() {
     return this.p1;
   }
 
+  /**
+   * 获取P2
+   *
+   * @return 获取到的P2
+   */
   @java.lang.SuppressWarnings("all")
   public Pointfix getP2() {
     return this.p2;
   }
 
+  /**
+   * 获取Stops
+   *
+   * @return 获取到的Stops
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getStops() {
     return this.stops;
   }
 
+  /**
+   * 获取Colors
+   *
+   * @return 获取到的Colors
+   */
   @java.lang.SuppressWarnings("all")
   public List<Color> getColors() {
     return this.colors;

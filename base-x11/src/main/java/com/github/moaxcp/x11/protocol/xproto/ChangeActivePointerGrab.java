@@ -12,10 +12,22 @@ public final class ChangeActivePointerGrab implements OneWayRequest {
   private final int time;
   private final short eventMask;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取ChangeActivePointerGrab
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ChangeActivePointerGrab readChangeActivePointerGrab(X11Input in) throws IOException {
     ChangeActivePointerGrab.ChangeActivePointerGrabBuilder javaBuilder = ChangeActivePointerGrab.builder();
     byte[] pad1 = in.readPad(1);
@@ -41,6 +53,11 @@ public final class ChangeActivePointerGrab implements OneWayRequest {
     out.writePad(2);
   }
 
+  /**
+   * 判断是否为事件MaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isEventMaskEnabled(EventMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -58,6 +75,11 @@ public final class ChangeActivePointerGrab implements OneWayRequest {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -71,6 +93,11 @@ public final class ChangeActivePointerGrab implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private short eventMask;
 
+    /**
+     * 判断是否为事件MaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isEventMaskEnabled(EventMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -83,6 +110,11 @@ public final class ChangeActivePointerGrab implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取事件MaskEnable
+     *
+     * @return 处理结果
+     */
     public ChangeActivePointerGrab.ChangeActivePointerGrabBuilder eventMaskEnable(EventMask... maskEnums) {
       for (EventMask m : maskEnums) {
         eventMask((short) m.enableFor(eventMask));
@@ -90,6 +122,11 @@ public final class ChangeActivePointerGrab implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取事件MaskDisable
+     *
+     * @return 处理结果
+     */
     public ChangeActivePointerGrab.ChangeActivePointerGrabBuilder eventMaskDisable(EventMask... maskEnums) {
       for (EventMask m : maskEnums) {
         eventMask((short) m.disableFor(eventMask));
@@ -97,10 +134,18 @@ public final class ChangeActivePointerGrab implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造ChangeActivePointerGrabBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ChangeActivePointerGrabBuilder() {
     }
@@ -132,6 +177,11 @@ public final class ChangeActivePointerGrab implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ChangeActivePointerGrab build() {
       return new ChangeActivePointerGrab(this.cursor, this.time, this.eventMask);
@@ -144,6 +194,13 @@ public final class ChangeActivePointerGrab implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造ChangeActivePointerGrab实例
+   *
+   * @param cursor cursor
+   * @param time 时间
+   * @param eventMask 事件Mask
+   */
   @java.lang.SuppressWarnings("all")
   ChangeActivePointerGrab(final int cursor, final int time, final short eventMask) {
     this.cursor = cursor;
@@ -151,21 +208,41 @@ public final class ChangeActivePointerGrab implements OneWayRequest {
     this.eventMask = eventMask;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ChangeActivePointerGrab.ChangeActivePointerGrabBuilder builder() {
     return new ChangeActivePointerGrab.ChangeActivePointerGrabBuilder();
   }
 
+  /**
+   * 获取Cursor
+   *
+   * @return 获取到的Cursor
+   */
   @java.lang.SuppressWarnings("all")
   public int getCursor() {
     return this.cursor;
   }
 
+  /**
+   * 获取时间
+   *
+   * @return 获取到的时间
+   */
   @java.lang.SuppressWarnings("all")
   public int getTime() {
     return this.time;
   }
 
+  /**
+   * 获取事件Mask
+   *
+   * @return 获取到的事件Mask
+   */
   @java.lang.SuppressWarnings("all")
   public short getEventMask() {
     return this.eventMask;

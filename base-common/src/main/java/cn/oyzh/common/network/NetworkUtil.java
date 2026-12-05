@@ -26,6 +26,11 @@ import java.util.regex.Pattern;
  * @since 2025-05-26
  */
 public class NetworkUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private NetworkUtil() {
+    }
 
     /**
      * FTP服务默认端口

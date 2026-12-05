@@ -103,6 +103,12 @@ public final class StaticHostProvider implements HostProvider {
         lastIndex = -1;
     }
 
+    /**
+     * 解析打乱
+     *
+     * @param serverAddresses 服务端地址列表
+     * @return 结果集合
+     */
     private List<InetSocketAddress> resolveAndShuffle(Collection<InetSocketAddress> serverAddresses) {
         List<InetSocketAddress> tmpList = new ArrayList<InetSocketAddress>(serverAddresses.size());
         for (InetSocketAddress address : serverAddresses) {
@@ -121,29 +127,6 @@ public final class StaticHostProvider implements HostProvider {
         Collections.shuffle(tmpList, sourceOfRandomness);
         return tmpList;
     }
-
-
-    /**
-     * Update the list of servers. This returns true if changing connections is necessary for load-balancing, false
-	 * otherwise. Changing connections is necessary if one of the following holds:
-     * a) the host to which this client is currently connected is not in serverAddresses.
-     *    Otherwise (if currentHost is in the new list serverAddresses):
-     * b) the number of servers in the cluster is increasing - in this case the load on currentHost should decrease,
-     *    which means that SOME of the clients connected to it will migrate to the new servers. The decision whether
-     *    this client migrates or not (i.e., whether true or false is returned) is probabilistic so that the expected
-     *    number of clients connected to each server is the same.
-     *
-     * If true is returned, the function sets pOld and pNew that correspond to the probability to migrate to ones of the
-     * new servers in serverAddresses or one of the old servers (migrating to one of the old servers is done only
-     * if our client's currentHost is not in serverAddresses). See nextHostInReconfigMode for the selection logic.
-     *
-     * See {@link https://issues.apache.org/jira/browse/ZOOKEEPER-1355} for the protocol and its evaluation, and
-	 * StaticHostProviderTest for the tests that illustrate how load balancing works with this policy.
-     * @param serverAddresses new host list
-     * @param currentHost the host to which this client is currently connected
-     * @return true if changing connections is necessary for load-balancing, false otherwise
-     */
-
 
     @Override
     public synchronized boolean updateServerList(
@@ -250,15 +233,31 @@ public final class StaticHostProvider implements HostProvider {
         return reconfigMode;
     }
 
+    /**
+     * 获取服务端位置索引
+     *
+     * @param i 参数
+     * @return 获取到的服务端位置索引
+     */
     public synchronized InetSocketAddress getServerAtIndex(int i) {
     	if (i < 0 || i >= serverAddresses.size()) return null;
     	return serverAddresses.get(i);
     }
 
+    /**
+     * 获取服务端位置当前索引
+     *
+     * @return 获取到的服务端位置当前索引
+     */
     public synchronized InetSocketAddress getServerAtCurrentIndex() {
     	return getServerAtIndex(currentIndex);
     }
 
+    /**
+     * 获取元素数量
+     *
+     * @return 处理结果
+     */
     public synchronized int size() {
         return serverAddresses.size();
     }
@@ -299,6 +298,12 @@ public final class StaticHostProvider implements HostProvider {
         return null;
     }
 
+    /**
+     * 获取下一个
+     *
+     * @param spinDelay spin延迟
+     * @return 处理结果
+     */
     public InetSocketAddress next(long spinDelay) {
         boolean needToSleep = false;
         InetSocketAddress addr;
@@ -336,6 +341,9 @@ public final class StaticHostProvider implements HostProvider {
         return addr;
     }
 
+    /**
+     * 执行onConnected处理
+     */
     public synchronized void onConnected() {
         lastIndex = currentIndex;
         reconfigMode = false;

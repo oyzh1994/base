@@ -10,6 +10,11 @@ import java.util.Objects;
  * @since 2025-08-29
  */
 public class ObjectUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private ObjectUtil() {
+    }
 
     /**
      * 若第一个对象为null则返回第二个对象，否则返回第一个对象

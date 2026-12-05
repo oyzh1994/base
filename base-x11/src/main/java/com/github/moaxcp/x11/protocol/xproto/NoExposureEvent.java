@@ -25,6 +25,15 @@ public final class NoExposureEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取NoExposure事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static NoExposureEvent readNoExposureEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     NoExposureEvent.NoExposureEventBuilder javaBuilder = NoExposureEvent.builder();
     byte[] pad1 = in.readPad(1);
@@ -60,6 +69,11 @@ public final class NoExposureEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -79,10 +93,18 @@ public final class NoExposureEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private byte majorOpcode;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造NoExposureEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     NoExposureEventBuilder() {
     }
@@ -141,6 +163,11 @@ public final class NoExposureEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public NoExposureEvent build() {
       return new NoExposureEvent(this.firstEventOffset, this.sentEvent, this.sequenceNumber, this.drawable, this.minorOpcode, this.majorOpcode);
@@ -153,6 +180,16 @@ public final class NoExposureEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造NoExposureEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param sequenceNumber sequence数值
+   * @param drawable drawable
+   * @param minorOpcode minorOpcode
+   * @param majorOpcode majorOpcode
+   */
   @java.lang.SuppressWarnings("all")
   NoExposureEvent(final byte firstEventOffset, final boolean sentEvent, final short sequenceNumber, final int drawable, final short minorOpcode, final byte majorOpcode) {
     this.firstEventOffset = firstEventOffset;
@@ -163,36 +200,71 @@ public final class NoExposureEvent implements XEvent {
     this.majorOpcode = majorOpcode;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static NoExposureEvent.NoExposureEventBuilder builder() {
     return new NoExposureEvent.NoExposureEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Drawable
+   *
+   * @return 获取到的Drawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDrawable() {
     return this.drawable;
   }
 
+  /**
+   * 获取MinorOpcode
+   *
+   * @return 获取到的MinorOpcode
+   */
   @java.lang.SuppressWarnings("all")
   public short getMinorOpcode() {
     return this.minorOpcode;
   }
 
+  /**
+   * 获取MajorOpcode
+   *
+   * @return 获取到的MajorOpcode
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMajorOpcode() {
     return this.majorOpcode;

@@ -10,10 +10,22 @@ public final class ReleaseOverlayWindow implements OneWayRequest {
   public static final byte OPCODE = 8;
   private final int window;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取ReleaseOverlay窗口
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ReleaseOverlayWindow readReleaseOverlayWindow(X11Input in) throws IOException {
     ReleaseOverlayWindow.ReleaseOverlayWindowBuilder javaBuilder = ReleaseOverlayWindow.builder();
     byte majorOpcode = in.readCard8();
@@ -36,6 +48,11 @@ public final class ReleaseOverlayWindow implements OneWayRequest {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -45,10 +62,18 @@ public final class ReleaseOverlayWindow implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int window;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造ReleaseOverlayWindowBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ReleaseOverlayWindowBuilder() {
     }
@@ -62,6 +87,11 @@ public final class ReleaseOverlayWindow implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ReleaseOverlayWindow build() {
       return new ReleaseOverlayWindow(this.window);
@@ -74,16 +104,31 @@ public final class ReleaseOverlayWindow implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造ReleaseOverlayWindow实例
+   *
+   * @param window 窗口
+   */
   @java.lang.SuppressWarnings("all")
   ReleaseOverlayWindow(final int window) {
     this.window = window;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ReleaseOverlayWindow.ReleaseOverlayWindowBuilder builder() {
     return new ReleaseOverlayWindow.ReleaseOverlayWindowBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;

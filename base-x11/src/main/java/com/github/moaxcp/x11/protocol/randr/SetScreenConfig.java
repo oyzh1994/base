@@ -16,14 +16,31 @@ public final class SetScreenConfig implements TwoWayRequest<SetScreenConfigReply
   private final short rotation;
   private final short rate;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<SetScreenConfigReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> SetScreenConfigReply.readSetScreenConfigReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetScreen配置
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetScreenConfig readSetScreenConfig(X11Input in) throws IOException {
     SetScreenConfig.SetScreenConfigBuilder javaBuilder = SetScreenConfig.builder();
     byte majorOpcode = in.readCard8();
@@ -58,6 +75,11 @@ public final class SetScreenConfig implements TwoWayRequest<SetScreenConfigReply
     out.writePad(2);
   }
 
+  /**
+   * 判断是否为RotationEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isRotationEnabled(Rotation... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -75,6 +97,11 @@ public final class SetScreenConfig implements TwoWayRequest<SetScreenConfigReply
     return 24;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -94,6 +121,11 @@ public final class SetScreenConfig implements TwoWayRequest<SetScreenConfigReply
     @java.lang.SuppressWarnings("all")
     private short rate;
 
+    /**
+     * 判断是否为RotationEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isRotationEnabled(Rotation... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -106,6 +138,11 @@ public final class SetScreenConfig implements TwoWayRequest<SetScreenConfigReply
       return true;
     }
 
+    /**
+     * 获取rotationEnable
+     *
+     * @return 结果集合
+     */
     public SetScreenConfig.SetScreenConfigBuilder rotationEnable(Rotation... maskEnums) {
       for (Rotation m : maskEnums) {
         rotation((short) m.enableFor(rotation));
@@ -113,6 +150,11 @@ public final class SetScreenConfig implements TwoWayRequest<SetScreenConfigReply
       return this;
     }
 
+    /**
+     * 获取rotationDisable
+     *
+     * @return 结果集合
+     */
     public SetScreenConfig.SetScreenConfigBuilder rotationDisable(Rotation... maskEnums) {
       for (Rotation m : maskEnums) {
         rotation((short) m.disableFor(rotation));
@@ -120,10 +162,18 @@ public final class SetScreenConfig implements TwoWayRequest<SetScreenConfigReply
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 24;
     }
 
+    /**
+     * 构造SetScreenConfigBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetScreenConfigBuilder() {
     }
@@ -182,6 +232,11 @@ public final class SetScreenConfig implements TwoWayRequest<SetScreenConfigReply
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetScreenConfig build() {
       return new SetScreenConfig(this.window, this.timestamp, this.configTimestamp, this.sizeID, this.rotation, this.rate);
@@ -194,6 +249,16 @@ public final class SetScreenConfig implements TwoWayRequest<SetScreenConfigReply
     }
   }
 
+  /**
+   * 构造SetScreenConfig实例
+   *
+   * @param window 窗口
+   * @param timestamp timestamp
+   * @param configTimestamp 配置Timestamp
+   * @param sizeID 大小标识
+   * @param rotation rotation
+   * @param rate 比率
+   */
   @java.lang.SuppressWarnings("all")
   SetScreenConfig(final int window, final int timestamp, final int configTimestamp, final short sizeID, final short rotation, final short rate) {
     this.window = window;
@@ -204,36 +269,71 @@ public final class SetScreenConfig implements TwoWayRequest<SetScreenConfigReply
     this.rate = rate;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetScreenConfig.SetScreenConfigBuilder builder() {
     return new SetScreenConfig.SetScreenConfigBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Timestamp
+   *
+   * @return 获取到的Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getTimestamp() {
     return this.timestamp;
   }
 
+  /**
+   * 获取配置Timestamp
+   *
+   * @return 获取到的配置Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getConfigTimestamp() {
     return this.configTimestamp;
   }
 
+  /**
+   * 获取大小标识
+   *
+   * @return 获取到的大小标识
+   */
   @java.lang.SuppressWarnings("all")
   public short getSizeID() {
     return this.sizeID;
   }
 
+  /**
+   * 获取Rotation
+   *
+   * @return 获取到的Rotation
+   */
   @java.lang.SuppressWarnings("all")
   public short getRotation() {
     return this.rotation;
   }
 
+  /**
+   * 获取比率
+   *
+   * @return 获取到的比率
+   */
   @java.lang.SuppressWarnings("all")
   public short getRate() {
     return this.rate;

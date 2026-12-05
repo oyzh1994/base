@@ -31,8 +31,20 @@ public class TxnHeader implements Record {
   private long zxid;
   private long time;
   private int type;
+  /**
+   * 构造TxnHeader实例
+   */
   public TxnHeader() {
   }
+  /**
+   * 构造TxnHeader实例
+   *
+   * @param clientId 客户端标识
+   * @param cxid cxid
+   * @param zxid ZXID
+   * @param time 时间
+   * @param type 类型
+   */
   public TxnHeader(
         long clientId,
         int cxid,
@@ -45,36 +57,93 @@ public class TxnHeader implements Record {
     this.time=time;
     this.type=type;
   }
+  /**
+   * 获取客户端标识
+   *
+   * @return 获取到的客户端标识
+   */
   public long getClientId() {
     return clientId;
   }
+  /**
+   * 设置客户端标识
+   *
+   * @param m_ m
+   */
   public void setClientId(long m_) {
     clientId=m_;
   }
+  /**
+   * 获取Cxid
+   *
+   * @return 获取到的Cxid
+   */
   public int getCxid() {
     return cxid;
   }
+  /**
+   * 设置Cxid
+   *
+   * @param m_ m
+   */
   public void setCxid(int m_) {
     cxid=m_;
   }
+  /**
+   * 获取ZXID
+   *
+   * @return 获取到的ZXID
+   */
   public long getZxid() {
     return zxid;
   }
+  /**
+   * 设置ZXID
+   *
+   * @param m_ m
+   */
   public void setZxid(long m_) {
     zxid=m_;
   }
+  /**
+   * 获取时间
+   *
+   * @return 获取到的时间
+   */
   public long getTime() {
     return time;
   }
+  /**
+   * 设置时间
+   *
+   * @param m_ m
+   */
   public void setTime(long m_) {
     time=m_;
   }
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   public int getType() {
     return type;
   }
+  /**
+   * 设置类型
+   *
+   * @param m_ m
+   */
   public void setType(int m_) {
     type=m_;
   }
+  /**
+   * 序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void serialize(OutputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(this,tag);
     a_.writeLong(clientId,"clientId");
@@ -84,6 +153,13 @@ public class TxnHeader implements Record {
     a_.writeInt(type,"type");
     a_.endRecord(this,tag);
   }
+  /**
+   * 反序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void deserialize(InputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(tag);
     clientId=a_.readLong("clientId");
@@ -93,6 +169,11 @@ public class TxnHeader implements Record {
     type=a_.readInt("type");
     a_.endRecord(tag);
 }
+  /**
+   * 转换为字符串
+   *
+   * @return 结果字符串
+   */
   public String toString() {
     try {
       java.io.ByteArrayOutputStream s =
@@ -112,14 +193,33 @@ public class TxnHeader implements Record {
     }
     return "ERROR";
   }
+  /**
+   * 写入
+   *
+   * @param out out
+   * @throws java.io.IOException 异常
+   */
   public void write(java.io.DataOutput out) throws java.io.IOException {
     BinaryOutputArchive archive = new BinaryOutputArchive(out);
     serialize(archive, "");
   }
+  /**
+   * 读取Fields
+   *
+   * @param in in
+   * @throws java.io.IOException 异常
+   */
   public void readFields(java.io.DataInput in) throws java.io.IOException {
     BinaryInputArchive archive = new BinaryInputArchive(in);
     deserialize(archive, "");
   }
+  /**
+   * 比较大小
+   *
+   * @param peer_ peer
+   * @return 处理结果
+   * @throws ClassCastException 异常
+   */
   public int compareTo (Object peer_) throws ClassCastException {
     if (!(peer_ instanceof TxnHeader)) {
       throw new ClassCastException("Comparing different types of records.");
@@ -138,6 +238,12 @@ public class TxnHeader implements Record {
     if (ret != 0) return ret;
      return ret;
   }
+  /**
+   * 比较对象是否相等
+   *
+   * @param peer_ peer
+   * @return 是否满足条件
+   */
   public boolean equals(Object peer_) {
     if (!(peer_ instanceof TxnHeader)) {
       return false;
@@ -159,6 +265,11 @@ public class TxnHeader implements Record {
     if (!ret) return ret;
      return ret;
   }
+  /**
+   * 获取哈希码
+   *
+   * @return 判断是否成立
+   */
   public int hashCode() {
     int result = 17;
     int ret;
@@ -174,6 +285,11 @@ public class TxnHeader implements Record {
     result = 37*result + ret;
     return result;
   }
+  /**
+   * 获取signature
+   *
+   * @return 结果字符串
+   */
   public static String signature() {
     return "LTxnHeader(lilli)";
   }

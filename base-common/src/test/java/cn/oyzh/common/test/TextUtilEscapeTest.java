@@ -12,6 +12,9 @@ import org.junit.Test;
  */
 public class TextUtilEscapeTest {
 
+    /**
+     * 执行unescapesCommonSequences处理
+     */
     @Test
     public void unescapesCommonSequences() {
         Assert.assertEquals("{\"id\":1}", TextUtil.unescape("{\\\"id\\\":1}"));
@@ -20,6 +23,9 @@ public class TextUtilEscapeTest {
         Assert.assertEquals("中文", TextUtil.unescape("\\u4E2D\\u6587"));
     }
 
+    /**
+     * 执行preservesIncompleteOrUnknownSequences处理
+     */
     @Test
     public void preservesIncompleteOrUnknownSequences() {
         Assert.assertEquals("\\u12", TextUtil.unescape("\\u12"));
@@ -30,6 +36,9 @@ public class TextUtilEscapeTest {
         Assert.assertEquals("plain", TextUtil.unescape("plain"));
     }
 
+    /**
+     * 执行roundTripsEscapedDisplay文本处理
+     */
     @Test
     public void roundTripsEscapedDisplayText() {
         String text = "a\"b\nc\td";

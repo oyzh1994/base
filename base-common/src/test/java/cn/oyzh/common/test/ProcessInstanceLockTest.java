@@ -37,12 +37,22 @@ public class ProcessInstanceLockTest {
 
     private Path lockFile;
 
+    /**
+     * 初始化测试环境
+     *
+     * @throws IOException 异常
+     */
     @Before
     public void setUp() throws IOException {
         this.workDirectory = Files.createTempDirectory("process-instance-lock-");
         this.lockFile = this.workDirectory.resolve("app.lock");
     }
 
+    /**
+     * 清理测试环境
+     *
+     * @throws IOException 异常
+     */
     @After
     public void tearDown() throws IOException {
         if (this.workDirectory != null) {
@@ -52,6 +62,11 @@ public class ProcessInstanceLockTest {
         }
     }
 
+    /**
+     * 执行acquires锁WritesPidDeletesOnClose处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void acquiresLockWritesPidAndDeletesOnClose() throws Exception {
         Path actualFile;
@@ -67,6 +82,11 @@ public class ProcessInstanceLockTest {
         assertFalse(Files.exists(actualFile));
     }
 
+    /**
+     * 执行secondAcquireReportsRunningProcess处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void secondAcquireReportsRunningProcess() throws Exception {
         try (ProcessInstanceLock first = ProcessInstanceLock.tryAcquire(this.lockFile)) {
@@ -92,6 +112,11 @@ public class ProcessInstanceLockTest {
         }
     }
 
+    /**
+     * 加锁CanBeReacquiredAfterClose
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void lockCanBeReacquiredAfterClose() throws Exception {
         ProcessInstanceLock first = ProcessInstanceLock.tryAcquire(this.lockFile);
@@ -104,6 +129,11 @@ public class ProcessInstanceLockTest {
         }
     }
 
+    /**
+     * 执行stalePid文件IsOverwritten处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void stalePidFileIsOverwritten() throws Exception {
         Files.writeString(this.lockFile, "pid=99999999\n", StandardCharsets.UTF_8);
@@ -117,6 +147,11 @@ public class ProcessInstanceLockTest {
         }
     }
 
+    /**
+     * 执行empty锁文件CanBeAcquired处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void emptyLockFileCanBeAcquired() throws Exception {
         Files.createFile(this.lockFile);
@@ -128,6 +163,11 @@ public class ProcessInstanceLockTest {
         }
     }
 
+    /**
+     * 执行retained锁文件CanBeReused处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void retainedLockFileCanBeReused() throws Exception {
         ProcessInstanceLock first = ProcessInstanceLock.tryAcquire(this.lockFile, false);
@@ -141,6 +181,11 @@ public class ProcessInstanceLockTest {
         assertTrue(Files.isRegularFile(this.lockFile));
     }
 
+    /**
+     * 删除FailureOnCloseDoesNotThrowReleases锁
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void deleteFailureOnCloseDoesNotThrowAndReleasesLock() throws Exception {
         Assume.assumeFalse("cannot replace an open lock file on Windows", OSUtil.isWindows());
@@ -164,6 +209,11 @@ public class ProcessInstanceLockTest {
         }
     }
 
+    /**
+     * 执行overlappingJvm锁IsReportedRunningWithoutPid处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void overlappingJvmLockIsReportedRunningWithoutPid() throws Exception {
         try (FileChannel channel = FileChannel.open(this.lockFile,
@@ -181,6 +231,11 @@ public class ProcessInstanceLockTest {
         }
     }
 
+    /**
+     * 执行external锁DeadPidIsReportedLocked处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void externalLockWithDeadPidIsReportedLocked() throws Exception {
         Process process = this.startLockHolder(DeadPidLockHolder.class);
@@ -199,6 +254,11 @@ public class ProcessInstanceLockTest {
         }
     }
 
+    /**
+     * 执行killedProcess锁CanBeAcquiredAgain处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void killedProcessLockCanBeAcquiredAgain() throws Exception {
         Process process = this.startLockHolder();
@@ -234,10 +294,23 @@ public class ProcessInstanceLockTest {
         }
     }
 
+    /**
+     * 启动锁持有者
+     *
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     private Process startLockHolder() throws IOException {
         return this.startLockHolder(LockHolder.class);
     }
 
+    /**
+     * 启动锁持有者
+     *
+     * @param mainClass main类
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     private Process startLockHolder(Class<?> mainClass) throws IOException {
         String classPath = System.getProperty("surefire.test.class.path");
         if (classPath == null || classPath.isBlank()) {
@@ -251,10 +324,25 @@ public class ProcessInstanceLockTest {
                 .start();
     }
 
+    /**
+     * 等待For锁持有者
+     *
+     * @param process process
+     * @return 是否满足条件
+     * @throws Exception 异常
+     */
     private boolean waitForLockHolder(Process process) throws Exception {
         return this.waitForOutput(process, "LOCKED");
     }
 
+    /**
+     * 等待For输出
+     *
+     * @param process process
+     * @param prefix 前缀
+     * @return 是否满足条件
+     * @throws Exception 异常
+     */
     private boolean waitForOutput(Process process, String prefix) throws Exception {
         StringBuilder output = new StringBuilder();
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(
@@ -285,6 +373,11 @@ public class ProcessInstanceLockTest {
         throw new AssertionError("expected output: " + prefix + ", actual: " + output);
     }
 
+    /**
+     * 删除Quietly
+     *
+     * @param path 路径
+     */
     private void deleteQuietly(Path path) {
         try {
             Files.deleteIfExists(path);
@@ -297,6 +390,12 @@ public class ProcessInstanceLockTest {
      */
     public static final class LockHolder {
 
+        /**
+         * 程序入口
+         *
+         * @param args 参数
+         * @throws Exception 异常
+         */
         public static void main(String[] args) throws Exception {
             ProcessInstanceLock lock = ProcessInstanceLock.tryAcquire(Path.of(args[0]), false);
             if (!lock.isAcquired()) {
@@ -315,6 +414,12 @@ public class ProcessInstanceLockTest {
      */
     public static final class DeadPidLockHolder {
 
+        /**
+         * 程序入口
+         *
+         * @param args 参数
+         * @throws Exception 异常
+         */
         public static void main(String[] args) throws Exception {
             Path file = Path.of(args[0]);
             try (FileChannel channel = FileChannel.open(file,

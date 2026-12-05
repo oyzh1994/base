@@ -11,14 +11,31 @@ public final class QueryPointer implements TwoWayRequest<QueryPointerReply> {
   public static final byte OPCODE = 38;
   private final int window;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<QueryPointerReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> QueryPointerReply.readQueryPointerReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取查询Pointer
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryPointer readQueryPointer(X11Input in) throws IOException {
     QueryPointer.QueryPointerBuilder javaBuilder = QueryPointer.builder();
     byte[] pad1 = in.readPad(1);
@@ -41,6 +58,11 @@ public final class QueryPointer implements TwoWayRequest<QueryPointerReply> {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +72,18 @@ public final class QueryPointer implements TwoWayRequest<QueryPointerReply> {
     @java.lang.SuppressWarnings("all")
     private int window;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造QueryPointerBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryPointerBuilder() {
     }
@@ -67,6 +97,11 @@ public final class QueryPointer implements TwoWayRequest<QueryPointerReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryPointer build() {
       return new QueryPointer(this.window);
@@ -79,16 +114,31 @@ public final class QueryPointer implements TwoWayRequest<QueryPointerReply> {
     }
   }
 
+  /**
+   * 构造QueryPointer实例
+   *
+   * @param window 窗口
+   */
   @java.lang.SuppressWarnings("all")
   QueryPointer(final int window) {
     this.window = window;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryPointer.QueryPointerBuilder builder() {
     return new QueryPointer.QueryPointerBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;

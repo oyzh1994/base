@@ -15,14 +15,31 @@ public final class QueryResourceBytes implements TwoWayRequest<QueryResourceByte
   private final int client;
   private final List<ResourceIdSpec> specs;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<QueryResourceBytesReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> QueryResourceBytesReply.readQueryResourceBytesReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取查询Resource字节数组
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryResourceBytes readQueryResourceBytes(X11Input in) throws IOException {
     QueryResourceBytes.QueryResourceBytesBuilder javaBuilder = QueryResourceBytes.builder();
     byte majorOpcode = in.readCard8();
@@ -58,6 +75,11 @@ public final class QueryResourceBytes implements TwoWayRequest<QueryResourceByte
     return 12 + XObject.sizeOf(specs);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -69,10 +91,18 @@ public final class QueryResourceBytes implements TwoWayRequest<QueryResourceByte
     @java.lang.SuppressWarnings("all")
     private List<ResourceIdSpec> specs;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12 + XObject.sizeOf(specs);
     }
 
+    /**
+     * 构造QueryResourceBytesBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryResourceBytesBuilder() {
     }
@@ -98,6 +128,11 @@ public final class QueryResourceBytes implements TwoWayRequest<QueryResourceByte
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryResourceBytes build() {
       return new QueryResourceBytes(this.client, this.specs);
@@ -110,6 +145,12 @@ public final class QueryResourceBytes implements TwoWayRequest<QueryResourceByte
     }
   }
 
+  /**
+   * 构造QueryResourceBytes实例
+   *
+   * @param client 客户端
+   * @param specs specs
+   */
   @java.lang.SuppressWarnings("all")
   QueryResourceBytes(final int client, final List<ResourceIdSpec> specs) {
     if (specs == null) {
@@ -119,16 +160,31 @@ public final class QueryResourceBytes implements TwoWayRequest<QueryResourceByte
     this.specs = specs;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryResourceBytes.QueryResourceBytesBuilder builder() {
     return new QueryResourceBytes.QueryResourceBytesBuilder();
   }
 
+  /**
+   * 获取客户端
+   *
+   * @return 获取到的客户端
+   */
   @java.lang.SuppressWarnings("all")
   public int getClient() {
     return this.client;
   }
 
+  /**
+   * 获取Specs
+   *
+   * @return 获取到的Specs
+   */
   @java.lang.SuppressWarnings("all")
   public List<ResourceIdSpec> getSpecs() {
     return this.specs;

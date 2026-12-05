@@ -17,6 +17,11 @@ public enum Colormap implements IntValue {
 
   private int value;
 
+  /**
+   * 构造Colormap实例
+   *
+   * @param value 值
+   */
   Colormap(int value) {
     this.value = value;
   }
@@ -26,6 +31,12 @@ public enum Colormap implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static Colormap getByCode(int code) {
     return byCode.get(code);
   }

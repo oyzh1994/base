@@ -91,6 +91,9 @@ public class ZKConfig {
         addConfiguration(configFile);
     }
 
+    /**
+     * 初始化
+     */
     private void init() {
         /**
          * backward compatibility for all currently available client properties
@@ -205,6 +208,11 @@ public class ZKConfig {
         addConfiguration(new File(configPath));
     }
 
+    /**
+     * 解析Properties
+     *
+     * @param cfg cfg
+     */
     private void parseProperties(Properties cfg) {
         for (Entry<Object, Object> entry : cfg.entrySet()) {
             String key = entry.getKey().toString().trim();

@@ -12,14 +12,31 @@ public final class QueryVersion implements TwoWayRequest<QueryVersionReply> {
   private final byte clientMajorVersion;
   private final byte clientMinorVersion;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<QueryVersionReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> QueryVersionReply.readQueryVersionReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取查询版本
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryVersion readQueryVersion(X11Input in) throws IOException {
     QueryVersion.QueryVersionBuilder javaBuilder = QueryVersion.builder();
     byte majorOpcode = in.readCard8();
@@ -47,6 +64,11 @@ public final class QueryVersion implements TwoWayRequest<QueryVersionReply> {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -58,10 +80,18 @@ public final class QueryVersion implements TwoWayRequest<QueryVersionReply> {
     @java.lang.SuppressWarnings("all")
     private byte clientMinorVersion;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造QueryVersionBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryVersionBuilder() {
     }
@@ -84,6 +114,11 @@ public final class QueryVersion implements TwoWayRequest<QueryVersionReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryVersion build() {
       return new QueryVersion(this.clientMajorVersion, this.clientMinorVersion);
@@ -96,22 +131,43 @@ public final class QueryVersion implements TwoWayRequest<QueryVersionReply> {
     }
   }
 
+  /**
+   * 构造QueryVersion实例
+   *
+   * @param clientMajorVersion 客户端Major版本
+   * @param clientMinorVersion 客户端Minor版本
+   */
   @java.lang.SuppressWarnings("all")
   QueryVersion(final byte clientMajorVersion, final byte clientMinorVersion) {
     this.clientMajorVersion = clientMajorVersion;
     this.clientMinorVersion = clientMinorVersion;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryVersion.QueryVersionBuilder builder() {
     return new QueryVersion.QueryVersionBuilder();
   }
 
+  /**
+   * 获取客户端Major版本
+   *
+   * @return 获取到的客户端Major版本
+   */
   @java.lang.SuppressWarnings("all")
   public byte getClientMajorVersion() {
     return this.clientMajorVersion;
   }
 
+  /**
+   * 获取客户端Minor版本
+   *
+   * @return 获取到的客户端Minor版本
+   */
   @java.lang.SuppressWarnings("all")
   public byte getClientMinorVersion() {
     return this.clientMinorVersion;

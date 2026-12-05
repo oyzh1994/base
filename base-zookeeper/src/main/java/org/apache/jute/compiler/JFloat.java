@@ -28,10 +28,21 @@ public class JFloat extends JType {
         super("float", "float", "float", "float", "Float", "Float", "float", "toFloat");
     }
     
+    /**
+     * 获取Signature
+     *
+     * @return 获取到的Signature
+     */
     public String getSignature() {
         return "f";
     }
     
+    /**
+     * 获取genJavaHash代码
+     *
+     * @param fname fname
+     * @return 结果字符串
+     */
     public String genJavaHashCode(String fname) {
         return "    ret = Float.floatToIntBits("+fname+");\n";
     }

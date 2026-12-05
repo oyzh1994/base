@@ -17,6 +17,15 @@ public final class QueryPictFormatsReply implements XReply {
   private final List<Pictscreen> screens;
   private final int[] subpixels;
 
+  /**
+   * 读取查询PictFormatsReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryPictFormatsReply readQueryPictFormatsReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     QueryPictFormatsReply.QueryPictFormatsReplyBuilder javaBuilder = QueryPictFormatsReply.builder();
     int length = in.readCard32();
@@ -78,6 +87,11 @@ public final class QueryPictFormatsReply implements XReply {
     return 32 + XObject.sizeOf(formats) + XObject.sizeOf(screens) + 4 * subpixels.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -97,10 +111,18 @@ public final class QueryPictFormatsReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int[] subpixels;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + XObject.sizeOf(formats) + XObject.sizeOf(screens) + 4 * subpixels.length;
     }
 
+    /**
+     * 构造QueryPictFormatsReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryPictFormatsReplyBuilder() {
     }
@@ -168,6 +190,11 @@ public final class QueryPictFormatsReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryPictFormatsReply build() {
       return new QueryPictFormatsReply(this.sequenceNumber, this.numDepths, this.numVisuals, this.formats, this.screens, this.subpixels);
@@ -180,6 +207,16 @@ public final class QueryPictFormatsReply implements XReply {
     }
   }
 
+  /**
+   * 构造QueryPictFormatsReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param numDepths 数值Depths
+   * @param numVisuals 数值Visuals
+   * @param formats formats
+   * @param screens screens
+   * @param subpixels subpixels
+   */
   @java.lang.SuppressWarnings("all")
   QueryPictFormatsReply(final short sequenceNumber, final int numDepths, final int numVisuals, final List<Pictforminfo> formats, final List<Pictscreen> screens, final int[] subpixels) {
     if (formats == null) {
@@ -199,36 +236,71 @@ public final class QueryPictFormatsReply implements XReply {
     this.subpixels = subpixels;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryPictFormatsReply.QueryPictFormatsReplyBuilder builder() {
     return new QueryPictFormatsReply.QueryPictFormatsReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取数值Depths
+   *
+   * @return 获取到的数值Depths
+   */
   @java.lang.SuppressWarnings("all")
   public int getNumDepths() {
     return this.numDepths;
   }
 
+  /**
+   * 获取数值Visuals
+   *
+   * @return 获取到的数值Visuals
+   */
   @java.lang.SuppressWarnings("all")
   public int getNumVisuals() {
     return this.numVisuals;
   }
 
+  /**
+   * 获取Formats
+   *
+   * @return 获取到的Formats
+   */
   @java.lang.SuppressWarnings("all")
   public List<Pictforminfo> getFormats() {
     return this.formats;
   }
 
+  /**
+   * 获取Screens
+   *
+   * @return 获取到的Screens
+   */
   @java.lang.SuppressWarnings("all")
   public List<Pictscreen> getScreens() {
     return this.screens;
   }
 
+  /**
+   * 获取Subpixels
+   *
+   * @return 获取到的Subpixels
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getSubpixels() {
     return this.subpixels;

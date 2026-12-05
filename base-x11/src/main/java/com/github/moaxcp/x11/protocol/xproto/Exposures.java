@@ -21,6 +21,11 @@ public enum Exposures implements IntValue {
 
   private int value;
 
+  /**
+   * 构造Exposures实例
+   *
+   * @param value 值
+   */
   Exposures(int value) {
     this.value = value;
   }
@@ -30,6 +35,12 @@ public enum Exposures implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static Exposures getByCode(int code) {
     return byCode.get(code);
   }

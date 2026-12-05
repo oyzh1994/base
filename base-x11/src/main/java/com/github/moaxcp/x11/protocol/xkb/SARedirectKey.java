@@ -17,6 +17,13 @@ public final class SARedirectKey implements ActionUnion, XStruct {
   private final byte vmodsHigh;
   private final byte vmodsLow;
 
+  /**
+   * 读取SARedirect键
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static SARedirectKey readSARedirectKey(X11Input in) throws IOException {
     SARedirectKey.SARedirectKeyBuilder javaBuilder = SARedirectKey.builder();
     byte type = in.readCard8();
@@ -50,6 +57,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     out.writeCard8(vmodsLow);
   }
 
+  /**
+   * 判断是否为MaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isMaskEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -62,6 +74,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为RealModifiersEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isRealModifiersEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -74,6 +91,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为VmodsMaskHighEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isVmodsMaskHighEnabled(VModsHigh... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -86,6 +108,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为VmodsMaskLowEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isVmodsMaskLowEnabled(VModsLow... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -98,6 +125,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为VmodsHighEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isVmodsHighEnabled(VModsHigh... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -110,6 +142,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为VmodsLowEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isVmodsLowEnabled(VModsLow... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -127,6 +164,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -150,16 +192,33 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     @java.lang.SuppressWarnings("all")
     private byte vmodsLow;
 
+    /**
+     * 获取类型
+     *
+     * @param type 类型
+     * @return 处理结果
+     */
     public SARedirectKey.SARedirectKeyBuilder type(SAType type) {
       this.type = (byte) type.getValue();
       return this;
     }
 
+    /**
+     * 获取类型
+     *
+     * @param type 类型
+     * @return 处理结果
+     */
     public SARedirectKey.SARedirectKeyBuilder type(byte type) {
       this.type = type;
       return this;
     }
 
+    /**
+     * 判断是否为MaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isMaskEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -172,6 +231,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取maskEnable
+     *
+     * @return 处理结果
+     */
     public SARedirectKey.SARedirectKeyBuilder maskEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         mask((byte) m.enableFor(mask));
@@ -179,6 +243,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取maskDisable
+     *
+     * @return 处理结果
+     */
     public SARedirectKey.SARedirectKeyBuilder maskDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         mask((byte) m.disableFor(mask));
@@ -186,6 +255,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为RealModifiersEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isRealModifiersEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -198,6 +272,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取realModifiersEnable
+     *
+     * @return 处理结果
+     */
     public SARedirectKey.SARedirectKeyBuilder realModifiersEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         realModifiers((byte) m.enableFor(realModifiers));
@@ -205,6 +284,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取realModifiersDisable
+     *
+     * @return 处理结果
+     */
     public SARedirectKey.SARedirectKeyBuilder realModifiersDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         realModifiers((byte) m.disableFor(realModifiers));
@@ -212,6 +296,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为VmodsMaskHighEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isVmodsMaskHighEnabled(VModsHigh... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -224,6 +313,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取vmodsMaskHighEnable
+     *
+     * @return 处理结果
+     */
     public SARedirectKey.SARedirectKeyBuilder vmodsMaskHighEnable(VModsHigh... maskEnums) {
       for (VModsHigh m : maskEnums) {
         vmodsMaskHigh((byte) m.enableFor(vmodsMaskHigh));
@@ -231,6 +325,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取vmodsMaskHighDisable
+     *
+     * @return 处理结果
+     */
     public SARedirectKey.SARedirectKeyBuilder vmodsMaskHighDisable(VModsHigh... maskEnums) {
       for (VModsHigh m : maskEnums) {
         vmodsMaskHigh((byte) m.disableFor(vmodsMaskHigh));
@@ -238,6 +337,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为VmodsMaskLowEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isVmodsMaskLowEnabled(VModsLow... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -250,6 +354,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取vmodsMaskLowEnable
+     *
+     * @return 处理结果
+     */
     public SARedirectKey.SARedirectKeyBuilder vmodsMaskLowEnable(VModsLow... maskEnums) {
       for (VModsLow m : maskEnums) {
         vmodsMaskLow((byte) m.enableFor(vmodsMaskLow));
@@ -257,6 +366,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取vmodsMaskLowDisable
+     *
+     * @return 处理结果
+     */
     public SARedirectKey.SARedirectKeyBuilder vmodsMaskLowDisable(VModsLow... maskEnums) {
       for (VModsLow m : maskEnums) {
         vmodsMaskLow((byte) m.disableFor(vmodsMaskLow));
@@ -264,6 +378,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为VmodsHighEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isVmodsHighEnabled(VModsHigh... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -276,6 +395,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取vmodsHighEnable
+     *
+     * @return 处理结果
+     */
     public SARedirectKey.SARedirectKeyBuilder vmodsHighEnable(VModsHigh... maskEnums) {
       for (VModsHigh m : maskEnums) {
         vmodsHigh((byte) m.enableFor(vmodsHigh));
@@ -283,6 +407,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取vmodsHighDisable
+     *
+     * @return 处理结果
+     */
     public SARedirectKey.SARedirectKeyBuilder vmodsHighDisable(VModsHigh... maskEnums) {
       for (VModsHigh m : maskEnums) {
         vmodsHigh((byte) m.disableFor(vmodsHigh));
@@ -290,6 +419,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为VmodsLowEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isVmodsLowEnabled(VModsLow... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -302,6 +436,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取vmodsLowEnable
+     *
+     * @return 处理结果
+     */
     public SARedirectKey.SARedirectKeyBuilder vmodsLowEnable(VModsLow... maskEnums) {
       for (VModsLow m : maskEnums) {
         vmodsLow((byte) m.enableFor(vmodsLow));
@@ -309,6 +448,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取vmodsLowDisable
+     *
+     * @return 处理结果
+     */
     public SARedirectKey.SARedirectKeyBuilder vmodsLowDisable(VModsLow... maskEnums) {
       for (VModsLow m : maskEnums) {
         vmodsLow((byte) m.disableFor(vmodsLow));
@@ -316,10 +460,18 @@ public final class SARedirectKey implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造SARedirectKeyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SARedirectKeyBuilder() {
     }
@@ -387,6 +539,11 @@ public final class SARedirectKey implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public SARedirectKey build() {
       return new SARedirectKey(this.type, this.newkey, this.mask, this.realModifiers, this.vmodsMaskHigh, this.vmodsMaskLow, this.vmodsHigh, this.vmodsLow);
@@ -399,6 +556,18 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     }
   }
 
+  /**
+   * 构造SARedirectKey实例
+   *
+   * @param type 类型
+   * @param newkey newkey
+   * @param mask mask
+   * @param realModifiers realModifiers
+   * @param vmodsMaskHigh vmodsMaskHigh
+   * @param vmodsMaskLow vmodsMaskLow
+   * @param vmodsHigh vmodsHigh
+   * @param vmodsLow vmodsLow
+   */
   @java.lang.SuppressWarnings("all")
   SARedirectKey(final byte type, final byte newkey, final byte mask, final byte realModifiers, final byte vmodsMaskHigh, final byte vmodsMaskLow, final byte vmodsHigh, final byte vmodsLow) {
     this.type = type;
@@ -411,46 +580,91 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     this.vmodsLow = vmodsLow;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static SARedirectKey.SARedirectKeyBuilder builder() {
     return new SARedirectKey.SARedirectKeyBuilder();
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getType() {
     return this.type;
   }
 
+  /**
+   * 获取Newkey
+   *
+   * @return 获取到的Newkey
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNewkey() {
     return this.newkey;
   }
 
+  /**
+   * 获取Mask
+   *
+   * @return 获取到的Mask
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMask() {
     return this.mask;
   }
 
+  /**
+   * 获取RealModifiers
+   *
+   * @return 获取到的RealModifiers
+   */
   @java.lang.SuppressWarnings("all")
   public byte getRealModifiers() {
     return this.realModifiers;
   }
 
+  /**
+   * 获取VmodsMaskHigh
+   *
+   * @return 获取到的VmodsMaskHigh
+   */
   @java.lang.SuppressWarnings("all")
   public byte getVmodsMaskHigh() {
     return this.vmodsMaskHigh;
   }
 
+  /**
+   * 获取VmodsMaskLow
+   *
+   * @return 获取到的VmodsMaskLow
+   */
   @java.lang.SuppressWarnings("all")
   public byte getVmodsMaskLow() {
     return this.vmodsMaskLow;
   }
 
+  /**
+   * 获取VmodsHigh
+   *
+   * @return 获取到的VmodsHigh
+   */
   @java.lang.SuppressWarnings("all")
   public byte getVmodsHigh() {
     return this.vmodsHigh;
   }
 
+  /**
+   * 获取VmodsLow
+   *
+   * @return 获取到的VmodsLow
+   */
   @java.lang.SuppressWarnings("all")
   public byte getVmodsLow() {
     return this.vmodsLow;

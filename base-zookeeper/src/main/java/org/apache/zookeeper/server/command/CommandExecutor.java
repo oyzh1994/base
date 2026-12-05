@@ -42,6 +42,14 @@ public class CommandExecutor {
         return true;
     }
 
+    /**
+     * 获取命令
+     *
+     * @param serverCnxn 服务端连接
+     * @param pwriter 打印写入器
+     * @param commandCode 命令代码
+     * @return 获取到的命令
+     */
     private AbstractFourLetterCommand getCommand(ServerCnxn serverCnxn,
             PrintWriter pwriter, final int commandCode) {
         AbstractFourLetterCommand command = null;

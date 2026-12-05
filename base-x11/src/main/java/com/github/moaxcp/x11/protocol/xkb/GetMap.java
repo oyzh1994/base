@@ -28,14 +28,31 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
   private final byte firstVModMapKey;
   private final byte nVModMapKeys;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetMapReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetMapReply.readGetMapReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Get映射
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static GetMap readGetMap(X11Input in) throws IOException {
     GetMap.GetMapBuilder javaBuilder = GetMap.builder();
     byte majorOpcode = in.readCard8();
@@ -106,6 +123,11 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     out.writePad(2);
   }
 
+  /**
+   * 判断是否为FullEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isFullEnabled(MapPart... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -118,6 +140,11 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     return true;
   }
 
+  /**
+   * 判断是否为PartialEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isPartialEnabled(MapPart... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -130,6 +157,11 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     return true;
   }
 
+  /**
+   * 判断是否为VirtualModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isVirtualModsEnabled(VMod... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -147,6 +179,11 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     return 28;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -190,6 +227,11 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     @java.lang.SuppressWarnings("all")
     private byte nVModMapKeys;
 
+    /**
+     * 判断是否为FullEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isFullEnabled(MapPart... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -202,6 +244,11 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
       return true;
     }
 
+    /**
+     * 获取fullEnable
+     *
+     * @return 结果集合
+     */
     public GetMap.GetMapBuilder fullEnable(MapPart... maskEnums) {
       for (MapPart m : maskEnums) {
         full((short) m.enableFor(full));
@@ -209,6 +256,11 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
       return this;
     }
 
+    /**
+     * 获取fullDisable
+     *
+     * @return 结果集合
+     */
     public GetMap.GetMapBuilder fullDisable(MapPart... maskEnums) {
       for (MapPart m : maskEnums) {
         full((short) m.disableFor(full));
@@ -216,6 +268,11 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
       return this;
     }
 
+    /**
+     * 判断是否为PartialEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isPartialEnabled(MapPart... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -228,6 +285,11 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
       return true;
     }
 
+    /**
+     * 获取partialEnable
+     *
+     * @return 结果集合
+     */
     public GetMap.GetMapBuilder partialEnable(MapPart... maskEnums) {
       for (MapPart m : maskEnums) {
         partial((short) m.enableFor(partial));
@@ -235,6 +297,11 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
       return this;
     }
 
+    /**
+     * 获取partialDisable
+     *
+     * @return 结果集合
+     */
     public GetMap.GetMapBuilder partialDisable(MapPart... maskEnums) {
       for (MapPart m : maskEnums) {
         partial((short) m.disableFor(partial));
@@ -242,6 +309,11 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
       return this;
     }
 
+    /**
+     * 判断是否为VirtualModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isVirtualModsEnabled(VMod... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -254,6 +326,11 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
       return true;
     }
 
+    /**
+     * 获取virtualModsEnable
+     *
+     * @return 结果集合
+     */
     public GetMap.GetMapBuilder virtualModsEnable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         virtualMods((short) m.enableFor(virtualMods));
@@ -261,6 +338,11 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
       return this;
     }
 
+    /**
+     * 获取virtualModsDisable
+     *
+     * @return 结果集合
+     */
     public GetMap.GetMapBuilder virtualModsDisable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         virtualMods((short) m.disableFor(virtualMods));
@@ -268,10 +350,18 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 28;
     }
 
+    /**
+     * 构造GetMapBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetMapBuilder() {
     }
@@ -438,6 +528,11 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public GetMap build() {
       return new GetMap(this.deviceSpec, this.full, this.partial, this.firstType, this.nTypes, this.firstKeySym, this.nKeySyms, this.firstKeyAction, this.nKeyActions, this.firstKeyBehavior, this.nKeyBehaviors, this.virtualMods, this.firstKeyExplicit, this.nKeyExplicit, this.firstModMapKey, this.nModMapKeys, this.firstVModMapKey, this.nVModMapKeys);
@@ -450,6 +545,28 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     }
   }
 
+  /**
+   * 构造GetMap实例
+   *
+   * @param deviceSpec deviceSpec
+   * @param full full
+   * @param partial partial
+   * @param firstType first类型
+   * @param nTypes nTypes
+   * @param firstKeySym first键Sym
+   * @param nKeySyms n键Syms
+   * @param firstKeyAction first键Action
+   * @param nKeyActions n键Actions
+   * @param firstKeyBehavior first键Behavior
+   * @param nKeyBehaviors n键Behaviors
+   * @param virtualMods virtualMods
+   * @param firstKeyExplicit first键Explicit
+   * @param nKeyExplicit n键Explicit
+   * @param firstModMapKey firstMod映射键
+   * @param nModMapKeys nMod映射Keys
+   * @param firstVModMapKey firstVMod映射键
+   * @param nVModMapKeys nVMod映射Keys
+   */
   @java.lang.SuppressWarnings("all")
   GetMap(final short deviceSpec, final short full, final short partial, final byte firstType, final byte nTypes, final byte firstKeySym, final byte nKeySyms, final byte firstKeyAction, final byte nKeyActions, final byte firstKeyBehavior, final byte nKeyBehaviors, final short virtualMods, final byte firstKeyExplicit, final byte nKeyExplicit, final byte firstModMapKey, final byte nModMapKeys, final byte firstVModMapKey, final byte nVModMapKeys) {
     this.deviceSpec = deviceSpec;
@@ -472,96 +589,191 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     this.nVModMapKeys = nVModMapKeys;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static GetMap.GetMapBuilder builder() {
     return new GetMap.GetMapBuilder();
   }
 
+  /**
+   * 获取DeviceSpec
+   *
+   * @return 获取到的DeviceSpec
+   */
   @java.lang.SuppressWarnings("all")
   public short getDeviceSpec() {
     return this.deviceSpec;
   }
 
+  /**
+   * 获取Full
+   *
+   * @return 获取到的Full
+   */
   @java.lang.SuppressWarnings("all")
   public short getFull() {
     return this.full;
   }
 
+  /**
+   * 获取Partial
+   *
+   * @return 获取到的Partial
+   */
   @java.lang.SuppressWarnings("all")
   public short getPartial() {
     return this.partial;
   }
 
+  /**
+   * 获取First类型
+   *
+   * @return 获取到的First类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstType() {
     return this.firstType;
   }
 
+  /**
+   * 获取NTypes
+   *
+   * @return 获取到的NTypes
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNTypes() {
     return this.nTypes;
   }
 
+  /**
+   * 获取First键Sym
+   *
+   * @return 获取到的First键Sym
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstKeySym() {
     return this.firstKeySym;
   }
 
+  /**
+   * 获取N键Syms
+   *
+   * @return 获取到的N键Syms
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNKeySyms() {
     return this.nKeySyms;
   }
 
+  /**
+   * 获取First键Action
+   *
+   * @return 获取到的First键Action
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstKeyAction() {
     return this.firstKeyAction;
   }
 
+  /**
+   * 获取N键Actions
+   *
+   * @return 获取到的N键Actions
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNKeyActions() {
     return this.nKeyActions;
   }
 
+  /**
+   * 获取First键Behavior
+   *
+   * @return 获取到的First键Behavior
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstKeyBehavior() {
     return this.firstKeyBehavior;
   }
 
+  /**
+   * 获取N键Behaviors
+   *
+   * @return 获取到的N键Behaviors
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNKeyBehaviors() {
     return this.nKeyBehaviors;
   }
 
+  /**
+   * 获取VirtualMods
+   *
+   * @return 获取到的VirtualMods
+   */
   @java.lang.SuppressWarnings("all")
   public short getVirtualMods() {
     return this.virtualMods;
   }
 
+  /**
+   * 获取First键Explicit
+   *
+   * @return 获取到的First键Explicit
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstKeyExplicit() {
     return this.firstKeyExplicit;
   }
 
+  /**
+   * 获取N键Explicit
+   *
+   * @return 获取到的N键Explicit
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNKeyExplicit() {
     return this.nKeyExplicit;
   }
 
+  /**
+   * 获取FirstMod映射键
+   *
+   * @return 获取到的FirstMod映射键
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstModMapKey() {
     return this.firstModMapKey;
   }
 
+  /**
+   * 获取NMod映射Keys
+   *
+   * @return 获取到的NMod映射Keys
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNModMapKeys() {
     return this.nModMapKeys;
   }
 
+  /**
+   * 获取FirstVMod映射键
+   *
+   * @return 获取到的FirstVMod映射键
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstVModMapKey() {
     return this.firstVModMapKey;
   }
 
+  /**
+   * 获取NVMod映射Keys
+   *
+   * @return 获取到的NVMod映射Keys
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNVModMapKeys() {
     return this.nVModMapKeys;

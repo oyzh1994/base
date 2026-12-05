@@ -14,6 +14,15 @@ public final class PerClientFlagsReply implements XReply {
   private final int autoCtrls;
   private final int autoCtrlsValues;
 
+  /**
+   * 读取Per客户端FlagsReply
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static PerClientFlagsReply readPerClientFlagsReply(byte deviceID, short sequenceNumber, X11Input in) throws IOException {
     PerClientFlagsReply.PerClientFlagsReplyBuilder javaBuilder = PerClientFlagsReply.builder();
     int length = in.readCard32();
@@ -44,6 +53,11 @@ public final class PerClientFlagsReply implements XReply {
     out.writePad(8);
   }
 
+  /**
+   * 判断是否为SupportedEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isSupportedEnabled(PerClientFlag... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -56,6 +70,11 @@ public final class PerClientFlagsReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为值Enabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isValueEnabled(PerClientFlag... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -68,6 +87,11 @@ public final class PerClientFlagsReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为AutoCtrlsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAutoCtrlsEnabled(BoolCtrl... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -80,6 +104,11 @@ public final class PerClientFlagsReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为AutoCtrls值列表Enabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAutoCtrlsValuesEnabled(BoolCtrl... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -97,6 +126,11 @@ public final class PerClientFlagsReply implements XReply {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -116,6 +150,11 @@ public final class PerClientFlagsReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int autoCtrlsValues;
 
+    /**
+     * 判断是否为SupportedEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isSupportedEnabled(PerClientFlag... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -128,6 +167,11 @@ public final class PerClientFlagsReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取supportedEnable
+     *
+     * @return 处理结果
+     */
     public PerClientFlagsReply.PerClientFlagsReplyBuilder supportedEnable(PerClientFlag... maskEnums) {
       for (PerClientFlag m : maskEnums) {
         supported((int) m.enableFor(supported));
@@ -135,6 +179,11 @@ public final class PerClientFlagsReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取supportedDisable
+     *
+     * @return 处理结果
+     */
     public PerClientFlagsReply.PerClientFlagsReplyBuilder supportedDisable(PerClientFlag... maskEnums) {
       for (PerClientFlag m : maskEnums) {
         supported((int) m.disableFor(supported));
@@ -142,6 +191,11 @@ public final class PerClientFlagsReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为值Enabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isValueEnabled(PerClientFlag... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -154,6 +208,11 @@ public final class PerClientFlagsReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取值Enable
+     *
+     * @return 处理结果
+     */
     public PerClientFlagsReply.PerClientFlagsReplyBuilder valueEnable(PerClientFlag... maskEnums) {
       for (PerClientFlag m : maskEnums) {
         value((int) m.enableFor(value));
@@ -161,6 +220,11 @@ public final class PerClientFlagsReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取值Disable
+     *
+     * @return 处理结果
+     */
     public PerClientFlagsReply.PerClientFlagsReplyBuilder valueDisable(PerClientFlag... maskEnums) {
       for (PerClientFlag m : maskEnums) {
         value((int) m.disableFor(value));
@@ -168,6 +232,11 @@ public final class PerClientFlagsReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为AutoCtrlsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAutoCtrlsEnabled(BoolCtrl... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -180,6 +249,11 @@ public final class PerClientFlagsReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取autoCtrlsEnable
+     *
+     * @return 处理结果
+     */
     public PerClientFlagsReply.PerClientFlagsReplyBuilder autoCtrlsEnable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         autoCtrls((int) m.enableFor(autoCtrls));
@@ -187,6 +261,11 @@ public final class PerClientFlagsReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取autoCtrlsDisable
+     *
+     * @return 处理结果
+     */
     public PerClientFlagsReply.PerClientFlagsReplyBuilder autoCtrlsDisable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         autoCtrls((int) m.disableFor(autoCtrls));
@@ -194,6 +273,11 @@ public final class PerClientFlagsReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为AutoCtrls值列表Enabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAutoCtrlsValuesEnabled(BoolCtrl... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -206,6 +290,11 @@ public final class PerClientFlagsReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取autoCtrls值列表Enable
+     *
+     * @return 处理结果
+     */
     public PerClientFlagsReply.PerClientFlagsReplyBuilder autoCtrlsValuesEnable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         autoCtrlsValues((int) m.enableFor(autoCtrlsValues));
@@ -213,6 +302,11 @@ public final class PerClientFlagsReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取autoCtrls值列表Disable
+     *
+     * @return 处理结果
+     */
     public PerClientFlagsReply.PerClientFlagsReplyBuilder autoCtrlsValuesDisable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         autoCtrlsValues((int) m.disableFor(autoCtrlsValues));
@@ -220,10 +314,18 @@ public final class PerClientFlagsReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造PerClientFlagsReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     PerClientFlagsReplyBuilder() {
     }
@@ -282,6 +384,11 @@ public final class PerClientFlagsReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public PerClientFlagsReply build() {
       return new PerClientFlagsReply(this.deviceID, this.sequenceNumber, this.supported, this.value, this.autoCtrls, this.autoCtrlsValues);
@@ -294,6 +401,16 @@ public final class PerClientFlagsReply implements XReply {
     }
   }
 
+  /**
+   * 构造PerClientFlagsReply实例
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param supported supported
+   * @param value 值
+   * @param autoCtrls autoCtrls
+   * @param autoCtrlsValues autoCtrls值列表
+   */
   @java.lang.SuppressWarnings("all")
   PerClientFlagsReply(final byte deviceID, final short sequenceNumber, final int supported, final int value, final int autoCtrls, final int autoCtrlsValues) {
     this.deviceID = deviceID;
@@ -304,36 +421,71 @@ public final class PerClientFlagsReply implements XReply {
     this.autoCtrlsValues = autoCtrlsValues;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static PerClientFlagsReply.PerClientFlagsReplyBuilder builder() {
     return new PerClientFlagsReply.PerClientFlagsReplyBuilder();
   }
 
+  /**
+   * 获取Device标识
+   *
+   * @return 获取到的Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceID() {
     return this.deviceID;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Supported
+   *
+   * @return 获取到的Supported
+   */
   @java.lang.SuppressWarnings("all")
   public int getSupported() {
     return this.supported;
   }
 
+  /**
+   * 获取值
+   *
+   * @return 获取到的值
+   */
   @java.lang.SuppressWarnings("all")
   public int getValue() {
     return this.value;
   }
 
+  /**
+   * 获取AutoCtrls
+   *
+   * @return 获取到的AutoCtrls
+   */
   @java.lang.SuppressWarnings("all")
   public int getAutoCtrls() {
     return this.autoCtrls;
   }
 
+  /**
+   * 获取AutoCtrls值列表
+   *
+   * @return 获取到的AutoCtrls值列表
+   */
   @java.lang.SuppressWarnings("all")
   public int getAutoCtrlsValues() {
     return this.autoCtrlsValues;

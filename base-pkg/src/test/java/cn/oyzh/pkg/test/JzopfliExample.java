@@ -8,6 +8,12 @@ import java.io.File;
 import java.io.IOException;
 
 public class JzopfliExample {
+    /**
+     * 程序入口
+     *
+     * @param args 参数
+     * @throws IOException 异常
+     */
     public static void main(String[] args) throws IOException {
         // 输入原始 JAR，输出压缩后的 JAR
         File inputJar = new File("C:\\Users\\Administrator\\IdeaProjects\\easyshell\\target\\easyshell-1.2.2.jar");

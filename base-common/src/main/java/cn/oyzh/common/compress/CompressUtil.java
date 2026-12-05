@@ -32,6 +32,11 @@ import java.util.zip.ZipFile;
  * @since 2025-09-26
  */
 public class CompressUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private CompressUtil() {
+    }
 
     /**
      * 压缩类型枚举（明确支持的格式）

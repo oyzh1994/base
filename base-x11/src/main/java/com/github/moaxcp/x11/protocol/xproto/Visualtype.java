@@ -15,6 +15,13 @@ public final class Visualtype implements XStruct {
   private final int greenMask;
   private final int blueMask;
 
+  /**
+   * 读取Visualtype
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Visualtype readVisualtype(X11Input in) throws IOException {
     Visualtype.VisualtypeBuilder javaBuilder = Visualtype.builder();
     int visualId = in.readCard32();
@@ -52,6 +59,11 @@ public final class Visualtype implements XStruct {
     return 24;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -73,20 +85,40 @@ public final class Visualtype implements XStruct {
     @java.lang.SuppressWarnings("all")
     private int blueMask;
 
+    /**
+     * 获取clazz
+     *
+     * @param clazz clazz
+     * @return 处理结果
+     */
     public Visualtype.VisualtypeBuilder clazz(VisualClass clazz) {
       this.clazz = (byte) clazz.getValue();
       return this;
     }
 
+    /**
+     * 获取clazz
+     *
+     * @param clazz clazz
+     * @return 处理结果
+     */
     public Visualtype.VisualtypeBuilder clazz(byte clazz) {
       this.clazz = clazz;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 24;
     }
 
+    /**
+     * 构造VisualtypeBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     VisualtypeBuilder() {
     }
@@ -145,6 +177,11 @@ public final class Visualtype implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Visualtype build() {
       return new Visualtype(this.visualId, this.clazz, this.bitsPerRgbValue, this.colormapEntries, this.redMask, this.greenMask, this.blueMask);
@@ -157,6 +194,17 @@ public final class Visualtype implements XStruct {
     }
   }
 
+  /**
+   * 构造Visualtype实例
+   *
+   * @param visualId visual标识
+   * @param clazz clazz
+   * @param bitsPerRgbValue bitsPerRgb值
+   * @param colormapEntries colormapEntries
+   * @param redMask redMask
+   * @param greenMask greenMask
+   * @param blueMask blueMask
+   */
   @java.lang.SuppressWarnings("all")
   Visualtype(final int visualId, final byte clazz, final byte bitsPerRgbValue, final short colormapEntries, final int redMask, final int greenMask, final int blueMask) {
     this.visualId = visualId;
@@ -168,41 +216,81 @@ public final class Visualtype implements XStruct {
     this.blueMask = blueMask;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Visualtype.VisualtypeBuilder builder() {
     return new Visualtype.VisualtypeBuilder();
   }
 
+  /**
+   * 获取Visual标识
+   *
+   * @return 获取到的Visual标识
+   */
   @java.lang.SuppressWarnings("all")
   public int getVisualId() {
     return this.visualId;
   }
 
+  /**
+   * 获取Clazz
+   *
+   * @return 获取到的Clazz
+   */
   @java.lang.SuppressWarnings("all")
   public byte getClazz() {
     return this.clazz;
   }
 
+  /**
+   * 获取BitsPerRgb值
+   *
+   * @return 获取到的BitsPerRgb值
+   */
   @java.lang.SuppressWarnings("all")
   public byte getBitsPerRgbValue() {
     return this.bitsPerRgbValue;
   }
 
+  /**
+   * 获取ColormapEntries
+   *
+   * @return 获取到的ColormapEntries
+   */
   @java.lang.SuppressWarnings("all")
   public short getColormapEntries() {
     return this.colormapEntries;
   }
 
+  /**
+   * 获取RedMask
+   *
+   * @return 获取到的RedMask
+   */
   @java.lang.SuppressWarnings("all")
   public int getRedMask() {
     return this.redMask;
   }
 
+  /**
+   * 获取GreenMask
+   *
+   * @return 获取到的GreenMask
+   */
   @java.lang.SuppressWarnings("all")
   public int getGreenMask() {
     return this.greenMask;
   }
 
+  /**
+   * 获取BlueMask
+   *
+   * @return 获取到的BlueMask
+   */
   @java.lang.SuppressWarnings("all")
   public int getBlueMask() {
     return this.blueMask;

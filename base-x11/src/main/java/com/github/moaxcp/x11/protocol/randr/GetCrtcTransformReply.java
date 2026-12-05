@@ -18,6 +18,15 @@ public final class GetCrtcTransformReply implements XReply {
   private final byte[] currentFilterName;
   private final int[] currentParams;
 
+  /**
+   * 读取GetCrtcTransformReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetCrtcTransformReply readGetCrtcTransformReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     GetCrtcTransformReply.GetCrtcTransformReplyBuilder javaBuilder = GetCrtcTransformReply.builder();
     int length = in.readCard32();
@@ -84,6 +93,11 @@ public final class GetCrtcTransformReply implements XReply {
     return 96 + 1 * pendingFilterName.length + XObject.getSizeForPadAlign(4, 1 * pendingFilterName.length) + 4 * pendingParams.length + 1 * currentFilterName.length + XObject.getSizeForPadAlign(4, 1 * currentFilterName.length) + 4 * currentParams.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -107,10 +121,18 @@ public final class GetCrtcTransformReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int[] currentParams;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 96 + 1 * pendingFilterName.length + XObject.getSizeForPadAlign(4, 1 * pendingFilterName.length) + 4 * pendingParams.length + 1 * currentFilterName.length + XObject.getSizeForPadAlign(4, 1 * currentFilterName.length) + 4 * currentParams.length;
     }
 
+    /**
+     * 构造GetCrtcTransformReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetCrtcTransformReplyBuilder() {
     }
@@ -205,6 +227,11 @@ public final class GetCrtcTransformReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetCrtcTransformReply build() {
       return new GetCrtcTransformReply(this.sequenceNumber, this.pendingTransform, this.hasTransforms, this.currentTransform, this.pendingFilterName, this.pendingParams, this.currentFilterName, this.currentParams);
@@ -217,6 +244,18 @@ public final class GetCrtcTransformReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetCrtcTransformReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param pendingTransform pendingTransform
+   * @param hasTransforms hasTransforms
+   * @param currentTransform 当前Transform
+   * @param pendingFilterName pendingFilter名称
+   * @param pendingParams pending参数
+   * @param currentFilterName 当前Filter名称
+   * @param currentParams 当前参数
+   */
   @java.lang.SuppressWarnings("all")
   GetCrtcTransformReply(final short sequenceNumber, final Transform pendingTransform, final boolean hasTransforms, final Transform currentTransform, final byte[] pendingFilterName, final int[] pendingParams, final byte[] currentFilterName, final int[] currentParams) {
     if (pendingTransform == null) {
@@ -247,46 +286,91 @@ public final class GetCrtcTransformReply implements XReply {
     this.currentParams = currentParams;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetCrtcTransformReply.GetCrtcTransformReplyBuilder builder() {
     return new GetCrtcTransformReply.GetCrtcTransformReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取PendingTransform
+   *
+   * @return 获取到的PendingTransform
+   */
   @java.lang.SuppressWarnings("all")
   public Transform getPendingTransform() {
     return this.pendingTransform;
   }
 
+  /**
+   * 判断是否为HasTransforms
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isHasTransforms() {
     return this.hasTransforms;
   }
 
+  /**
+   * 获取当前Transform
+   *
+   * @return 获取到的当前Transform
+   */
   @java.lang.SuppressWarnings("all")
   public Transform getCurrentTransform() {
     return this.currentTransform;
   }
 
+  /**
+   * 获取PendingFilter名称
+   *
+   * @return 获取到的PendingFilter名称
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getPendingFilterName() {
     return this.pendingFilterName;
   }
 
+  /**
+   * 获取Pending参数
+   *
+   * @return 获取到的Pending参数
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getPendingParams() {
     return this.pendingParams;
   }
 
+  /**
+   * 获取当前Filter名称
+   *
+   * @return 获取到的当前Filter名称
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getCurrentFilterName() {
     return this.currentFilterName;
   }
 
+  /**
+   * 获取当前参数
+   *
+   * @return 获取到的当前参数
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getCurrentParams() {
     return this.currentParams;

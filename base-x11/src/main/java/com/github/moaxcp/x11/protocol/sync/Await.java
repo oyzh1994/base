@@ -13,10 +13,22 @@ public final class Await implements OneWayRequest {
   public static final byte OPCODE = 7;
   private final List<Waitcondition> waitList;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Await
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Await readAwait(X11Input in) throws IOException {
     Await.AwaitBuilder javaBuilder = Await.builder();
     int javaStart = 1;
@@ -51,6 +63,11 @@ public final class Await implements OneWayRequest {
     return 4 + XObject.sizeOf(waitList);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -60,10 +77,18 @@ public final class Await implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private List<Waitcondition> waitList;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 4 + XObject.sizeOf(waitList);
     }
 
+    /**
+     * 构造AwaitBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     AwaitBuilder() {
     }
@@ -80,6 +105,11 @@ public final class Await implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Await build() {
       return new Await(this.waitList);
@@ -92,6 +122,11 @@ public final class Await implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造Await实例
+   *
+   * @param waitList wait列表
+   */
   @java.lang.SuppressWarnings("all")
   Await(final List<Waitcondition> waitList) {
     if (waitList == null) {
@@ -100,11 +135,21 @@ public final class Await implements OneWayRequest {
     this.waitList = waitList;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Await.AwaitBuilder builder() {
     return new Await.AwaitBuilder();
   }
 
+  /**
+   * 获取Wait列表
+   *
+   * @return 获取到的Wait列表
+   */
   @java.lang.SuppressWarnings("all")
   public List<Waitcondition> getWaitList() {
     return this.waitList;

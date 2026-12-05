@@ -27,6 +27,11 @@ public enum SubPixel implements IntValue {
 
   private int value;
 
+  /**
+   * 构造SubPixel实例
+   *
+   * @param value 值
+   */
   SubPixel(int value) {
     this.value = value;
   }
@@ -36,6 +41,12 @@ public enum SubPixel implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static SubPixel getByCode(int code) {
     return byCode.get(code);
   }

@@ -17,6 +17,11 @@ import java.nio.file.Path;
  * @since 2024-11-21
  */
 public class JulUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private JulUtil() {
+    }
 
     /**
      * 获取日志文件

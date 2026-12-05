@@ -34,6 +34,9 @@ public class Ls2Command extends CliCommand {
     private static Options options = new Options();
     private String args[];
 
+    /**
+     * 构造Ls2Command实例
+     */
     public Ls2Command() {
         super("ls2", "path [watch]");
     }

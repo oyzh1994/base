@@ -9,6 +9,11 @@ import java.nio.charset.StandardCharsets;
 public class X11BigEndianInputStream implements X11InputStream {
   private final DataInputStream in;
 
+  /**
+   * 构造X11BigEndianInputStream实例
+   *
+   * @param inputStream 输入流
+   */
   public X11BigEndianInputStream(InputStream inputStream) {
     in = new DataInputStream(inputStream);
   }

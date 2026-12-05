@@ -23,6 +23,13 @@ public class LearnerSnapshot {
     private final int concurrentSnapshotNumber;
     private final boolean essential;
 
+    /**
+     * 构造LearnerSnapshot实例
+     *
+     * @param throttler throttler
+     * @param concurrentSnapshotNumber concurrent快照数值
+     * @param essential essential
+     */
     LearnerSnapshot(LearnerSnapshotThrottler throttler, 
             int concurrentSnapshotNumber, boolean essential) {
         this.throttler = throttler;
@@ -30,14 +37,27 @@ public class LearnerSnapshot {
         this.essential = essential;
     }
 
+    /**
+     * 关闭
+     */
     public void close() {
         throttler.endSnapshot();
     }
 
+    /**
+     * 获取Concurrent快照数值
+     *
+     * @return 获取到的Concurrent快照数值
+     */
     public int getConcurrentSnapshotNumber() {
         return concurrentSnapshotNumber;
     }
     
+    /**
+     * 判断是否为Essential
+     *
+     * @return 是否满足条件
+     */
     public boolean isEssential() {
         return essential;
     }

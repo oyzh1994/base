@@ -19,10 +19,22 @@ public final class CopyPlane implements OneWayRequest {
   private final short height;
   private final int bitPlane;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取复制Plane
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CopyPlane readCopyPlane(X11Input in) throws IOException {
     CopyPlane.CopyPlaneBuilder javaBuilder = CopyPlane.builder();
     byte[] pad1 = in.readPad(1);
@@ -72,6 +84,11 @@ public final class CopyPlane implements OneWayRequest {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -99,10 +116,18 @@ public final class CopyPlane implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int bitPlane;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造CopyPlaneBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CopyPlaneBuilder() {
     }
@@ -197,6 +222,11 @@ public final class CopyPlane implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CopyPlane build() {
       return new CopyPlane(this.srcDrawable, this.dstDrawable, this.gc, this.srcX, this.srcY, this.dstX, this.dstY, this.width, this.height, this.bitPlane);
@@ -209,6 +239,20 @@ public final class CopyPlane implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造CopyPlane实例
+   *
+   * @param srcDrawable srcDrawable
+   * @param dstDrawable dstDrawable
+   * @param gc gc
+   * @param srcX srcX
+   * @param srcY srcY
+   * @param dstX dstX
+   * @param dstY dstY
+   * @param width 宽度
+   * @param height 高度
+   * @param bitPlane bitPlane
+   */
   @java.lang.SuppressWarnings("all")
   CopyPlane(final int srcDrawable, final int dstDrawable, final int gc, final short srcX, final short srcY, final short dstX, final short dstY, final short width, final short height, final int bitPlane) {
     this.srcDrawable = srcDrawable;
@@ -223,56 +267,111 @@ public final class CopyPlane implements OneWayRequest {
     this.bitPlane = bitPlane;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CopyPlane.CopyPlaneBuilder builder() {
     return new CopyPlane.CopyPlaneBuilder();
   }
 
+  /**
+   * 获取SrcDrawable
+   *
+   * @return 获取到的SrcDrawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getSrcDrawable() {
     return this.srcDrawable;
   }
 
+  /**
+   * 获取DstDrawable
+   *
+   * @return 获取到的DstDrawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDstDrawable() {
     return this.dstDrawable;
   }
 
+  /**
+   * 获取Gc
+   *
+   * @return 获取到的Gc
+   */
   @java.lang.SuppressWarnings("all")
   public int getGc() {
     return this.gc;
   }
 
+  /**
+   * 获取SrcX
+   *
+   * @return 获取到的SrcX
+   */
   @java.lang.SuppressWarnings("all")
   public short getSrcX() {
     return this.srcX;
   }
 
+  /**
+   * 获取SrcY
+   *
+   * @return 获取到的SrcY
+   */
   @java.lang.SuppressWarnings("all")
   public short getSrcY() {
     return this.srcY;
   }
 
+  /**
+   * 获取DstX
+   *
+   * @return 获取到的DstX
+   */
   @java.lang.SuppressWarnings("all")
   public short getDstX() {
     return this.dstX;
   }
 
+  /**
+   * 获取DstY
+   *
+   * @return 获取到的DstY
+   */
   @java.lang.SuppressWarnings("all")
   public short getDstY() {
     return this.dstY;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;
   }
 
+  /**
+   * 获取BitPlane
+   *
+   * @return 获取到的BitPlane
+   */
   @java.lang.SuppressWarnings("all")
   public int getBitPlane() {
     return this.bitPlane;

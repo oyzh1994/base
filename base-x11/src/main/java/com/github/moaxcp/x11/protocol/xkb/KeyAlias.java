@@ -10,6 +10,13 @@ public final class KeyAlias implements XStruct {
   private final byte[] real;
   private final byte[] alias;
 
+  /**
+   * 读取键Alias
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static KeyAlias readKeyAlias(X11Input in) throws IOException {
     KeyAlias.KeyAliasBuilder javaBuilder = KeyAlias.builder();
     byte[] real = in.readChar(4);
@@ -30,6 +37,11 @@ public final class KeyAlias implements XStruct {
     return 0 + 1 * real.length + 1 * alias.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -41,10 +53,18 @@ public final class KeyAlias implements XStruct {
     @java.lang.SuppressWarnings("all")
     private byte[] alias;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 0 + 1 * real.length + 1 * alias.length;
     }
 
+    /**
+     * 构造KeyAliasBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     KeyAliasBuilder() {
     }
@@ -73,6 +93,11 @@ public final class KeyAlias implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public KeyAlias build() {
       return new KeyAlias(this.real, this.alias);
@@ -85,6 +110,12 @@ public final class KeyAlias implements XStruct {
     }
   }
 
+  /**
+   * 构造KeyAlias实例
+   *
+   * @param real real
+   * @param alias alias
+   */
   @java.lang.SuppressWarnings("all")
   KeyAlias(final byte[] real, final byte[] alias) {
     if (real == null) {
@@ -97,16 +128,31 @@ public final class KeyAlias implements XStruct {
     this.alias = alias;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static KeyAlias.KeyAliasBuilder builder() {
     return new KeyAlias.KeyAliasBuilder();
   }
 
+  /**
+   * 获取Real
+   *
+   * @return 获取到的Real
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getReal() {
     return this.real;
   }
 
+  /**
+   * 获取Alias
+   *
+   * @return 获取到的Alias
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getAlias() {
     return this.alias;

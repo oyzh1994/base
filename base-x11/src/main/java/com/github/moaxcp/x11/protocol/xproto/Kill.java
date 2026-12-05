@@ -17,6 +17,11 @@ public enum Kill implements IntValue {
 
   private int value;
 
+  /**
+   * 构造Kill实例
+   *
+   * @param value 值
+   */
   Kill(int value) {
     this.value = value;
   }
@@ -26,6 +31,12 @@ public enum Kill implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static Kill getByCode(int code) {
     return byCode.get(code);
   }

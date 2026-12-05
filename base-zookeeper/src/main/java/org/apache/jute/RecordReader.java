@@ -55,6 +55,14 @@ public class RecordReader {
         }
     }
     
+    /**
+     * 创建Archive
+     *
+     * @param in in
+     * @param format 格式
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     static private InputArchive createArchive(InputStream in, String format)
     throws IOException {
         Method factory = (Method) archiveFactory.get(format);

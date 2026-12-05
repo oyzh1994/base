@@ -29,26 +29,62 @@ import org.apache.jute.Record;
 public class GetChildren2Response implements Record {
   private java.util.List<String> children;
   private org.apache.zookeeper.data.Stat stat;
+  /**
+   * 构造GetChildren2Response实例
+   */
   public GetChildren2Response() {
   }
+  /**
+   * 构造GetChildren2Response实例
+   *
+   * @param children 子级
+   * @param stat stat
+   */
   public GetChildren2Response(
         java.util.List<String> children,
         org.apache.zookeeper.data.Stat stat) {
     this.children=children;
     this.stat=stat;
   }
+  /**
+   * 获取子级
+   *
+   * @return 获取到的子级
+   */
   public java.util.List<String> getChildren() {
     return children;
   }
+  /**
+   * 设置子级
+   *
+   * @param m_ m
+   */
   public void setChildren(java.util.List<String> m_) {
     children=m_;
   }
+  /**
+   * 获取Stat
+   *
+   * @return 获取到的Stat
+   */
   public org.apache.zookeeper.data.Stat getStat() {
     return stat;
   }
+  /**
+   * 设置Stat
+   *
+   * @param m_ m
+   */
   public void setStat(org.apache.zookeeper.data.Stat m_) {
     stat=m_;
   }
+  /**
+   * 序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void serialize(OutputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(this,tag);
     {
@@ -64,6 +100,13 @@ public class GetChildren2Response implements Record {
     a_.writeRecord(stat,"stat");
     a_.endRecord(this,tag);
   }
+  /**
+   * 反序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void deserialize(InputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(tag);
     {
@@ -81,6 +124,11 @@ public class GetChildren2Response implements Record {
     a_.readRecord(stat,"stat");
     a_.endRecord(tag);
 }
+  /**
+   * 转换为字符串
+   *
+   * @return 结果字符串
+   */
   public String toString() {
     try {
       java.io.ByteArrayOutputStream s =
@@ -106,17 +154,42 @@ public class GetChildren2Response implements Record {
     }
     return "ERROR";
   }
+  /**
+   * 写入
+   *
+   * @param out out
+   * @throws java.io.IOException 异常
+   */
   public void write(java.io.DataOutput out) throws java.io.IOException {
     BinaryOutputArchive archive = new BinaryOutputArchive(out);
     serialize(archive, "");
   }
+  /**
+   * 读取Fields
+   *
+   * @param in in
+   * @throws java.io.IOException 异常
+   */
   public void readFields(java.io.DataInput in) throws java.io.IOException {
     BinaryInputArchive archive = new BinaryInputArchive(in);
     deserialize(archive, "");
   }
+  /**
+   * 比较大小
+   *
+   * @param peer_ peer
+   * @return 处理结果
+   * @throws ClassCastException 异常
+   */
   public int compareTo (Object peer_) throws ClassCastException {
     throw new UnsupportedOperationException("comparing GetChildren2Response is unimplemented");
   }
+  /**
+   * 比较对象是否相等
+   *
+   * @param peer_ peer
+   * @return 是否满足条件
+   */
   public boolean equals(Object peer_) {
     if (!(peer_ instanceof GetChildren2Response)) {
       return false;
@@ -132,6 +205,11 @@ public class GetChildren2Response implements Record {
     if (!ret) return ret;
      return ret;
   }
+  /**
+   * 获取哈希码
+   *
+   * @return 判断是否成立
+   */
   public int hashCode() {
     int result = 17;
     int ret;
@@ -141,6 +219,11 @@ public class GetChildren2Response implements Record {
     result = 37*result + ret;
     return result;
   }
+  /**
+   * 获取signature
+   *
+   * @return 结果字符串
+   */
   public static String signature() {
     return "LGetChildren2Response([s]LStat(lllliiiliil))";
   }

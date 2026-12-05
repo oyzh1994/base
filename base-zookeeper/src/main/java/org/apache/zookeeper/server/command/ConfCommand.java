@@ -23,6 +23,12 @@ import org.apache.zookeeper.server.ServerCnxn;
 import java.io.PrintWriter;
 
 public class ConfCommand extends AbstractFourLetterCommand {
+    /**
+     * 构造ConfCommand实例
+     *
+     * @param pw pw
+     * @param serverCnxn 服务端连接
+     */
     ConfCommand(PrintWriter pw, ServerCnxn serverCnxn) {
         super(pw,serverCnxn);
     }

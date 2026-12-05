@@ -13,6 +13,15 @@ public final class QueryClientsReply implements XReply {
   private final short sequenceNumber;
   private final List<Client> clients;
 
+  /**
+   * 读取查询ClientsReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryClientsReply readQueryClientsReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     QueryClientsReply.QueryClientsReplyBuilder javaBuilder = QueryClientsReply.builder();
     int length = in.readCard32();
@@ -51,6 +60,11 @@ public final class QueryClientsReply implements XReply {
     return 32 + XObject.sizeOf(clients);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -62,10 +76,18 @@ public final class QueryClientsReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private List<Client> clients;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + XObject.sizeOf(clients);
     }
 
+    /**
+     * 构造QueryClientsReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryClientsReplyBuilder() {
     }
@@ -91,6 +113,11 @@ public final class QueryClientsReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryClientsReply build() {
       return new QueryClientsReply(this.sequenceNumber, this.clients);
@@ -103,6 +130,12 @@ public final class QueryClientsReply implements XReply {
     }
   }
 
+  /**
+   * 构造QueryClientsReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param clients clients
+   */
   @java.lang.SuppressWarnings("all")
   QueryClientsReply(final short sequenceNumber, final List<Client> clients) {
     if (clients == null) {
@@ -112,16 +145,31 @@ public final class QueryClientsReply implements XReply {
     this.clients = clients;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryClientsReply.QueryClientsReplyBuilder builder() {
     return new QueryClientsReply.QueryClientsReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Clients
+   *
+   * @return 获取到的Clients
+   */
   @java.lang.SuppressWarnings("all")
   public List<Client> getClients() {
     return this.clients;

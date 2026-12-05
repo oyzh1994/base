@@ -14,6 +14,13 @@ public final class OutputProperty implements NotifyDataUnion, XStruct {
   private final int timestamp;
   private final byte status;
 
+  /**
+   * 读取输出属性
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static OutputProperty readOutputProperty(X11Input in) throws IOException {
     OutputProperty.OutputPropertyBuilder javaBuilder = OutputProperty.builder();
     int window = in.readCard32();
@@ -45,6 +52,11 @@ public final class OutputProperty implements NotifyDataUnion, XStruct {
     return 28;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -62,20 +74,40 @@ public final class OutputProperty implements NotifyDataUnion, XStruct {
     @java.lang.SuppressWarnings("all")
     private byte status;
 
+    /**
+     * 获取状态
+     *
+     * @param status 状态
+     * @return 处理结果
+     */
     public OutputProperty.OutputPropertyBuilder status(Property status) {
       this.status = (byte) status.getValue();
       return this;
     }
 
+    /**
+     * 获取状态
+     *
+     * @param status 状态
+     * @return 处理结果
+     */
     public OutputProperty.OutputPropertyBuilder status(byte status) {
       this.status = status;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 28;
     }
 
+    /**
+     * 构造OutputPropertyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     OutputPropertyBuilder() {
     }
@@ -116,6 +148,11 @@ public final class OutputProperty implements NotifyDataUnion, XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public OutputProperty build() {
       return new OutputProperty(this.window, this.output, this.atom, this.timestamp, this.status);
@@ -128,6 +165,15 @@ public final class OutputProperty implements NotifyDataUnion, XStruct {
     }
   }
 
+  /**
+   * 构造OutputProperty实例
+   *
+   * @param window 窗口
+   * @param output 输出
+   * @param atom atom
+   * @param timestamp timestamp
+   * @param status 状态
+   */
   @java.lang.SuppressWarnings("all")
   OutputProperty(final int window, final int output, final int atom, final int timestamp, final byte status) {
     this.window = window;
@@ -137,31 +183,61 @@ public final class OutputProperty implements NotifyDataUnion, XStruct {
     this.status = status;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static OutputProperty.OutputPropertyBuilder builder() {
     return new OutputProperty.OutputPropertyBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取输出
+   *
+   * @return 获取到的输出
+   */
   @java.lang.SuppressWarnings("all")
   public int getOutput() {
     return this.output;
   }
 
+  /**
+   * 获取Atom
+   *
+   * @return 获取到的Atom
+   */
   @java.lang.SuppressWarnings("all")
   public int getAtom() {
     return this.atom;
   }
 
+  /**
+   * 获取Timestamp
+   *
+   * @return 获取到的Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getTimestamp() {
     return this.timestamp;
   }
 
+  /**
+   * 获取状态
+   *
+   * @return 获取到的状态
+   */
   @java.lang.SuppressWarnings("all")
   public byte getStatus() {
     return this.status;

@@ -34,6 +34,9 @@ public class AddAuthCommand extends CliCommand {
     private static final Options options = new Options();
     private String[] args;
 
+    /**
+     * 构造AddAuthCommand实例
+     */
     public AddAuthCommand() {
         super("addauth", "scheme auth");
     }

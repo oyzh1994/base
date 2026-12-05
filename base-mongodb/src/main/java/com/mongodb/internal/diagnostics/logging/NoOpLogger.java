@@ -22,6 +22,11 @@ package com.mongodb.internal.diagnostics.logging;
 class NoOpLogger implements Logger {
     private final String name;
 
+    /**
+     * 构造NoOpLogger实例
+     *
+     * @param name 名称
+     */
     NoOpLogger(final String name) {
         this.name = name;
     }

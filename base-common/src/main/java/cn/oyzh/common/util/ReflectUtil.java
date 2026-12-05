@@ -556,6 +556,13 @@ public class ReflectUtil {
         return isType(value.getClass(), classNames);
     }
 
+    /**
+     * 判断是否为类型
+     *
+     * @param type 类型
+     * @param classNames 类Names
+     * @return 是否满足条件
+     */
     private static boolean isType(Class<?> type, String[] classNames) {
         if (type == null) {
             return false;
@@ -573,6 +580,14 @@ public class ReflectUtil {
         return isType(type.getSuperclass(), classNames);
     }
 
+    /**
+     * 查找方法
+     *
+     * @param type 类型
+     * @param methodName 方法名称
+     * @param arguments arguments
+     * @return 处理结果
+     */
     private static Method findMethod(Class<?> type, String methodName, Object[] arguments) {
         List<Method> candidates = new ArrayList<>();
         Collections.addAll(candidates, type.getMethods());
@@ -593,6 +608,13 @@ public class ReflectUtil {
         return null;
     }
 
+    /**
+     * 判断是否accepts
+     *
+     * @param parameterTypes parameterTypes
+     * @param arguments arguments
+     * @return 是否满足条件
+     */
     private static boolean accepts(Class<?>[] parameterTypes, Object[] arguments) {
         for (int i = 0; i < parameterTypes.length; i++) {
             Object argument = arguments[i];
@@ -607,6 +629,12 @@ public class ReflectUtil {
         return true;
     }
 
+    /**
+     * 包装
+     *
+     * @param type 类型
+     * @return 处理结果
+     */
     private static Class<?> wrap(Class<?> type) {
         if (!type.isPrimitive()) {
             return type;
@@ -638,6 +666,12 @@ public class ReflectUtil {
         return type;
     }
 
+    /**
+     * 解包Invocation
+     *
+     * @param ex 异常
+     * @return 处理结果
+     */
     private static ReflectiveOperationException unwrapInvocation(InvocationTargetException ex) {
         Throwable cause = ex.getCause();
         if (cause instanceof ReflectiveOperationException reflectionException) {

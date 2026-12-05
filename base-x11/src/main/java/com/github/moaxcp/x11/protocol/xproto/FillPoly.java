@@ -17,10 +17,22 @@ public final class FillPoly implements OneWayRequest {
   private final byte coordinateMode;
   private final List<Point> points;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取FillPoly
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static FillPoly readFillPoly(X11Input in) throws IOException {
     FillPoly.FillPolyBuilder javaBuilder = FillPoly.builder();
     int javaStart = 1;
@@ -74,6 +86,11 @@ public final class FillPoly implements OneWayRequest {
     return 16 + XObject.sizeOf(points);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -91,30 +108,62 @@ public final class FillPoly implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private List<Point> points;
 
+    /**
+     * 获取shape
+     *
+     * @param shape shape
+     * @return 处理结果
+     */
     public FillPoly.FillPolyBuilder shape(PolyShape shape) {
       this.shape = (byte) shape.getValue();
       return this;
     }
 
+    /**
+     * 获取shape
+     *
+     * @param shape shape
+     * @return 处理结果
+     */
     public FillPoly.FillPolyBuilder shape(byte shape) {
       this.shape = shape;
       return this;
     }
 
+    /**
+     * 获取coordinate模式
+     *
+     * @param coordinateMode coordinate模式
+     * @return 处理结果
+     */
     public FillPoly.FillPolyBuilder coordinateMode(CoordMode coordinateMode) {
       this.coordinateMode = (byte) coordinateMode.getValue();
       return this;
     }
 
+    /**
+     * 获取coordinate模式
+     *
+     * @param coordinateMode coordinate模式
+     * @return 处理结果
+     */
     public FillPoly.FillPolyBuilder coordinateMode(byte coordinateMode) {
       this.coordinateMode = coordinateMode;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16 + XObject.sizeOf(points);
     }
 
+    /**
+     * 构造FillPolyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     FillPolyBuilder() {
     }
@@ -149,6 +198,11 @@ public final class FillPoly implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public FillPoly build() {
       return new FillPoly(this.drawable, this.gc, this.shape, this.coordinateMode, this.points);
@@ -161,6 +215,15 @@ public final class FillPoly implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造FillPoly实例
+   *
+   * @param drawable drawable
+   * @param gc gc
+   * @param shape shape
+   * @param coordinateMode coordinate模式
+   * @param points points
+   */
   @java.lang.SuppressWarnings("all")
   FillPoly(final int drawable, final int gc, final byte shape, final byte coordinateMode, final List<Point> points) {
     if (points == null) {
@@ -173,31 +236,61 @@ public final class FillPoly implements OneWayRequest {
     this.points = points;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static FillPoly.FillPolyBuilder builder() {
     return new FillPoly.FillPolyBuilder();
   }
 
+  /**
+   * 获取Drawable
+   *
+   * @return 获取到的Drawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDrawable() {
     return this.drawable;
   }
 
+  /**
+   * 获取Gc
+   *
+   * @return 获取到的Gc
+   */
   @java.lang.SuppressWarnings("all")
   public int getGc() {
     return this.gc;
   }
 
+  /**
+   * 获取Shape
+   *
+   * @return 获取到的Shape
+   */
   @java.lang.SuppressWarnings("all")
   public byte getShape() {
     return this.shape;
   }
 
+  /**
+   * 获取Coordinate模式
+   *
+   * @return 获取到的Coordinate模式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getCoordinateMode() {
     return this.coordinateMode;
   }
 
+  /**
+   * 获取Points
+   *
+   * @return 获取到的Points
+   */
   @java.lang.SuppressWarnings("all")
   public List<Point> getPoints() {
     return this.points;

@@ -10,10 +10,22 @@ public final class SetAccessControl implements OneWayRequest {
   public static final byte OPCODE = 111;
   private final byte mode;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetAccess控件
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetAccessControl readSetAccessControl(X11Input in) throws IOException {
     SetAccessControl.SetAccessControlBuilder javaBuilder = SetAccessControl.builder();
     byte mode = in.readCard8();
@@ -34,6 +46,11 @@ public final class SetAccessControl implements OneWayRequest {
     return 4;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -43,24 +60,49 @@ public final class SetAccessControl implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte mode;
 
+    /**
+     * 获取模式
+     *
+     * @param mode 模式
+     * @return 结果集合
+     */
     public SetAccessControl.SetAccessControlBuilder mode(AccessControl mode) {
       this.mode = (byte) mode.getValue();
       return this;
     }
 
+    /**
+     * 获取模式
+     *
+     * @param mode 模式
+     * @return 结果集合
+     */
     public SetAccessControl.SetAccessControlBuilder mode(byte mode) {
       this.mode = mode;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 4;
     }
 
+    /**
+     * 构造SetAccessControlBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetAccessControlBuilder() {
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetAccessControl build() {
       return new SetAccessControl(this.mode);
@@ -73,16 +115,31 @@ public final class SetAccessControl implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetAccessControl实例
+   *
+   * @param mode 模式
+   */
   @java.lang.SuppressWarnings("all")
   SetAccessControl(final byte mode) {
     this.mode = mode;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetAccessControl.SetAccessControlBuilder builder() {
     return new SetAccessControl.SetAccessControlBuilder();
   }
 
+  /**
+   * 获取模式
+   *
+   * @return 获取到的模式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMode() {
     return this.mode;

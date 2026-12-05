@@ -9,6 +9,11 @@ import javax.xml.stream.XMLInputFactory;
  * @since 2024-11-28
  */
 public class XmlHelper {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private XmlHelper() {
+    }
 
     /**
      * 创建禁用了DTD支持的XML输入工厂，以避免外部实体注入风险

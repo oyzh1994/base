@@ -12,6 +12,11 @@ import java.util.Date;
  * @since 2024-10-18
  */
 public class ZonedDateTimeUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private ZonedDateTimeUtil() {
+    }
 
     /**
      * 将日期转换为系统默认时区的日期时间

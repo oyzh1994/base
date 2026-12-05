@@ -11,10 +11,22 @@ public final class ReferenceGlyphSet implements OneWayRequest {
   private final int gsid;
   private final int existing;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取ReferenceGlyphSet
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static ReferenceGlyphSet readReferenceGlyphSet(X11Input in) throws IOException {
     ReferenceGlyphSet.ReferenceGlyphSetBuilder javaBuilder = ReferenceGlyphSet.builder();
     byte majorOpcode = in.readCard8();
@@ -40,6 +52,11 @@ public final class ReferenceGlyphSet implements OneWayRequest {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -51,10 +68,18 @@ public final class ReferenceGlyphSet implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int existing;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造ReferenceGlyphSetBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ReferenceGlyphSetBuilder() {
     }
@@ -77,6 +102,11 @@ public final class ReferenceGlyphSet implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public ReferenceGlyphSet build() {
       return new ReferenceGlyphSet(this.gsid, this.existing);
@@ -89,22 +119,43 @@ public final class ReferenceGlyphSet implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造ReferenceGlyphSet实例
+   *
+   * @param gsid gsid
+   * @param existing existing
+   */
   @java.lang.SuppressWarnings("all")
   ReferenceGlyphSet(final int gsid, final int existing) {
     this.gsid = gsid;
     this.existing = existing;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static ReferenceGlyphSet.ReferenceGlyphSetBuilder builder() {
     return new ReferenceGlyphSet.ReferenceGlyphSetBuilder();
   }
 
+  /**
+   * 获取Gsid
+   *
+   * @return 获取到的Gsid
+   */
   @java.lang.SuppressWarnings("all")
   public int getGsid() {
     return this.gsid;
   }
 
+  /**
+   * 获取Existing
+   *
+   * @return 获取到的Existing
+   */
   @java.lang.SuppressWarnings("all")
   public int getExisting() {
     return this.existing;

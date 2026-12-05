@@ -39,6 +39,9 @@ public class SetCommand extends CliCommand {
         options.addOption("v", true, "version");
     }
 
+    /**
+     * 构造SetCommand实例
+     */
     public SetCommand() {
         super("set", "[-s] [-v version] path data");
     }

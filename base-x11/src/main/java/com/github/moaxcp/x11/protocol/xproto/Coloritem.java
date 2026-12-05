@@ -13,6 +13,13 @@ public final class Coloritem implements XStruct {
   private final short blue;
   private final byte flags;
 
+  /**
+   * 读取Coloritem
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Coloritem readColoritem(X11Input in) throws IOException {
     Coloritem.ColoritemBuilder javaBuilder = Coloritem.builder();
     int pixel = in.readCard32();
@@ -39,6 +46,11 @@ public final class Coloritem implements XStruct {
     out.writePad(1);
   }
 
+  /**
+   * 判断是否为FlagsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isFlagsEnabled(ColorFlag... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -56,6 +68,11 @@ public final class Coloritem implements XStruct {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -73,6 +90,11 @@ public final class Coloritem implements XStruct {
     @java.lang.SuppressWarnings("all")
     private byte flags;
 
+    /**
+     * 判断是否为FlagsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isFlagsEnabled(ColorFlag... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -85,6 +107,11 @@ public final class Coloritem implements XStruct {
       return true;
     }
 
+    /**
+     * 获取flagsEnable
+     *
+     * @return 处理结果
+     */
     public Coloritem.ColoritemBuilder flagsEnable(ColorFlag... maskEnums) {
       for (ColorFlag m : maskEnums) {
         flags((byte) m.enableFor(flags));
@@ -92,6 +119,11 @@ public final class Coloritem implements XStruct {
       return this;
     }
 
+    /**
+     * 获取flagsDisable
+     *
+     * @return 处理结果
+     */
     public Coloritem.ColoritemBuilder flagsDisable(ColorFlag... maskEnums) {
       for (ColorFlag m : maskEnums) {
         flags((byte) m.disableFor(flags));
@@ -99,10 +131,18 @@ public final class Coloritem implements XStruct {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造ColoritemBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ColoritemBuilder() {
     }
@@ -152,6 +192,11 @@ public final class Coloritem implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Coloritem build() {
       return new Coloritem(this.pixel, this.red, this.green, this.blue, this.flags);
@@ -164,6 +209,15 @@ public final class Coloritem implements XStruct {
     }
   }
 
+  /**
+   * 构造Coloritem实例
+   *
+   * @param pixel pixel
+   * @param red red
+   * @param green green
+   * @param blue blue
+   * @param flags flags
+   */
   @java.lang.SuppressWarnings("all")
   Coloritem(final int pixel, final short red, final short green, final short blue, final byte flags) {
     this.pixel = pixel;
@@ -173,31 +227,61 @@ public final class Coloritem implements XStruct {
     this.flags = flags;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Coloritem.ColoritemBuilder builder() {
     return new Coloritem.ColoritemBuilder();
   }
 
+  /**
+   * 获取Pixel
+   *
+   * @return 获取到的Pixel
+   */
   @java.lang.SuppressWarnings("all")
   public int getPixel() {
     return this.pixel;
   }
 
+  /**
+   * 获取Red
+   *
+   * @return 获取到的Red
+   */
   @java.lang.SuppressWarnings("all")
   public short getRed() {
     return this.red;
   }
 
+  /**
+   * 获取Green
+   *
+   * @return 获取到的Green
+   */
   @java.lang.SuppressWarnings("all")
   public short getGreen() {
     return this.green;
   }
 
+  /**
+   * 获取Blue
+   *
+   * @return 获取到的Blue
+   */
   @java.lang.SuppressWarnings("all")
   public short getBlue() {
     return this.blue;
   }
 
+  /**
+   * 获取Flags
+   *
+   * @return 获取到的Flags
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFlags() {
     return this.flags;

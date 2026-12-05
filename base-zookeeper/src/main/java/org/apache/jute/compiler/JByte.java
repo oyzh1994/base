@@ -28,6 +28,11 @@ public class JByte extends JType {
         super("char", "int8_t", "byte", "byte", "Byte", "Byte", "byte", "toByte");
     }
     
+    /**
+     * 获取Signature
+     *
+     * @return 获取到的Signature
+     */
     public String getSignature() {
         return "b";
     }

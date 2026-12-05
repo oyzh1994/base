@@ -11,6 +11,15 @@ public final class InfoReply implements XReply {
   private final short powerLevel;
   private final boolean state;
 
+  /**
+   * 读取信息Reply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static InfoReply readInfoReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     InfoReply.InfoReplyBuilder javaBuilder = InfoReply.builder();
     int length = in.readCard32();
@@ -39,6 +48,11 @@ public final class InfoReply implements XReply {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -52,20 +66,40 @@ public final class InfoReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private boolean state;
 
+    /**
+     * 获取power级别
+     *
+     * @param powerLevel power级别
+     * @return 处理结果
+     */
     public InfoReply.InfoReplyBuilder powerLevel(DPMSMode powerLevel) {
       this.powerLevel = (short) powerLevel.getValue();
       return this;
     }
 
+    /**
+     * 获取power级别
+     *
+     * @param powerLevel power级别
+     * @return 处理结果
+     */
     public InfoReply.InfoReplyBuilder powerLevel(short powerLevel) {
       this.powerLevel = powerLevel;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造InfoReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     InfoReplyBuilder() {
     }
@@ -88,6 +122,11 @@ public final class InfoReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public InfoReply build() {
       return new InfoReply(this.sequenceNumber, this.powerLevel, this.state);
@@ -100,6 +139,13 @@ public final class InfoReply implements XReply {
     }
   }
 
+  /**
+   * 构造InfoReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param powerLevel power级别
+   * @param state 状态
+   */
   @java.lang.SuppressWarnings("all")
   InfoReply(final short sequenceNumber, final short powerLevel, final boolean state) {
     this.sequenceNumber = sequenceNumber;
@@ -107,21 +153,41 @@ public final class InfoReply implements XReply {
     this.state = state;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static InfoReply.InfoReplyBuilder builder() {
     return new InfoReply.InfoReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Power级别
+   *
+   * @return 获取到的Power级别
+   */
   @java.lang.SuppressWarnings("all")
   public short getPowerLevel() {
     return this.powerLevel;
   }
 
+  /**
+   * 判断是否为状态
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isState() {
     return this.state;

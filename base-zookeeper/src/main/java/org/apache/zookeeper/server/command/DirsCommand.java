@@ -25,6 +25,12 @@ import java.io.PrintWriter;
 
 public class DirsCommand extends AbstractFourLetterCommand {
 
+    /**
+     * 构造DirsCommand实例
+     *
+     * @param pw pw
+     * @param serverCnxn 服务端连接
+     */
     public DirsCommand(PrintWriter pw, ServerCnxn serverCnxn) {
         super(pw, serverCnxn);
     }

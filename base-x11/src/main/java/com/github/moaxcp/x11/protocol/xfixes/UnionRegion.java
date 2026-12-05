@@ -12,10 +12,22 @@ public final class UnionRegion implements OneWayRequest {
   private final int source2;
   private final int destination;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取UnionRegion
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static UnionRegion readUnionRegion(X11Input in) throws IOException {
     UnionRegion.UnionRegionBuilder javaBuilder = UnionRegion.builder();
     byte majorOpcode = in.readCard8();
@@ -44,6 +56,11 @@ public final class UnionRegion implements OneWayRequest {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -57,10 +74,18 @@ public final class UnionRegion implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int destination;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造UnionRegionBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     UnionRegionBuilder() {
     }
@@ -92,6 +117,11 @@ public final class UnionRegion implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public UnionRegion build() {
       return new UnionRegion(this.source1, this.source2, this.destination);
@@ -104,6 +134,13 @@ public final class UnionRegion implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造UnionRegion实例
+   *
+   * @param source1 source1
+   * @param source2 source2
+   * @param destination destination
+   */
   @java.lang.SuppressWarnings("all")
   UnionRegion(final int source1, final int source2, final int destination) {
     this.source1 = source1;
@@ -111,21 +148,41 @@ public final class UnionRegion implements OneWayRequest {
     this.destination = destination;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static UnionRegion.UnionRegionBuilder builder() {
     return new UnionRegion.UnionRegionBuilder();
   }
 
+  /**
+   * 获取Source1
+   *
+   * @return 获取到的Source1
+   */
   @java.lang.SuppressWarnings("all")
   public int getSource1() {
     return this.source1;
   }
 
+  /**
+   * 获取Source2
+   *
+   * @return 获取到的Source2
+   */
   @java.lang.SuppressWarnings("all")
   public int getSource2() {
     return this.source2;
   }
 
+  /**
+   * 获取Destination
+   *
+   * @return 获取到的Destination
+   */
   @java.lang.SuppressWarnings("all")
   public int getDestination() {
     return this.destination;

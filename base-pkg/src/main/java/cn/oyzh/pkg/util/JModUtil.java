@@ -17,6 +17,11 @@ import java.nio.file.Paths;
  * @since 2026-09-18
  */
 public class JModUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private JModUtil() {
+    }
 
     /**
      * 解压jmod模块

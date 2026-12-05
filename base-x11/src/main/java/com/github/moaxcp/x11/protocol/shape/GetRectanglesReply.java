@@ -16,6 +16,15 @@ public final class GetRectanglesReply implements XReply {
   private final short sequenceNumber;
   private final List<Rectangle> rectangles;
 
+  /**
+   * 读取GetRectanglesReply
+   *
+   * @param ordering ordering
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetRectanglesReply readGetRectanglesReply(byte ordering, short sequenceNumber, X11Input in) throws IOException {
     GetRectanglesReply.GetRectanglesReplyBuilder javaBuilder = GetRectanglesReply.builder();
     int length = in.readCard32();
@@ -55,6 +64,11 @@ public final class GetRectanglesReply implements XReply {
     return 32 + XObject.sizeOf(rectangles);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -68,20 +82,40 @@ public final class GetRectanglesReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private List<Rectangle> rectangles;
 
+    /**
+     * 获取ordering
+     *
+     * @param ordering ordering
+     * @return 处理结果
+     */
     public GetRectanglesReply.GetRectanglesReplyBuilder ordering(ClipOrdering ordering) {
       this.ordering = (byte) ordering.getValue();
       return this;
     }
 
+    /**
+     * 获取ordering
+     *
+     * @param ordering ordering
+     * @return 处理结果
+     */
     public GetRectanglesReply.GetRectanglesReplyBuilder ordering(byte ordering) {
       this.ordering = ordering;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + XObject.sizeOf(rectangles);
     }
 
+    /**
+     * 构造GetRectanglesReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetRectanglesReplyBuilder() {
     }
@@ -107,6 +141,11 @@ public final class GetRectanglesReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetRectanglesReply build() {
       return new GetRectanglesReply(this.ordering, this.sequenceNumber, this.rectangles);
@@ -119,6 +158,13 @@ public final class GetRectanglesReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetRectanglesReply实例
+   *
+   * @param ordering ordering
+   * @param sequenceNumber sequence数值
+   * @param rectangles rectangles
+   */
   @java.lang.SuppressWarnings("all")
   GetRectanglesReply(final byte ordering, final short sequenceNumber, final List<Rectangle> rectangles) {
     if (rectangles == null) {
@@ -129,21 +175,41 @@ public final class GetRectanglesReply implements XReply {
     this.rectangles = rectangles;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetRectanglesReply.GetRectanglesReplyBuilder builder() {
     return new GetRectanglesReply.GetRectanglesReplyBuilder();
   }
 
+  /**
+   * 获取Ordering
+   *
+   * @return 获取到的Ordering
+   */
   @java.lang.SuppressWarnings("all")
   public byte getOrdering() {
     return this.ordering;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Rectangles
+   *
+   * @return 获取到的Rectangles
+   */
   @java.lang.SuppressWarnings("all")
   public List<Rectangle> getRectangles() {
     return this.rectangles;

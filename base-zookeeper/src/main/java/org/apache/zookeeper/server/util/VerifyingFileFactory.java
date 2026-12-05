@@ -30,6 +30,11 @@ public final class VerifyingFileFactory {
     private final boolean failForNonExistingPath;
     private final Logger log;
 
+    /**
+     * 构造VerifyingFileFactory实例
+     *
+     * @param builder 构建器
+     */
     public VerifyingFileFactory(Builder builder) {
         warnForRelativePath = builder.warnForRelativePathOption;
         failForNonExistingPath = builder.failForNonExistingPathOption;
@@ -37,17 +42,34 @@ public final class VerifyingFileFactory {
         assert (log != null);
     }
 
+    /**
+     * 创建
+     *
+     * @param path 路径
+     * @return 处理结果
+     */
     public File create(String path) {
         File file = new File(path);
         return validate(file);
     }
 
+    /**
+     * 校验
+     *
+     * @param file 文件
+     * @return 处理结果
+     */
     public File validate(File file) {
         if (warnForRelativePath) doWarnForRelativePath(file);
         if (failForNonExistingPath) doFailForNonExistingPath(file);
         return file;
     }
 
+    /**
+     * 执行FailForNonExisting路径
+     *
+     * @param file 文件
+     */
     private void doFailForNonExistingPath(File file) {
         if (!file.exists()) {
             throw new IllegalArgumentException(file.toString()
@@ -55,6 +77,11 @@ public final class VerifyingFileFactory {
         }
     }
 
+    /**
+     * 执行警告ForRelative路径
+     *
+     * @param file 文件
+     */
     private void doWarnForRelativePath(File file) {
         if (file.isAbsolute()) return;
         if (file.getPath().substring(0, 2).equals("." + File.separator)) return;
@@ -67,20 +94,40 @@ public final class VerifyingFileFactory {
         private boolean failForNonExistingPathOption = false;
         private final Logger log;
 
+        /**
+         * 构造Builder实例
+         *
+         * @param log 日志
+         */
         public Builder(Logger log) {
             this.log = log;
         }
 
+        /**
+         * 警告ForRelative路径
+         *
+         * @return 处理结果
+         */
         public Builder warnForRelativePath() {
             warnForRelativePathOption = true;
             return this;
         }
 
+        /**
+         * 获取failForNonExisting路径
+         *
+         * @return 处理结果
+         */
         public Builder failForNonExistingPath() {
             failForNonExistingPathOption = true;
             return this;
         }
 
+        /**
+         * 构建
+         *
+         * @return 处理结果
+         */
         public VerifyingFileFactory build() {
             return new VerifyingFileFactory(this);
         }

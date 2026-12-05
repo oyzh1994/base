@@ -13,6 +13,9 @@ import org.junit.Test;
  */
 public class XMLTest {
 
+    /**
+     * 执行test1处理
+     */
     @Test
     public void test1() {
         XmlReader reader = new XmlReader();

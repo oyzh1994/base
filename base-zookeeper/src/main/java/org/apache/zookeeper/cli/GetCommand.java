@@ -39,6 +39,9 @@ public class GetCommand extends CliCommand {
         options.addOption("w", false, "watch");
     }
 
+    /**
+     * 构造GetCommand实例
+     */
     public GetCommand() {
         super("get", "[-s] [-w] path");
     }
@@ -58,6 +61,12 @@ public class GetCommand extends CliCommand {
         return this;
     }
 
+    /**
+     * 执行retainCompatibility处理
+     *
+     * @param cmdArgs 命令参数
+     * @throws ParseException 异常
+     */
     private void retainCompatibility(String[] cmdArgs) throws ParseException {
         // get path [watch]
         if (args.length > 2) {

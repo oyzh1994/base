@@ -14,14 +14,31 @@ public final class TranslateCoordinates implements TwoWayRequest<TranslateCoordi
   private final short srcX;
   private final short srcY;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<TranslateCoordinatesReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> TranslateCoordinatesReply.readTranslateCoordinatesReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取TranslateCoordinates
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static TranslateCoordinates readTranslateCoordinates(X11Input in) throws IOException {
     TranslateCoordinates.TranslateCoordinatesBuilder javaBuilder = TranslateCoordinates.builder();
     byte[] pad1 = in.readPad(1);
@@ -53,6 +70,11 @@ public final class TranslateCoordinates implements TwoWayRequest<TranslateCoordi
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -68,10 +90,18 @@ public final class TranslateCoordinates implements TwoWayRequest<TranslateCoordi
     @java.lang.SuppressWarnings("all")
     private short srcY;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造TranslateCoordinatesBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     TranslateCoordinatesBuilder() {
     }
@@ -112,6 +142,11 @@ public final class TranslateCoordinates implements TwoWayRequest<TranslateCoordi
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public TranslateCoordinates build() {
       return new TranslateCoordinates(this.srcWindow, this.dstWindow, this.srcX, this.srcY);
@@ -124,6 +159,14 @@ public final class TranslateCoordinates implements TwoWayRequest<TranslateCoordi
     }
   }
 
+  /**
+   * 构造TranslateCoordinates实例
+   *
+   * @param srcWindow src窗口
+   * @param dstWindow dst窗口
+   * @param srcX srcX
+   * @param srcY srcY
+   */
   @java.lang.SuppressWarnings("all")
   TranslateCoordinates(final int srcWindow, final int dstWindow, final short srcX, final short srcY) {
     this.srcWindow = srcWindow;
@@ -132,26 +175,51 @@ public final class TranslateCoordinates implements TwoWayRequest<TranslateCoordi
     this.srcY = srcY;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static TranslateCoordinates.TranslateCoordinatesBuilder builder() {
     return new TranslateCoordinates.TranslateCoordinatesBuilder();
   }
 
+  /**
+   * 获取Src窗口
+   *
+   * @return 获取到的Src窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getSrcWindow() {
     return this.srcWindow;
   }
 
+  /**
+   * 获取Dst窗口
+   *
+   * @return 获取到的Dst窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getDstWindow() {
     return this.dstWindow;
   }
 
+  /**
+   * 获取SrcX
+   *
+   * @return 获取到的SrcX
+   */
   @java.lang.SuppressWarnings("all")
   public short getSrcX() {
     return this.srcX;
   }
 
+  /**
+   * 获取SrcY
+   *
+   * @return 获取到的SrcY
+   */
   @java.lang.SuppressWarnings("all")
   public short getSrcY() {
     return this.srcY;

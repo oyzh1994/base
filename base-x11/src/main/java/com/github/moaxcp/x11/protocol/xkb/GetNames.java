@@ -12,14 +12,31 @@ public final class GetNames implements TwoWayRequest<GetNamesReply> {
   private final short deviceSpec;
   private final int which;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetNamesReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetNamesReply.readGetNamesReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetNames
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetNames readGetNames(X11Input in) throws IOException {
     GetNames.GetNamesBuilder javaBuilder = GetNames.builder();
     byte majorOpcode = in.readCard8();
@@ -42,6 +59,11 @@ public final class GetNames implements TwoWayRequest<GetNamesReply> {
     out.writeCard32(which);
   }
 
+  /**
+   * 判断是否为WhichEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isWhichEnabled(NameDetail... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -59,6 +81,11 @@ public final class GetNames implements TwoWayRequest<GetNamesReply> {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -70,6 +97,11 @@ public final class GetNames implements TwoWayRequest<GetNamesReply> {
     @java.lang.SuppressWarnings("all")
     private int which;
 
+    /**
+     * 判断是否为WhichEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isWhichEnabled(NameDetail... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -82,6 +114,11 @@ public final class GetNames implements TwoWayRequest<GetNamesReply> {
       return true;
     }
 
+    /**
+     * 获取whichEnable
+     *
+     * @return 处理结果
+     */
     public GetNames.GetNamesBuilder whichEnable(NameDetail... maskEnums) {
       for (NameDetail m : maskEnums) {
         which((int) m.enableFor(which));
@@ -89,6 +126,11 @@ public final class GetNames implements TwoWayRequest<GetNamesReply> {
       return this;
     }
 
+    /**
+     * 获取whichDisable
+     *
+     * @return 处理结果
+     */
     public GetNames.GetNamesBuilder whichDisable(NameDetail... maskEnums) {
       for (NameDetail m : maskEnums) {
         which((int) m.disableFor(which));
@@ -96,10 +138,18 @@ public final class GetNames implements TwoWayRequest<GetNamesReply> {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造GetNamesBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetNamesBuilder() {
     }
@@ -122,6 +172,11 @@ public final class GetNames implements TwoWayRequest<GetNamesReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetNames build() {
       return new GetNames(this.deviceSpec, this.which);
@@ -134,22 +189,43 @@ public final class GetNames implements TwoWayRequest<GetNamesReply> {
     }
   }
 
+  /**
+   * 构造GetNames实例
+   *
+   * @param deviceSpec deviceSpec
+   * @param which which
+   */
   @java.lang.SuppressWarnings("all")
   GetNames(final short deviceSpec, final int which) {
     this.deviceSpec = deviceSpec;
     this.which = which;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetNames.GetNamesBuilder builder() {
     return new GetNames.GetNamesBuilder();
   }
 
+  /**
+   * 获取DeviceSpec
+   *
+   * @return 获取到的DeviceSpec
+   */
   @java.lang.SuppressWarnings("all")
   public short getDeviceSpec() {
     return this.deviceSpec;
   }
 
+  /**
+   * 获取Which
+   *
+   * @return 获取到的Which
+   */
   @java.lang.SuppressWarnings("all")
   public int getWhich() {
     return this.which;

@@ -9,6 +9,13 @@ public final class KeyName implements XStruct {
   public static final String PLUGIN_NAME = "xkb";
   private final byte[] name;
 
+  /**
+   * 读取键名称
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static KeyName readKeyName(X11Input in) throws IOException {
     KeyName.KeyNameBuilder javaBuilder = KeyName.builder();
     byte[] name = in.readChar(4);
@@ -26,6 +33,11 @@ public final class KeyName implements XStruct {
     return 0 + 1 * name.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -35,10 +47,18 @@ public final class KeyName implements XStruct {
     @java.lang.SuppressWarnings("all")
     private byte[] name;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 0 + 1 * name.length;
     }
 
+    /**
+     * 构造KeyNameBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     KeyNameBuilder() {
     }
@@ -55,6 +75,11 @@ public final class KeyName implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public KeyName build() {
       return new KeyName(this.name);
@@ -67,6 +92,11 @@ public final class KeyName implements XStruct {
     }
   }
 
+  /**
+   * 构造KeyName实例
+   *
+   * @param name 名称
+   */
   @java.lang.SuppressWarnings("all")
   KeyName(final byte[] name) {
     if (name == null) {
@@ -75,11 +105,21 @@ public final class KeyName implements XStruct {
     this.name = name;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static KeyName.KeyNameBuilder builder() {
     return new KeyName.KeyNameBuilder();
   }
 
+  /**
+   * 获取名称
+   *
+   * @return 获取到的名称
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getName() {
     return this.name;

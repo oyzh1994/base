@@ -23,6 +23,11 @@ public enum SetOfGroup implements IntValue {
 
   private int value;
 
+  /**
+   * 构造SetOfGroup实例
+   *
+   * @param value 值
+   */
   SetOfGroup(int value) {
     this.value = value;
   }
@@ -32,6 +37,12 @@ public enum SetOfGroup implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static SetOfGroup getByCode(int code) {
     return byCode.get(code);
   }

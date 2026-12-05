@@ -12,6 +12,13 @@ public final class KTSetMapEntry implements XStruct {
   private final byte realMods;
   private final short virtualMods;
 
+  /**
+   * 读取KTSet映射条目
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static KTSetMapEntry readKTSetMapEntry(X11Input in) throws IOException {
     KTSetMapEntry.KTSetMapEntryBuilder javaBuilder = KTSetMapEntry.builder();
     byte level = in.readCard8();
@@ -30,6 +37,11 @@ public final class KTSetMapEntry implements XStruct {
     out.writeCard16(virtualMods);
   }
 
+  /**
+   * 判断是否为RealModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isRealModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -42,6 +54,11 @@ public final class KTSetMapEntry implements XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为VirtualModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isVirtualModsEnabled(VMod... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -59,6 +76,11 @@ public final class KTSetMapEntry implements XStruct {
     return 4;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -72,6 +94,11 @@ public final class KTSetMapEntry implements XStruct {
     @java.lang.SuppressWarnings("all")
     private short virtualMods;
 
+    /**
+     * 判断是否为RealModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isRealModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -84,6 +111,11 @@ public final class KTSetMapEntry implements XStruct {
       return true;
     }
 
+    /**
+     * 获取realModsEnable
+     *
+     * @return 结果集合
+     */
     public KTSetMapEntry.KTSetMapEntryBuilder realModsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         realMods((byte) m.enableFor(realMods));
@@ -91,6 +123,11 @@ public final class KTSetMapEntry implements XStruct {
       return this;
     }
 
+    /**
+     * 获取realModsDisable
+     *
+     * @return 结果集合
+     */
     public KTSetMapEntry.KTSetMapEntryBuilder realModsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         realMods((byte) m.disableFor(realMods));
@@ -98,6 +135,11 @@ public final class KTSetMapEntry implements XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为VirtualModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isVirtualModsEnabled(VMod... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -110,6 +152,11 @@ public final class KTSetMapEntry implements XStruct {
       return true;
     }
 
+    /**
+     * 获取virtualModsEnable
+     *
+     * @return 结果集合
+     */
     public KTSetMapEntry.KTSetMapEntryBuilder virtualModsEnable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         virtualMods((short) m.enableFor(virtualMods));
@@ -117,6 +164,11 @@ public final class KTSetMapEntry implements XStruct {
       return this;
     }
 
+    /**
+     * 获取virtualModsDisable
+     *
+     * @return 结果集合
+     */
     public KTSetMapEntry.KTSetMapEntryBuilder virtualModsDisable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         virtualMods((short) m.disableFor(virtualMods));
@@ -124,10 +176,18 @@ public final class KTSetMapEntry implements XStruct {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 4;
     }
 
+    /**
+     * 构造KTSetMapEntryBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     KTSetMapEntryBuilder() {
     }
@@ -159,6 +219,11 @@ public final class KTSetMapEntry implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public KTSetMapEntry build() {
       return new KTSetMapEntry(this.level, this.realMods, this.virtualMods);
@@ -171,6 +236,13 @@ public final class KTSetMapEntry implements XStruct {
     }
   }
 
+  /**
+   * 构造KTSetMapEntry实例
+   *
+   * @param level 级别
+   * @param realMods realMods
+   * @param virtualMods virtualMods
+   */
   @java.lang.SuppressWarnings("all")
   KTSetMapEntry(final byte level, final byte realMods, final short virtualMods) {
     this.level = level;
@@ -178,21 +250,41 @@ public final class KTSetMapEntry implements XStruct {
     this.virtualMods = virtualMods;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static KTSetMapEntry.KTSetMapEntryBuilder builder() {
     return new KTSetMapEntry.KTSetMapEntryBuilder();
   }
 
+  /**
+   * 获取级别
+   *
+   * @return 获取到的级别
+   */
   @java.lang.SuppressWarnings("all")
   public byte getLevel() {
     return this.level;
   }
 
+  /**
+   * 获取RealMods
+   *
+   * @return 获取到的RealMods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getRealMods() {
     return this.realMods;
   }
 
+  /**
+   * 获取VirtualMods
+   *
+   * @return 获取到的VirtualMods
+   */
   @java.lang.SuppressWarnings("all")
   public short getVirtualMods() {
     return this.virtualMods;

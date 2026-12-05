@@ -62,6 +62,15 @@ public class MoshClientSession {
 
     private final ExtensionRegistry hostExtensionRegistry;
 
+    /**
+     * 构造MoshClientSession实例
+     *
+     * @param serverAddress 服务端地址
+     * @param key 键
+     * @param width 宽度
+     * @param height 高度
+     * @throws Exception 异常
+     */
     public MoshClientSession(InetSocketAddress serverAddress, MoshKey key, int width, int height) throws Exception {
         this.serverAddress = serverAddress;
         DatagramSocket socket = new DatagramSocket();
@@ -167,6 +176,11 @@ public class MoshClientSession {
         sendWrappedUserMessage(userMsg.toByteArray());
     }
 
+    /**
+     * 发送Wrapped用户消息
+     *
+     * @param userMsgBytes 用户消息字节数组
+     */
     private void sendWrappedUserMessage(byte[] userMsgBytes) {
         long seq = sendSeq.getAndIncrement();
         long newClientState = clientStateSeq.getAndIncrement();
@@ -260,6 +274,11 @@ public class MoshClientSession {
         return true;
     }
 
+    /**
+     * 获取Framebuffer
+     *
+     * @return 获取到的Framebuffer
+     */
     public Framebuffer getFramebuffer() {
         return framebuffer;
     }
@@ -289,19 +308,37 @@ public class MoshClientSession {
         sendAckOnly();
     }
 
+    /**
+     * 关闭
+     */
     public void close() {
         running = false;
         channel.close();
     }
 
+    /**
+     * 判断是否为Running
+     *
+     * @return 是否满足条件
+     */
     public boolean isRunning() {
         return running;
     }
 
+    /**
+     * 获取当前Timestamp
+     *
+     * @return 处理结果
+     */
     private static int currentTimestamp() {
         return (int) (System.currentTimeMillis() & 0xFFFF);
     }
 
+    /**
+     * 执行enqueue主机字节数组处理
+     *
+     * @param bytes 字节数组
+     */
     private void enqueueHostBytes(byte[] bytes) {
         if (bytes == null || bytes.length == 0) {
             return;
@@ -313,6 +350,9 @@ public class MoshClientSession {
         }
     }
 
+    /**
+     * 发送AckOnly
+     */
     private void sendAckOnly() {
         try {
             long seq = sendSeq.getAndIncrement();

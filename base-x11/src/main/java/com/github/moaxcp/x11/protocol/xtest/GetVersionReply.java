@@ -11,6 +11,15 @@ public final class GetVersionReply implements XReply {
   private final short sequenceNumber;
   private final short minorVersion;
 
+  /**
+   * 读取Get版本Reply
+   *
+   * @param majorVersion major版本
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetVersionReply readGetVersionReply(byte majorVersion, short sequenceNumber, X11Input in) throws IOException {
     GetVersionReply.GetVersionReplyBuilder javaBuilder = GetVersionReply.builder();
     int length = in.readCard32();
@@ -38,6 +47,11 @@ public final class GetVersionReply implements XReply {
     return 10;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -51,10 +65,18 @@ public final class GetVersionReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private short minorVersion;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 10;
     }
 
+    /**
+     * 构造GetVersionReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetVersionReplyBuilder() {
     }
@@ -86,6 +108,11 @@ public final class GetVersionReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetVersionReply build() {
       return new GetVersionReply(this.majorVersion, this.sequenceNumber, this.minorVersion);
@@ -98,6 +125,13 @@ public final class GetVersionReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetVersionReply实例
+   *
+   * @param majorVersion major版本
+   * @param sequenceNumber sequence数值
+   * @param minorVersion minor版本
+   */
   @java.lang.SuppressWarnings("all")
   GetVersionReply(final byte majorVersion, final short sequenceNumber, final short minorVersion) {
     this.majorVersion = majorVersion;
@@ -105,21 +139,41 @@ public final class GetVersionReply implements XReply {
     this.minorVersion = minorVersion;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetVersionReply.GetVersionReplyBuilder builder() {
     return new GetVersionReply.GetVersionReplyBuilder();
   }
 
+  /**
+   * 获取Major版本
+   *
+   * @return 获取到的Major版本
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMajorVersion() {
     return this.majorVersion;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Minor版本
+   *
+   * @return 获取到的Minor版本
+   */
   @java.lang.SuppressWarnings("all")
   public short getMinorVersion() {
     return this.minorVersion;

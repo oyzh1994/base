@@ -27,10 +27,20 @@ import org.apache.zookeeper.server.ZooKeeperServerBean;
  */
 public class ReadOnlyBean extends ZooKeeperServerBean {
 
+    /**
+     * 构造ReadOnlyBean实例
+     *
+     * @param zks zks
+     */
     public ReadOnlyBean(ZooKeeperServer zks) {
         super(zks);
     }
 
+    /**
+     * 获取名称
+     *
+     * @return 获取到的名称
+     */
     public String getName() {
         return "ReadOnlyServer";
     }

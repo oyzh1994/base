@@ -10,6 +10,15 @@ public final class CompareCursorReply implements XReply {
   private final boolean same;
   private final short sequenceNumber;
 
+  /**
+   * 读取CompareCursorReply
+   *
+   * @param same same
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CompareCursorReply readCompareCursorReply(byte same, short sequenceNumber, X11Input in) throws IOException {
     CompareCursorReply.CompareCursorReplyBuilder javaBuilder = CompareCursorReply.builder();
     int length = in.readCard32();
@@ -32,6 +41,11 @@ public final class CompareCursorReply implements XReply {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -43,10 +57,18 @@ public final class CompareCursorReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private short sequenceNumber;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造CompareCursorReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CompareCursorReplyBuilder() {
     }
@@ -69,6 +91,11 @@ public final class CompareCursorReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CompareCursorReply build() {
       return new CompareCursorReply(this.same, this.sequenceNumber);
@@ -81,22 +108,43 @@ public final class CompareCursorReply implements XReply {
     }
   }
 
+  /**
+   * 构造CompareCursorReply实例
+   *
+   * @param same same
+   * @param sequenceNumber sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   CompareCursorReply(final boolean same, final short sequenceNumber) {
     this.same = same;
     this.sequenceNumber = sequenceNumber;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CompareCursorReply.CompareCursorReplyBuilder builder() {
     return new CompareCursorReply.CompareCursorReplyBuilder();
   }
 
+  /**
+   * 判断是否为Same
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSame() {
     return this.same;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;

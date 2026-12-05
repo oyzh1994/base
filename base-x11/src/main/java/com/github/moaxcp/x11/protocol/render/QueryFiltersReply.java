@@ -15,6 +15,15 @@ public final class QueryFiltersReply implements XReply {
   private final short[] aliases;
   private final List<Str> filters;
 
+  /**
+   * 读取查询FiltersReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryFiltersReply readQueryFiltersReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     QueryFiltersReply.QueryFiltersReplyBuilder javaBuilder = QueryFiltersReply.builder();
     int length = in.readCard32();
@@ -59,6 +68,11 @@ public final class QueryFiltersReply implements XReply {
     return 32 + 2 * aliases.length + XObject.sizeOf(filters);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -72,10 +86,18 @@ public final class QueryFiltersReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private List<Str> filters;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + 2 * aliases.length + XObject.sizeOf(filters);
     }
 
+    /**
+     * 构造QueryFiltersReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryFiltersReplyBuilder() {
     }
@@ -113,6 +135,11 @@ public final class QueryFiltersReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryFiltersReply build() {
       return new QueryFiltersReply(this.sequenceNumber, this.aliases, this.filters);
@@ -125,6 +152,13 @@ public final class QueryFiltersReply implements XReply {
     }
   }
 
+  /**
+   * 构造QueryFiltersReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param aliases aliases
+   * @param filters filters
+   */
   @java.lang.SuppressWarnings("all")
   QueryFiltersReply(final short sequenceNumber, final short[] aliases, final List<Str> filters) {
     if (aliases == null) {
@@ -138,21 +172,41 @@ public final class QueryFiltersReply implements XReply {
     this.filters = filters;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryFiltersReply.QueryFiltersReplyBuilder builder() {
     return new QueryFiltersReply.QueryFiltersReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Aliases
+   *
+   * @return 获取到的Aliases
+   */
   @java.lang.SuppressWarnings("all")
   public short[] getAliases() {
     return this.aliases;
   }
 
+  /**
+   * 获取Filters
+   *
+   * @return 获取到的Filters
+   */
   @java.lang.SuppressWarnings("all")
   public List<Str> getFilters() {
     return this.filters;

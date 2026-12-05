@@ -12,6 +12,15 @@ public final class QueryTreeReply implements XReply {
   private final int parent;
   private final int[] children;
 
+  /**
+   * 读取查询树Reply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryTreeReply readQueryTreeReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     QueryTreeReply.QueryTreeReplyBuilder javaBuilder = QueryTreeReply.builder();
     int length = in.readCard32();
@@ -51,6 +60,11 @@ public final class QueryTreeReply implements XReply {
     return 32 + 4 * children.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -66,10 +80,18 @@ public final class QueryTreeReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int[] children;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + 4 * children.length;
     }
 
+    /**
+     * 构造QueryTreeReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryTreeReplyBuilder() {
     }
@@ -113,6 +135,11 @@ public final class QueryTreeReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryTreeReply build() {
       return new QueryTreeReply(this.sequenceNumber, this.root, this.parent, this.children);
@@ -125,6 +152,14 @@ public final class QueryTreeReply implements XReply {
     }
   }
 
+  /**
+   * 构造QueryTreeReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param root 根
+   * @param parent 父级
+   * @param children 子级
+   */
   @java.lang.SuppressWarnings("all")
   QueryTreeReply(final short sequenceNumber, final int root, final int parent, final int[] children) {
     if (children == null) {
@@ -136,26 +171,51 @@ public final class QueryTreeReply implements XReply {
     this.children = children;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryTreeReply.QueryTreeReplyBuilder builder() {
     return new QueryTreeReply.QueryTreeReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取根
+   *
+   * @return 获取到的根
+   */
   @java.lang.SuppressWarnings("all")
   public int getRoot() {
     return this.root;
   }
 
+  /**
+   * 获取父级
+   *
+   * @return 获取到的父级
+   */
   @java.lang.SuppressWarnings("all")
   public int getParent() {
     return this.parent;
   }
 
+  /**
+   * 获取子级
+   *
+   * @return 获取到的子级
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getChildren() {
     return this.children;

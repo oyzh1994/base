@@ -105,6 +105,17 @@ public class AuthFastLeaderElection implements Election {
             crequest, challenge, notification, ack
         }
 
+        /**
+         * 构造ToSend实例
+         *
+         * @param type 类型
+         * @param tag tag
+         * @param leader leader
+         * @param zxid ZXID
+         * @param epoch 纪元
+         * @param state 状态
+         * @param addr addr
+         */
         ToSend(mType type, long tag, long leader, long zxid, long epoch,
                 ServerState state, InetSocketAddress addr) {
 
@@ -208,12 +219,25 @@ public class AuthFastLeaderElection implements Election {
             DatagramSocket mySocket;
             Messenger myMsg;
 
+            /**
+             * 构造WorkerReceiver实例
+             *
+             * @param s 参数
+             * @param msg 消息
+             */
             WorkerReceiver(DatagramSocket s, Messenger msg) {
                 super("WorkerReceiver-" + s.getRemoteSocketAddress());
                 mySocket = s;
                 myMsg = msg;
             }
 
+            /**
+             * 保存Challenge
+             *
+             * @param tag tag
+             * @param challenge challenge
+             * @return 是否满足条件
+             */
             boolean saveChallenge(long tag, long challenge) {
                 Semaphore s = challengeMutex.get(tag);
                 if (s != null) {
@@ -232,6 +256,9 @@ public class AuthFastLeaderElection implements Election {
                 return true;
             }
 
+            /**
+             * 执行运行逻辑
+             */
             public void run() {
                 byte responseBytes[] = new byte[48];
                 ByteBuffer responseBuffer = ByteBuffer.wrap(responseBytes);
@@ -408,6 +435,11 @@ public class AuthFastLeaderElection implements Election {
              * Receives a socket and max number of attempts as input
              */
 
+            /**
+             * 构造WorkerSender实例
+             *
+             * @param attempts attempts
+             */
             WorkerSender(int attempts) {
                 super("WorkerSender");
                 maxAttempts = attempts;
@@ -415,6 +447,11 @@ public class AuthFastLeaderElection implements Election {
                         + Time.currentElapsedTime());
             }
 
+            /**
+             * 获取genChallenge
+             *
+             * @return 处理结果
+             */
             long genChallenge() {
                 byte buf[] = new byte[8];
 
@@ -441,6 +478,9 @@ public class AuthFastLeaderElection implements Election {
                         + ((long)(buf[7] & 0xFF));
             }
 
+            /**
+             * 执行运行逻辑
+             */
             public void run() {
                 while (true) {
                     try {
@@ -453,6 +493,11 @@ public class AuthFastLeaderElection implements Election {
                 }
             }
 
+            /**
+             * 处理
+             *
+             * @param m m
+             */
             private void process(ToSend m) {
                 int attempts = 0;
                 byte zeroes[];
@@ -703,6 +748,12 @@ public class AuthFastLeaderElection implements Election {
             }
         }
 
+        /**
+         * 构造Messenger实例
+         *
+         * @param threads threads
+         * @param s 参数
+         */
         Messenger(int threads, DatagramSocket s) {
             mySocket = s;
             ackset =  Collections.<Long>newSetFromMap(new ConcurrentHashMap<Long, Boolean>());
@@ -741,16 +792,32 @@ public class AuthFastLeaderElection implements Election {
     long proposedLeader;
     long proposedZxid;
 
+    /**
+     * 构造AuthFastLeaderElection实例
+     *
+     * @param self self
+     * @param auth auth
+     */
     public AuthFastLeaderElection(QuorumPeer self,
             boolean auth) {
         this.authEnabled = auth;
         starter(self);
     }
 
+    /**
+     * 构造AuthFastLeaderElection实例
+     *
+     * @param self self
+     */
     public AuthFastLeaderElection(QuorumPeer self) {
         starter(self);
     }
 
+    /**
+     * 执行starter处理
+     *
+     * @param self self
+     */
     private void starter(QuorumPeer self) {
         this.self = self;
         port = self.getVotingView().get(self.getId()).electionAddr.getPort();
@@ -770,10 +837,16 @@ public class AuthFastLeaderElection implements Election {
         new Messenger(self.getVotingView().size() * 2, mySocket);
     }
 
+    /**
+     * 执行leave实例处理
+     */
     private void leaveInstance() {
         logicalclock.incrementAndGet();
     }
 
+    /**
+     * 发送Notifications
+     */
     private void sendNotifications() {
         for (QuorumServer server : self.getView().values()) {
 
@@ -786,6 +859,13 @@ public class AuthFastLeaderElection implements Election {
         }
     }
 
+    /**
+     * 判断是否总数OrderPredicate
+     *
+     * @param id 标识
+     * @param zxid ZXID
+     * @return 是否满足条件
+     */
     private boolean totalOrderPredicate(long id, long zxid) {
         if ((zxid > proposedZxid)
                 || ((zxid == proposedZxid) && (id > proposedLeader)))
@@ -795,6 +875,14 @@ public class AuthFastLeaderElection implements Election {
 
     }
 
+    /**
+     * 判断是否termPredicate
+     *
+     * @param votes votes
+     * @param l l
+     * @param zxid ZXID
+     * @return 是否满足条件
+     */
     private boolean termPredicate(HashMap<InetSocketAddress, Vote> votes,
             long l, long zxid) {
 

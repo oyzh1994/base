@@ -14,10 +14,22 @@ public final class CreateAnimCursor implements OneWayRequest {
   private final int cid;
   private final List<Animcursorelt> cursors;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取创建AnimCursor
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CreateAnimCursor readCreateAnimCursor(X11Input in) throws IOException {
     CreateAnimCursor.CreateAnimCursorBuilder javaBuilder = CreateAnimCursor.builder();
     int javaStart = 1;
@@ -56,6 +68,11 @@ public final class CreateAnimCursor implements OneWayRequest {
     return 8 + XObject.sizeOf(cursors);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -67,10 +84,18 @@ public final class CreateAnimCursor implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private List<Animcursorelt> cursors;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8 + XObject.sizeOf(cursors);
     }
 
+    /**
+     * 构造CreateAnimCursorBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CreateAnimCursorBuilder() {
     }
@@ -96,6 +121,11 @@ public final class CreateAnimCursor implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CreateAnimCursor build() {
       return new CreateAnimCursor(this.cid, this.cursors);
@@ -108,6 +138,12 @@ public final class CreateAnimCursor implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造CreateAnimCursor实例
+   *
+   * @param cid cid
+   * @param cursors cursors
+   */
   @java.lang.SuppressWarnings("all")
   CreateAnimCursor(final int cid, final List<Animcursorelt> cursors) {
     if (cursors == null) {
@@ -117,16 +153,31 @@ public final class CreateAnimCursor implements OneWayRequest {
     this.cursors = cursors;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CreateAnimCursor.CreateAnimCursorBuilder builder() {
     return new CreateAnimCursor.CreateAnimCursorBuilder();
   }
 
+  /**
+   * 获取Cid
+   *
+   * @return 获取到的Cid
+   */
   @java.lang.SuppressWarnings("all")
   public int getCid() {
     return this.cid;
   }
 
+  /**
+   * 获取Cursors
+   *
+   * @return 获取到的Cursors
+   */
   @java.lang.SuppressWarnings("all")
   public List<Animcursorelt> getCursors() {
     return this.cursors;

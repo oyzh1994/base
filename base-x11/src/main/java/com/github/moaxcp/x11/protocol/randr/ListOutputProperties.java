@@ -11,14 +11,31 @@ public final class ListOutputProperties implements TwoWayRequest<ListOutputPrope
   public static final byte OPCODE = 10;
   private final int output;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<ListOutputPropertiesReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> ListOutputPropertiesReply.readListOutputPropertiesReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取列表输出Properties
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static ListOutputProperties readListOutputProperties(X11Input in) throws IOException {
     ListOutputProperties.ListOutputPropertiesBuilder javaBuilder = ListOutputProperties.builder();
     byte majorOpcode = in.readCard8();
@@ -41,6 +58,11 @@ public final class ListOutputProperties implements TwoWayRequest<ListOutputPrope
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +72,18 @@ public final class ListOutputProperties implements TwoWayRequest<ListOutputPrope
     @java.lang.SuppressWarnings("all")
     private int output;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造ListOutputPropertiesBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ListOutputPropertiesBuilder() {
     }
@@ -67,6 +97,11 @@ public final class ListOutputProperties implements TwoWayRequest<ListOutputPrope
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public ListOutputProperties build() {
       return new ListOutputProperties(this.output);
@@ -79,16 +114,31 @@ public final class ListOutputProperties implements TwoWayRequest<ListOutputPrope
     }
   }
 
+  /**
+   * 构造ListOutputProperties实例
+   *
+   * @param output 输出
+   */
   @java.lang.SuppressWarnings("all")
   ListOutputProperties(final int output) {
     this.output = output;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static ListOutputProperties.ListOutputPropertiesBuilder builder() {
     return new ListOutputProperties.ListOutputPropertiesBuilder();
   }
 
+  /**
+   * 获取输出
+   *
+   * @return 获取到的输出
+   */
   @java.lang.SuppressWarnings("all")
   public int getOutput() {
     return this.output;

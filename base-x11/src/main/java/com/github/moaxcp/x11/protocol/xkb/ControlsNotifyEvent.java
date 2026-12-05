@@ -33,6 +33,15 @@ public final class ControlsNotifyEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取ControlsNotify事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ControlsNotifyEvent readControlsNotifyEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     ControlsNotifyEvent.ControlsNotifyEventBuilder javaBuilder = ControlsNotifyEvent.builder();
     byte xkbType = in.readCard8();
@@ -85,6 +94,11 @@ public final class ControlsNotifyEvent implements XEvent {
     out.writePad(4);
   }
 
+  /**
+   * 判断是否为ChangedControlsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isChangedControlsEnabled(Control... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -97,6 +111,11 @@ public final class ControlsNotifyEvent implements XEvent {
     return true;
   }
 
+  /**
+   * 判断是否为EnabledControlsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isEnabledControlsEnabled(BoolCtrl... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -109,6 +128,11 @@ public final class ControlsNotifyEvent implements XEvent {
     return true;
   }
 
+  /**
+   * 判断是否为Enabled控件ChangesEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isEnabledControlChangesEnabled(BoolCtrl... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -126,6 +150,11 @@ public final class ControlsNotifyEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -161,6 +190,11 @@ public final class ControlsNotifyEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private byte requestMinor;
 
+    /**
+     * 判断是否为ChangedControlsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isChangedControlsEnabled(Control... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -173,6 +207,11 @@ public final class ControlsNotifyEvent implements XEvent {
       return true;
     }
 
+    /**
+     * 获取changedControlsEnable
+     *
+     * @return 处理结果
+     */
     public ControlsNotifyEvent.ControlsNotifyEventBuilder changedControlsEnable(Control... maskEnums) {
       for (Control m : maskEnums) {
         changedControls((int) m.enableFor(changedControls));
@@ -180,6 +219,11 @@ public final class ControlsNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取changedControlsDisable
+     *
+     * @return 处理结果
+     */
     public ControlsNotifyEvent.ControlsNotifyEventBuilder changedControlsDisable(Control... maskEnums) {
       for (Control m : maskEnums) {
         changedControls((int) m.disableFor(changedControls));
@@ -187,6 +231,11 @@ public final class ControlsNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 判断是否为EnabledControlsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isEnabledControlsEnabled(BoolCtrl... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -199,6 +248,11 @@ public final class ControlsNotifyEvent implements XEvent {
       return true;
     }
 
+    /**
+     * 获取enabledControlsEnable
+     *
+     * @return 处理结果
+     */
     public ControlsNotifyEvent.ControlsNotifyEventBuilder enabledControlsEnable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         enabledControls((int) m.enableFor(enabledControls));
@@ -206,6 +260,11 @@ public final class ControlsNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取enabledControlsDisable
+     *
+     * @return 处理结果
+     */
     public ControlsNotifyEvent.ControlsNotifyEventBuilder enabledControlsDisable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         enabledControls((int) m.disableFor(enabledControls));
@@ -213,6 +272,11 @@ public final class ControlsNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 判断是否为Enabled控件ChangesEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isEnabledControlChangesEnabled(BoolCtrl... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -225,6 +289,11 @@ public final class ControlsNotifyEvent implements XEvent {
       return true;
     }
 
+    /**
+     * 获取enabled控件ChangesEnable
+     *
+     * @return 处理结果
+     */
     public ControlsNotifyEvent.ControlsNotifyEventBuilder enabledControlChangesEnable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         enabledControlChanges((int) m.enableFor(enabledControlChanges));
@@ -232,6 +301,11 @@ public final class ControlsNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取enabled控件ChangesDisable
+     *
+     * @return 处理结果
+     */
     public ControlsNotifyEvent.ControlsNotifyEventBuilder enabledControlChangesDisable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         enabledControlChanges((int) m.disableFor(enabledControlChanges));
@@ -239,10 +313,18 @@ public final class ControlsNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造ControlsNotifyEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ControlsNotifyEventBuilder() {
     }
@@ -373,6 +455,11 @@ public final class ControlsNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ControlsNotifyEvent build() {
       return new ControlsNotifyEvent(this.firstEventOffset, this.sentEvent, this.xkbType, this.sequenceNumber, this.time, this.deviceID, this.numGroups, this.changedControls, this.enabledControls, this.enabledControlChanges, this.keycode, this.eventType, this.requestMajor, this.requestMinor);
@@ -385,6 +472,24 @@ public final class ControlsNotifyEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造ControlsNotifyEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param xkbType xkb类型
+   * @param sequenceNumber sequence数值
+   * @param time 时间
+   * @param deviceID device标识
+   * @param numGroups 数值Groups
+   * @param changedControls changedControls
+   * @param enabledControls enabledControls
+   * @param enabledControlChanges enabled控件Changes
+   * @param keycode keycode
+   * @param eventType 事件类型
+   * @param requestMajor 请求Major
+   * @param requestMinor 请求Minor
+   */
   @java.lang.SuppressWarnings("all")
   ControlsNotifyEvent(final byte firstEventOffset, final boolean sentEvent, final byte xkbType, final short sequenceNumber, final int time, final byte deviceID, final byte numGroups, final int changedControls, final int enabledControls, final int enabledControlChanges, final byte keycode, final byte eventType, final byte requestMajor, final byte requestMinor) {
     this.firstEventOffset = firstEventOffset;
@@ -403,76 +508,151 @@ public final class ControlsNotifyEvent implements XEvent {
     this.requestMinor = requestMinor;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ControlsNotifyEvent.ControlsNotifyEventBuilder builder() {
     return new ControlsNotifyEvent.ControlsNotifyEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Xkb类型
+   *
+   * @return 获取到的Xkb类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getXkbType() {
     return this.xkbType;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取时间
+   *
+   * @return 获取到的时间
+   */
   @java.lang.SuppressWarnings("all")
   public int getTime() {
     return this.time;
   }
 
+  /**
+   * 获取Device标识
+   *
+   * @return 获取到的Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceID() {
     return this.deviceID;
   }
 
+  /**
+   * 获取数值Groups
+   *
+   * @return 获取到的数值Groups
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNumGroups() {
     return this.numGroups;
   }
 
+  /**
+   * 获取ChangedControls
+   *
+   * @return 获取到的ChangedControls
+   */
   @java.lang.SuppressWarnings("all")
   public int getChangedControls() {
     return this.changedControls;
   }
 
+  /**
+   * 获取EnabledControls
+   *
+   * @return 获取到的EnabledControls
+   */
   @java.lang.SuppressWarnings("all")
   public int getEnabledControls() {
     return this.enabledControls;
   }
 
+  /**
+   * 获取Enabled控件Changes
+   *
+   * @return 获取到的Enabled控件Changes
+   */
   @java.lang.SuppressWarnings("all")
   public int getEnabledControlChanges() {
     return this.enabledControlChanges;
   }
 
+  /**
+   * 获取Keycode
+   *
+   * @return 获取到的Keycode
+   */
   @java.lang.SuppressWarnings("all")
   public byte getKeycode() {
     return this.keycode;
   }
 
+  /**
+   * 获取事件类型
+   *
+   * @return 获取到的事件类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getEventType() {
     return this.eventType;
   }
 
+  /**
+   * 获取请求Major
+   *
+   * @return 获取到的请求Major
+   */
   @java.lang.SuppressWarnings("all")
   public byte getRequestMajor() {
     return this.requestMajor;
   }
 
+  /**
+   * 获取请求Minor
+   *
+   * @return 获取到的请求Minor
+   */
   @java.lang.SuppressWarnings("all")
   public byte getRequestMinor() {
     return this.requestMinor;

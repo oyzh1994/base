@@ -11,10 +11,22 @@ public final class DeleteProviderProperty implements OneWayRequest {
   private final int provider;
   private final int property;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取删除Provider属性
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static DeleteProviderProperty readDeleteProviderProperty(X11Input in) throws IOException {
     DeleteProviderProperty.DeleteProviderPropertyBuilder javaBuilder = DeleteProviderProperty.builder();
     byte majorOpcode = in.readCard8();
@@ -40,6 +52,11 @@ public final class DeleteProviderProperty implements OneWayRequest {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -51,10 +68,18 @@ public final class DeleteProviderProperty implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int property;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造DeleteProviderPropertyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     DeleteProviderPropertyBuilder() {
     }
@@ -77,6 +102,11 @@ public final class DeleteProviderProperty implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public DeleteProviderProperty build() {
       return new DeleteProviderProperty(this.provider, this.property);
@@ -89,22 +119,43 @@ public final class DeleteProviderProperty implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造DeleteProviderProperty实例
+   *
+   * @param provider provider
+   * @param property 属性
+   */
   @java.lang.SuppressWarnings("all")
   DeleteProviderProperty(final int provider, final int property) {
     this.provider = provider;
     this.property = property;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static DeleteProviderProperty.DeleteProviderPropertyBuilder builder() {
     return new DeleteProviderProperty.DeleteProviderPropertyBuilder();
   }
 
+  /**
+   * 获取Provider
+   *
+   * @return 获取到的Provider
+   */
   @java.lang.SuppressWarnings("all")
   public int getProvider() {
     return this.provider;
   }
 
+  /**
+   * 获取属性
+   *
+   * @return 获取到的属性
+   */
   @java.lang.SuppressWarnings("all")
   public int getProperty() {
     return this.property;

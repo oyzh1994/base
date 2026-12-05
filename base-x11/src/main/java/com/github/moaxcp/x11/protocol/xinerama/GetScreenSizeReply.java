@@ -13,6 +13,15 @@ public final class GetScreenSizeReply implements XReply {
   private final int window;
   private final int screen;
 
+  /**
+   * 读取GetScreen大小Reply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetScreenSizeReply readGetScreenSizeReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     GetScreenSizeReply.GetScreenSizeReplyBuilder javaBuilder = GetScreenSizeReply.builder();
     int length = in.readCard32();
@@ -46,6 +55,11 @@ public final class GetScreenSizeReply implements XReply {
     return 24;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -63,10 +77,18 @@ public final class GetScreenSizeReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int screen;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 24;
     }
 
+    /**
+     * 构造GetScreenSizeReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetScreenSizeReplyBuilder() {
     }
@@ -116,6 +138,11 @@ public final class GetScreenSizeReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetScreenSizeReply build() {
       return new GetScreenSizeReply(this.sequenceNumber, this.width, this.height, this.window, this.screen);
@@ -128,6 +155,15 @@ public final class GetScreenSizeReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetScreenSizeReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param width 宽度
+   * @param height 高度
+   * @param window 窗口
+   * @param screen screen
+   */
   @java.lang.SuppressWarnings("all")
   GetScreenSizeReply(final short sequenceNumber, final int width, final int height, final int window, final int screen) {
     this.sequenceNumber = sequenceNumber;
@@ -137,31 +173,61 @@ public final class GetScreenSizeReply implements XReply {
     this.screen = screen;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetScreenSizeReply.GetScreenSizeReplyBuilder builder() {
     return new GetScreenSizeReply.GetScreenSizeReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public int getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public int getHeight() {
     return this.height;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Screen
+   *
+   * @return 获取到的Screen
+   */
   @java.lang.SuppressWarnings("all")
   public int getScreen() {
     return this.screen;

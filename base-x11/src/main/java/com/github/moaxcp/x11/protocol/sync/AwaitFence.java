@@ -10,10 +10,22 @@ public final class AwaitFence implements OneWayRequest {
   public static final byte OPCODE = 19;
   private final int[] fenceList;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取AwaitFence
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static AwaitFence readAwaitFence(X11Input in) throws IOException {
     AwaitFence.AwaitFenceBuilder javaBuilder = AwaitFence.builder();
     int javaStart = 1;
@@ -41,6 +53,11 @@ public final class AwaitFence implements OneWayRequest {
     return 4 + 4 * fenceList.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +67,18 @@ public final class AwaitFence implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int[] fenceList;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 4 + 4 * fenceList.length;
     }
 
+    /**
+     * 构造AwaitFenceBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     AwaitFenceBuilder() {
     }
@@ -70,6 +95,11 @@ public final class AwaitFence implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public AwaitFence build() {
       return new AwaitFence(this.fenceList);
@@ -82,6 +112,11 @@ public final class AwaitFence implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造AwaitFence实例
+   *
+   * @param fenceList fence列表
+   */
   @java.lang.SuppressWarnings("all")
   AwaitFence(final int[] fenceList) {
     if (fenceList == null) {
@@ -90,11 +125,21 @@ public final class AwaitFence implements OneWayRequest {
     this.fenceList = fenceList;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static AwaitFence.AwaitFenceBuilder builder() {
     return new AwaitFence.AwaitFenceBuilder();
   }
 
+  /**
+   * 获取Fence列表
+   *
+   * @return 获取到的Fence列表
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getFenceList() {
     return this.fenceList;

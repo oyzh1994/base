@@ -15,6 +15,13 @@ public final class Shape implements XStruct {
   private final byte approxNdx;
   private final List<Outline> outlines;
 
+  /**
+   * 读取Shape
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Shape readShape(X11Input in) throws IOException {
     Shape.ShapeBuilder javaBuilder = Shape.builder();
     int name = in.readCard32();
@@ -51,6 +58,11 @@ public final class Shape implements XStruct {
     return 8 + XObject.sizeOf(outlines);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -66,10 +78,18 @@ public final class Shape implements XStruct {
     @java.lang.SuppressWarnings("all")
     private List<Outline> outlines;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8 + XObject.sizeOf(outlines);
     }
 
+    /**
+     * 构造ShapeBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ShapeBuilder() {
     }
@@ -113,6 +133,11 @@ public final class Shape implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Shape build() {
       return new Shape(this.name, this.primaryNdx, this.approxNdx, this.outlines);
@@ -125,6 +150,14 @@ public final class Shape implements XStruct {
     }
   }
 
+  /**
+   * 构造Shape实例
+   *
+   * @param name 名称
+   * @param primaryNdx primaryNdx
+   * @param approxNdx approxNdx
+   * @param outlines outlines
+   */
   @java.lang.SuppressWarnings("all")
   Shape(final int name, final byte primaryNdx, final byte approxNdx, final List<Outline> outlines) {
     if (outlines == null) {
@@ -136,26 +169,51 @@ public final class Shape implements XStruct {
     this.outlines = outlines;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Shape.ShapeBuilder builder() {
     return new Shape.ShapeBuilder();
   }
 
+  /**
+   * 获取名称
+   *
+   * @return 获取到的名称
+   */
   @java.lang.SuppressWarnings("all")
   public int getName() {
     return this.name;
   }
 
+  /**
+   * 获取PrimaryNdx
+   *
+   * @return 获取到的PrimaryNdx
+   */
   @java.lang.SuppressWarnings("all")
   public byte getPrimaryNdx() {
     return this.primaryNdx;
   }
 
+  /**
+   * 获取ApproxNdx
+   *
+   * @return 获取到的ApproxNdx
+   */
   @java.lang.SuppressWarnings("all")
   public byte getApproxNdx() {
     return this.approxNdx;
   }
 
+  /**
+   * 获取Outlines
+   *
+   * @return 获取到的Outlines
+   */
   @java.lang.SuppressWarnings("all")
   public List<Outline> getOutlines() {
     return this.outlines;

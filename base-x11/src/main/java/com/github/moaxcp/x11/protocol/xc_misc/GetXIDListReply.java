@@ -10,6 +10,15 @@ public final class GetXIDListReply implements XReply {
   private final short sequenceNumber;
   private final int[] ids;
 
+  /**
+   * 读取GetXID列表Reply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static GetXIDListReply readGetXIDListReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     GetXIDListReply.GetXIDListReplyBuilder javaBuilder = GetXIDListReply.builder();
     int length = in.readCard32();
@@ -43,6 +52,11 @@ public final class GetXIDListReply implements XReply {
     return 32 + 4 * ids.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -54,10 +68,18 @@ public final class GetXIDListReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int[] ids;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + 4 * ids.length;
     }
 
+    /**
+     * 构造GetXIDListReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetXIDListReplyBuilder() {
     }
@@ -83,6 +105,11 @@ public final class GetXIDListReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public GetXIDListReply build() {
       return new GetXIDListReply(this.sequenceNumber, this.ids);
@@ -95,6 +122,12 @@ public final class GetXIDListReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetXIDListReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param ids ids
+   */
   @java.lang.SuppressWarnings("all")
   GetXIDListReply(final short sequenceNumber, final int[] ids) {
     if (ids == null) {
@@ -104,16 +137,31 @@ public final class GetXIDListReply implements XReply {
     this.ids = ids;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static GetXIDListReply.GetXIDListReplyBuilder builder() {
     return new GetXIDListReply.GetXIDListReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Ids
+   *
+   * @return 获取到的Ids
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getIds() {
     return this.ids;

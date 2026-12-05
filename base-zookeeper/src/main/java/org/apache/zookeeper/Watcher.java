@@ -84,14 +84,30 @@ public interface Watcher {
             private final int intValue;     // Integer representation of value
                                             // for sending over wire
 
+            /**
+             * 构造KeeperState实例
+             *
+             * @param intValue int值
+             */
             KeeperState(int intValue) {
                 this.intValue = intValue;
             }
 
+            /**
+             * 获取Int值
+             *
+             * @return 获取到的Int值
+             */
             public int getIntValue() {
                 return intValue;
             }
 
+            /**
+             * 从Int
+             *
+             * @param intValue int值
+             * @return 处理结果
+             */
             public static KeeperState fromInt(int intValue) {
                 switch(intValue) {
                     case   -1: return KeeperState.Unknown;
@@ -124,14 +140,30 @@ public interface Watcher {
             private final int intValue;     // Integer representation of value
                                             // for sending over wire
 
+            /**
+             * 构造EventType实例
+             *
+             * @param intValue int值
+             */
             EventType(int intValue) {
                 this.intValue = intValue;
             }
 
+            /**
+             * 获取Int值
+             *
+             * @return 获取到的Int值
+             */
             public int getIntValue() {
                 return intValue;
             }
 
+            /**
+             * 从Int
+             *
+             * @param intValue int值
+             * @return 处理结果
+             */
             public static EventType fromInt(int intValue) {
                 switch(intValue) {
                     case -1: return EventType.None;
@@ -158,14 +190,30 @@ public interface Watcher {
         // Integer representation of value
         private final int intValue;
 
+        /**
+         * 构造WatcherType实例
+         *
+         * @param intValue int值
+         */
         private WatcherType(int intValue) {
             this.intValue = intValue;
         }
 
+        /**
+         * 获取Int值
+         *
+         * @return 获取到的Int值
+         */
         public int getIntValue() {
             return intValue;
         }
 
+        /**
+         * 从Int
+         *
+         * @param intValue int值
+         * @return 处理结果
+         */
         public static WatcherType fromInt(int intValue) {
             switch (intValue) {
             case 1:
@@ -182,5 +230,10 @@ public interface Watcher {
         }
     }
 
+    /**
+     * 处理
+     *
+     * @param event 事件
+     */
     abstract public void process(WatchedEvent event);
 }

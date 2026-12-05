@@ -17,14 +17,31 @@ public final class GetOutputProperty implements TwoWayRequest<GetOutputPropertyR
   private final boolean delete;
   private final boolean pending;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetOutputPropertyReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetOutputPropertyReply.readGetOutputPropertyReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Get输出属性
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetOutputProperty readGetOutputProperty(X11Input in) throws IOException {
     GetOutputProperty.GetOutputPropertyBuilder javaBuilder = GetOutputProperty.builder();
     byte majorOpcode = in.readCard8();
@@ -67,6 +84,11 @@ public final class GetOutputProperty implements TwoWayRequest<GetOutputPropertyR
     return 28;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -88,10 +110,18 @@ public final class GetOutputProperty implements TwoWayRequest<GetOutputPropertyR
     @java.lang.SuppressWarnings("all")
     private boolean pending;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 28;
     }
 
+    /**
+     * 构造GetOutputPropertyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetOutputPropertyBuilder() {
     }
@@ -159,6 +189,11 @@ public final class GetOutputProperty implements TwoWayRequest<GetOutputPropertyR
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetOutputProperty build() {
       return new GetOutputProperty(this.output, this.property, this.type, this.longOffset, this.longLength, this.delete, this.pending);
@@ -171,6 +206,17 @@ public final class GetOutputProperty implements TwoWayRequest<GetOutputPropertyR
     }
   }
 
+  /**
+   * 构造GetOutputProperty实例
+   *
+   * @param output 输出
+   * @param property 属性
+   * @param type 类型
+   * @param longOffset long偏移量
+   * @param longLength long长度
+   * @param delete 删除
+   * @param pending pending
+   */
   @java.lang.SuppressWarnings("all")
   GetOutputProperty(final int output, final int property, final int type, final int longOffset, final int longLength, final boolean delete, final boolean pending) {
     this.output = output;
@@ -182,41 +228,81 @@ public final class GetOutputProperty implements TwoWayRequest<GetOutputPropertyR
     this.pending = pending;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetOutputProperty.GetOutputPropertyBuilder builder() {
     return new GetOutputProperty.GetOutputPropertyBuilder();
   }
 
+  /**
+   * 获取输出
+   *
+   * @return 获取到的输出
+   */
   @java.lang.SuppressWarnings("all")
   public int getOutput() {
     return this.output;
   }
 
+  /**
+   * 获取属性
+   *
+   * @return 获取到的属性
+   */
   @java.lang.SuppressWarnings("all")
   public int getProperty() {
     return this.property;
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public int getType() {
     return this.type;
   }
 
+  /**
+   * 获取Long偏移量
+   *
+   * @return 获取到的Long偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public int getLongOffset() {
     return this.longOffset;
   }
 
+  /**
+   * 获取Long长度
+   *
+   * @return 获取到的Long长度
+   */
   @java.lang.SuppressWarnings("all")
   public int getLongLength() {
     return this.longLength;
   }
 
+  /**
+   * 判断是否为删除
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isDelete() {
     return this.delete;
   }
 
+  /**
+   * 判断是否为Pending
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isPending() {
     return this.pending;

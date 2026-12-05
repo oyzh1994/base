@@ -12,14 +12,31 @@ public final class GetProviderInfo implements TwoWayRequest<GetProviderInfoReply
   private final int provider;
   private final int configTimestamp;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetProviderInfoReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetProviderInfoReply.readGetProviderInfoReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetProvider信息
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetProviderInfo readGetProviderInfo(X11Input in) throws IOException {
     GetProviderInfo.GetProviderInfoBuilder javaBuilder = GetProviderInfo.builder();
     byte majorOpcode = in.readCard8();
@@ -45,6 +62,11 @@ public final class GetProviderInfo implements TwoWayRequest<GetProviderInfoReply
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -56,10 +78,18 @@ public final class GetProviderInfo implements TwoWayRequest<GetProviderInfoReply
     @java.lang.SuppressWarnings("all")
     private int configTimestamp;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造GetProviderInfoBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetProviderInfoBuilder() {
     }
@@ -82,6 +112,11 @@ public final class GetProviderInfo implements TwoWayRequest<GetProviderInfoReply
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetProviderInfo build() {
       return new GetProviderInfo(this.provider, this.configTimestamp);
@@ -94,22 +129,43 @@ public final class GetProviderInfo implements TwoWayRequest<GetProviderInfoReply
     }
   }
 
+  /**
+   * 构造GetProviderInfo实例
+   *
+   * @param provider provider
+   * @param configTimestamp 配置Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   GetProviderInfo(final int provider, final int configTimestamp) {
     this.provider = provider;
     this.configTimestamp = configTimestamp;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetProviderInfo.GetProviderInfoBuilder builder() {
     return new GetProviderInfo.GetProviderInfoBuilder();
   }
 
+  /**
+   * 获取Provider
+   *
+   * @return 获取到的Provider
+   */
   @java.lang.SuppressWarnings("all")
   public int getProvider() {
     return this.provider;
   }
 
+  /**
+   * 获取配置Timestamp
+   *
+   * @return 获取到的配置Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getConfigTimestamp() {
     return this.configTimestamp;

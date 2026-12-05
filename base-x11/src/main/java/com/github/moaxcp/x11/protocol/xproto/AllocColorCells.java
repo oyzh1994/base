@@ -14,14 +14,31 @@ public final class AllocColorCells implements TwoWayRequest<AllocColorCellsReply
   private final short colors;
   private final short planes;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<AllocColorCellsReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> AllocColorCellsReply.readAllocColorCellsReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Alloc颜色Cells
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static AllocColorCells readAllocColorCells(X11Input in) throws IOException {
     AllocColorCells.AllocColorCellsBuilder javaBuilder = AllocColorCells.builder();
     boolean contiguous = in.readBool();
@@ -51,6 +68,11 @@ public final class AllocColorCells implements TwoWayRequest<AllocColorCellsReply
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -66,10 +88,18 @@ public final class AllocColorCells implements TwoWayRequest<AllocColorCellsReply
     @java.lang.SuppressWarnings("all")
     private short planes;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造AllocColorCellsBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     AllocColorCellsBuilder() {
     }
@@ -110,6 +140,11 @@ public final class AllocColorCells implements TwoWayRequest<AllocColorCellsReply
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public AllocColorCells build() {
       return new AllocColorCells(this.contiguous, this.cmap, this.colors, this.planes);
@@ -122,6 +157,14 @@ public final class AllocColorCells implements TwoWayRequest<AllocColorCellsReply
     }
   }
 
+  /**
+   * 构造AllocColorCells实例
+   *
+   * @param contiguous contiguous
+   * @param cmap cmap
+   * @param colors colors
+   * @param planes planes
+   */
   @java.lang.SuppressWarnings("all")
   AllocColorCells(final boolean contiguous, final int cmap, final short colors, final short planes) {
     this.contiguous = contiguous;
@@ -130,26 +173,51 @@ public final class AllocColorCells implements TwoWayRequest<AllocColorCellsReply
     this.planes = planes;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static AllocColorCells.AllocColorCellsBuilder builder() {
     return new AllocColorCells.AllocColorCellsBuilder();
   }
 
+  /**
+   * 判断是否为Contiguous
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isContiguous() {
     return this.contiguous;
   }
 
+  /**
+   * 获取Cmap
+   *
+   * @return 获取到的Cmap
+   */
   @java.lang.SuppressWarnings("all")
   public int getCmap() {
     return this.cmap;
   }
 
+  /**
+   * 获取Colors
+   *
+   * @return 获取到的Colors
+   */
   @java.lang.SuppressWarnings("all")
   public short getColors() {
     return this.colors;
   }
 
+  /**
+   * 获取Planes
+   *
+   * @return 获取到的Planes
+   */
   @java.lang.SuppressWarnings("all")
   public short getPlanes() {
     return this.planes;

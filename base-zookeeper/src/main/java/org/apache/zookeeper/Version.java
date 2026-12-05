@@ -20,27 +20,55 @@ package org.apache.zookeeper;
 
 public class Version implements org.apache.zookeeper.version.Info {
 
+    /**
+     * 获取Revision
+     *
+     * @return 获取到的Revision
+     */
     public static int getRevision() {
         return REVISION;
     }
 
+    /**
+     * 获取Build日期
+     *
+     * @return 获取到的Build日期
+     */
     public static String getBuildDate() {
         return BUILD_DATE;
     }
 
+    /**
+     * 获取版本
+     *
+     * @return 获取到的版本
+     */
     public static String getVersion() {
         return MAJOR + "." + MINOR + "." + MICRO
             + (QUALIFIER == null ? "" : "-" + QUALIFIER);
     }
 
+    /**
+     * 获取版本Revision
+     *
+     * @return 获取到的版本Revision
+     */
     public static String getVersionRevision() {
         return getVersion() + "-" + getRevision();
     }
 
+    /**
+     * 获取Full版本
+     *
+     * @return 获取到的Full版本
+     */
     public static String getFullVersion() {
         return getVersionRevision() + ", built on " + getBuildDate();
     }
 
+    /**
+     * 打印Usage
+     */
     public static void printUsage() {
         System.out
                 .print("Usage:\tjava -cp ... org.apache.zookeeper.Version "

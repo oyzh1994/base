@@ -11,14 +11,31 @@ public final class GetScreenResources implements TwoWayRequest<GetScreenResource
   public static final byte OPCODE = 8;
   private final int window;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetScreenResourcesReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetScreenResourcesReply.readGetScreenResourcesReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetScreenResources
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetScreenResources readGetScreenResources(X11Input in) throws IOException {
     GetScreenResources.GetScreenResourcesBuilder javaBuilder = GetScreenResources.builder();
     byte majorOpcode = in.readCard8();
@@ -41,6 +58,11 @@ public final class GetScreenResources implements TwoWayRequest<GetScreenResource
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +72,18 @@ public final class GetScreenResources implements TwoWayRequest<GetScreenResource
     @java.lang.SuppressWarnings("all")
     private int window;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造GetScreenResourcesBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetScreenResourcesBuilder() {
     }
@@ -67,6 +97,11 @@ public final class GetScreenResources implements TwoWayRequest<GetScreenResource
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetScreenResources build() {
       return new GetScreenResources(this.window);
@@ -79,16 +114,31 @@ public final class GetScreenResources implements TwoWayRequest<GetScreenResource
     }
   }
 
+  /**
+   * 构造GetScreenResources实例
+   *
+   * @param window 窗口
+   */
   @java.lang.SuppressWarnings("all")
   GetScreenResources(final int window) {
     this.window = window;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetScreenResources.GetScreenResourcesBuilder builder() {
     return new GetScreenResources.GetScreenResourcesBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;

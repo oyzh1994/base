@@ -11,10 +11,22 @@ public final class ChangeCursorByName implements OneWayRequest {
   private final int src;
   private final byte[] name;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取ChangeCursorBy名称
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ChangeCursorByName readChangeCursorByName(X11Input in) throws IOException {
     ChangeCursorByName.ChangeCursorByNameBuilder javaBuilder = ChangeCursorByName.builder();
     byte majorOpcode = in.readCard8();
@@ -47,6 +59,11 @@ public final class ChangeCursorByName implements OneWayRequest {
     return 12 + 1 * name.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -58,10 +75,18 @@ public final class ChangeCursorByName implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte[] name;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12 + 1 * name.length;
     }
 
+    /**
+     * 构造ChangeCursorByNameBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ChangeCursorByNameBuilder() {
     }
@@ -87,6 +112,11 @@ public final class ChangeCursorByName implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ChangeCursorByName build() {
       return new ChangeCursorByName(this.src, this.name);
@@ -99,6 +129,12 @@ public final class ChangeCursorByName implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造ChangeCursorByName实例
+   *
+   * @param src src
+   * @param name 名称
+   */
   @java.lang.SuppressWarnings("all")
   ChangeCursorByName(final int src, final byte[] name) {
     if (name == null) {
@@ -108,16 +144,31 @@ public final class ChangeCursorByName implements OneWayRequest {
     this.name = name;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ChangeCursorByName.ChangeCursorByNameBuilder builder() {
     return new ChangeCursorByName.ChangeCursorByNameBuilder();
   }
 
+  /**
+   * 获取Src
+   *
+   * @return 获取到的Src
+   */
   @java.lang.SuppressWarnings("all")
   public int getSrc() {
     return this.src;
   }
 
+  /**
+   * 获取名称
+   *
+   * @return 获取到的名称
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getName() {
     return this.name;

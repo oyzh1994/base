@@ -42,6 +42,12 @@ import java.nio.ByteBuffer;
  */
 public class Observer extends Learner{
 
+    /**
+     * 构造Observer实例
+     *
+     * @param self self
+     * @param observerZooKeeperServer observerZooKeeper服务端
+     */
     Observer(QuorumPeer self,ObserverZooKeeperServer observerZooKeeperServer) {
         this.self = self;
         this.zk=observerZooKeeperServer;

@@ -14,14 +14,31 @@ public final class AllocColor implements TwoWayRequest<AllocColorReply> {
   private final short green;
   private final short blue;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<AllocColorReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> AllocColorReply.readAllocColorReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Alloc颜色
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static AllocColor readAllocColor(X11Input in) throws IOException {
     AllocColor.AllocColorBuilder javaBuilder = AllocColor.builder();
     byte[] pad1 = in.readPad(1);
@@ -55,6 +72,11 @@ public final class AllocColor implements TwoWayRequest<AllocColorReply> {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -70,10 +92,18 @@ public final class AllocColor implements TwoWayRequest<AllocColorReply> {
     @java.lang.SuppressWarnings("all")
     private short blue;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造AllocColorBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     AllocColorBuilder() {
     }
@@ -114,6 +144,11 @@ public final class AllocColor implements TwoWayRequest<AllocColorReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public AllocColor build() {
       return new AllocColor(this.cmap, this.red, this.green, this.blue);
@@ -126,6 +161,14 @@ public final class AllocColor implements TwoWayRequest<AllocColorReply> {
     }
   }
 
+  /**
+   * 构造AllocColor实例
+   *
+   * @param cmap cmap
+   * @param red red
+   * @param green green
+   * @param blue blue
+   */
   @java.lang.SuppressWarnings("all")
   AllocColor(final int cmap, final short red, final short green, final short blue) {
     this.cmap = cmap;
@@ -134,26 +177,51 @@ public final class AllocColor implements TwoWayRequest<AllocColorReply> {
     this.blue = blue;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static AllocColor.AllocColorBuilder builder() {
     return new AllocColor.AllocColorBuilder();
   }
 
+  /**
+   * 获取Cmap
+   *
+   * @return 获取到的Cmap
+   */
   @java.lang.SuppressWarnings("all")
   public int getCmap() {
     return this.cmap;
   }
 
+  /**
+   * 获取Red
+   *
+   * @return 获取到的Red
+   */
   @java.lang.SuppressWarnings("all")
   public short getRed() {
     return this.red;
   }
 
+  /**
+   * 获取Green
+   *
+   * @return 获取到的Green
+   */
   @java.lang.SuppressWarnings("all")
   public short getGreen() {
     return this.green;
   }
 
+  /**
+   * 获取Blue
+   *
+   * @return 获取到的Blue
+   */
   @java.lang.SuppressWarnings("all")
   public short getBlue() {
     return this.blue;

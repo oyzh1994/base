@@ -12,10 +12,22 @@ public final class FreeColors implements OneWayRequest {
   private final int planeMask;
   private final int[] pixels;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取FreeColors
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static FreeColors readFreeColors(X11Input in) throws IOException {
     FreeColors.FreeColorsBuilder javaBuilder = FreeColors.builder();
     int javaStart = 1;
@@ -51,6 +63,11 @@ public final class FreeColors implements OneWayRequest {
     return 12 + 4 * pixels.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -64,10 +81,18 @@ public final class FreeColors implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int[] pixels;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12 + 4 * pixels.length;
     }
 
+    /**
+     * 构造FreeColorsBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     FreeColorsBuilder() {
     }
@@ -102,6 +127,11 @@ public final class FreeColors implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public FreeColors build() {
       return new FreeColors(this.cmap, this.planeMask, this.pixels);
@@ -114,6 +144,13 @@ public final class FreeColors implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造FreeColors实例
+   *
+   * @param cmap cmap
+   * @param planeMask planeMask
+   * @param pixels pixels
+   */
   @java.lang.SuppressWarnings("all")
   FreeColors(final int cmap, final int planeMask, final int[] pixels) {
     if (pixels == null) {
@@ -124,21 +161,41 @@ public final class FreeColors implements OneWayRequest {
     this.pixels = pixels;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static FreeColors.FreeColorsBuilder builder() {
     return new FreeColors.FreeColorsBuilder();
   }
 
+  /**
+   * 获取Cmap
+   *
+   * @return 获取到的Cmap
+   */
   @java.lang.SuppressWarnings("all")
   public int getCmap() {
     return this.cmap;
   }
 
+  /**
+   * 获取PlaneMask
+   *
+   * @return 获取到的PlaneMask
+   */
   @java.lang.SuppressWarnings("all")
   public int getPlaneMask() {
     return this.planeMask;
   }
 
+  /**
+   * 获取Pixels
+   *
+   * @return 获取到的Pixels
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getPixels() {
     return this.pixels;

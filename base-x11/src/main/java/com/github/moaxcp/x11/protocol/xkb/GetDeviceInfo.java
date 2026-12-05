@@ -17,14 +17,31 @@ public final class GetDeviceInfo implements TwoWayRequest<GetDeviceInfoReply> {
   private final short ledClass;
   private final short ledID;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetDeviceInfoReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetDeviceInfoReply.readGetDeviceInfoReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetDevice信息
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetDeviceInfo readGetDeviceInfo(X11Input in) throws IOException {
     GetDeviceInfo.GetDeviceInfoBuilder javaBuilder = GetDeviceInfo.builder();
     byte majorOpcode = in.readCard8();
@@ -62,6 +79,11 @@ public final class GetDeviceInfo implements TwoWayRequest<GetDeviceInfoReply> {
     out.writeCard16(ledID);
   }
 
+  /**
+   * 判断是否为WantedEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isWantedEnabled(XIFeature... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -79,6 +101,11 @@ public final class GetDeviceInfo implements TwoWayRequest<GetDeviceInfoReply> {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -100,6 +127,11 @@ public final class GetDeviceInfo implements TwoWayRequest<GetDeviceInfoReply> {
     @java.lang.SuppressWarnings("all")
     private short ledID;
 
+    /**
+     * 判断是否为WantedEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isWantedEnabled(XIFeature... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -112,6 +144,11 @@ public final class GetDeviceInfo implements TwoWayRequest<GetDeviceInfoReply> {
       return true;
     }
 
+    /**
+     * 获取wantedEnable
+     *
+     * @return 处理结果
+     */
     public GetDeviceInfo.GetDeviceInfoBuilder wantedEnable(XIFeature... maskEnums) {
       for (XIFeature m : maskEnums) {
         wanted((short) m.enableFor(wanted));
@@ -119,6 +156,11 @@ public final class GetDeviceInfo implements TwoWayRequest<GetDeviceInfoReply> {
       return this;
     }
 
+    /**
+     * 获取wantedDisable
+     *
+     * @return 处理结果
+     */
     public GetDeviceInfo.GetDeviceInfoBuilder wantedDisable(XIFeature... maskEnums) {
       for (XIFeature m : maskEnums) {
         wanted((short) m.disableFor(wanted));
@@ -126,20 +168,40 @@ public final class GetDeviceInfo implements TwoWayRequest<GetDeviceInfoReply> {
       return this;
     }
 
+    /**
+     * 获取led类
+     *
+     * @param ledClass led类
+     * @return 处理结果
+     */
     public GetDeviceInfo.GetDeviceInfoBuilder ledClass(LedClass ledClass) {
       this.ledClass = (short) ledClass.getValue();
       return this;
     }
 
+    /**
+     * 获取led类
+     *
+     * @param ledClass led类
+     * @return 处理结果
+     */
     public GetDeviceInfo.GetDeviceInfoBuilder ledClass(short ledClass) {
       this.ledClass = ledClass;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造GetDeviceInfoBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetDeviceInfoBuilder() {
     }
@@ -198,6 +260,11 @@ public final class GetDeviceInfo implements TwoWayRequest<GetDeviceInfoReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetDeviceInfo build() {
       return new GetDeviceInfo(this.deviceSpec, this.wanted, this.allButtons, this.firstButton, this.nButtons, this.ledClass, this.ledID);
@@ -210,6 +277,17 @@ public final class GetDeviceInfo implements TwoWayRequest<GetDeviceInfoReply> {
     }
   }
 
+  /**
+   * 构造GetDeviceInfo实例
+   *
+   * @param deviceSpec deviceSpec
+   * @param wanted wanted
+   * @param allButtons allButtons
+   * @param firstButton firstButton
+   * @param nButtons nButtons
+   * @param ledClass led类
+   * @param ledID led标识
+   */
   @java.lang.SuppressWarnings("all")
   GetDeviceInfo(final short deviceSpec, final short wanted, final boolean allButtons, final byte firstButton, final byte nButtons, final short ledClass, final short ledID) {
     this.deviceSpec = deviceSpec;
@@ -221,41 +299,81 @@ public final class GetDeviceInfo implements TwoWayRequest<GetDeviceInfoReply> {
     this.ledID = ledID;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetDeviceInfo.GetDeviceInfoBuilder builder() {
     return new GetDeviceInfo.GetDeviceInfoBuilder();
   }
 
+  /**
+   * 获取DeviceSpec
+   *
+   * @return 获取到的DeviceSpec
+   */
   @java.lang.SuppressWarnings("all")
   public short getDeviceSpec() {
     return this.deviceSpec;
   }
 
+  /**
+   * 获取Wanted
+   *
+   * @return 获取到的Wanted
+   */
   @java.lang.SuppressWarnings("all")
   public short getWanted() {
     return this.wanted;
   }
 
+  /**
+   * 判断是否为AllButtons
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isAllButtons() {
     return this.allButtons;
   }
 
+  /**
+   * 获取FirstButton
+   *
+   * @return 获取到的FirstButton
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstButton() {
     return this.firstButton;
   }
 
+  /**
+   * 获取NButtons
+   *
+   * @return 获取到的NButtons
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNButtons() {
     return this.nButtons;
   }
 
+  /**
+   * 获取Led类
+   *
+   * @return 获取到的Led类
+   */
   @java.lang.SuppressWarnings("all")
   public short getLedClass() {
     return this.ledClass;
   }
 
+  /**
+   * 获取Led标识
+   *
+   * @return 获取到的Led标识
+   */
   @java.lang.SuppressWarnings("all")
   public short getLedID() {
     return this.ledID;

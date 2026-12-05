@@ -21,6 +21,13 @@ public final class ModeInfo implements XStruct {
   private final short nameLen;
   private final int modeFlags;
 
+  /**
+   * 读取模式信息
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ModeInfo readModeInfo(X11Input in) throws IOException {
     ModeInfo.ModeInfoBuilder javaBuilder = ModeInfo.builder();
     int id = in.readCard32();
@@ -69,6 +76,11 @@ public final class ModeInfo implements XStruct {
     out.writeCard32(modeFlags);
   }
 
+  /**
+   * 判断是否为模式FlagsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isModeFlagsEnabled(ModeFlag... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -86,6 +98,11 @@ public final class ModeInfo implements XStruct {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -119,6 +136,11 @@ public final class ModeInfo implements XStruct {
     @java.lang.SuppressWarnings("all")
     private int modeFlags;
 
+    /**
+     * 判断是否为模式FlagsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isModeFlagsEnabled(ModeFlag... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -131,6 +153,11 @@ public final class ModeInfo implements XStruct {
       return true;
     }
 
+    /**
+     * 获取模式FlagsEnable
+     *
+     * @return 处理结果
+     */
     public ModeInfo.ModeInfoBuilder modeFlagsEnable(ModeFlag... maskEnums) {
       for (ModeFlag m : maskEnums) {
         modeFlags((int) m.enableFor(modeFlags));
@@ -138,6 +165,11 @@ public final class ModeInfo implements XStruct {
       return this;
     }
 
+    /**
+     * 获取模式FlagsDisable
+     *
+     * @return 处理结果
+     */
     public ModeInfo.ModeInfoBuilder modeFlagsDisable(ModeFlag... maskEnums) {
       for (ModeFlag m : maskEnums) {
         modeFlags((int) m.disableFor(modeFlags));
@@ -145,10 +177,18 @@ public final class ModeInfo implements XStruct {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造ModeInfoBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ModeInfoBuilder() {
     }
@@ -270,6 +310,11 @@ public final class ModeInfo implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ModeInfo build() {
       return new ModeInfo(this.id, this.width, this.height, this.dotClock, this.hsyncStart, this.hsyncEnd, this.htotal, this.hskew, this.vsyncStart, this.vsyncEnd, this.vtotal, this.nameLen, this.modeFlags);
@@ -282,6 +327,23 @@ public final class ModeInfo implements XStruct {
     }
   }
 
+  /**
+   * 构造ModeInfo实例
+   *
+   * @param id 标识
+   * @param width 宽度
+   * @param height 高度
+   * @param dotClock dotClock
+   * @param hsyncStart hsyncStart
+   * @param hsyncEnd hsyncEnd
+   * @param htotal htotal
+   * @param hskew hskew
+   * @param vsyncStart vsyncStart
+   * @param vsyncEnd vsyncEnd
+   * @param vtotal vtotal
+   * @param nameLen 名称Len
+   * @param modeFlags 模式Flags
+   */
   @java.lang.SuppressWarnings("all")
   ModeInfo(final int id, final short width, final short height, final int dotClock, final short hsyncStart, final short hsyncEnd, final short htotal, final short hskew, final short vsyncStart, final short vsyncEnd, final short vtotal, final short nameLen, final int modeFlags) {
     this.id = id;
@@ -299,71 +361,141 @@ public final class ModeInfo implements XStruct {
     this.modeFlags = modeFlags;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ModeInfo.ModeInfoBuilder builder() {
     return new ModeInfo.ModeInfoBuilder();
   }
 
+  /**
+   * 获取标识
+   *
+   * @return 获取到的标识
+   */
   @java.lang.SuppressWarnings("all")
   public int getId() {
     return this.id;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;
   }
 
+  /**
+   * 获取DotClock
+   *
+   * @return 获取到的DotClock
+   */
   @java.lang.SuppressWarnings("all")
   public int getDotClock() {
     return this.dotClock;
   }
 
+  /**
+   * 获取HsyncStart
+   *
+   * @return 获取到的HsyncStart
+   */
   @java.lang.SuppressWarnings("all")
   public short getHsyncStart() {
     return this.hsyncStart;
   }
 
+  /**
+   * 获取HsyncEnd
+   *
+   * @return 获取到的HsyncEnd
+   */
   @java.lang.SuppressWarnings("all")
   public short getHsyncEnd() {
     return this.hsyncEnd;
   }
 
+  /**
+   * 获取Htotal
+   *
+   * @return 获取到的Htotal
+   */
   @java.lang.SuppressWarnings("all")
   public short getHtotal() {
     return this.htotal;
   }
 
+  /**
+   * 获取Hskew
+   *
+   * @return 获取到的Hskew
+   */
   @java.lang.SuppressWarnings("all")
   public short getHskew() {
     return this.hskew;
   }
 
+  /**
+   * 获取VsyncStart
+   *
+   * @return 获取到的VsyncStart
+   */
   @java.lang.SuppressWarnings("all")
   public short getVsyncStart() {
     return this.vsyncStart;
   }
 
+  /**
+   * 获取VsyncEnd
+   *
+   * @return 获取到的VsyncEnd
+   */
   @java.lang.SuppressWarnings("all")
   public short getVsyncEnd() {
     return this.vsyncEnd;
   }
 
+  /**
+   * 获取Vtotal
+   *
+   * @return 获取到的Vtotal
+   */
   @java.lang.SuppressWarnings("all")
   public short getVtotal() {
     return this.vtotal;
   }
 
+  /**
+   * 获取名称Len
+   *
+   * @return 获取到的名称Len
+   */
   @java.lang.SuppressWarnings("all")
   public short getNameLen() {
     return this.nameLen;
   }
 
+  /**
+   * 获取模式Flags
+   *
+   * @return 获取到的模式Flags
+   */
   @java.lang.SuppressWarnings("all")
   public int getModeFlags() {
     return this.modeFlags;

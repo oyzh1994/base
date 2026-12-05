@@ -16,10 +16,22 @@ public final class FakeInput implements OneWayRequest {
   private final short rootY;
   private final byte deviceid;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Fake输入
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static FakeInput readFakeInput(X11Input in) throws IOException {
     FakeInput.FakeInputBuilder javaBuilder = FakeInput.builder();
     byte majorOpcode = in.readCard8();
@@ -66,6 +78,11 @@ public final class FakeInput implements OneWayRequest {
     return 36;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -87,10 +104,18 @@ public final class FakeInput implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte deviceid;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 36;
     }
 
+    /**
+     * 构造FakeInputBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     FakeInputBuilder() {
     }
@@ -158,6 +183,11 @@ public final class FakeInput implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public FakeInput build() {
       return new FakeInput(this.type, this.detail, this.time, this.root, this.rootX, this.rootY, this.deviceid);
@@ -170,6 +200,17 @@ public final class FakeInput implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造FakeInput实例
+   *
+   * @param type 类型
+   * @param detail detail
+   * @param time 时间
+   * @param root 根
+   * @param rootX 根X
+   * @param rootY 根Y
+   * @param deviceid deviceid
+   */
   @java.lang.SuppressWarnings("all")
   FakeInput(final byte type, final byte detail, final int time, final int root, final short rootX, final short rootY, final byte deviceid) {
     this.type = type;
@@ -181,41 +222,81 @@ public final class FakeInput implements OneWayRequest {
     this.deviceid = deviceid;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static FakeInput.FakeInputBuilder builder() {
     return new FakeInput.FakeInputBuilder();
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getType() {
     return this.type;
   }
 
+  /**
+   * 获取Detail
+   *
+   * @return 获取到的Detail
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDetail() {
     return this.detail;
   }
 
+  /**
+   * 获取时间
+   *
+   * @return 获取到的时间
+   */
   @java.lang.SuppressWarnings("all")
   public int getTime() {
     return this.time;
   }
 
+  /**
+   * 获取根
+   *
+   * @return 获取到的根
+   */
   @java.lang.SuppressWarnings("all")
   public int getRoot() {
     return this.root;
   }
 
+  /**
+   * 获取根X
+   *
+   * @return 获取到的根X
+   */
   @java.lang.SuppressWarnings("all")
   public short getRootX() {
     return this.rootX;
   }
 
+  /**
+   * 获取根Y
+   *
+   * @return 获取到的根Y
+   */
   @java.lang.SuppressWarnings("all")
   public short getRootY() {
     return this.rootY;
   }
 
+  /**
+   * 获取Deviceid
+   *
+   * @return 获取到的Deviceid
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceid() {
     return this.deviceid;

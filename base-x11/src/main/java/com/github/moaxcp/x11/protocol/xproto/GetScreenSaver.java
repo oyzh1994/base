@@ -10,14 +10,31 @@ public final class GetScreenSaver implements TwoWayRequest<GetScreenSaverReply> 
   public static final String PLUGIN_NAME = "xproto";
   public static final byte OPCODE = 108;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetScreenSaverReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetScreenSaverReply.readGetScreenSaverReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetScreenSaver
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetScreenSaver readGetScreenSaver(X11Input in) throws IOException {
     GetScreenSaver.GetScreenSaverBuilder javaBuilder = GetScreenSaver.builder();
     byte[] pad1 = in.readPad(1);
@@ -37,20 +54,38 @@ public final class GetScreenSaver implements TwoWayRequest<GetScreenSaverReply> 
     return 4;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
 
 
   public static class GetScreenSaverBuilder {
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 4;
     }
 
+    /**
+     * 构造GetScreenSaverBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetScreenSaverBuilder() {
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetScreenSaver build() {
       return new GetScreenSaver();
@@ -63,10 +98,18 @@ public final class GetScreenSaver implements TwoWayRequest<GetScreenSaverReply> 
     }
   }
 
+  /**
+   * 构造GetScreenSaver实例
+   */
   @java.lang.SuppressWarnings("all")
   GetScreenSaver() {
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetScreenSaver.GetScreenSaverBuilder builder() {
     return new GetScreenSaver.GetScreenSaverBuilder();

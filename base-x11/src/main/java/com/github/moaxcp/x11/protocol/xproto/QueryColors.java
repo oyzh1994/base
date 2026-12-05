@@ -12,14 +12,31 @@ public final class QueryColors implements TwoWayRequest<QueryColorsReply> {
   private final int cmap;
   private final int[] pixels;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<QueryColorsReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> QueryColorsReply.readQueryColorsReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取查询Colors
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryColors readQueryColors(X11Input in) throws IOException {
     QueryColors.QueryColorsBuilder javaBuilder = QueryColors.builder();
     int javaStart = 1;
@@ -51,6 +68,11 @@ public final class QueryColors implements TwoWayRequest<QueryColorsReply> {
     return 8 + 4 * pixels.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -62,10 +84,18 @@ public final class QueryColors implements TwoWayRequest<QueryColorsReply> {
     @java.lang.SuppressWarnings("all")
     private int[] pixels;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8 + 4 * pixels.length;
     }
 
+    /**
+     * 构造QueryColorsBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryColorsBuilder() {
     }
@@ -91,6 +121,11 @@ public final class QueryColors implements TwoWayRequest<QueryColorsReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryColors build() {
       return new QueryColors(this.cmap, this.pixels);
@@ -103,6 +138,12 @@ public final class QueryColors implements TwoWayRequest<QueryColorsReply> {
     }
   }
 
+  /**
+   * 构造QueryColors实例
+   *
+   * @param cmap cmap
+   * @param pixels pixels
+   */
   @java.lang.SuppressWarnings("all")
   QueryColors(final int cmap, final int[] pixels) {
     if (pixels == null) {
@@ -112,16 +153,31 @@ public final class QueryColors implements TwoWayRequest<QueryColorsReply> {
     this.pixels = pixels;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryColors.QueryColorsBuilder builder() {
     return new QueryColors.QueryColorsBuilder();
   }
 
+  /**
+   * 获取Cmap
+   *
+   * @return 获取到的Cmap
+   */
   @java.lang.SuppressWarnings("all")
   public int getCmap() {
     return this.cmap;
   }
 
+  /**
+   * 获取Pixels
+   *
+   * @return 获取到的Pixels
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getPixels() {
     return this.pixels;

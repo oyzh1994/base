@@ -7,6 +7,12 @@ import java.net.InetSocketAddress;
  */
 public interface DatagramChannel {
 
+    /**
+     * 发送
+     *
+     * @param target 目标
+     * @param data 数据
+     */
     void send(InetSocketAddress target, byte[] data);
 
     /**
@@ -16,8 +22,16 @@ public interface DatagramChannel {
      */
     ReceiveResult receive();
 
+    /**
+     * 关闭
+     */
     void close();
 
+    /**
+     * 判断是否为Open
+     *
+     * @return 是否满足条件
+     */
     boolean isOpen();
 
     record ReceiveResult(InetSocketAddress source, byte[] packet) {}

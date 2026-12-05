@@ -13,14 +13,31 @@ public final class CreateSegment implements TwoWayRequest<CreateSegmentReply> {
   private final int size;
   private final boolean readOnly;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<CreateSegmentReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> CreateSegmentReply.readCreateSegmentReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取创建片段
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CreateSegment readCreateSegment(X11Input in) throws IOException {
     CreateSegment.CreateSegmentBuilder javaBuilder = CreateSegment.builder();
     byte majorOpcode = in.readCard8();
@@ -51,6 +68,11 @@ public final class CreateSegment implements TwoWayRequest<CreateSegmentReply> {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -64,10 +86,18 @@ public final class CreateSegment implements TwoWayRequest<CreateSegmentReply> {
     @java.lang.SuppressWarnings("all")
     private boolean readOnly;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造CreateSegmentBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CreateSegmentBuilder() {
     }
@@ -99,6 +129,11 @@ public final class CreateSegment implements TwoWayRequest<CreateSegmentReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CreateSegment build() {
       return new CreateSegment(this.shmseg, this.size, this.readOnly);
@@ -111,6 +146,13 @@ public final class CreateSegment implements TwoWayRequest<CreateSegmentReply> {
     }
   }
 
+  /**
+   * 构造CreateSegment实例
+   *
+   * @param shmseg shmseg
+   * @param size 大小
+   * @param readOnly 读取Only
+   */
   @java.lang.SuppressWarnings("all")
   CreateSegment(final int shmseg, final int size, final boolean readOnly) {
     this.shmseg = shmseg;
@@ -118,16 +160,31 @@ public final class CreateSegment implements TwoWayRequest<CreateSegmentReply> {
     this.readOnly = readOnly;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CreateSegment.CreateSegmentBuilder builder() {
     return new CreateSegment.CreateSegmentBuilder();
   }
 
+  /**
+   * 获取Shmseg
+   *
+   * @return 获取到的Shmseg
+   */
   @java.lang.SuppressWarnings("all")
   public int getShmseg() {
     return this.shmseg;
   }
 
+  /**
+   * 判断是否为读取Only
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isReadOnly() {
     return this.readOnly;

@@ -17,10 +17,22 @@ public final class ChangeAlarm implements OneWayRequest {
   private final Int64 delta;
   private final int events;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取ChangeAlarm
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ChangeAlarm readChangeAlarm(X11Input in) throws IOException {
     ChangeAlarm.ChangeAlarmBuilder javaBuilder = ChangeAlarm.builder();
     byte majorOpcode = in.readCard8();
@@ -91,6 +103,11 @@ public final class ChangeAlarm implements OneWayRequest {
     out.writePadAlign(getSize());
   }
 
+  /**
+   * 判断是否为值MaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isValueMaskEnabled(Ca... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -108,6 +125,11 @@ public final class ChangeAlarm implements OneWayRequest {
     return 28 + (Ca.COUNTER.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Ca.VALUE_TYPE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Ca.TEST_TYPE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Ca.EVENTS.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -131,11 +153,22 @@ public final class ChangeAlarm implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int events;
 
+    /**
+     * 获取值Mask
+     *
+     * @param valueMask 值Mask
+     * @return 处理结果
+     */
     private ChangeAlarm.ChangeAlarmBuilder valueMask(int valueMask) {
       this.valueMask = valueMask;
       return this;
     }
 
+    /**
+     * 判断是否为值MaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isValueMaskEnabled(Ca... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -148,6 +181,11 @@ public final class ChangeAlarm implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取值MaskEnable
+     *
+     * @return 处理结果
+     */
     private ChangeAlarm.ChangeAlarmBuilder valueMaskEnable(Ca... maskEnums) {
       for (Ca m : maskEnums) {
         valueMask((int) m.enableFor(valueMask));
@@ -155,6 +193,11 @@ public final class ChangeAlarm implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取值MaskDisable
+     *
+     * @return 处理结果
+     */
     private ChangeAlarm.ChangeAlarmBuilder valueMaskDisable(Ca... maskEnums) {
       for (Ca m : maskEnums) {
         valueMask((int) m.disableFor(valueMask));
@@ -162,58 +205,114 @@ public final class ChangeAlarm implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取计数器
+     *
+     * @param counter 计数器
+     * @return 处理结果
+     */
     public ChangeAlarm.ChangeAlarmBuilder counter(int counter) {
       this.counter = counter;
       valueMaskEnable(Ca.COUNTER);
       return this;
     }
 
+    /**
+     * 获取值类型
+     *
+     * @param valueType 值类型
+     * @return 处理结果
+     */
     public ChangeAlarm.ChangeAlarmBuilder valueType(int valueType) {
       this.valueType = valueType;
       valueMaskEnable(Ca.VALUE_TYPE);
       return this;
     }
 
+    /**
+     * 获取值类型
+     *
+     * @param valueType 值类型
+     * @return 处理结果
+     */
     public ChangeAlarm.ChangeAlarmBuilder valueType(Valuetype valueType) {
       this.valueType = (int) valueType.getValue();
       valueMaskEnable(Ca.VALUE_TYPE);
       return this;
     }
 
+    /**
+     * 获取值
+     *
+     * @param value 值
+     * @return 处理结果
+     */
     public ChangeAlarm.ChangeAlarmBuilder value(Int64 value) {
       this.value = value;
       valueMaskEnable(Ca.VALUE);
       return this;
     }
 
+    /**
+     * 测试类型
+     *
+     * @param testType test类型
+     * @return 处理结果
+     */
     public ChangeAlarm.ChangeAlarmBuilder testType(int testType) {
       this.testType = testType;
       valueMaskEnable(Ca.TEST_TYPE);
       return this;
     }
 
+    /**
+     * 测试类型
+     *
+     * @param testType test类型
+     * @return 处理结果
+     */
     public ChangeAlarm.ChangeAlarmBuilder testType(Testtype testType) {
       this.testType = (int) testType.getValue();
       valueMaskEnable(Ca.TEST_TYPE);
       return this;
     }
 
+    /**
+     * 获取delta
+     *
+     * @param delta delta
+     * @return 处理结果
+     */
     public ChangeAlarm.ChangeAlarmBuilder delta(Int64 delta) {
       this.delta = delta;
       valueMaskEnable(Ca.DELTA);
       return this;
     }
 
+    /**
+     * 获取events
+     *
+     * @param events events
+     * @return 处理结果
+     */
     public ChangeAlarm.ChangeAlarmBuilder events(int events) {
       this.events = events;
       valueMaskEnable(Ca.EVENTS);
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 28 + (Ca.COUNTER.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Ca.VALUE_TYPE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Ca.TEST_TYPE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Ca.EVENTS.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0);
     }
 
+    /**
+     * 构造ChangeAlarmBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ChangeAlarmBuilder() {
     }
@@ -227,6 +326,11 @@ public final class ChangeAlarm implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ChangeAlarm build() {
       return new ChangeAlarm(this.id, this.valueMask, this.counter, this.valueType, this.value, this.testType, this.delta, this.events);
@@ -239,6 +343,18 @@ public final class ChangeAlarm implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造ChangeAlarm实例
+   *
+   * @param id 标识
+   * @param valueMask 值Mask
+   * @param counter 计数器
+   * @param valueType 值类型
+   * @param value 值
+   * @param testType test类型
+   * @param delta delta
+   * @param events events
+   */
   @java.lang.SuppressWarnings("all")
   ChangeAlarm(final int id, final int valueMask, final int counter, final int valueType, final Int64 value, final int testType, final Int64 delta, final int events) {
     this.id = id;
@@ -251,46 +367,91 @@ public final class ChangeAlarm implements OneWayRequest {
     this.events = events;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ChangeAlarm.ChangeAlarmBuilder builder() {
     return new ChangeAlarm.ChangeAlarmBuilder();
   }
 
+  /**
+   * 获取标识
+   *
+   * @return 获取到的标识
+   */
   @java.lang.SuppressWarnings("all")
   public int getId() {
     return this.id;
   }
 
+  /**
+   * 获取值Mask
+   *
+   * @return 获取到的值Mask
+   */
   @java.lang.SuppressWarnings("all")
   public int getValueMask() {
     return this.valueMask;
   }
 
+  /**
+   * 获取计数器
+   *
+   * @return 获取到的计数器
+   */
   @java.lang.SuppressWarnings("all")
   public int getCounter() {
     return this.counter;
   }
 
+  /**
+   * 获取值类型
+   *
+   * @return 获取到的值类型
+   */
   @java.lang.SuppressWarnings("all")
   public int getValueType() {
     return this.valueType;
   }
 
+  /**
+   * 获取值
+   *
+   * @return 获取到的值
+   */
   @java.lang.SuppressWarnings("all")
   public Int64 getValue() {
     return this.value;
   }
 
+  /**
+   * 获取Test类型
+   *
+   * @return 获取到的Test类型
+   */
   @java.lang.SuppressWarnings("all")
   public int getTestType() {
     return this.testType;
   }
 
+  /**
+   * 获取Delta
+   *
+   * @return 获取到的Delta
+   */
   @java.lang.SuppressWarnings("all")
   public Int64 getDelta() {
     return this.delta;
   }
 
+  /**
+   * 获取Events
+   *
+   * @return 获取到的Events
+   */
   @java.lang.SuppressWarnings("all")
   public int getEvents() {
     return this.events;

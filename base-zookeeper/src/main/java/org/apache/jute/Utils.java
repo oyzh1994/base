@@ -84,6 +84,12 @@ public class Utils {
         return sb.toString();
     }
 
+    /**
+     * 获取h2c
+     *
+     * @param ch ch
+     * @return 处理结果
+     */
     static private int h2c(char ch) {
       if (ch >= '0' && ch <= '9') {
         return ch - '0';
@@ -267,6 +273,17 @@ public class Utils {
         stream.write(barr);
         return stream.toByteArray();
     }
+    /**
+     * 获取compare字节数组
+     *
+     * @param b1 b1
+     * @param off1 off1
+     * @param len1 len1
+     * @param b2 b2
+     * @param off2 off2
+     * @param len2 len2
+     * @return 处理结果
+     */
     public static int compareBytes(byte b1[], int off1, int len1, byte b2[], int off2, int len2) {
         int i;
         for(i=0; i < len1 && i < len2; i++) {

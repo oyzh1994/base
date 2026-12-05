@@ -10,6 +10,13 @@ public final class Trap implements XStruct {
   private final Spanfix top;
   private final Spanfix bot;
 
+  /**
+   * 读取Trap
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Trap readTrap(X11Input in) throws IOException {
     Trap.TrapBuilder javaBuilder = Trap.builder();
     Spanfix top = Spanfix.readSpanfix(in);
@@ -30,6 +37,11 @@ public final class Trap implements XStruct {
     return 24;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -41,10 +53,18 @@ public final class Trap implements XStruct {
     @java.lang.SuppressWarnings("all")
     private Spanfix bot;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 24;
     }
 
+    /**
+     * 构造TrapBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     TrapBuilder() {
     }
@@ -73,6 +93,11 @@ public final class Trap implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Trap build() {
       return new Trap(this.top, this.bot);
@@ -85,6 +110,12 @@ public final class Trap implements XStruct {
     }
   }
 
+  /**
+   * 构造Trap实例
+   *
+   * @param top top
+   * @param bot bot
+   */
   @java.lang.SuppressWarnings("all")
   Trap(final Spanfix top, final Spanfix bot) {
     if (top == null) {
@@ -97,16 +128,31 @@ public final class Trap implements XStruct {
     this.bot = bot;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Trap.TrapBuilder builder() {
     return new Trap.TrapBuilder();
   }
 
+  /**
+   * 获取Top
+   *
+   * @return 获取到的Top
+   */
   @java.lang.SuppressWarnings("all")
   public Spanfix getTop() {
     return this.top;
   }
 
+  /**
+   * 获取Bot
+   *
+   * @return 获取到的Bot
+   */
   @java.lang.SuppressWarnings("all")
   public Spanfix getBot() {
     return this.bot;

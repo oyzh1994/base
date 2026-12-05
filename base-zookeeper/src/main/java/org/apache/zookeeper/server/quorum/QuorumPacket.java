@@ -33,8 +33,19 @@ public class QuorumPacket implements Record {
   private long zxid;
   private byte[] data;
   private java.util.List<org.apache.zookeeper.data.Id> authinfo;
+  /**
+   * 构造QuorumPacket实例
+   */
   public QuorumPacket() {
   }
+  /**
+   * 构造QuorumPacket实例
+   *
+   * @param type 类型
+   * @param zxid ZXID
+   * @param data 数据
+   * @param authinfo authinfo
+   */
   public QuorumPacket(
         int type,
         long zxid,
@@ -45,30 +56,77 @@ public class QuorumPacket implements Record {
     this.data=data;
     this.authinfo=authinfo;
   }
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   public int getType() {
     return type;
   }
+  /**
+   * 设置类型
+   *
+   * @param m_ m
+   */
   public void setType(int m_) {
     type=m_;
   }
+  /**
+   * 获取ZXID
+   *
+   * @return 获取到的ZXID
+   */
   public long getZxid() {
     return zxid;
   }
+  /**
+   * 设置ZXID
+   *
+   * @param m_ m
+   */
   public void setZxid(long m_) {
     zxid=m_;
   }
+  /**
+   * 获取数据
+   *
+   * @return 获取到的数据
+   */
   public byte[] getData() {
     return data;
   }
+  /**
+   * 设置数据
+   *
+   * @param m_ m
+   */
   public void setData(byte[] m_) {
     data=m_;
   }
+  /**
+   * 获取Authinfo
+   *
+   * @return 获取到的Authinfo
+   */
   public java.util.List<org.apache.zookeeper.data.Id> getAuthinfo() {
     return authinfo;
   }
+  /**
+   * 设置Authinfo
+   *
+   * @param m_ m
+   */
   public void setAuthinfo(java.util.List<org.apache.zookeeper.data.Id> m_) {
     authinfo=m_;
   }
+  /**
+   * 序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void serialize(OutputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(this,tag);
     a_.writeInt(type,"type");
@@ -86,6 +144,13 @@ public class QuorumPacket implements Record {
     }
     a_.endRecord(this,tag);
   }
+  /**
+   * 反序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void deserialize(InputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(tag);
     type=a_.readInt("type");
@@ -105,6 +170,11 @@ public class QuorumPacket implements Record {
     }
     a_.endRecord(tag);
 }
+  /**
+   * 转换为字符串
+   *
+   * @return 结果字符串
+   */
   public String toString() {
     try {
       java.io.ByteArrayOutputStream s =
@@ -132,17 +202,42 @@ public class QuorumPacket implements Record {
     }
     return "ERROR";
   }
+  /**
+   * 写入
+   *
+   * @param out out
+   * @throws java.io.IOException 异常
+   */
   public void write(java.io.DataOutput out) throws java.io.IOException {
     BinaryOutputArchive archive = new BinaryOutputArchive(out);
     serialize(archive, "");
   }
+  /**
+   * 读取Fields
+   *
+   * @param in in
+   * @throws java.io.IOException 异常
+   */
   public void readFields(java.io.DataInput in) throws java.io.IOException {
     BinaryInputArchive archive = new BinaryInputArchive(in);
     deserialize(archive, "");
   }
+  /**
+   * 比较大小
+   *
+   * @param peer_ peer
+   * @return 处理结果
+   * @throws ClassCastException 异常
+   */
   public int compareTo (Object peer_) throws ClassCastException {
     throw new UnsupportedOperationException("comparing QuorumPacket is unimplemented");
   }
+  /**
+   * 比较对象是否相等
+   *
+   * @param peer_ peer
+   * @return 是否满足条件
+   */
   public boolean equals(Object peer_) {
     if (!(peer_ instanceof QuorumPacket)) {
       return false;
@@ -162,6 +257,11 @@ public class QuorumPacket implements Record {
     if (!ret) return ret;
      return ret;
   }
+  /**
+   * 获取哈希码
+   *
+   * @return 判断是否成立
+   */
   public int hashCode() {
     int result = 17;
     int ret;
@@ -175,6 +275,11 @@ public class QuorumPacket implements Record {
     result = 37*result + ret;
     return result;
   }
+  /**
+   * 获取signature
+   *
+   * @return 结果字符串
+   */
   public static String signature() {
     return "LQuorumPacket(ilB[LId(ss)])";
   }

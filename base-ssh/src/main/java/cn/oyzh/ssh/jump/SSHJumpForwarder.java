@@ -39,6 +39,17 @@ public class SSHJumpForwarder extends SSHForwarder {
         return this.initSession(connect, connect.getHost(), connect.getPort(), null);
     }
 
+    /**
+     * 初始化会话
+     *
+     * @param connect connect
+     * @param host 主机
+     * @param port 端口
+     * @param proxyConfig proxy配置
+     * @return 处理结果
+     * @throws JSchException 异常
+     * @throws AgentProxyException 异常
+     */
     private Session initSession(SSHConnect connect, String host, int port, SSHProxyConfig proxyConfig)
             throws JSchException, AgentProxyException {
         boolean legacyAlgorithms = false;
@@ -71,6 +82,17 @@ public class SSHJumpForwarder extends SSHForwarder {
         }
     }
 
+    /**
+     * 创建会话
+     *
+     * @param connect connect
+     * @param host 主机
+     * @param port 端口
+     * @param proxyConfig proxy配置
+     * @return 处理结果
+     * @throws JSchException 异常
+     * @throws AgentProxyException 异常
+     */
     private Session createSession(SSHConnect connect, String host, int port, SSHProxyConfig proxyConfig)
             throws JSchException, AgentProxyException {
         JSch jsch = SSHHolder.newJsch();

@@ -58,20 +58,51 @@ public abstract class ServerCnxn implements Stats, Watcher {
      */
     boolean isOldClient = true;
 
+    /**
+     * 获取会话超时时间
+     *
+     * @return 获取到的会话超时时间
+     */
     abstract int getSessionTimeout();
 
+    /**
+     * 关闭
+     */
     abstract void close();
 
+    /**
+     * 发送响应
+     *
+     * @param h h
+     * @param r r
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public abstract void sendResponse(ReplyHeader h, Record r, String tag)
         throws IOException;
 
     /* notify the client the session is closing and close/cleanup socket */
     abstract void sendCloseSession();
 
+    /**
+     * 处理
+     *
+     * @param event 事件
+     */
     public abstract void process(WatchedEvent event);
 
+    /**
+     * 获取会话标识
+     *
+     * @return 获取到的会话标识
+     */
     public abstract long getSessionId();
 
+    /**
+     * 设置会话标识
+     *
+     * @param sessionId 会话标识
+     */
     abstract void setSessionId(long sessionId);
 
     /** auth info for the cnxn, returns an unmodifyable list */
@@ -79,22 +110,49 @@ public abstract class ServerCnxn implements Stats, Watcher {
         return Collections.unmodifiableList(authInfo);
     }
 
+    /**
+     * 添加Auth信息
+     *
+     * @param id 标识
+     */
     public void addAuthInfo(Id id) {
         if (authInfo.contains(id) == false) {
             authInfo.add(id);
         }
     }
 
+    /**
+     * 删除Auth信息
+     *
+     * @param id 标识
+     * @return 是否满足条件
+     */
     public boolean removeAuthInfo(Id id) {
         return authInfo.remove(id);
     }
 
+    /**
+     * 发送缓冲区
+     *
+     * @param closeConn close连接
+     */
     abstract void sendBuffer(ByteBuffer closeConn);
 
+    /**
+     * 启用Recv
+     */
     abstract void enableRecv();
 
+    /**
+     * 禁用Recv
+     */
     abstract void disableRecv();
 
+    /**
+     * 设置会话超时时间
+     *
+     * @param sessionTimeout 会话超时时间
+     */
     abstract void setSessionTimeout(int sessionTimeout);
 
     protected ZooKeeperSaslServer zooKeeperSaslServer = null;
@@ -102,6 +160,11 @@ public abstract class ServerCnxn implements Stats, Watcher {
     protected static class CloseRequestException extends IOException {
         private static final long serialVersionUID = -7854505709816442681L;
 
+        /**
+         * 构造CloseRequestException实例
+         *
+         * @param msg 消息
+         */
         public CloseRequestException(String msg) {
             super(msg);
         }
@@ -110,15 +173,28 @@ public abstract class ServerCnxn implements Stats, Watcher {
     protected static class EndOfStreamException extends IOException {
         private static final long serialVersionUID = -8255690282104294178L;
 
+        /**
+         * 构造EndOfStreamException实例
+         *
+         * @param msg 消息
+         */
         public EndOfStreamException(String msg) {
             super(msg);
         }
 
+        /**
+         * 转换为字符串
+         *
+         * @return 结果字符串
+         */
         public String toString() {
             return "EndOfStreamException: " + getMessage();
         }
     }
 
+    /**
+     * 执行数据包Received处理
+     */
     protected void packetReceived() {
         incrPacketsReceived();
         ServerStats serverStats = serverStats();
@@ -127,6 +203,9 @@ public abstract class ServerCnxn implements Stats, Watcher {
         }
     }
 
+    /**
+     * 执行数据包Sent处理
+     */
     protected void packetSent() {
         incrPacketsSent();
         ServerStats serverStats = serverStats();
@@ -135,6 +214,11 @@ public abstract class ServerCnxn implements Stats, Watcher {
         }
     }
 
+    /**
+     * 获取服务端统计信息
+     *
+     * @return 处理结果
+     */
     protected abstract ServerStats serverStats();
 
     protected final Date established = new Date();
@@ -153,6 +237,9 @@ public abstract class ServerCnxn implements Stats, Watcher {
     protected long count;
     protected long totalLatency;
 
+    /**
+     * 重置统计信息
+     */
     public synchronized void resetStats() {
         packetsReceived.set(0);
         packetsSent.set(0);
@@ -168,17 +255,41 @@ public abstract class ServerCnxn implements Stats, Watcher {
         totalLatency = 0;
     }
 
+    /**
+     * 获取incrPacketsReceived
+     *
+     * @return 处理结果
+     */
     protected long incrPacketsReceived() {
         return packetsReceived.incrementAndGet();
     }
 
+    /**
+     * 执行incrOutstandingRequests处理
+     *
+     * @param h h
+     */
     protected void incrOutstandingRequests(RequestHeader h) {
     }
 
+    /**
+     * 获取incrPacketsSent
+     *
+     * @return 处理结果
+     */
     protected long incrPacketsSent() {
         return packetsSent.incrementAndGet();
     }
 
+    /**
+     * 更新统计信息For响应
+     *
+     * @param cxid cxid
+     * @param zxid ZXID
+     * @param op 操作
+     * @param start start
+     * @param end end
+     */
     protected synchronized void updateStatsForResponse(long cxid, long zxid,
             String op, long start, long end)
     {
@@ -202,57 +313,112 @@ public abstract class ServerCnxn implements Stats, Watcher {
         totalLatency += elapsed;
     }
 
+    /**
+     * 获取Established
+     *
+     * @return 获取到的Established
+     */
     public Date getEstablished() {
         return (Date)established.clone();
     }
 
+    /**
+     * 获取OutstandingRequests
+     *
+     * @return 获取到的OutstandingRequests
+     */
     public abstract long getOutstandingRequests();
 
+    /**
+     * 获取PacketsReceived
+     *
+     * @return 获取到的PacketsReceived
+     */
     public long getPacketsReceived() {
         return packetsReceived.longValue();
     }
 
+    /**
+     * 获取PacketsSent
+     *
+     * @return 获取到的PacketsSent
+     */
     public long getPacketsSent() {
         return packetsSent.longValue();
     }
 
+    /**
+     * 获取最小值Latency
+     *
+     * @return 获取到的最小值Latency
+     */
     public synchronized long getMinLatency() {
         return minLatency == Long.MAX_VALUE ? 0 : minLatency;
     }
 
+    /**
+     * 获取AvgLatency
+     *
+     * @return 获取到的AvgLatency
+     */
     public synchronized long getAvgLatency() {
         return count == 0 ? 0 : totalLatency / count;
     }
 
+    /**
+     * 获取最大值Latency
+     *
+     * @return 获取到的最大值Latency
+     */
     public synchronized long getMaxLatency() {
         return maxLatency;
     }
 
+    /**
+     * 获取LastOperation
+     *
+     * @return 获取到的LastOperation
+     */
     public synchronized String getLastOperation() {
         return lastOp;
     }
 
+    /**
+     * 获取LastCxid
+     *
+     * @return 获取到的LastCxid
+     */
     public synchronized long getLastCxid() {
         return lastCxid;
     }
 
+    /**
+     * 获取LastZXID
+     *
+     * @return 获取到的LastZXID
+     */
     public synchronized long getLastZxid() {
         return lastZxid;
     }
 
+    /**
+     * 获取Last响应时间
+     *
+     * @return 获取到的Last响应时间
+     */
     public synchronized long getLastResponseTime() {
         return lastResponseTime;
     }
 
+    /**
+     * 获取LastLatency
+     *
+     * @return 获取到的LastLatency
+     */
     public synchronized long getLastLatency() {
         return lastLatency;
     }
 
-    /**
-     * Prints detailed stats information for the connection.
-     *
-     * @see dumpConnectionInfo(PrintWriter, boolean) for brief stats
-     */
     @Override
     public String toString() {
         StringWriter sw = new StringWriter();
@@ -263,10 +429,35 @@ public abstract class ServerCnxn implements Stats, Watcher {
         return sw.toString();
     }
 
+    /**
+     * 获取RemoteSocket地址
+     *
+     * @return 获取到的RemoteSocket地址
+     */
     public abstract InetSocketAddress getRemoteSocketAddress();
+    /**
+     * 获取InterestOps
+     *
+     * @return 获取到的InterestOps
+     */
     public abstract int getInterestOps();
+    /**
+     * 判断是否为Secure
+     *
+     * @return 是否满足条件
+     */
     public abstract boolean isSecure();
+    /**
+     * 获取客户端CertificateChain
+     *
+     * @return 获取到的客户端CertificateChain
+     */
     public abstract Certificate[] getClientCertificateChain();
+    /**
+     * 设置客户端CertificateChain
+     *
+     * @param chain chain
+     */
     public abstract void setClientCertificateChain(Certificate[] chain);
 
     /**
@@ -321,6 +512,12 @@ public abstract class ServerCnxn implements Stats, Watcher {
         pwriter.print(")");
     }
 
+    /**
+     * 获取连接信息
+     *
+     * @param brief brief
+     * @return 获取到的连接信息
+     */
     public synchronized Map<String, Object> getConnectionInfo(boolean brief) {
         Map<String, Object> info = new LinkedHashMap<String, Object>();
         info.put("remote_socket_address", getRemoteSocketAddress());

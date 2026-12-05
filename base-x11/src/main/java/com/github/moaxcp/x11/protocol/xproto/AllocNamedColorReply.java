@@ -16,6 +16,15 @@ public final class AllocNamedColorReply implements XReply {
   private final short visualGreen;
   private final short visualBlue;
 
+  /**
+   * 读取AllocNamed颜色Reply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static AllocNamedColorReply readAllocNamedColorReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     AllocNamedColorReply.AllocNamedColorReplyBuilder javaBuilder = AllocNamedColorReply.builder();
     int length = in.readCard32();
@@ -58,6 +67,11 @@ public final class AllocNamedColorReply implements XReply {
     return 24;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -81,10 +95,18 @@ public final class AllocNamedColorReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private short visualBlue;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 24;
     }
 
+    /**
+     * 构造AllocNamedColorReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     AllocNamedColorReplyBuilder() {
     }
@@ -161,6 +183,11 @@ public final class AllocNamedColorReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public AllocNamedColorReply build() {
       return new AllocNamedColorReply(this.sequenceNumber, this.pixel, this.exactRed, this.exactGreen, this.exactBlue, this.visualRed, this.visualGreen, this.visualBlue);
@@ -173,6 +200,18 @@ public final class AllocNamedColorReply implements XReply {
     }
   }
 
+  /**
+   * 构造AllocNamedColorReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param pixel pixel
+   * @param exactRed exactRed
+   * @param exactGreen exactGreen
+   * @param exactBlue exactBlue
+   * @param visualRed visualRed
+   * @param visualGreen visualGreen
+   * @param visualBlue visualBlue
+   */
   @java.lang.SuppressWarnings("all")
   AllocNamedColorReply(final short sequenceNumber, final int pixel, final short exactRed, final short exactGreen, final short exactBlue, final short visualRed, final short visualGreen, final short visualBlue) {
     this.sequenceNumber = sequenceNumber;
@@ -185,46 +224,91 @@ public final class AllocNamedColorReply implements XReply {
     this.visualBlue = visualBlue;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static AllocNamedColorReply.AllocNamedColorReplyBuilder builder() {
     return new AllocNamedColorReply.AllocNamedColorReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Pixel
+   *
+   * @return 获取到的Pixel
+   */
   @java.lang.SuppressWarnings("all")
   public int getPixel() {
     return this.pixel;
   }
 
+  /**
+   * 获取ExactRed
+   *
+   * @return 获取到的ExactRed
+   */
   @java.lang.SuppressWarnings("all")
   public short getExactRed() {
     return this.exactRed;
   }
 
+  /**
+   * 获取ExactGreen
+   *
+   * @return 获取到的ExactGreen
+   */
   @java.lang.SuppressWarnings("all")
   public short getExactGreen() {
     return this.exactGreen;
   }
 
+  /**
+   * 获取ExactBlue
+   *
+   * @return 获取到的ExactBlue
+   */
   @java.lang.SuppressWarnings("all")
   public short getExactBlue() {
     return this.exactBlue;
   }
 
+  /**
+   * 获取VisualRed
+   *
+   * @return 获取到的VisualRed
+   */
   @java.lang.SuppressWarnings("all")
   public short getVisualRed() {
     return this.visualRed;
   }
 
+  /**
+   * 获取VisualGreen
+   *
+   * @return 获取到的VisualGreen
+   */
   @java.lang.SuppressWarnings("all")
   public short getVisualGreen() {
     return this.visualGreen;
   }
 
+  /**
+   * 获取VisualBlue
+   *
+   * @return 获取到的VisualBlue
+   */
   @java.lang.SuppressWarnings("all")
   public short getVisualBlue() {
     return this.visualBlue;

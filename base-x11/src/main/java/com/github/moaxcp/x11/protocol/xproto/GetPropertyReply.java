@@ -14,6 +14,15 @@ public final class GetPropertyReply implements XReply {
   private final int valueLen;
   private final byte[] value;
 
+  /**
+   * 读取Get属性Reply
+   *
+   * @param format 格式
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetPropertyReply readGetPropertyReply(byte format, short sequenceNumber, X11Input in) throws IOException {
     GetPropertyReply.GetPropertyReplyBuilder javaBuilder = GetPropertyReply.builder();
     int length = in.readCard32();
@@ -54,6 +63,11 @@ public final class GetPropertyReply implements XReply {
     return 32 + 1 * value.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -73,10 +87,18 @@ public final class GetPropertyReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private byte[] value;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + 1 * value.length;
     }
 
+    /**
+     * 构造GetPropertyReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetPropertyReplyBuilder() {
     }
@@ -138,6 +160,11 @@ public final class GetPropertyReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetPropertyReply build() {
       return new GetPropertyReply(this.format, this.sequenceNumber, this.type, this.bytesAfter, this.valueLen, this.value);
@@ -150,6 +177,16 @@ public final class GetPropertyReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetPropertyReply实例
+   *
+   * @param format 格式
+   * @param sequenceNumber sequence数值
+   * @param type 类型
+   * @param bytesAfter 字节数组After
+   * @param valueLen 值Len
+   * @param value 值
+   */
   @java.lang.SuppressWarnings("all")
   GetPropertyReply(final byte format, final short sequenceNumber, final int type, final int bytesAfter, final int valueLen, final byte[] value) {
     if (value == null) {
@@ -163,36 +200,71 @@ public final class GetPropertyReply implements XReply {
     this.value = value;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetPropertyReply.GetPropertyReplyBuilder builder() {
     return new GetPropertyReply.GetPropertyReplyBuilder();
   }
 
+  /**
+   * 获取格式
+   *
+   * @return 获取到的格式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFormat() {
     return this.format;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public int getType() {
     return this.type;
   }
 
+  /**
+   * 获取字节数组After
+   *
+   * @return 获取到的字节数组After
+   */
   @java.lang.SuppressWarnings("all")
   public int getBytesAfter() {
     return this.bytesAfter;
   }
 
+  /**
+   * 获取值Len
+   *
+   * @return 获取到的值Len
+   */
   @java.lang.SuppressWarnings("all")
   public int getValueLen() {
     return this.valueLen;
   }
 
+  /**
+   * 获取值
+   *
+   * @return 获取到的值
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getValue() {
     return this.value;

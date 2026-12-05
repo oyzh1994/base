@@ -12,10 +12,22 @@ public final class SetProviderOutputSource implements OneWayRequest {
   private final int sourceProvider;
   private final int configTimestamp;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetProvider输出来源
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetProviderOutputSource readSetProviderOutputSource(X11Input in) throws IOException {
     SetProviderOutputSource.SetProviderOutputSourceBuilder javaBuilder = SetProviderOutputSource.builder();
     byte majorOpcode = in.readCard8();
@@ -44,6 +56,11 @@ public final class SetProviderOutputSource implements OneWayRequest {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -57,10 +74,18 @@ public final class SetProviderOutputSource implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int configTimestamp;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造SetProviderOutputSourceBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetProviderOutputSourceBuilder() {
     }
@@ -92,6 +117,11 @@ public final class SetProviderOutputSource implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetProviderOutputSource build() {
       return new SetProviderOutputSource(this.provider, this.sourceProvider, this.configTimestamp);
@@ -104,6 +134,13 @@ public final class SetProviderOutputSource implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetProviderOutputSource实例
+   *
+   * @param provider provider
+   * @param sourceProvider 来源Provider
+   * @param configTimestamp 配置Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   SetProviderOutputSource(final int provider, final int sourceProvider, final int configTimestamp) {
     this.provider = provider;
@@ -111,21 +148,41 @@ public final class SetProviderOutputSource implements OneWayRequest {
     this.configTimestamp = configTimestamp;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetProviderOutputSource.SetProviderOutputSourceBuilder builder() {
     return new SetProviderOutputSource.SetProviderOutputSourceBuilder();
   }
 
+  /**
+   * 获取Provider
+   *
+   * @return 获取到的Provider
+   */
   @java.lang.SuppressWarnings("all")
   public int getProvider() {
     return this.provider;
   }
 
+  /**
+   * 获取来源Provider
+   *
+   * @return 获取到的来源Provider
+   */
   @java.lang.SuppressWarnings("all")
   public int getSourceProvider() {
     return this.sourceProvider;
   }
 
+  /**
+   * 获取配置Timestamp
+   *
+   * @return 获取到的配置Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getConfigTimestamp() {
     return this.configTimestamp;

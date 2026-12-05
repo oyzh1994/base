@@ -37,6 +37,15 @@ public class WatchDeregistration {
     private final boolean local;
     private final ZKWatchManager zkManager;
 
+    /**
+     * 构造WatchDeregistration实例
+     *
+     * @param clientPath 客户端路径
+     * @param watcher watcher
+     * @param watcherType watcher类型
+     * @param local local
+     * @param zkManager zkManager
+     */
     public WatchDeregistration(String clientPath, Watcher watcher,
             WatcherType watcherType, boolean local, ZKWatchManager zkManager) {
         this.clientPath = clientPath;

@@ -24,10 +24,22 @@ import org.apache.zookeeper.server.ServerCnxn;
 
 public class IPAuthenticationProvider implements AuthenticationProvider {
 
+    /**
+     * 获取Scheme
+     *
+     * @return 获取到的Scheme
+     */
     public String getScheme() {
         return "ip";
     }
 
+    /**
+     * 处理Authentication
+     *
+     * @param cnxn 连接
+     * @param authData auth数据
+     * @return 处理结果
+     */
     public KeeperException.Code
         handleAuthentication(ServerCnxn cnxn, byte[] authData)
     {
@@ -44,6 +56,12 @@ public class IPAuthenticationProvider implements AuthenticationProvider {
         return b;
     }
 
+    /**
+     * 获取v4addr2字节数组
+     *
+     * @param addr addr
+     * @return 结果集合
+     */
     private byte[] v4addr2Bytes(String addr) {
         String parts[] = addr.split("\\.", -1);
         if (parts.length != 4) {
@@ -65,6 +83,12 @@ public class IPAuthenticationProvider implements AuthenticationProvider {
         return b;
     }
 
+    /**
+     * 执行mask处理
+     *
+     * @param b 参数
+     * @param bits bits
+     */
     private void mask(byte b[], int bits) {
         int start = bits / 8;
         int startMask = (1 << (8 - (bits % 8))) - 1;
@@ -76,6 +100,13 @@ public class IPAuthenticationProvider implements AuthenticationProvider {
         }
     }
 
+    /**
+     * 判断是否matches
+     *
+     * @param id 标识
+     * @param aclExpr aclExpr
+     * @return 是否满足条件
+     */
     public boolean matches(String id, String aclExpr) {
         String parts[] = aclExpr.split("/", 2);
         byte aclAddr[] = addr2Bytes(parts[0]);
@@ -107,10 +138,21 @@ public class IPAuthenticationProvider implements AuthenticationProvider {
         return true;
     }
 
+    /**
+     * 判断是否为Authenticated
+     *
+     * @return 是否满足条件
+     */
     public boolean isAuthenticated() {
         return false;
     }
 
+    /**
+     * 判断是否为Valid
+     *
+     * @param id 标识
+     * @return 是否满足条件
+     */
     public boolean isValid(String id) {
         String parts[] = id.split("/", 2);
         byte aclAddr[] = addr2Bytes(parts[0]);

@@ -37,6 +37,15 @@ public class JSchDynamicForwarder implements AutoCloseable {
 
     private final Thread acceptThread;
 
+    /**
+     * 构造JSchDynamicForwarder实例
+     *
+     * @param session 会话
+     * @param bindAddress bind地址
+     * @param port 端口
+     * @param connectTimeout connect超时时间
+     * @throws IOException 异常
+     */
     public JSchDynamicForwarder(Session session, String bindAddress, int port, int connectTimeout) throws IOException {
         this.session = session;
         this.connectTimeout = connectTimeout > 0 ? connectTimeout : 30_000;
@@ -53,10 +62,18 @@ public class JSchDynamicForwarder implements AutoCloseable {
         this.acceptThread.start();
     }
 
+    /**
+     * 获取Local端口
+     *
+     * @return 获取到的Local端口
+     */
     public int getLocalPort() {
         return this.serverSocket.getLocalPort();
     }
 
+    /**
+     * 接受Loop
+     */
     private void acceptLoop() {
         while (!this.closed.get() && !this.serverSocket.isClosed()) {
             try {
@@ -110,10 +127,20 @@ public class JSchDynamicForwarder implements AutoCloseable {
 
         private volatile ChannelDirectTCPIP channel;
 
+        /**
+         * 构造Connection实例
+         *
+         * @param socket socket
+         */
         private Connection(Socket socket) {
             this.socket = socket;
         }
 
+        /**
+         * 执行运行逻辑
+         *
+         * @throws IOException 异常
+         */
         private void run() throws IOException {
             this.socket.setSoTimeout(JSchDynamicForwarder.this.connectTimeout);
             try {
@@ -131,6 +158,12 @@ public class JSchDynamicForwarder implements AutoCloseable {
             }
         }
 
+        /**
+         * 运行Socks4
+         *
+         * @param input 输入
+         * @throws IOException 异常
+         */
         private void runSocks4(DataInputStream input) throws IOException {
             int command = input.readUnsignedByte();
             int port = input.readUnsignedShort();
@@ -156,6 +189,12 @@ public class JSchDynamicForwarder implements AutoCloseable {
             this.pipe();
         }
 
+        /**
+         * 运行Socks5
+         *
+         * @param input 输入
+         * @throws IOException 异常
+         */
         private void runSocks5(DataInputStream input) throws IOException {
             int methods = input.readUnsignedByte();
             boolean noAuth = false;
@@ -200,6 +239,13 @@ public class JSchDynamicForwarder implements AutoCloseable {
             this.pipe();
         }
 
+        /**
+         * 打开通道
+         *
+         * @param host 主机
+         * @param port 端口
+         * @throws Exception 异常
+         */
         private void openChannel(String host, int port) throws Exception {
             if (host == null || host.isBlank() || port < 1 || port > 65535) {
                 throw new IOException("invalid forwarding target: " + host + ":" + port);
@@ -220,6 +266,11 @@ public class JSchDynamicForwarder implements AutoCloseable {
             }
         }
 
+        /**
+         * 执行管道处理
+         *
+         * @throws IOException 异常
+         */
         private void pipe() throws IOException {
             // 协商阶段使用连接超时；进入数据转发后必须允许长连接空闲。
             this.socket.setSoTimeout(0);
@@ -255,11 +306,24 @@ public class JSchDynamicForwarder implements AutoCloseable {
             }
         }
 
+        /**
+         * 复制
+         *
+         * @param input 输入
+         * @param output 输出
+         * @throws IOException 异常
+         */
         private void copy(InputStream input, OutputStream output) throws IOException {
             input.transferTo(output);
             output.flush();
         }
 
+        /**
+         * 写入Socks4Reply
+         *
+         * @param success success
+         * @throws IOException 异常
+         */
         private void writeSocks4Reply(boolean success) throws IOException {
             // SSH direct-tcpip 不暴露远端绑定地址，使用规范允许的未知地址占位。
             OutputStream output = this.socket.getOutputStream();
@@ -267,6 +331,12 @@ public class JSchDynamicForwarder implements AutoCloseable {
             output.flush();
         }
 
+        /**
+         * 写入Socks5Reply
+         *
+         * @param status 状态
+         * @throws IOException 异常
+         */
         private void writeSocks5Reply(int status) throws IOException {
             // SSH direct-tcpip 不返回 BND.ADDR/BND.PORT，使用 0.0.0.0:0 表示未知。
             OutputStream output = this.socket.getOutputStream();
@@ -286,6 +356,13 @@ public class JSchDynamicForwarder implements AutoCloseable {
         }
     }
 
+    /**
+     * 读取UntilNull
+     *
+     * @param input 输入
+     * @return 结果字符串
+     * @throws IOException 异常
+     */
     private static String readUntilNull(DataInputStream input) throws IOException {
         StringBuilder result = new StringBuilder();
         int value;
@@ -301,6 +378,14 @@ public class JSchDynamicForwarder implements AutoCloseable {
         return result.toString();
     }
 
+    /**
+     * 读取Exact
+     *
+     * @param input 输入
+     * @param length 长度
+     * @return 结果集合
+     * @throws IOException 异常
+     */
     private static byte[] readExact(DataInputStream input, int length) throws IOException {
         byte[] result = input.readNBytes(length);
         if (result.length != length) {

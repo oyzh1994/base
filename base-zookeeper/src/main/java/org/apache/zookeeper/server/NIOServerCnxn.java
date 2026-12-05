@@ -89,6 +89,16 @@ public class NIOServerCnxn extends ServerCnxn {
 
     private final int outstandingLimit;
 
+    /**
+     * 构造NIOServerCnxn实例
+     *
+     * @param zk zk
+     * @param sock sock
+     * @param sk sk
+     * @param factory 工厂
+     * @param selectorThread selector线程
+     * @throws IOException 异常
+     */
     public NIOServerCnxn(ZooKeeperServer zk, SocketChannel sock,
                          SelectionKey sk, NIOServerCnxnFactory factory,
                          SelectorThread selectorThread) throws IOException {
@@ -190,24 +200,45 @@ public class NIOServerCnxn extends ServerCnxn {
      */
     private final AtomicBoolean selectable = new AtomicBoolean(true);
 
+    /**
+     * 判断是否为Selectable
+     *
+     * @return 是否满足条件
+     */
     public boolean isSelectable() {
         return sk.isValid() && selectable.get();
     }
 
+    /**
+     * 禁用Selectable
+     */
     public void disableSelectable() {
         selectable.set(false);
     }
 
+    /**
+     * 启用Selectable
+     */
     public void enableSelectable() {
         selectable.set(true);
     }
 
+    /**
+     * 执行请求InterestOps更新处理
+     */
     private void requestInterestOpsUpdate() {
         if (isSelectable()) {
             selectorThread.addInterestOpsUpdateRequest(sk);
         }
     }
 
+    /**
+     * 处理写入
+     *
+     * @param k k
+     * @throws IOException 异常
+     * @throws CloseRequestException 异常
+     */
     void handleWrite(SelectionKey k) throws IOException, CloseRequestException {
         if (outgoingBuffers.isEmpty()) {
             return;
@@ -373,6 +404,11 @@ public class NIOServerCnxn extends ServerCnxn {
         }
     }
 
+    /**
+     * 读取请求
+     *
+     * @throws IOException 异常
+     */
     private void readRequest() throws IOException {
         zkServer.processPacket(this, incomingBuffer);
     }
@@ -423,6 +459,12 @@ public class NIOServerCnxn extends ServerCnxn {
         }
     }
 
+    /**
+     * 读取Connect请求
+     *
+     * @throws IOException 异常
+     * @throws InterruptedException 异常
+     */
     private void readConnectRequest() throws IOException, InterruptedException {
         if (zkServer == null) {
             throw new IOException("ZooKeeperServer not running");
@@ -544,6 +586,11 @@ public class NIOServerCnxn extends ServerCnxn {
         return true;
     }
 
+    /**
+     * 获取OutstandingRequests
+     *
+     * @return 获取到的OutstandingRequests
+     */
     public long getOutstandingRequests() {
         return outstandingRequests.get();
     }
@@ -557,19 +604,12 @@ public class NIOServerCnxn extends ServerCnxn {
         return sessionTimeout;
     }
 
-    /**
-     * Used by "dump" 4-letter command to list all connection in
-     * cnxnExpiryMap
-     */
     @Override
     public String toString() {
         return "ip: " + sock.socket().getRemoteSocketAddress() +
                " sessionId: 0x" + Long.toHexString(sessionId);
     }
 
-    /**
-     * Close the cnxn and remove it from the factory cnxns list.
-     */
     @Override
     public void close() {
         if (!factory.removeCnxn(this)) {
@@ -658,12 +698,6 @@ public class NIOServerCnxn extends ServerCnxn {
 
     private final static byte fourBytes[] = new byte[4];
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see org.apache.zookeeper.server.ServerCnxnIface#sendResponse(org.apache.zookeeper.proto.ReplyHeader,
-     *      org.apache.jute.Record, java.lang.String)
-     */
     @Override
     public void sendResponse(ReplyHeader h, Record r, String tag) {
         try {
@@ -696,11 +730,6 @@ public class NIOServerCnxn extends ServerCnxn {
          }
     }
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see org.apache.zookeeper.server.ServerCnxnIface#process(org.apache.zookeeper.proto.WatcherEvent)
-     */
     @Override
     public void process(WatchedEvent event) {
         ReplyHeader h = new ReplyHeader(-1, -1L, 0);
@@ -717,11 +746,6 @@ public class NIOServerCnxn extends ServerCnxn {
         sendResponse(h, e, "notification");
     }
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see org.apache.zookeeper.server.ServerCnxnIface#getSessionId()
-     */
     @Override
     public long getSessionId() {
         return sessionId;
@@ -762,6 +786,11 @@ public class NIOServerCnxn extends ServerCnxn {
         return (InetSocketAddress) sock.socket().getRemoteSocketAddress();
     }
 
+    /**
+     * 获取Socket地址
+     *
+     * @return 获取到的Socket地址
+     */
     public InetAddress getSocketAddress() {
         if (sock.isOpen() == false) {
             return null;

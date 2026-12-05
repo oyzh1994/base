@@ -29,6 +29,13 @@ abstract class JCompType extends JType {
         super(cType, cppType, csharpType, javaType, suffix, wrapper, csharpWrapper, null);
     }
     
+    /**
+     * 获取genCppGetSet
+     *
+     * @param fname fname
+     * @param fIdx fIdx
+     * @return 结果字符串
+     */
     String genCppGetSet(String fname, int fIdx) {
         String cgetFunc = "  virtual const "+getCppType()+"& get"+fname+"() const {\n";
         cgetFunc += "    return m"+fname+";\n";
@@ -39,27 +46,65 @@ abstract class JCompType extends JType {
         return cgetFunc + getFunc;
     }
     
+    /**
+     * 获取genJavaCompareTo
+     *
+     * @param fname fname
+     * @return 结果字符串
+     */
     String genJavaCompareTo(String fname) {
         return "    ret = "+fname+".compareTo(peer."+fname+");\n";
     }
     
+    /**
+     * 获取genJavaEquals
+     *
+     * @param fname fname
+     * @param peer peer
+     * @return 结果字符串
+     */
     String genJavaEquals(String fname, String peer) {
         return "    ret = "+fname+".equals("+peer+");\n";
     }
     
+    /**
+     * 获取genJavaHash代码
+     *
+     * @param fname fname
+     * @return 结果字符串
+     */
     String genJavaHashCode(String fname) {
         return "    ret = "+fname+".hashCode();\n";
     }
 
+    /**
+     * 获取genCsharpHash代码
+     *
+     * @param fname fname
+     * @return 结果字符串
+     */
     String genCsharpHashCode(String fname) {
         return "    ret = "+capitalize(fname)+".GetHashCode();\n";
     }
 
+    /**
+     * 获取genCsharpEquals
+     *
+     * @param name 名称
+     * @param peer peer
+     * @return 结果字符串
+     */
     String genCsharpEquals(String name, String peer) {
         String[] peerSplit = peer.split("\\.");
         return "    ret = "+capitalize(name)+".Equals("+peerSplit[0] + "." + capitalize(peerSplit[1]) + ");\n";
     }
 
+    /**
+     * 获取genCsharpCompareTo
+     *
+     * @param name 名称
+     * @return 结果字符串
+     */
     String genCsharpCompareTo(String name) {
         return "    ret = "+capitalize(name)+".CompareTo(peer."+capitalize(name)+");\n";
     }

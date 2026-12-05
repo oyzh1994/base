@@ -11,10 +11,22 @@ public final class SetCursorName implements OneWayRequest {
   private final int cursor;
   private final byte[] name;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetCursor名称
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetCursorName readSetCursorName(X11Input in) throws IOException {
     SetCursorName.SetCursorNameBuilder javaBuilder = SetCursorName.builder();
     byte majorOpcode = in.readCard8();
@@ -47,6 +59,11 @@ public final class SetCursorName implements OneWayRequest {
     return 12 + 1 * name.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -58,10 +75,18 @@ public final class SetCursorName implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte[] name;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12 + 1 * name.length;
     }
 
+    /**
+     * 构造SetCursorNameBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetCursorNameBuilder() {
     }
@@ -87,6 +112,11 @@ public final class SetCursorName implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetCursorName build() {
       return new SetCursorName(this.cursor, this.name);
@@ -99,6 +129,12 @@ public final class SetCursorName implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetCursorName实例
+   *
+   * @param cursor cursor
+   * @param name 名称
+   */
   @java.lang.SuppressWarnings("all")
   SetCursorName(final int cursor, final byte[] name) {
     if (name == null) {
@@ -108,16 +144,31 @@ public final class SetCursorName implements OneWayRequest {
     this.name = name;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetCursorName.SetCursorNameBuilder builder() {
     return new SetCursorName.SetCursorNameBuilder();
   }
 
+  /**
+   * 获取Cursor
+   *
+   * @return 获取到的Cursor
+   */
   @java.lang.SuppressWarnings("all")
   public int getCursor() {
     return this.cursor;
   }
 
+  /**
+   * 获取名称
+   *
+   * @return 获取到的名称
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getName() {
     return this.name;

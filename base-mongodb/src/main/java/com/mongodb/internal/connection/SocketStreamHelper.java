@@ -69,6 +69,15 @@ final class SocketStreamHelper {
         SET_OPTION_METHOD = setOptionMethod;
     }
 
+    /**
+     * 初始化
+     *
+     * @param socket socket
+     * @param inetSocketAddress inetSocket地址
+     * @param settings settings
+     * @param sslSettings sslSettings
+     * @throws IOException 异常
+     */
     static void initialize(final Socket socket, final InetSocketAddress inetSocketAddress, final SocketSettings settings,
                            final SslSettings sslSettings) throws IOException {
         configureSocket(socket, settings);
@@ -76,6 +85,13 @@ final class SocketStreamHelper {
         socket.connect(inetSocketAddress, settings.getConnectTimeout(MILLISECONDS));
     }
 
+    /**
+     * 执行configureSocket处理
+     *
+     * @param socket socket
+     * @param settings settings
+     * @throws SocketException 异常
+     */
     static void configureSocket(final Socket socket, final SocketSettings settings) throws SocketException {
         socket.setTcpNoDelay(true);
         socket.setSoTimeout(settings.getReadTimeout(MILLISECONDS));
@@ -92,6 +108,11 @@ final class SocketStreamHelper {
         }
     }
 
+    /**
+     * 设置ExtendedSocketOptions
+     *
+     * @param socket socket
+     */
     static void setExtendedSocketOptions(final Socket socket) {
         try {
             if (SET_OPTION_METHOD != null) {
@@ -110,6 +131,9 @@ final class SocketStreamHelper {
         }
     }
 
+    /**
+     * 构造SocketStreamHelper实例
+     */
     private SocketStreamHelper() {
     }
 }

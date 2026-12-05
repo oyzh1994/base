@@ -8,6 +8,9 @@ import static org.junit.Assert.assertEquals;
 
 public class OSUtilTest {
 
+    /**
+     * 执行normalizesOs名称Independently默认值区域设置处理
+     */
     @Test
     public void normalizesOsNameIndependentlyOfDefaultLocale() {
         String originalOsName = System.getProperty("os.name");

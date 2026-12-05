@@ -12,6 +12,13 @@ public final class ScreenInfo implements XStruct {
   private final short width;
   private final short height;
 
+  /**
+   * 读取Screen信息
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ScreenInfo readScreenInfo(X11Input in) throws IOException {
     ScreenInfo.ScreenInfoBuilder javaBuilder = ScreenInfo.builder();
     short xOrg = in.readInt16();
@@ -38,6 +45,11 @@ public final class ScreenInfo implements XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -53,10 +65,18 @@ public final class ScreenInfo implements XStruct {
     @java.lang.SuppressWarnings("all")
     private short height;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造ScreenInfoBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ScreenInfoBuilder() {
     }
@@ -97,6 +117,11 @@ public final class ScreenInfo implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ScreenInfo build() {
       return new ScreenInfo(this.xOrg, this.yOrg, this.width, this.height);
@@ -109,6 +134,14 @@ public final class ScreenInfo implements XStruct {
     }
   }
 
+  /**
+   * 构造ScreenInfo实例
+   *
+   * @param xOrg xOrg
+   * @param yOrg yOrg
+   * @param width 宽度
+   * @param height 高度
+   */
   @java.lang.SuppressWarnings("all")
   ScreenInfo(final short xOrg, final short yOrg, final short width, final short height) {
     this.xOrg = xOrg;
@@ -117,26 +150,51 @@ public final class ScreenInfo implements XStruct {
     this.height = height;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ScreenInfo.ScreenInfoBuilder builder() {
     return new ScreenInfo.ScreenInfoBuilder();
   }
 
+  /**
+   * 获取XOrg
+   *
+   * @return 获取到的XOrg
+   */
   @java.lang.SuppressWarnings("all")
   public short getXOrg() {
     return this.xOrg;
   }
 
+  /**
+   * 获取YOrg
+   *
+   * @return 获取到的YOrg
+   */
   @java.lang.SuppressWarnings("all")
   public short getYOrg() {
     return this.yOrg;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;

@@ -36,10 +36,21 @@ public class DigestAuthenticationProvider implements AuthenticationProvider {
     private final static String superDigest = System.getProperty(
         "zookeeper.DigestAuthenticationProvider.superDigest");
 
+    /**
+     * 获取Scheme
+     *
+     * @return 获取到的Scheme
+     */
     public String getScheme() {
         return "digest";
     }
 
+    /**
+     * 获取base64Encode
+     *
+     * @param b 参数
+     * @return 结果字符串
+     */
     static final private String base64Encode(byte b[]) {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < b.length;) {
@@ -71,6 +82,12 @@ public class DigestAuthenticationProvider implements AuthenticationProvider {
         return sb.toString();
     }
 
+    /**
+     * 编码
+     *
+     * @param i 参数
+     * @return 处理结果
+     */
     static final private char encode(int i) {
         i &= 0x3f;
         if (i < 26) {
@@ -85,6 +102,13 @@ public class DigestAuthenticationProvider implements AuthenticationProvider {
         return i == 62 ? '+' : '/';
     }
 
+    /**
+     * 获取generateDigest
+     *
+     * @param idPassword 标识密码
+     * @return 结果字符串
+     * @throws NoSuchAlgorithmException 异常
+     */
     static public String generateDigest(String idPassword)
             throws NoSuchAlgorithmException {
         String parts[] = idPassword.split(":", 2);
@@ -93,6 +117,13 @@ public class DigestAuthenticationProvider implements AuthenticationProvider {
         return parts[0] + ":" + base64Encode(digest);
     }
 
+    /**
+     * 处理Authentication
+     *
+     * @param cnxn 连接
+     * @param authData auth数据
+     * @return 处理结果
+     */
     public KeeperException.Code
         handleAuthentication(ServerCnxn cnxn, byte[] authData)
     {
@@ -110,15 +141,33 @@ public class DigestAuthenticationProvider implements AuthenticationProvider {
         return KeeperException.Code.AUTHFAILED;
     }
 
+    /**
+     * 判断是否为Authenticated
+     *
+     * @return 是否满足条件
+     */
     public boolean isAuthenticated() {
         return true;
     }
 
+    /**
+     * 判断是否为Valid
+     *
+     * @param id 标识
+     * @return 是否满足条件
+     */
     public boolean isValid(String id) {
         String parts[] = id.split(":");
         return parts.length == 2;
     }
 
+    /**
+     * 判断是否matches
+     *
+     * @param id 标识
+     * @param aclExpr aclExpr
+     * @return 是否满足条件
+     */
     public boolean matches(String id, String aclExpr) {
         return id.equals(aclExpr);
     }

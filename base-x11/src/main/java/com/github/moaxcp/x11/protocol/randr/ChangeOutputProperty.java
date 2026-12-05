@@ -17,10 +17,22 @@ public final class ChangeOutputProperty implements OneWayRequest {
   private final int numUnits;
   private final byte[] data;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Change输出属性
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ChangeOutputProperty readChangeOutputProperty(X11Input in) throws IOException {
     ChangeOutputProperty.ChangeOutputPropertyBuilder javaBuilder = ChangeOutputProperty.builder();
     byte majorOpcode = in.readCard8();
@@ -65,6 +77,11 @@ public final class ChangeOutputProperty implements OneWayRequest {
     return 24 + 1 * data.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -86,20 +103,40 @@ public final class ChangeOutputProperty implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte[] data;
 
+    /**
+     * 获取模式
+     *
+     * @param mode 模式
+     * @return 处理结果
+     */
     public ChangeOutputProperty.ChangeOutputPropertyBuilder mode(PropMode mode) {
       this.mode = (byte) mode.getValue();
       return this;
     }
 
+    /**
+     * 获取模式
+     *
+     * @param mode 模式
+     * @return 处理结果
+     */
     public ChangeOutputProperty.ChangeOutputPropertyBuilder mode(byte mode) {
       this.mode = mode;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 24 + 1 * data.length;
     }
 
+    /**
+     * 构造ChangeOutputPropertyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ChangeOutputPropertyBuilder() {
     }
@@ -161,6 +198,11 @@ public final class ChangeOutputProperty implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ChangeOutputProperty build() {
       return new ChangeOutputProperty(this.output, this.property, this.type, this.format, this.mode, this.numUnits, this.data);
@@ -173,6 +215,17 @@ public final class ChangeOutputProperty implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造ChangeOutputProperty实例
+   *
+   * @param output 输出
+   * @param property 属性
+   * @param type 类型
+   * @param format 格式
+   * @param mode 模式
+   * @param numUnits 数值Units
+   * @param data 数据
+   */
   @java.lang.SuppressWarnings("all")
   ChangeOutputProperty(final int output, final int property, final int type, final byte format, final byte mode, final int numUnits, final byte[] data) {
     if (data == null) {
@@ -187,41 +240,81 @@ public final class ChangeOutputProperty implements OneWayRequest {
     this.data = data;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ChangeOutputProperty.ChangeOutputPropertyBuilder builder() {
     return new ChangeOutputProperty.ChangeOutputPropertyBuilder();
   }
 
+  /**
+   * 获取输出
+   *
+   * @return 获取到的输出
+   */
   @java.lang.SuppressWarnings("all")
   public int getOutput() {
     return this.output;
   }
 
+  /**
+   * 获取属性
+   *
+   * @return 获取到的属性
+   */
   @java.lang.SuppressWarnings("all")
   public int getProperty() {
     return this.property;
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public int getType() {
     return this.type;
   }
 
+  /**
+   * 获取格式
+   *
+   * @return 获取到的格式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFormat() {
     return this.format;
   }
 
+  /**
+   * 获取模式
+   *
+   * @return 获取到的模式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMode() {
     return this.mode;
   }
 
+  /**
+   * 获取数值Units
+   *
+   * @return 获取到的数值Units
+   */
   @java.lang.SuppressWarnings("all")
   public int getNumUnits() {
     return this.numUnits;
   }
 
+  /**
+   * 获取数据
+   *
+   * @return 获取到的数据
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getData() {
     return this.data;

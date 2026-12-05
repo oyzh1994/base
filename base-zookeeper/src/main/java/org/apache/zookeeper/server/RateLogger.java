@@ -24,6 +24,11 @@ import org.apache.zookeeper.common.Time;
 import java.util.logging.Logger;
 
 public class RateLogger {
+    /**
+     * 构造RateLogger实例
+     *
+     * @param log 日志
+     */
     public RateLogger(Logger log) {
         LOG = log;
     }
@@ -33,6 +38,9 @@ public class RateLogger {
     private long timestamp;
     private int count = 0;
 
+    /**
+     * 执行flush处理
+     */
     public void flush() {
         if (msg != null) {
             if (count > 1) {
@@ -45,6 +53,11 @@ public class RateLogger {
         count = 0;
     }
 
+    /**
+     * 执行比率限制日志处理
+     *
+     * @param newMsg new消息
+     */
     public void rateLimitLog(String newMsg) {
         long now = Time.currentElapsedTime();
         if (newMsg.equals(msg)) {

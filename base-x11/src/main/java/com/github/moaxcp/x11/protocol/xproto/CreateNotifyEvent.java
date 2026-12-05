@@ -30,6 +30,15 @@ public final class CreateNotifyEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取创建Notify事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CreateNotifyEvent readCreateNotifyEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     CreateNotifyEvent.CreateNotifyEventBuilder javaBuilder = CreateNotifyEvent.builder();
     byte[] pad1 = in.readPad(1);
@@ -80,6 +89,11 @@ public final class CreateNotifyEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -109,10 +123,18 @@ public final class CreateNotifyEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private boolean overrideRedirect;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造CreateNotifyEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CreateNotifyEventBuilder() {
     }
@@ -216,6 +238,11 @@ public final class CreateNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CreateNotifyEvent build() {
       return new CreateNotifyEvent(this.firstEventOffset, this.sentEvent, this.sequenceNumber, this.parent, this.window, this.x, this.y, this.width, this.height, this.borderWidth, this.overrideRedirect);
@@ -228,6 +255,21 @@ public final class CreateNotifyEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造CreateNotifyEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param sequenceNumber sequence数值
+   * @param parent 父级
+   * @param window 窗口
+   * @param x 参数
+   * @param y 参数
+   * @param width 宽度
+   * @param height 高度
+   * @param borderWidth border宽度
+   * @param overrideRedirect overrideRedirect
+   */
   @java.lang.SuppressWarnings("all")
   CreateNotifyEvent(final byte firstEventOffset, final boolean sentEvent, final short sequenceNumber, final int parent, final int window, final short x, final short y, final short width, final short height, final short borderWidth, final boolean overrideRedirect) {
     this.firstEventOffset = firstEventOffset;
@@ -243,61 +285,121 @@ public final class CreateNotifyEvent implements XEvent {
     this.overrideRedirect = overrideRedirect;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CreateNotifyEvent.CreateNotifyEventBuilder builder() {
     return new CreateNotifyEvent.CreateNotifyEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取父级
+   *
+   * @return 获取到的父级
+   */
   @java.lang.SuppressWarnings("all")
   public int getParent() {
     return this.parent;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取X
+   *
+   * @return 获取到的X
+   */
   @java.lang.SuppressWarnings("all")
   public short getX() {
     return this.x;
   }
 
+  /**
+   * 获取Y
+   *
+   * @return 获取到的Y
+   */
   @java.lang.SuppressWarnings("all")
   public short getY() {
     return this.y;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;
   }
 
+  /**
+   * 获取Border宽度
+   *
+   * @return 获取到的Border宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getBorderWidth() {
     return this.borderWidth;
   }
 
+  /**
+   * 判断是否为OverrideRedirect
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isOverrideRedirect() {
     return this.overrideRedirect;

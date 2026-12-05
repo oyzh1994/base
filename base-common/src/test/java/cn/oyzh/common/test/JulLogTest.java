@@ -11,6 +11,9 @@ import org.junit.Test;
  */
 public class JulLogTest {
 
+    /**
+     * 测试
+     */
     @Test
     public void test() {
         JulLog.trace("trace");
@@ -30,6 +33,9 @@ public class JulLogTest {
         }
     }
 
+    /**
+     * 执行test1处理
+     */
     @Test
     public void test1() {
         JulLog.trace("trace");
@@ -49,6 +55,9 @@ public class JulLogTest {
         }
     }
 
+    /**
+     * 执行test2处理
+     */
     @Test
     public void test2() {
         JulLog.trace("trace");
@@ -68,6 +77,9 @@ public class JulLogTest {
         }
     }
 
+    /**
+     * 执行test3处理
+     */
     @Test
     public void test3(){
         JulLog.info("{}={}ms", "\"aa\"", 3L);

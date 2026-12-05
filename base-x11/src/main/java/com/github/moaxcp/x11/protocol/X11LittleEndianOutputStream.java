@@ -10,6 +10,11 @@ public class X11LittleEndianOutputStream implements X11OutputStream {
 
   private final byte[] buffer = new byte[8];
 
+  /**
+   * 构造X11LittleEndianOutputStream实例
+   *
+   * @param outputStream 输出流
+   */
   public X11LittleEndianOutputStream(OutputStream outputStream) {
     out = outputStream;
   }
@@ -89,6 +94,12 @@ public class X11LittleEndianOutputStream implements X11OutputStream {
     out.write(buffer, 0, 8);
   }
 
+  /**
+   * 写入String8
+   *
+   * @param string8 string8
+   * @throws IOException 异常
+   */
   public void writeString8(byte[] string8) throws IOException {
     out.write(string8);
   }

@@ -52,6 +52,9 @@ final class CacheRetentionManager {
     private static final int LOCK_ATTEMPTS = 5;
     private static final long LOCK_RETRY_MILLIS = 20;
 
+    /**
+     * 构造CacheRetentionManager实例
+     */
     private CacheRetentionManager() {
     }
 
@@ -145,6 +148,12 @@ final class CacheRetentionManager {
         }
     }
 
+    /**
+     * 执行cleanupQuietly处理
+     *
+     * @param currentCache 当前缓存
+     * @param applicationId application标识
+     */
     private static void cleanupQuietly(Path currentCache, String applicationId) {
         try {
             cleanupExpired(currentCache, applicationId, Instant.now());
@@ -209,6 +218,14 @@ final class CacheRetentionManager {
         return removed;
     }
 
+    /**
+     * 判断是否retire
+     *
+     * @param cache 缓存
+     * @param tombstone tombstone
+     * @param cutoff cutoff
+     * @return 是否满足条件
+     */
     private static boolean retire(Path cache, Path tombstone, long cutoff) {
         FileChannel channel = null;
         FileLock lock = null;
@@ -240,6 +257,13 @@ final class CacheRetentionManager {
         }
     }
 
+    /**
+     * 将belongs转换为Application
+     *
+     * @param cache 缓存
+     * @param applicationId application标识
+     * @return 是否满足条件
+     */
     private static boolean belongsToApplication(Path cache, String applicationId) {
         Path idFile = cache.resolve(APP_ID);
         if (Files.exists(idFile, LinkOption.NOFOLLOW_LINKS)) {
@@ -277,6 +301,12 @@ final class CacheRetentionManager {
         }
     }
 
+    /**
+     * 读取小型文本
+     *
+     * @param path 路径
+     * @return 结果字符串
+     */
     private static String readSmallText(Path path) {
         try (InputStream input = Files.newInputStream(path)) {
             byte[] data = input.readNBytes(MAX_APP_ID_SIZE + 1);
@@ -289,6 +319,13 @@ final class CacheRetentionManager {
         }
     }
 
+    /**
+     * 判断是否为Expired
+     *
+     * @param cache 缓存
+     * @param cutoff cutoff
+     * @return 是否满足条件
+     */
     private static boolean isExpired(Path cache, long cutoff) {
         long lastUsed = regularFileModified(cache.resolve(LAST_USED));
         long metadataTime = Math.max(lastUsed, regularFileModified(cache.resolve(CACHE_MARKER)));
@@ -338,6 +375,12 @@ final class CacheRetentionManager {
         }
     }
 
+    /**
+     * 获取lastModified
+     *
+     * @param path 路径
+     * @return 处理结果
+     */
     private static long lastModified(Path path) {
         try {
             return Files.getLastModifiedTime(path, LinkOption.NOFOLLOW_LINKS).toMillis();
@@ -346,6 +389,12 @@ final class CacheRetentionManager {
         }
     }
 
+    /**
+     * 获取regular文件Modified
+     *
+     * @param path 路径
+     * @return 处理结果
+     */
     private static long regularFileModified(Path path) {
         try {
             return Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS) ? lastModified(path) : -1;
@@ -354,6 +403,11 @@ final class CacheRetentionManager {
         }
     }
 
+    /**
+     * 执行touch处理
+     *
+     * @param path 路径
+     */
     private static void touch(Path path) {
         try {
             if (Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) {
@@ -363,6 +417,12 @@ final class CacheRetentionManager {
         }
     }
 
+    /**
+     * 删除树
+     *
+     * @param root 根
+     * @return 是否满足条件
+     */
     private static boolean deleteTree(Path root) {
         List<Path> paths;
         try (Stream<Path> stream = Files.walk(root)) {
@@ -380,6 +440,12 @@ final class CacheRetentionManager {
         return true;
     }
 
+    /**
+     * 判断是否为缓存目录名称
+     *
+     * @param name 名称
+     * @return 是否满足条件
+     */
     private static boolean isCacheDirectoryName(String name) {
         if (name.length() != 64) {
             return false;
@@ -393,15 +459,32 @@ final class CacheRetentionManager {
         return true;
     }
 
+    /**
+     * 判断是否为目录
+     *
+     * @param path 路径
+     * @return 是否满足条件
+     */
     private static boolean isDirectory(Path path) {
         return Files.isDirectory(path, LinkOption.NOFOLLOW_LINKS);
     }
 
+    /**
+     * 加锁文件
+     *
+     * @param runtimeCache runtime缓存
+     * @return 处理结果
+     */
     private static Path lockFile(Path runtimeCache) {
         Path cache = runtimeCache.toAbsolutePath().normalize();
         return cache.getParent().resolve(LOCK_DIRECTORY).resolve(cache.getFileName() + ".lock");
     }
 
+    /**
+     * 设置PrivatePermissions
+     *
+     * @param directory 目录
+     */
     private static void setPrivatePermissions(Path directory) {
         try {
             if (Files.getFileAttributeView(directory, PosixFileAttributeView.class) == null) {
@@ -415,6 +498,11 @@ final class CacheRetentionManager {
         }
     }
 
+    /**
+     * 通知Console
+     *
+     * @param message 消息
+     */
     private static void notifyConsole(String message) {
         try {
             System.out.println("[compact-jar] " + message);
@@ -422,6 +510,12 @@ final class CacheRetentionManager {
         }
     }
 
+    /**
+     * 转换为Hex
+     *
+     * @param value 值
+     * @return 结果字符串
+     */
     private static String toHex(byte[] value) {
         StringBuilder text = new StringBuilder(value.length * 2);
         for (byte item : value) {
@@ -430,6 +524,12 @@ final class CacheRetentionManager {
         return text.toString();
     }
 
+    /**
+     * 关闭Quietly
+     *
+     * @param lock 锁
+     * @param channel 通道
+     */
     private static void closeQuietly(FileLock lock, FileChannel channel) {
         try {
             if (lock != null && lock.isValid()) {
@@ -455,11 +555,22 @@ final class CacheRetentionManager {
         private final FileChannel channel;
         private final FileLock lock;
 
+        /**
+         * 构造UsageLock实例
+         *
+         * @param channel 通道
+         * @param lock 锁
+         */
         private UsageLock(FileChannel channel, FileLock lock) {
             this.channel = channel;
             this.lock = lock;
         }
 
+        /**
+         * 判断是否为Held
+         *
+         * @return 是否满足条件
+         */
         boolean isHeld() {
             return lock != null && lock.isValid();
         }

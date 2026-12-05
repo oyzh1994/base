@@ -11,14 +11,31 @@ public final class QueryFilters implements TwoWayRequest<QueryFiltersReply> {
   public static final byte OPCODE = 29;
   private final int drawable;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<QueryFiltersReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> QueryFiltersReply.readQueryFiltersReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取查询Filters
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryFilters readQueryFilters(X11Input in) throws IOException {
     QueryFilters.QueryFiltersBuilder javaBuilder = QueryFilters.builder();
     byte majorOpcode = in.readCard8();
@@ -41,6 +58,11 @@ public final class QueryFilters implements TwoWayRequest<QueryFiltersReply> {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +72,18 @@ public final class QueryFilters implements TwoWayRequest<QueryFiltersReply> {
     @java.lang.SuppressWarnings("all")
     private int drawable;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造QueryFiltersBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryFiltersBuilder() {
     }
@@ -67,6 +97,11 @@ public final class QueryFilters implements TwoWayRequest<QueryFiltersReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryFilters build() {
       return new QueryFilters(this.drawable);
@@ -79,16 +114,31 @@ public final class QueryFilters implements TwoWayRequest<QueryFiltersReply> {
     }
   }
 
+  /**
+   * 构造QueryFilters实例
+   *
+   * @param drawable drawable
+   */
   @java.lang.SuppressWarnings("all")
   QueryFilters(final int drawable) {
     this.drawable = drawable;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryFilters.QueryFiltersBuilder builder() {
     return new QueryFilters.QueryFiltersBuilder();
   }
 
+  /**
+   * 获取Drawable
+   *
+   * @return 获取到的Drawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDrawable() {
     return this.drawable;

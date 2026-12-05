@@ -112,16 +112,33 @@ public class ZooKeeperSaslClient {
     /** informational message indicating the current configuration status */
     private final String configStatus;
 
+    /**
+     * 获取Sasl状态
+     *
+     * @return 获取到的Sasl状态
+     */
     public SaslState getSaslState() {
         return saslState;
     }
 
+    /**
+     * 获取Login上下文
+     *
+     * @return 获取到的Login上下文
+     */
     public String getLoginContext() {
         if (login != null)
             return login.getLoginContextName();
         return null;
     }
 
+    /**
+     * 构造ZooKeeperSaslClient实例
+     *
+     * @param serverPrincipal 服务端Principal
+     * @param clientConfig 客户端配置
+     * @throws LoginException 异常
+     */
     public ZooKeeperSaslClient(final String serverPrincipal, ZKClientConfig clientConfig) throws LoginException {
         /**
          * ZOOKEEPER-1373: allow system property to specify the JAAS
@@ -214,15 +231,34 @@ public class ZooKeeperSaslClient {
         return configStatus;
     }
 
+    /**
+     * 判断是否为Complete
+     *
+     * @return 是否满足条件
+     */
     public boolean isComplete() {
         return (saslState == SaslState.COMPLETE);
     }
 
+    /**
+     * 判断是否为Failed
+     *
+     * @return 是否满足条件
+     */
     public boolean isFailed() {
         return (saslState == SaslState.FAILED);
     }
 
     public static class ServerSaslResponseCallback implements AsyncCallback.DataCallback {
+        /**
+         * 处理结果
+         *
+         * @param rc rc
+         * @param path 路径
+         * @param ctx ctx
+         * @param data 数据
+         * @param stat stat
+         */
         public void processResult(int rc, String path, Object ctx, byte data[], Stat stat) {
             // processResult() is used by ClientCnxn's sendThread to respond to
             // data[] contains the Zookeeper Server's SASL token.
@@ -245,6 +281,14 @@ public class ZooKeeperSaslClient {
         }
     }
 
+    /**
+     * 创建Sasl客户端
+     *
+     * @param servicePrincipal servicePrincipal
+     * @param loginContext login上下文
+     * @return 处理结果
+     * @throws LoginException 异常
+     */
     private SaslClient createSaslClient(final String servicePrincipal, final String loginContext)
             throws LoginException {
         try {
@@ -318,6 +362,12 @@ public class ZooKeeperSaslClient {
                 final String clientPrincipalName = clientKerberosName.toString();
                 try {
                     saslClient = Subject.doAs(subject,new PrivilegedExceptionAction<SaslClient>() {
+                        /**
+                         * 执行运行逻辑
+                         *
+                         * @return 处理结果
+                         * @throws SaslException 异常
+                         */
                         public SaslClient run() throws SaslException {
                             JulLog.info("Client will use GSSAPI as SASL mechanism.");
                             String[] mechs = {"GSSAPI"};
@@ -344,6 +394,12 @@ public class ZooKeeperSaslClient {
         }
     }
 
+    /**
+     * 将respond转换为服务端
+     *
+     * @param serverToken 服务端令牌
+     * @param cnxn 连接
+     */
     public void respondToServer(byte[] serverToken, ClientCnxn cnxn) {
         if (saslClient == null) {
             JulLog.error("saslClient is unexpectedly null. Cannot respond to server's SASL message; ignoring.");
@@ -380,11 +436,24 @@ public class ZooKeeperSaslClient {
         }
     }
 
+    /**
+     * 创建Sasl令牌
+     *
+     * @return 结果集合
+     * @throws SaslException 异常
+     */
     private byte[] createSaslToken() throws SaslException {
         saslState = SaslState.INTERMEDIATE;
         return createSaslToken(saslToken);
     }
 
+    /**
+     * 创建Sasl令牌
+     *
+     * @param saslToken sasl令牌
+     * @return 结果集合
+     * @throws SaslException 异常
+     */
     private byte[] createSaslToken(final byte[] saslToken) throws SaslException {
         if (saslToken == null) {
             // TODO: introspect about runtime environment (such as jaas.conf)
@@ -398,6 +467,12 @@ public class ZooKeeperSaslClient {
                 try {
                     final byte[] retval =
                             Subject.doAs(subject, new PrivilegedExceptionAction<byte[]>() {
+                                /**
+                                 * 执行运行逻辑
+                                 *
+                                 * @return 结果集合
+                                 * @throws SaslException 异常
+                                 */
                                 public byte[] run() throws SaslException {
                                     JulLog.debug("saslClient.evaluateChallenge(len="+saslToken.length+")");
                                     return saslClient.evaluateChallenge(saslToken);
@@ -430,6 +505,13 @@ public class ZooKeeperSaslClient {
         }
     }
 
+    /**
+     * 发送Sasl数据包
+     *
+     * @param saslToken sasl令牌
+     * @param cnxn 连接
+     * @throws SaslException 异常
+     */
     private void sendSaslPacket(byte[] saslToken, ClientCnxn cnxn)
             throws SaslException{
         if (JulLog.isDebugEnabled()) {
@@ -449,6 +531,12 @@ public class ZooKeeperSaslClient {
         }
     }
 
+    /**
+     * 发送Sasl数据包
+     *
+     * @param cnxn 连接
+     * @throws SaslException 异常
+     */
     private void sendSaslPacket(ClientCnxn cnxn) throws SaslException {
         if (JulLog.isDebugEnabled()) {
             JulLog.debug("ClientCnxn:sendSaslPacket:length="+saslToken.length);
@@ -509,10 +597,21 @@ public class ZooKeeperSaslClient {
     public static class ClientCallbackHandler implements CallbackHandler {
         private String password = null;
 
+        /**
+         * 构造ClientCallbackHandler实例
+         *
+         * @param password 密码
+         */
         public ClientCallbackHandler(String password) {
             this.password = password;
         }
 
+        /**
+         * 处理
+         *
+         * @param callbacks callbacks
+         * @throws UnsupportedCallbackException 异常
+         */
         public void handle(Callback[] callbacks) throws
                 UnsupportedCallbackException {
             for (Callback callback : callbacks) {
@@ -571,6 +670,11 @@ public class ZooKeeperSaslClient {
         }
     }
 
+    /**
+     * 判断是否客户端TunneledAuthenticationInProgress
+     *
+     * @return 是否满足条件
+     */
     public boolean clientTunneledAuthenticationInProgress() {
         if (!isSASLConfigured) {
             return false;

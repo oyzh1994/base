@@ -12,14 +12,31 @@ public final class AllocNamedColor implements TwoWayRequest<AllocNamedColorReply
   private final int cmap;
   private final byte[] name;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<AllocNamedColorReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> AllocNamedColorReply.readAllocNamedColorReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取AllocNamed颜色
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static AllocNamedColor readAllocNamedColor(X11Input in) throws IOException {
     AllocNamedColor.AllocNamedColorBuilder javaBuilder = AllocNamedColor.builder();
     byte[] pad1 = in.readPad(1);
@@ -52,6 +69,11 @@ public final class AllocNamedColor implements TwoWayRequest<AllocNamedColorReply
     return 12 + 1 * name.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -63,10 +85,18 @@ public final class AllocNamedColor implements TwoWayRequest<AllocNamedColorReply
     @java.lang.SuppressWarnings("all")
     private byte[] name;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12 + 1 * name.length;
     }
 
+    /**
+     * 构造AllocNamedColorBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     AllocNamedColorBuilder() {
     }
@@ -92,6 +122,11 @@ public final class AllocNamedColor implements TwoWayRequest<AllocNamedColorReply
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public AllocNamedColor build() {
       return new AllocNamedColor(this.cmap, this.name);
@@ -104,6 +139,12 @@ public final class AllocNamedColor implements TwoWayRequest<AllocNamedColorReply
     }
   }
 
+  /**
+   * 构造AllocNamedColor实例
+   *
+   * @param cmap cmap
+   * @param name 名称
+   */
   @java.lang.SuppressWarnings("all")
   AllocNamedColor(final int cmap, final byte[] name) {
     if (name == null) {
@@ -113,16 +154,31 @@ public final class AllocNamedColor implements TwoWayRequest<AllocNamedColorReply
     this.name = name;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static AllocNamedColor.AllocNamedColorBuilder builder() {
     return new AllocNamedColor.AllocNamedColorBuilder();
   }
 
+  /**
+   * 获取Cmap
+   *
+   * @return 获取到的Cmap
+   */
   @java.lang.SuppressWarnings("all")
   public int getCmap() {
     return this.cmap;
   }
 
+  /**
+   * 获取名称
+   *
+   * @return 获取到的名称
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getName() {
     return this.name;

@@ -94,6 +94,9 @@ public final class CompactJarBuilderV2 {
     private static final int MIN_PARALLELISM = 1;
     private static final int MAX_PARALLELISM = 16;
 
+    /**
+     * 构造CompactJarBuilderV2实例
+     */
     private CompactJarBuilderV2() {
     }
 
@@ -244,6 +247,11 @@ public final class CompactJarBuilderV2 {
         return compressedChunk;
     }
 
+    /**
+     * 删除TemporaryFiles
+     *
+     * @param files files
+     */
     private static void deleteTemporaryFiles(List<Path> files) {
         for (Path file : files) {
             try {
@@ -288,6 +296,11 @@ public final class CompactJarBuilderV2 {
         return rawChunk;
     }
 
+    /**
+     * 删除Temporary文件
+     *
+     * @param file 文件
+     */
     private static void deleteTemporaryFile(Path file) {
         try {
             Files.deleteIfExists(file);
@@ -499,6 +512,13 @@ public final class CompactJarBuilderV2 {
         }
     }
 
+    /**
+     * 校验Dependency名称
+     *
+     * @param name 名称
+     * @param fileName 文件名称
+     * @throws IOException 异常
+     */
     private static void validateDependencyName(String name, String fileName) throws IOException {
         if (fileName.isBlank() || fileName.equals(".") || fileName.equals("..")
                 || fileName.indexOf('/') >= 0 || fileName.indexOf('\\') >= 0
@@ -526,6 +546,14 @@ public final class CompactJarBuilderV2 {
         throw new IOException("Missing start class: set Start-Class in the executable JAR or Main-Class in the application JAR");
     }
 
+    /**
+     * 获取manifest属性
+     *
+     * @param manifest manifest
+     * @param name 名称
+     * @param defaultValue 默认值值
+     * @return 结果字符串
+     */
     private static String manifestAttribute(Manifest manifest, String name, String defaultValue) {
         if (manifest == null) {
             return defaultValue;
@@ -534,6 +562,12 @@ public final class CompactJarBuilderV2 {
         return value == null || value.isBlank() ? defaultValue : value;
     }
 
+    /**
+     * 创建索引
+     *
+     * @param dependencies dependencies
+     * @return 结果集合
+     */
     private static byte[] createIndex(List<String> dependencies) {
         StringBuilder text = new StringBuilder("format\t1\n");
         for (int dependencyIndex = 0; dependencyIndex < dependencies.size(); dependencyIndex++) {
@@ -588,6 +622,17 @@ public final class CompactJarBuilderV2 {
         }
     }
 
+    /**
+     * 写入Stored条目
+     *
+     * @param output 输出
+     * @param name 名称
+     * @param input 输入
+     * @param size 大小
+     * @param crc crc
+     * @param time 时间
+     * @throws IOException 异常
+     */
     private static void writeStoredEntry(ZipOutputStream output, String name, InputStream input,
                                          long size, long crc, long time) throws IOException {
         ZipEntry entry = new ZipEntry(name);
@@ -603,12 +648,28 @@ public final class CompactJarBuilderV2 {
         output.closeEntry();
     }
 
+    /**
+     * 获取crc32
+     *
+     * @param data 数据
+     * @return 处理结果
+     */
     private static long crc32(byte[] data) {
         CRC32 checksum = new CRC32();
         checksum.update(data);
         return checksum.getValue();
     }
 
+    /**
+     * 创建Manifest
+     *
+     * @param payload 负载
+     * @param applicationJar applicationJar
+     * @param payloadInfo 负载信息
+     * @param level 级别
+     * @return 处理结果
+     * @throws Exception 异常
+     */
     private static Manifest createManifest(Path payload, Path applicationJar, PayloadInfo payloadInfo, int level) throws Exception {
         Manifest manifest = new Manifest();
         Attributes attributes = manifest.getMainAttributes();
@@ -625,6 +686,12 @@ public final class CompactJarBuilderV2 {
         return manifest;
     }
 
+    /**
+     * 拼接数据块Sizes
+     *
+     * @param chunkSizes 数据块Sizes
+     * @return 结果字符串
+     */
     private static String joinChunkSizes(List<Long> chunkSizes) {
         StringBuilder value = new StringBuilder();
         for (long chunkSize : chunkSizes) {
@@ -636,6 +703,13 @@ public final class CompactJarBuilderV2 {
         return value.toString();
     }
 
+    /**
+     * 获取sha256
+     *
+     * @param file 文件
+     * @return 结果字符串
+     * @throws Exception 异常
+     */
     private static String sha256(Path file) throws Exception {
         MessageDigest digest = MessageDigest.getInstance("SHA-256");
         try (InputStream input = Files.newInputStream(file)) {
@@ -669,6 +743,13 @@ public final class CompactJarBuilderV2 {
                 name -> name.startsWith(ZSTD_CLASS_PREFIX) || isZstdNativeResource(name));
     }
 
+    /**
+     * 判断是否为Runtime类
+     *
+     * @param name 名称
+     * @param classPath 类路径
+     * @return 是否满足条件
+     */
     private static boolean isRuntimeClass(String name, String classPath) {
         return name.endsWith(".class")
                 && (name.equals(classPath + ".class") || name.startsWith(classPath + "$"));
@@ -697,6 +778,13 @@ public final class CompactJarBuilderV2 {
         }
     }
 
+    /**
+     * 获取代码来源路径
+     *
+     * @param type 类型
+     * @return 处理结果
+     * @throws Exception 异常
+     */
     private static Path codeSourcePath(Class<?> type) throws Exception {
         CodeSource codeSource = type.getProtectionDomain().getCodeSource();
         if (codeSource == null) {
@@ -706,6 +794,14 @@ public final class CompactJarBuilderV2 {
         return Paths.get(location).toAbsolutePath().normalize();
     }
 
+    /**
+     * 添加目录Classes
+     *
+     * @param output 输出
+     * @param root 根
+     * @param filter filter
+     * @throws IOException 异常
+     */
     private static void addDirectoryClasses(JarOutputStream output, Path root, Predicate<String> filter) throws IOException {
         List<Path> files = new ArrayList<>();
         try (Stream<Path> paths = Files.walk(root)) {
@@ -722,6 +818,14 @@ public final class CompactJarBuilderV2 {
         }
     }
 
+    /**
+     * 添加JarClasses
+     *
+     * @param output 输出
+     * @param jarPath jar路径
+     * @param filter filter
+     * @throws IOException 异常
+     */
     private static void addJarClasses(JarOutputStream output, Path jarPath, Predicate<String> filter) throws IOException {
         try (JarFile jarFile = new JarFile(jarPath.toFile())) {
             List<String> names = new ArrayList<>();
@@ -741,10 +845,24 @@ public final class CompactJarBuilderV2 {
         }
     }
 
+    /**
+     * 规范化条目名称
+     *
+     * @param path 路径
+     * @return 结果字符串
+     */
     private static String normalizeEntryName(Path path) {
         return path.toString().replace('\\', '/');
     }
 
+    /**
+     * 添加Deflated条目
+     *
+     * @param output 输出
+     * @param name 名称
+     * @param input 输入
+     * @throws IOException 异常
+     */
     private static void addDeflatedEntry(JarOutputStream output, String name, InputStream input) throws IOException {
         JarEntry entry = new JarEntry(name);
         output.putNextEntry(entry);
@@ -752,6 +870,14 @@ public final class CompactJarBuilderV2 {
         output.closeEntry();
     }
 
+    /**
+     * 添加Stored文件
+     *
+     * @param output 输出
+     * @param name 名称
+     * @param file 文件
+     * @throws IOException 异常
+     */
     private static void addStoredFile(JarOutputStream output, String name, Path file) throws IOException {
         long size = Files.size(file);
         CRC32 crc = new CRC32();

@@ -22,6 +22,15 @@ public final class GetOutputInfoReply implements XReply {
   private final int[] clones;
   private final byte[] name;
 
+  /**
+   * 读取Get输出信息Reply
+   *
+   * @param status 状态
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetOutputInfoReply readGetOutputInfoReply(byte status, short sequenceNumber, X11Input in) throws IOException {
     GetOutputInfoReply.GetOutputInfoReplyBuilder javaBuilder = GetOutputInfoReply.builder();
     int length = in.readCard32();
@@ -93,6 +102,11 @@ public final class GetOutputInfoReply implements XReply {
     return 36 + 4 * crtcs.length + 4 * modes.length + 4 * clones.length + 1 * name.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -126,40 +140,84 @@ public final class GetOutputInfoReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private byte[] name;
 
+    /**
+     * 获取状态
+     *
+     * @param status 状态
+     * @return 处理结果
+     */
     public GetOutputInfoReply.GetOutputInfoReplyBuilder status(SetConfig status) {
       this.status = (byte) status.getValue();
       return this;
     }
 
+    /**
+     * 获取状态
+     *
+     * @param status 状态
+     * @return 处理结果
+     */
     public GetOutputInfoReply.GetOutputInfoReplyBuilder status(byte status) {
       this.status = status;
       return this;
     }
 
+    /**
+     * 获取连接
+     *
+     * @param connection 连接
+     * @return 处理结果
+     */
     public GetOutputInfoReply.GetOutputInfoReplyBuilder connection(Connection connection) {
       this.connection = (byte) connection.getValue();
       return this;
     }
 
+    /**
+     * 获取连接
+     *
+     * @param connection 连接
+     * @return 处理结果
+     */
     public GetOutputInfoReply.GetOutputInfoReplyBuilder connection(byte connection) {
       this.connection = connection;
       return this;
     }
 
+    /**
+     * 获取subpixelOrder
+     *
+     * @param subpixelOrder subpixelOrder
+     * @return 处理结果
+     */
     public GetOutputInfoReply.GetOutputInfoReplyBuilder subpixelOrder(SubPixel subpixelOrder) {
       this.subpixelOrder = (byte) subpixelOrder.getValue();
       return this;
     }
 
+    /**
+     * 获取subpixelOrder
+     *
+     * @param subpixelOrder subpixelOrder
+     * @return 处理结果
+     */
     public GetOutputInfoReply.GetOutputInfoReplyBuilder subpixelOrder(byte subpixelOrder) {
       this.subpixelOrder = subpixelOrder;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 36 + 4 * crtcs.length + 4 * modes.length + 4 * clones.length + 1 * name.length;
     }
 
+    /**
+     * 构造GetOutputInfoReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetOutputInfoReplyBuilder() {
     }
@@ -266,6 +324,11 @@ public final class GetOutputInfoReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetOutputInfoReply build() {
       return new GetOutputInfoReply(this.status, this.sequenceNumber, this.timestamp, this.crtc, this.mmWidth, this.mmHeight, this.connection, this.subpixelOrder, this.numPreferred, this.crtcs, this.modes, this.clones, this.name);
@@ -278,6 +341,23 @@ public final class GetOutputInfoReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetOutputInfoReply实例
+   *
+   * @param status 状态
+   * @param sequenceNumber sequence数值
+   * @param timestamp timestamp
+   * @param crtc crtc
+   * @param mmWidth mm宽度
+   * @param mmHeight mm高度
+   * @param connection 连接
+   * @param subpixelOrder subpixelOrder
+   * @param numPreferred 数值Preferred
+   * @param crtcs crtcs
+   * @param modes modes
+   * @param clones clones
+   * @param name 名称
+   */
   @java.lang.SuppressWarnings("all")
   GetOutputInfoReply(final byte status, final short sequenceNumber, final int timestamp, final int crtc, final int mmWidth, final int mmHeight, final byte connection, final byte subpixelOrder, final short numPreferred, final int[] crtcs, final int[] modes, final int[] clones, final byte[] name) {
     if (crtcs == null) {
@@ -307,71 +387,141 @@ public final class GetOutputInfoReply implements XReply {
     this.name = name;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetOutputInfoReply.GetOutputInfoReplyBuilder builder() {
     return new GetOutputInfoReply.GetOutputInfoReplyBuilder();
   }
 
+  /**
+   * 获取状态
+   *
+   * @return 获取到的状态
+   */
   @java.lang.SuppressWarnings("all")
   public byte getStatus() {
     return this.status;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Timestamp
+   *
+   * @return 获取到的Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getTimestamp() {
     return this.timestamp;
   }
 
+  /**
+   * 获取Crtc
+   *
+   * @return 获取到的Crtc
+   */
   @java.lang.SuppressWarnings("all")
   public int getCrtc() {
     return this.crtc;
   }
 
+  /**
+   * 获取Mm宽度
+   *
+   * @return 获取到的Mm宽度
+   */
   @java.lang.SuppressWarnings("all")
   public int getMmWidth() {
     return this.mmWidth;
   }
 
+  /**
+   * 获取Mm高度
+   *
+   * @return 获取到的Mm高度
+   */
   @java.lang.SuppressWarnings("all")
   public int getMmHeight() {
     return this.mmHeight;
   }
 
+  /**
+   * 获取连接
+   *
+   * @return 获取到的连接
+   */
   @java.lang.SuppressWarnings("all")
   public byte getConnection() {
     return this.connection;
   }
 
+  /**
+   * 获取SubpixelOrder
+   *
+   * @return 获取到的SubpixelOrder
+   */
   @java.lang.SuppressWarnings("all")
   public byte getSubpixelOrder() {
     return this.subpixelOrder;
   }
 
+  /**
+   * 获取数值Preferred
+   *
+   * @return 获取到的数值Preferred
+   */
   @java.lang.SuppressWarnings("all")
   public short getNumPreferred() {
     return this.numPreferred;
   }
 
+  /**
+   * 获取Crtcs
+   *
+   * @return 获取到的Crtcs
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getCrtcs() {
     return this.crtcs;
   }
 
+  /**
+   * 获取Modes
+   *
+   * @return 获取到的Modes
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getModes() {
     return this.modes;
   }
 
+  /**
+   * 获取Clones
+   *
+   * @return 获取到的Clones
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getClones() {
     return this.clones;
   }
 
+  /**
+   * 获取名称
+   *
+   * @return 获取到的名称
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getName() {
     return this.name;

@@ -13,10 +13,22 @@ public final class SetGCClipRegion implements OneWayRequest {
   private final short xOrigin;
   private final short yOrigin;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetGCClipRegion
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetGCClipRegion readSetGCClipRegion(X11Input in) throws IOException {
     SetGCClipRegion.SetGCClipRegionBuilder javaBuilder = SetGCClipRegion.builder();
     byte majorOpcode = in.readCard8();
@@ -48,6 +60,11 @@ public final class SetGCClipRegion implements OneWayRequest {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -63,10 +80,18 @@ public final class SetGCClipRegion implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private short yOrigin;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造SetGCClipRegionBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetGCClipRegionBuilder() {
     }
@@ -107,6 +132,11 @@ public final class SetGCClipRegion implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetGCClipRegion build() {
       return new SetGCClipRegion(this.gc, this.region, this.xOrigin, this.yOrigin);
@@ -119,6 +149,14 @@ public final class SetGCClipRegion implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetGCClipRegion实例
+   *
+   * @param gc gc
+   * @param region region
+   * @param xOrigin x原始值
+   * @param yOrigin y原始值
+   */
   @java.lang.SuppressWarnings("all")
   SetGCClipRegion(final int gc, final int region, final short xOrigin, final short yOrigin) {
     this.gc = gc;
@@ -127,26 +165,51 @@ public final class SetGCClipRegion implements OneWayRequest {
     this.yOrigin = yOrigin;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetGCClipRegion.SetGCClipRegionBuilder builder() {
     return new SetGCClipRegion.SetGCClipRegionBuilder();
   }
 
+  /**
+   * 获取Gc
+   *
+   * @return 获取到的Gc
+   */
   @java.lang.SuppressWarnings("all")
   public int getGc() {
     return this.gc;
   }
 
+  /**
+   * 获取Region
+   *
+   * @return 获取到的Region
+   */
   @java.lang.SuppressWarnings("all")
   public int getRegion() {
     return this.region;
   }
 
+  /**
+   * 获取X原始值
+   *
+   * @return 获取到的X原始值
+   */
   @java.lang.SuppressWarnings("all")
   public short getXOrigin() {
     return this.xOrigin;
   }
 
+  /**
+   * 获取Y原始值
+   *
+   * @return 获取到的Y原始值
+   */
   @java.lang.SuppressWarnings("all")
   public short getYOrigin() {
     return this.yOrigin;

@@ -56,6 +56,11 @@ public class CompactJarToolV2Test {
     private Path cacheDirectory;
     private long lastProcessPid;
 
+    /**
+     * 初始化测试环境
+     *
+     * @throws IOException 异常
+     */
     @Before
     public void setUp() throws IOException {
         cacheDirectory = temporaryFolder.newFolder("cache with spaces").toPath();
@@ -65,6 +70,9 @@ public class CompactJarToolV2Test {
         System.setProperty("compact.jar.aot.assembly", "one-step");
     }
 
+    /**
+     * 清理测试环境
+     */
     @After
     public void tearDown() {
         System.clearProperty("compact.jar.cache.dir");
@@ -77,6 +85,11 @@ public class CompactJarToolV2Test {
         System.clearProperty("compact.jar.xz.dependency-chunks");
     }
 
+    /**
+     * 执行compactLaunchRealProcess处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void compactAndLaunchRealProcess() throws Exception {
         TestFixture fixture = createFixture(2);
@@ -95,6 +108,11 @@ public class CompactJarToolV2Test {
         assertApplicationRoundTrip(fixture.applicationJar());
     }
 
+    /**
+     * 执行unicode缓存路径WorksWhenAotDisabled处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void unicodeCachePathWorksWhenAotDisabled() throws Exception {
         cacheDirectory = temporaryFolder.newFolder("cache with spaces-中文").toPath();
@@ -107,6 +125,11 @@ public class CompactJarToolV2Test {
         assertFalse(Files.exists(findSingleCache().resolve("aot")));
     }
 
+    /**
+     * 执行launchesInSameProcessWhenAotDisabled处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void launchesInSameProcessWhenAotDisabled() throws Exception {
         System.setProperty("compact.jar.aot", "false");
@@ -117,6 +140,11 @@ public class CompactJarToolV2Test {
         assertEquals("V2_PID:" + lastProcessPid, output);
     }
 
+    /**
+     * 执行waitsForApplicationThreadsWhenAotDisabled处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void waitsForApplicationThreadsWhenAotDisabled() throws Exception {
         System.setProperty("compact.jar.aot", "false");
@@ -126,6 +154,11 @@ public class CompactJarToolV2Test {
         assertEquals("V2_BACKGROUND", runJar(fixture.outputJar(), "--background"));
     }
 
+    /**
+     * 执行compactLaunchXzRealProcess处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void compactAndLaunchXzRealProcess() throws Exception {
         System.setProperty("compact.jar.aot", "false");
@@ -148,6 +181,11 @@ public class CompactJarToolV2Test {
         }
     }
 
+    /**
+     * 执行configuresXzDependency数据块数量处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void configuresXzDependencyChunkCount() throws Exception {
         System.setProperty("compact.jar.aot", "false");
@@ -164,6 +202,11 @@ public class CompactJarToolV2Test {
                 runJar(fixture.outputJar(), "chunked"));
     }
 
+    /**
+     * 执行warm缓存ReusesRefreshesSha缓存处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void warmCacheReusesAndRefreshesShaCache() throws Exception {
         TestFixture fixture = createFixture(2);
@@ -186,6 +229,11 @@ public class CompactJarToolV2Test {
         assertTrue(Files.isRegularFile(marker));
     }
 
+    /**
+     * 执行changedLauncherUsesDifferentSha缓存处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void changedLauncherUsesDifferentShaCache() throws Exception {
         TestFixture fixture = createFixture(1);
@@ -203,6 +251,11 @@ public class CompactJarToolV2Test {
         assertNotEquals(firstCache, caches.get(0).equals(firstCache) ? caches.get(1) : caches.get(0));
     }
 
+    /**
+     * 执行supportsDeflateStoredHybrid缓存Modes处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void supportsDeflateStoredAndHybridCacheModes() throws Exception {
         TestFixture fixture = createFixture(2);
@@ -219,6 +272,11 @@ public class CompactJarToolV2Test {
         }
     }
 
+    /**
+     * 执行supportsNoDependencyApplication处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void supportsNoDependencyApplication() throws Exception {
         TestFixture fixture = createFixture(0);
@@ -227,6 +285,11 @@ public class CompactJarToolV2Test {
                 runJar(fixture.outputJar(), "empty"));
     }
 
+    /**
+     * 执行aot缓存ReusesRetrainsAfterApplication更新处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void aotCacheReusesAndRetrainsAfterApplicationUpdate() throws Exception {
         TestFixture firstFixture = createFixture(2, "version-one");
@@ -259,6 +322,11 @@ public class CompactJarToolV2Test {
         }
     }
 
+    /**
+     * 执行aot缓存RecoversFromInvalidMarker处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void aotCacheRecoversFromInvalidMarker() throws Exception {
         TestFixture fixture = createFixture(1);
@@ -274,6 +342,11 @@ public class CompactJarToolV2Test {
         assertAotCache(findSingleCache());
     }
 
+    /**
+     * 执行aotTwo步骤TrainingUses配置Reuses缓存处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void aotTwoStepTrainingUsesConfigurationAndReusesCache() throws Exception {
         System.setProperty("compact.jar.aot.assembly", "two-step");
@@ -293,6 +366,11 @@ public class CompactJarToolV2Test {
         assertFalse(reuseArguments.contains("Unable to map shared spaces"));
     }
 
+    /**
+     * 执行aotAsyncAssemblyFinishesAfterLauncherExit处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void aotAsyncAssemblyFinishesAfterLauncherExit() throws Exception {
         System.setProperty("compact.jar.aot.assembly", "async");
@@ -313,6 +391,11 @@ public class CompactJarToolV2Test {
         assertFalse(reuseArguments.contains("Unable to map shared spaces"));
     }
 
+    /**
+     * 执行corruptedAot缓存DoesNotPreventLaunch处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void corruptedAotCacheDoesNotPreventLaunch() throws Exception {
         TestFixture fixture = createFixture(1);
@@ -334,6 +417,11 @@ public class CompactJarToolV2Test {
         assertTrue(output, output.contains("V2_OK:after-corruption"));
     }
 
+    /**
+     * 执行conflictingJavaToolOptionsDoNotBreakLaunch处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void conflictingJavaToolOptionsDoNotBreakLaunch() throws Exception {
         TestFixture fixture = createFixture(1);
@@ -346,6 +434,9 @@ public class CompactJarToolV2Test {
         assertFalse(arguments.contains("-XX:AOT"));
     }
 
+    /**
+     * 执行selectsJavaExecutableForWindowsWithoutMatchingDarwin处理
+     */
     @Test
     public void selectsJavaExecutableForWindowsWithoutMatchingDarwin() {
         assertEquals("java.exe", CompressedJarLauncher.javaExecutableName("Windows 11"));
@@ -355,6 +446,11 @@ public class CompactJarToolV2Test {
         assertEquals("java", CompressedJarLauncher.javaExecutableName("Linux"));
     }
 
+    /**
+     * 执行rejectsInvalidArguments处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void rejectsInvalidArguments() throws Exception {
         TestFixture fixture = createFixture(1);
@@ -374,6 +470,11 @@ public class CompactJarToolV2Test {
         }
     }
 
+    /**
+     * 执行rejectsInvalidOrTruncated负载处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void rejectsInvalidOrTruncatedPayload() throws Exception {
         TestFixture fixture = createFixture(1);
@@ -415,6 +516,11 @@ public class CompactJarToolV2Test {
         assertTrue("Expected corrupted Zstd frame to fail", corruptedPayloadRejected);
     }
 
+    /**
+     * 执行stripsDependencySignaturesManifestDigestsForAotTraining处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void stripsDependencySignaturesAndManifestDigestsForAotTraining() throws Exception {
         TestFixture fixture = createFixture(1, "version-one", true);
@@ -433,14 +539,38 @@ public class CompactJarToolV2Test {
         }
     }
 
+    /**
+     * 创建Fixture
+     *
+     * @param dependencyCount dependency数量
+     * @return 处理结果
+     * @throws Exception 异常
+     */
     private TestFixture createFixture(int dependencyCount) throws Exception {
         return createFixture(dependencyCount, "version-one", false);
     }
 
+    /**
+     * 创建Fixture
+     *
+     * @param dependencyCount dependency数量
+     * @param applicationVersion application版本
+     * @return 处理结果
+     * @throws Exception 异常
+     */
     private TestFixture createFixture(int dependencyCount, String applicationVersion) throws Exception {
         return createFixture(dependencyCount, applicationVersion, false);
     }
 
+    /**
+     * 创建Fixture
+     *
+     * @param dependencyCount dependency数量
+     * @param applicationVersion application版本
+     * @param digestDependency digestDependency
+     * @return 处理结果
+     * @throws Exception 异常
+     */
     private TestFixture createFixture(int dependencyCount, String applicationVersion,
                                       boolean digestDependency) throws Exception {
         Path root = temporaryFolder.newFolder("fixture with spaces-中文-" + System.nanoTime()).toPath();
@@ -490,6 +620,11 @@ public class CompactJarToolV2Test {
         return new TestFixture(executableJar, applicationJar, outputJar);
     }
 
+    /**
+     * 获取digestedDependencyManifest
+     *
+     * @return 结果集合
+     */
     private static byte[] digestedDependencyManifest() {
         return ("Manifest-Version: 1.0\r\n"
                 + "Created-By: test\r\n"
@@ -498,14 +633,39 @@ public class CompactJarToolV2Test {
                 + "SHA-256-Digest: abc\r\n").getBytes(StandardCharsets.UTF_8);
     }
 
+    /**
+     * 运行Jar
+     *
+     * @param jar jar
+     * @param argument argument
+     * @return 结果字符串
+     * @throws Exception 异常
+     */
     private String runJar(Path jar, String argument) throws Exception {
         return runJar(jar, argument, new String[0]);
     }
 
+    /**
+     * 运行Jar
+     *
+     * @param jar jar
+     * @param argument argument
+     * @return 结果字符串
+     * @throws Exception 异常
+     */
     private String runJar(Path jar, String argument, String... jvmArguments) throws Exception {
         return runJar(Map.of(), jar, argument, jvmArguments);
     }
 
+    /**
+     * 运行Jar
+     *
+     * @param environment environment
+     * @param jar jar
+     * @param argument argument
+     * @return 结果字符串
+     * @throws Exception 异常
+     */
     private String runJar(Map<String, String> environment, Path jar, String argument,
                           String... jvmArguments) throws Exception {
         List<String> command = new ArrayList<>();
@@ -546,6 +706,12 @@ public class CompactJarToolV2Test {
         }
     }
 
+    /**
+     * 断言RuntimeResources
+     *
+     * @param outputJar 输出Jar
+     * @throws IOException 异常
+     */
     private void assertRuntimeResources(Path outputJar) throws IOException {
         try (JarFile jar = new JarFile(outputJar.toFile())) {
             assertTrue(jar.getJarEntry("compact-payload.zst") != null);
@@ -565,6 +731,12 @@ public class CompactJarToolV2Test {
         }
     }
 
+    /**
+     * 断言Manifest
+     *
+     * @param outputJar 输出Jar
+     * @throws IOException 异常
+     */
     private void assertManifest(Path outputJar) throws IOException {
         try (JarFile jar = new JarFile(outputJar.toFile())) {
             Attributes attributes = jar.getManifest().getMainAttributes();
@@ -576,6 +748,12 @@ public class CompactJarToolV2Test {
         }
     }
 
+    /**
+     * 断言ApplicationRoundTrip
+     *
+     * @param applicationJar applicationJar
+     * @throws IOException 异常
+     */
     private void assertApplicationRoundTrip(Path applicationJar) throws IOException {
         try (JarFile jar = new JarFile(applicationJar.toFile())) {
             assertEquals("resource, \"quoted\"\nline",
@@ -585,20 +763,46 @@ public class CompactJarToolV2Test {
         }
     }
 
+    /**
+     * 查找Single缓存
+     *
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     private Path findSingleCache() throws IOException {
         return findSingleCache(cacheDirectory);
     }
 
+    /**
+     * 查找Single缓存
+     *
+     * @param root 根
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     private Path findSingleCache(Path root) throws IOException {
         List<Path> caches = findCaches(root);
         assertEquals("Expected one cache under " + root + ": " + caches, 1, caches.size());
         return caches.get(0);
     }
 
+    /**
+     * 查找Caches
+     *
+     * @return 结果集合
+     * @throws IOException 异常
+     */
     private List<Path> findCaches() throws IOException {
         return findCaches(cacheDirectory);
     }
 
+    /**
+     * 查找Caches
+     *
+     * @param root 根
+     * @return 结果集合
+     * @throws IOException 异常
+     */
     private List<Path> findCaches(Path root) throws IOException {
         List<Path> result = new ArrayList<>();
         try (var paths = Files.walk(root)) {
@@ -610,6 +814,12 @@ public class CompactJarToolV2Test {
         return result;
     }
 
+    /**
+     * 断言Aot缓存
+     *
+     * @param cache 缓存
+     * @throws IOException 异常
+     */
     private void assertAotCache(Path cache) throws IOException {
         Path marker;
         try {
@@ -625,6 +835,13 @@ public class CompactJarToolV2Test {
         }
     }
 
+    /**
+     * 等待Aot缓存
+     *
+     * @param cache 缓存
+     * @param timeoutSeconds 超时时间Seconds
+     * @throws Exception 异常
+     */
     private void awaitAotCache(Path cache, int timeoutSeconds) throws Exception {
         long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(timeoutSeconds);
         Path aot = cache.resolve("aot");
@@ -644,6 +861,13 @@ public class CompactJarToolV2Test {
         }
     }
 
+    /**
+     * 查找AotMarker
+     *
+     * @param aot aot
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     private Path findAotMarker(Path aot) throws IOException {
         try (Stream<Path> paths = Files.list(aot)) {
             return paths.filter(path -> path.getFileName().toString().endsWith(".ok"))
@@ -651,6 +875,13 @@ public class CompactJarToolV2Test {
         }
     }
 
+    /**
+     * 获取diagnostic日志
+     *
+     * @param cache 缓存
+     * @return 结果字符串
+     * @throws IOException 异常
+     */
     private String diagnosticLog(Path cache) throws IOException {
         Path aot = cache.resolve("aot");
         if (!Files.isDirectory(aot)) {
@@ -663,6 +894,13 @@ public class CompactJarToolV2Test {
         }
     }
 
+    /**
+     * 查找SingleAotMarker
+     *
+     * @param cache 缓存
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     private Path findSingleAotMarker(Path cache) throws IOException {
         try (Stream<Path> paths = Files.list(cache.resolve("aot"))) {
             List<Path> markers = paths.filter(path -> path.getFileName().toString().endsWith(".ok")).toList();
@@ -671,6 +909,13 @@ public class CompactJarToolV2Test {
         }
     }
 
+    /**
+     * 获取manifest
+     *
+     * @param name 名称
+     * @param value 值
+     * @return 处理结果
+     */
     private static Manifest manifest(String name, String value) {
         Manifest manifest = new Manifest();
         manifest.getMainAttributes().put(Attributes.Name.MANIFEST_VERSION, "1.0");
@@ -678,6 +923,14 @@ public class CompactJarToolV2Test {
         return manifest;
     }
 
+    /**
+     * 写入Jar
+     *
+     * @param target 目标
+     * @param manifest manifest
+     * @param entries entries
+     * @throws IOException 异常
+     */
     private static void writeJar(Path target, Manifest manifest, Map<String, byte[]> entries) throws IOException {
         try (JarOutputStream output = manifest == null
                 ? new JarOutputStream(Files.newOutputStream(target))
@@ -695,6 +948,15 @@ public class CompactJarToolV2Test {
         }
     }
 
+    /**
+     * 执行rewriteJar处理
+     *
+     * @param source 来源
+     * @param target 目标
+     * @param manifestTransform manifestTransform
+     * @param payloadTransform 负载Transform
+     * @throws IOException 异常
+     */
     private static void rewriteJar(Path source, Path target, UnaryOperator<Manifest> manifestTransform,
                                    UnaryOperator<byte[]> payloadTransform) throws IOException {
         try (JarFile input = new JarFile(source.toFile());
@@ -722,16 +984,35 @@ public class CompactJarToolV2Test {
         }
     }
 
+    /**
+     * 获取crc32
+     *
+     * @param value 值
+     * @return 处理结果
+     */
     private static long crc32(byte[] value) {
         java.util.zip.CRC32 crc = new java.util.zip.CRC32();
         crc.update(value);
         return crc.getValue();
     }
 
+    /**
+     * 获取类条目名称
+     *
+     * @param type 类型
+     * @return 结果字符串
+     */
     private static String classEntryName(Class<?> type) {
         return type.getName().replace('.', '/') + ".class";
     }
 
+    /**
+     * 获取类字节数组
+     *
+     * @param type 类型
+     * @return 结果集合
+     * @throws IOException 异常
+     */
     private static byte[] classBytes(Class<?> type) throws IOException {
         String name = classEntryName(type);
         try (InputStream input = type.getClassLoader().getResourceAsStream(name)) {
@@ -747,9 +1028,17 @@ public class CompactJarToolV2Test {
 
     /** 可由压缩启动器转发的最小测试主类。 */
     public static final class TestMain {
+        /**
+         * 构造TestMain实例
+         */
         private TestMain() {
         }
 
+        /**
+         * 程序入口
+         *
+         * @param args 参数
+         */
         public static void main(String[] args) {
             if (args.length == 1 && "--pid".equals(args[0])) {
                 System.out.println("V2_PID:" + ProcessHandle.current().pid());
@@ -781,9 +1070,17 @@ public class CompactJarToolV2Test {
 
     /** 放入依赖 JAR，验证缓存重建后的类路径顺序。 */
     public static final class DependencyMarker {
+        /**
+         * 构造DependencyMarker实例
+         */
         private DependencyMarker() {
         }
 
+        /**
+         * 获取消息
+         *
+         * @return 结果字符串
+         */
         public static String message() {
             return "dependency-one";
         }

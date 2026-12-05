@@ -28,11 +28,22 @@ public class SyncedLearnerTracker {
     protected ArrayList<QuorumVerifierAcksetPair> qvAcksetPairs =
                 new ArrayList<QuorumVerifierAcksetPair>();
 
+    /**
+     * 添加QuorumVerifier
+     *
+     * @param qv qv
+     */
     public void addQuorumVerifier(QuorumVerifier qv) {
         qvAcksetPairs.add(new QuorumVerifierAcksetPair(qv,
                 new HashSet<Long>(qv.getVotingMembers().size())));
     }
 
+    /**
+     * 添加Ack
+     *
+     * @param sid sid
+     * @return 是否满足条件
+     */
     public boolean addAck(Long sid) {
         boolean change = false;
         for (QuorumVerifierAcksetPair qvAckset : qvAcksetPairs) {
@@ -44,6 +55,11 @@ public class SyncedLearnerTracker {
         return change;
     }
 
+    /**
+     * 判断是否包含AllQuorums
+     *
+     * @return 是否满足条件
+     */
     public boolean hasAllQuorums() {
         for (QuorumVerifierAcksetPair qvAckset : qvAcksetPairs) {
             if (!qvAckset.getQuorumVerifier().containsQuorum(qvAckset.getAckset()))
@@ -52,6 +68,11 @@ public class SyncedLearnerTracker {
         return true;
     }
 
+    /**
+     * 将ackSets转换为字符串
+     *
+     * @return 结果字符串
+     */
     public String ackSetsToString(){
         StringBuilder sb = new StringBuilder();
 
@@ -66,15 +87,31 @@ public class SyncedLearnerTracker {
         private final QuorumVerifier qv;
         private final HashSet<Long> ackset;
 
+        /**
+         * 构造QuorumVerifierAcksetPair实例
+         *
+         * @param qv qv
+         * @param ackset ackset
+         */
         public QuorumVerifierAcksetPair(QuorumVerifier qv, HashSet<Long> ackset) {
             this.qv = qv;
             this.ackset = ackset;
         }
 
+        /**
+         * 获取QuorumVerifier
+         *
+         * @return 获取到的QuorumVerifier
+         */
         public QuorumVerifier getQuorumVerifier() {
             return this.qv;
         }
 
+        /**
+         * 获取Ackset
+         *
+         * @return 获取到的Ackset
+         */
         public HashSet<Long> getAckset() {
             return this.ackset;
         }

@@ -15,10 +15,22 @@ public final class PolySegment implements OneWayRequest {
   private final int gc;
   private final List<Segment> segments;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Poly片段
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static PolySegment readPolySegment(X11Input in) throws IOException {
     PolySegment.PolySegmentBuilder javaBuilder = PolySegment.builder();
     int javaStart = 1;
@@ -61,6 +73,11 @@ public final class PolySegment implements OneWayRequest {
     return 12 + XObject.sizeOf(segments);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -74,10 +91,18 @@ public final class PolySegment implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private List<Segment> segments;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12 + XObject.sizeOf(segments);
     }
 
+    /**
+     * 构造PolySegmentBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     PolySegmentBuilder() {
     }
@@ -112,6 +137,11 @@ public final class PolySegment implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public PolySegment build() {
       return new PolySegment(this.drawable, this.gc, this.segments);
@@ -124,6 +154,13 @@ public final class PolySegment implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造PolySegment实例
+   *
+   * @param drawable drawable
+   * @param gc gc
+   * @param segments segments
+   */
   @java.lang.SuppressWarnings("all")
   PolySegment(final int drawable, final int gc, final List<Segment> segments) {
     if (segments == null) {
@@ -134,21 +171,41 @@ public final class PolySegment implements OneWayRequest {
     this.segments = segments;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static PolySegment.PolySegmentBuilder builder() {
     return new PolySegment.PolySegmentBuilder();
   }
 
+  /**
+   * 获取Drawable
+   *
+   * @return 获取到的Drawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDrawable() {
     return this.drawable;
   }
 
+  /**
+   * 获取Gc
+   *
+   * @return 获取到的Gc
+   */
   @java.lang.SuppressWarnings("all")
   public int getGc() {
     return this.gc;
   }
 
+  /**
+   * 获取Segments
+   *
+   * @return 获取到的Segments
+   */
   @java.lang.SuppressWarnings("all")
   public List<Segment> getSegments() {
     return this.segments;

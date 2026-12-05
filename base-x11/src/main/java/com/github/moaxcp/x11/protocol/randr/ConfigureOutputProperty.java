@@ -14,10 +14,22 @@ public final class ConfigureOutputProperty implements OneWayRequest {
   private final boolean range;
   private final int[] values;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Configure输出属性
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ConfigureOutputProperty readConfigureOutputProperty(X11Input in) throws IOException {
     ConfigureOutputProperty.ConfigureOutputPropertyBuilder javaBuilder = ConfigureOutputProperty.builder();
     int javaStart = 1;
@@ -64,6 +76,11 @@ public final class ConfigureOutputProperty implements OneWayRequest {
     return 16 + 4 * values.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -81,10 +98,18 @@ public final class ConfigureOutputProperty implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int[] values;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16 + 4 * values.length;
     }
 
+    /**
+     * 构造ConfigureOutputPropertyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ConfigureOutputPropertyBuilder() {
     }
@@ -137,6 +162,11 @@ public final class ConfigureOutputProperty implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ConfigureOutputProperty build() {
       return new ConfigureOutputProperty(this.output, this.property, this.pending, this.range, this.values);
@@ -149,6 +179,15 @@ public final class ConfigureOutputProperty implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造ConfigureOutputProperty实例
+   *
+   * @param output 输出
+   * @param property 属性
+   * @param pending pending
+   * @param range 范围
+   * @param values 值列表
+   */
   @java.lang.SuppressWarnings("all")
   ConfigureOutputProperty(final int output, final int property, final boolean pending, final boolean range, final int[] values) {
     if (values == null) {
@@ -161,31 +200,61 @@ public final class ConfigureOutputProperty implements OneWayRequest {
     this.values = values;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ConfigureOutputProperty.ConfigureOutputPropertyBuilder builder() {
     return new ConfigureOutputProperty.ConfigureOutputPropertyBuilder();
   }
 
+  /**
+   * 获取输出
+   *
+   * @return 获取到的输出
+   */
   @java.lang.SuppressWarnings("all")
   public int getOutput() {
     return this.output;
   }
 
+  /**
+   * 获取属性
+   *
+   * @return 获取到的属性
+   */
   @java.lang.SuppressWarnings("all")
   public int getProperty() {
     return this.property;
   }
 
+  /**
+   * 判断是否为Pending
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isPending() {
     return this.pending;
   }
 
+  /**
+   * 判断是否为范围
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isRange() {
     return this.range;
   }
 
+  /**
+   * 获取值列表
+   *
+   * @return 获取到的值列表
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getValues() {
     return this.values;

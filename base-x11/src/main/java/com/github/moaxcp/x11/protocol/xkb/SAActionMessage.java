@@ -11,6 +11,13 @@ public final class SAActionMessage implements ActionUnion, XStruct {
   private final byte flags;
   private final byte[] message;
 
+  /**
+   * 读取SAAction消息
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static SAActionMessage readSAActionMessage(X11Input in) throws IOException {
     SAActionMessage.SAActionMessageBuilder javaBuilder = SAActionMessage.builder();
     byte type = in.readCard8();
@@ -29,6 +36,11 @@ public final class SAActionMessage implements ActionUnion, XStruct {
     out.writeCard8(message);
   }
 
+  /**
+   * 判断是否为FlagsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isFlagsEnabled(ActionMessageFlag... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -46,6 +58,11 @@ public final class SAActionMessage implements ActionUnion, XStruct {
     return 2 + 1 * message.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -59,16 +76,33 @@ public final class SAActionMessage implements ActionUnion, XStruct {
     @java.lang.SuppressWarnings("all")
     private byte[] message;
 
+    /**
+     * 获取类型
+     *
+     * @param type 类型
+     * @return 处理结果
+     */
     public SAActionMessage.SAActionMessageBuilder type(SAType type) {
       this.type = (byte) type.getValue();
       return this;
     }
 
+    /**
+     * 获取类型
+     *
+     * @param type 类型
+     * @return 处理结果
+     */
     public SAActionMessage.SAActionMessageBuilder type(byte type) {
       this.type = type;
       return this;
     }
 
+    /**
+     * 判断是否为FlagsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isFlagsEnabled(ActionMessageFlag... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -81,6 +115,11 @@ public final class SAActionMessage implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取flagsEnable
+     *
+     * @return 处理结果
+     */
     public SAActionMessage.SAActionMessageBuilder flagsEnable(ActionMessageFlag... maskEnums) {
       for (ActionMessageFlag m : maskEnums) {
         flags((byte) m.enableFor(flags));
@@ -88,6 +127,11 @@ public final class SAActionMessage implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取flagsDisable
+     *
+     * @return 处理结果
+     */
     public SAActionMessage.SAActionMessageBuilder flagsDisable(ActionMessageFlag... maskEnums) {
       for (ActionMessageFlag m : maskEnums) {
         flags((byte) m.disableFor(flags));
@@ -95,10 +139,18 @@ public final class SAActionMessage implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 2 + 1 * message.length;
     }
 
+    /**
+     * 构造SAActionMessageBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SAActionMessageBuilder() {
     }
@@ -124,6 +176,11 @@ public final class SAActionMessage implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public SAActionMessage build() {
       return new SAActionMessage(this.type, this.flags, this.message);
@@ -136,6 +193,13 @@ public final class SAActionMessage implements ActionUnion, XStruct {
     }
   }
 
+  /**
+   * 构造SAActionMessage实例
+   *
+   * @param type 类型
+   * @param flags flags
+   * @param message 消息
+   */
   @java.lang.SuppressWarnings("all")
   SAActionMessage(final byte type, final byte flags, final byte[] message) {
     if (message == null) {
@@ -146,21 +210,41 @@ public final class SAActionMessage implements ActionUnion, XStruct {
     this.message = message;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static SAActionMessage.SAActionMessageBuilder builder() {
     return new SAActionMessage.SAActionMessageBuilder();
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getType() {
     return this.type;
   }
 
+  /**
+   * 获取Flags
+   *
+   * @return 获取到的Flags
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFlags() {
     return this.flags;
   }
 
+  /**
+   * 获取消息
+   *
+   * @return 获取到的消息
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getMessage() {
     return this.message;

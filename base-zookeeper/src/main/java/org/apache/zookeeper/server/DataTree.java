@@ -136,6 +136,12 @@ public class DataTree {
 
     private final ReferenceCountedACLCache aclCache = new ReferenceCountedACLCache();
 
+    /**
+     * 获取Ephemerals
+     *
+     * @param sessionId 会话标识
+     * @return 获取到的Ephemerals
+     */
     @SuppressWarnings("unchecked")
     public Set<String> getEphemerals(long sessionId) {
         HashSet<String> retv = ephemerals.get(sessionId);
@@ -149,26 +155,57 @@ public class DataTree {
         return cloned;
     }
 
+    /**
+     * 获取Containers
+     *
+     * @return 获取到的Containers
+     */
     public Set<String> getContainers() {
         return new HashSet<String>(containers);
     }
 
+    /**
+     * 获取Sessions
+     *
+     * @return 获取到的Sessions
+     */
     public Collection<Long> getSessions() {
         return ephemerals.keySet();
     }
 
+    /**
+     * 获取节点
+     *
+     * @param path 路径
+     * @return 获取到的节点
+     */
     public DataNode getNode(String path) {
         return nodes.get(path);
     }
 
+    /**
+     * 获取节点数量
+     *
+     * @return 获取到的节点数量
+     */
     public int getNodeCount() {
         return nodes.size();
     }
 
+    /**
+     * 获取Watch数量
+     *
+     * @return 获取到的Watch数量
+     */
     public int getWatchCount() {
         return dataWatches.size() + childWatches.size();
     }
 
+    /**
+     * 获取Ephemerals数量
+     *
+     * @return 获取到的Ephemerals数量
+     */
     public int getEphemeralsCount() {
         int result = 0;
         for (HashSet<String> set : ephemerals.values()) {
@@ -218,6 +255,9 @@ public class DataTree {
     private DataNode configDataNode = new DataNode(new byte[0], -1L, new StatPersisted());
 
 
+    /**
+     * 构造DataTree实例
+     */
     public DataTree() {
         /* Rather than fight it, let root have an alias */
         nodes.put("", root);
@@ -233,6 +273,9 @@ public class DataTree {
         addConfigNode();
     }
 
+     /**
+      * 添加配置节点
+      */
      public void addConfigNode() {
     	 DataNode zookeeperZnode = nodes.get(procZookeeper);
          if (zookeeperZnode!=null) { // should always be the case
@@ -258,6 +301,12 @@ public class DataTree {
         return false;
     }
 
+    /**
+     * 复制StatPersisted
+     *
+     * @param from from
+     * @param to to
+     */
     static public void copyStatPersisted(StatPersisted from, StatPersisted to) {
         to.setAversion(from.getAversion());
         to.setCtime(from.getCtime());
@@ -270,6 +319,12 @@ public class DataTree {
         to.setEphemeralOwner(from.getEphemeralOwner());
     }
 
+    /**
+     * 复制Stat
+     *
+     * @param from from
+     * @param to to
+     */
     static public void copyStat(Stat from, Stat to) {
         to.setAversion(from.getAversion());
         to.setCtime(from.getCtime());
@@ -562,6 +617,17 @@ public class DataTree {
                 EventType.NodeChildrenChanged);
     }
 
+    /**
+     * 设置数据
+     *
+     * @param path 路径
+     * @param data 数据
+     * @param version 版本
+     * @param zxid ZXID
+     * @param time 时间
+     * @return 处理结果
+     * @throws NoNodeException 异常
+     */
     public Stat setData(String path, byte data[], int version, long zxid,
             long time) throws NoNodeException {
         Stat s = new Stat();
@@ -608,6 +674,15 @@ public class DataTree {
         }
     }
 
+    /**
+     * 获取数据
+     *
+     * @param path 路径
+     * @param stat stat
+     * @param watcher watcher
+     * @return 获取到的数据
+     * @throws NoNodeException 异常
+     */
     public byte[] getData(String path, Stat stat, Watcher watcher)
             throws NoNodeException {
         DataNode n = nodes.get(path);
@@ -623,6 +698,14 @@ public class DataTree {
         }
     }
 
+    /**
+     * 获取stat节点
+     *
+     * @param path 路径
+     * @param watcher watcher
+     * @return 处理结果
+     * @throws NoNodeException 异常
+     */
     public Stat statNode(String path, Watcher watcher)
             throws NoNodeException {
         Stat stat = new Stat();
@@ -639,6 +722,15 @@ public class DataTree {
         }
     }
 
+    /**
+     * 获取子级
+     *
+     * @param path 路径
+     * @param stat stat
+     * @param watcher watcher
+     * @return 获取到的子级
+     * @throws NoNodeException 异常
+     */
     public List<String> getChildren(String path, Stat stat, Watcher watcher)
             throws NoNodeException {
         DataNode n = nodes.get(path);
@@ -664,6 +756,15 @@ public class DataTree {
         }
     }
 
+    /**
+     * 设置ACL
+     *
+     * @param path 路径
+     * @param acl acl
+     * @param version 版本
+     * @return 处理结果
+     * @throws NoNodeException 异常
+     */
     public Stat setACL(String path, List<ACL> acl, int version)
             throws NoNodeException {
         Stat stat = new Stat();
@@ -680,6 +781,14 @@ public class DataTree {
         }
     }
 
+    /**
+     * 获取ACL
+     *
+     * @param path 路径
+     * @param stat stat
+     * @return 获取到的ACL
+     * @throws NoNodeException 异常
+     */
     public List<ACL> getACL(String path, Stat stat)
             throws NoNodeException {
         DataNode n = nodes.get(path);
@@ -692,12 +801,23 @@ public class DataTree {
         }
     }
 
+    /**
+     * 获取ACL
+     *
+     * @param node 节点
+     * @return 获取到的ACL
+     */
     public List<ACL> getACL(DataNode node) {
         synchronized (node) {
             return aclCache.convertLong(node.acl);
         }
     }
 
+    /**
+     * 获取acl缓存大小
+     *
+     * @return 处理结果
+     */
     public int aclCacheSize() {
         return aclCache.size();
     }
@@ -719,12 +839,6 @@ public class DataTree {
 
         public List<ProcessTxnResult> multiResult;
 
-        /**
-         * Equality is defined as the clientId and the cxid being the same. This
-         * allows us to use hash tables to track completion of transactions.
-         *
-         * @see Object#equals(Object)
-         */
         @Override
         public boolean equals(Object o) {
             if (o instanceof ProcessTxnResult) {
@@ -734,12 +848,6 @@ public class DataTree {
             return false;
         }
 
-        /**
-         * See equals() to find the rational for how this hashcode is generated.
-         *
-         * @see ProcessTxnResult#equals(Object)
-         * @see Object#hashCode()
-         */
         @Override
         public int hashCode() {
             return (int) ((clientId ^ cxid) % Integer.MAX_VALUE);
@@ -749,6 +857,13 @@ public class DataTree {
 
     public volatile long lastProcessedZxid = 0;
 
+    /**
+     * 处理Txn
+     *
+     * @param header 头信息
+     * @param txn txn
+     * @return 处理结果
+     */
     public ProcessTxnResult processTxn(TxnHeader header, Record txn)
     {
         ProcessTxnResult rc = new ProcessTxnResult();
@@ -960,6 +1075,12 @@ public class DataTree {
         return rc;
     }
 
+    /**
+     * 执行kill会话处理
+     *
+     * @param session 会话
+     * @param zxid ZXID
+     */
     void killSession(long session, long zxid) {
         // the list is already removed from the ephemerals
         // so we do not have to worry about synchronizing on
@@ -1144,6 +1265,13 @@ public class DataTree {
         }
     }
 
+    /**
+     * 序列化
+     *
+     * @param oa oa
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void serialize(OutputArchive oa, String tag) throws IOException {
         aclCache.serialize(oa);
         serializeNode(oa, new StringBuilder(""));
@@ -1154,6 +1282,13 @@ public class DataTree {
         }
     }
 
+    /**
+     * 反序列化
+     *
+     * @param ia ia
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void deserialize(InputArchive ia, String tag) throws IOException {
         aclCache.deserialize(ia);
         nodes.clear();
@@ -1285,11 +1420,25 @@ public class DataTree {
         return ephemeralsCopy;
     }
 
+    /**
+     * 删除连接
+     *
+     * @param watcher watcher
+     */
     public void removeCnxn(Watcher watcher) {
         dataWatches.removeWatcher(watcher);
         childWatches.removeWatcher(watcher);
     }
 
+    /**
+     * 设置Watches
+     *
+     * @param relativeZxid relativeZXID
+     * @param dataWatches 数据Watches
+     * @param existWatches existWatches
+     * @param childWatches 子级Watches
+     * @param watcher watcher
+     */
     public void setWatches(long relativeZxid, List<String> dataWatches,
             List<String> existWatches, List<String> childWatches,
             Watcher watcher) {
@@ -1365,6 +1514,14 @@ public class DataTree {
         }
     }
 
+    /**
+     * 判断是否包含Watcher
+     *
+     * @param path 路径
+     * @param type 类型
+     * @param watcher watcher
+     * @return 是否满足条件
+     */
     public boolean containsWatcher(String path, WatcherType type, Watcher watcher) {
         boolean containsWatcher = false;
         switch (type) {
@@ -1386,6 +1543,14 @@ public class DataTree {
         return containsWatcher;
     }
 
+    /**
+     * 删除Watch
+     *
+     * @param path 路径
+     * @param type 类型
+     * @param watcher watcher
+     * @return 是否满足条件
+     */
     public boolean removeWatch(String path, WatcherType type, Watcher watcher) {
         boolean removed = false;
         switch (type) {

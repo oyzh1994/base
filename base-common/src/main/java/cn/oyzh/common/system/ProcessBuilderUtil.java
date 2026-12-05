@@ -17,6 +17,11 @@ import java.util.concurrent.TimeUnit;
  * @since 2025-09-12
  */
 public class ProcessBuilderUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private ProcessBuilderUtil() {
+    }
 
     /**
      * 执行

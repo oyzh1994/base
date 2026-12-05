@@ -11,10 +11,22 @@ public final class CreateGlyphSet implements OneWayRequest {
   private final int gsid;
   private final int format;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取创建GlyphSet
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static CreateGlyphSet readCreateGlyphSet(X11Input in) throws IOException {
     CreateGlyphSet.CreateGlyphSetBuilder javaBuilder = CreateGlyphSet.builder();
     byte majorOpcode = in.readCard8();
@@ -40,6 +52,11 @@ public final class CreateGlyphSet implements OneWayRequest {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -51,10 +68,18 @@ public final class CreateGlyphSet implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int format;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造CreateGlyphSetBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CreateGlyphSetBuilder() {
     }
@@ -77,6 +102,11 @@ public final class CreateGlyphSet implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public CreateGlyphSet build() {
       return new CreateGlyphSet(this.gsid, this.format);
@@ -89,22 +119,43 @@ public final class CreateGlyphSet implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造CreateGlyphSet实例
+   *
+   * @param gsid gsid
+   * @param format 格式
+   */
   @java.lang.SuppressWarnings("all")
   CreateGlyphSet(final int gsid, final int format) {
     this.gsid = gsid;
     this.format = format;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static CreateGlyphSet.CreateGlyphSetBuilder builder() {
     return new CreateGlyphSet.CreateGlyphSetBuilder();
   }
 
+  /**
+   * 获取Gsid
+   *
+   * @return 获取到的Gsid
+   */
   @java.lang.SuppressWarnings("all")
   public int getGsid() {
     return this.gsid;
   }
 
+  /**
+   * 获取格式
+   *
+   * @return 获取到的格式
+   */
   @java.lang.SuppressWarnings("all")
   public int getFormat() {
     return this.format;

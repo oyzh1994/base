@@ -13,6 +13,15 @@ public final class QueryExtensionReply implements XReply {
   private final byte firstEvent;
   private final byte firstError;
 
+  /**
+   * 读取查询ExtensionReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryExtensionReply readQueryExtensionReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     QueryExtensionReply.QueryExtensionReplyBuilder javaBuilder = QueryExtensionReply.builder();
     int length = in.readCard32();
@@ -46,6 +55,11 @@ public final class QueryExtensionReply implements XReply {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -63,10 +77,18 @@ public final class QueryExtensionReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private byte firstError;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造QueryExtensionReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryExtensionReplyBuilder() {
     }
@@ -116,6 +138,11 @@ public final class QueryExtensionReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryExtensionReply build() {
       return new QueryExtensionReply(this.sequenceNumber, this.present, this.majorOpcode, this.firstEvent, this.firstError);
@@ -128,6 +155,15 @@ public final class QueryExtensionReply implements XReply {
     }
   }
 
+  /**
+   * 构造QueryExtensionReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param present present
+   * @param majorOpcode majorOpcode
+   * @param firstEvent first事件
+   * @param firstError first错误
+   */
   @java.lang.SuppressWarnings("all")
   QueryExtensionReply(final short sequenceNumber, final boolean present, final byte majorOpcode, final byte firstEvent, final byte firstError) {
     this.sequenceNumber = sequenceNumber;
@@ -137,31 +173,61 @@ public final class QueryExtensionReply implements XReply {
     this.firstError = firstError;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryExtensionReply.QueryExtensionReplyBuilder builder() {
     return new QueryExtensionReply.QueryExtensionReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 判断是否为Present
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isPresent() {
     return this.present;
   }
 
+  /**
+   * 获取MajorOpcode
+   *
+   * @return 获取到的MajorOpcode
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMajorOpcode() {
     return this.majorOpcode;
   }
 
+  /**
+   * 获取First事件
+   *
+   * @return 获取到的First事件
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEvent() {
     return this.firstEvent;
   }
 
+  /**
+   * 获取First错误
+   *
+   * @return 获取到的First错误
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstError() {
     return this.firstError;

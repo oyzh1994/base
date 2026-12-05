@@ -34,35 +34,84 @@ public class Transaction {
     private ZooKeeper zk;
     private List<Op> ops = new ArrayList<Op>();
 
+    /**
+     * 构造Transaction实例
+     *
+     * @param zk zk
+     */
     protected Transaction(ZooKeeper zk) {
         this.zk = zk;
     }
 
+    /**
+     * 创建
+     *
+     * @param path 路径
+     * @param data 数据
+     * @param acl acl
+     * @param createMode 创建模式
+     * @return 处理结果
+     */
     public Transaction create(final String path, byte data[], List<ACL> acl,
                               CreateMode createMode) {
         ops.add(Op.create(path, data, acl, createMode.toFlag()));
         return this;
     }
 
+    /**
+     * 删除
+     *
+     * @param path 路径
+     * @param version 版本
+     * @return 处理结果
+     */
     public Transaction delete(final String path, int version) {
         ops.add(Op.delete(path, version));
         return this;
     }
 
+    /**
+     * 检查
+     *
+     * @param path 路径
+     * @param version 版本
+     * @return 处理结果
+     */
     public Transaction check(String path, int version) {
         ops.add(Op.check(path, version));
         return this;
     }
 
+    /**
+     * 设置数据
+     *
+     * @param path 路径
+     * @param data 数据
+     * @param version 版本
+     * @return 处理结果
+     */
     public Transaction setData(final String path, byte data[], int version) {
         ops.add(Op.setData(path, data, version));
         return this;
     }
 
+    /**
+     * 获取commit
+     *
+     * @return 结果集合
+     * @throws InterruptedException 异常
+     * @throws KeeperException 异常
+     */
     public List<OpResult> commit() throws InterruptedException, KeeperException {
         return zk.multi(ops);
     }
 
+    /**
+     * 执行commit处理
+     *
+     * @param cb cb
+     * @param ctx ctx
+     */
     public void commit(MultiCallback cb, Object ctx) {
         zk.multi(ops, cb, ctx);
     }

@@ -28,6 +28,11 @@ public class JInt extends JType {
         super("int32_t", "int32_t", "int", "int", "Int", "Integer", "int", "toInt");
     }
     
+    /**
+     * 获取Signature
+     *
+     * @return 获取到的Signature
+     */
     public String getSignature() {
         return "i";
     }

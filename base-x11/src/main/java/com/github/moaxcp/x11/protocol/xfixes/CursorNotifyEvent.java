@@ -27,6 +27,15 @@ public final class CursorNotifyEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取CursorNotify事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CursorNotifyEvent readCursorNotifyEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     CursorNotifyEvent.CursorNotifyEventBuilder javaBuilder = CursorNotifyEvent.builder();
     byte subtype = in.readCard8();
@@ -64,6 +73,11 @@ public final class CursorNotifyEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -87,20 +101,40 @@ public final class CursorNotifyEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private int name;
 
+    /**
+     * 获取subtype
+     *
+     * @param subtype subtype
+     * @return 处理结果
+     */
     public CursorNotifyEvent.CursorNotifyEventBuilder subtype(CursorNotify subtype) {
       this.subtype = (byte) subtype.getValue();
       return this;
     }
 
+    /**
+     * 获取subtype
+     *
+     * @param subtype subtype
+     * @return 处理结果
+     */
     public CursorNotifyEvent.CursorNotifyEventBuilder subtype(byte subtype) {
       this.subtype = subtype;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造CursorNotifyEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CursorNotifyEventBuilder() {
     }
@@ -168,6 +202,11 @@ public final class CursorNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CursorNotifyEvent build() {
       return new CursorNotifyEvent(this.firstEventOffset, this.sentEvent, this.subtype, this.sequenceNumber, this.window, this.cursorSerial, this.timestamp, this.name);
@@ -180,6 +219,18 @@ public final class CursorNotifyEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造CursorNotifyEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param subtype subtype
+   * @param sequenceNumber sequence数值
+   * @param window 窗口
+   * @param cursorSerial cursorSerial
+   * @param timestamp timestamp
+   * @param name 名称
+   */
   @java.lang.SuppressWarnings("all")
   CursorNotifyEvent(final byte firstEventOffset, final boolean sentEvent, final byte subtype, final short sequenceNumber, final int window, final int cursorSerial, final int timestamp, final int name) {
     this.firstEventOffset = firstEventOffset;
@@ -192,46 +243,91 @@ public final class CursorNotifyEvent implements XEvent {
     this.name = name;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CursorNotifyEvent.CursorNotifyEventBuilder builder() {
     return new CursorNotifyEvent.CursorNotifyEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Subtype
+   *
+   * @return 获取到的Subtype
+   */
   @java.lang.SuppressWarnings("all")
   public byte getSubtype() {
     return this.subtype;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取CursorSerial
+   *
+   * @return 获取到的CursorSerial
+   */
   @java.lang.SuppressWarnings("all")
   public int getCursorSerial() {
     return this.cursorSerial;
   }
 
+  /**
+   * 获取Timestamp
+   *
+   * @return 获取到的Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getTimestamp() {
     return this.timestamp;
   }
 
+  /**
+   * 获取名称
+   *
+   * @return 获取到的名称
+   */
   @java.lang.SuppressWarnings("all")
   public int getName() {
     return this.name;

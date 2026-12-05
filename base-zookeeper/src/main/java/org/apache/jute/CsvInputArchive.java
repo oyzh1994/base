@@ -32,6 +32,11 @@ class CsvInputArchive implements InputArchive {
     private PushbackReader stream;
     
     private class CsvIndex implements Index {
+        /**
+         * 判断是否done
+         *
+         * @return 是否满足条件
+         */
         public boolean done() {
             char c = '\0';
             try {
@@ -41,9 +46,19 @@ class CsvInputArchive implements InputArchive {
             }
             return (c == '}') ? true : false;
         }
+        /**
+         * 执行incr处理
+         */
         public void incr() {}
     }
     
+    /**
+     * 读取字段
+     *
+     * @param tag tag
+     * @return 结果字符串
+     * @throws IOException 异常
+     */
     private String readField(String tag) throws IOException {
         try {
             StringBuilder buf = new StringBuilder();
@@ -66,6 +81,13 @@ class CsvInputArchive implements InputArchive {
         }
     }
     
+    /**
+     * 获取Archive
+     *
+     * @param strm strm
+     * @return 获取到的Archive
+     * @throws UnsupportedEncodingException 异常
+     */
     static CsvInputArchive getArchive(InputStream strm)
     throws UnsupportedEncodingException {
         return new CsvInputArchive(strm);
@@ -77,19 +99,47 @@ class CsvInputArchive implements InputArchive {
         stream = new PushbackReader(new InputStreamReader(in, "UTF-8"));
     }
     
+    /**
+     * 读取字节
+     *
+     * @param tag tag
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     public byte readByte(String tag) throws IOException {
         return (byte) readLong(tag);
     }
     
+    /**
+     * 读取Bool
+     *
+     * @param tag tag
+     * @return 是否满足条件
+     * @throws IOException 异常
+     */
     public boolean readBool(String tag) throws IOException {
         String sval = readField(tag);
         return "T".equals(sval) ? true : false;
     }
     
+    /**
+     * 读取Int
+     *
+     * @param tag tag
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     public int readInt(String tag) throws IOException {
         return (int) readLong(tag);
     }
     
+    /**
+     * 读取Long
+     *
+     * @param tag tag
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     public long readLong(String tag) throws IOException {
         String sval = readField(tag);
         try {
@@ -100,10 +150,24 @@ class CsvInputArchive implements InputArchive {
         }
     }
     
+    /**
+     * 读取Float
+     *
+     * @param tag tag
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     public float readFloat(String tag) throws IOException {
         return (float) readDouble(tag);
     }
     
+    /**
+     * 读取Double
+     *
+     * @param tag tag
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     public double readDouble(String tag) throws IOException {
         String sval = readField(tag);
         try {
@@ -114,21 +178,48 @@ class CsvInputArchive implements InputArchive {
         }
     }
     
+    /**
+     * 读取字符串
+     *
+     * @param tag tag
+     * @return 结果字符串
+     * @throws IOException 异常
+     */
     public String readString(String tag) throws IOException {
         String sval = readField(tag);
         return Utils.fromCSVString(sval);
         
     }
     
+    /**
+     * 读取缓冲区
+     *
+     * @param tag tag
+     * @return 结果集合
+     * @throws IOException 异常
+     */
     public byte[] readBuffer(String tag) throws IOException {
         String sval = readField(tag);
         return Utils.fromCSVBuffer(sval);
     }
     
+    /**
+     * 读取记录
+     *
+     * @param r r
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void readRecord(Record r, String tag) throws IOException {
         r.deserialize(this, tag);
     }
     
+    /**
+     * 启动记录
+     *
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void startRecord(String tag) throws IOException {
         if (tag != null && !"".equals(tag)) {
             char c1 = (char) stream.read();
@@ -139,6 +230,12 @@ class CsvInputArchive implements InputArchive {
         }
     }
     
+    /**
+     * 执行end记录处理
+     *
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void endRecord(String tag) throws IOException {
         char c = (char) stream.read();
         if (tag == null || "".equals(tag)) {
@@ -160,6 +257,13 @@ class CsvInputArchive implements InputArchive {
         return;
     }
     
+    /**
+     * 启动Vector
+     *
+     * @param tag tag
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     public Index startVector(String tag) throws IOException {
         char c1 = (char) stream.read();
         char c2 = (char) stream.read();
@@ -169,6 +273,12 @@ class CsvInputArchive implements InputArchive {
         return new CsvIndex();
     }
     
+    /**
+     * 执行endVector处理
+     *
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void endVector(String tag) throws IOException {
         char c = (char) stream.read();
         if (c != '}') {
@@ -181,6 +291,13 @@ class CsvInputArchive implements InputArchive {
         return;
     }
     
+    /**
+     * 启动映射
+     *
+     * @param tag tag
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     public Index startMap(String tag) throws IOException {
         char c1 = (char) stream.read();
         char c2 = (char) stream.read();
@@ -190,6 +307,12 @@ class CsvInputArchive implements InputArchive {
         return new CsvIndex();
     }
     
+    /**
+     * 执行end映射处理
+     *
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void endMap(String tag) throws IOException {
         char c = (char) stream.read();
         if (c != '}') {

@@ -17,10 +17,22 @@ public final class CreatePointerBarrier implements OneWayRequest {
   private final int directions;
   private final short[] devices;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取创建PointerBarrier
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CreatePointerBarrier readCreatePointerBarrier(X11Input in) throws IOException {
     CreatePointerBarrier.CreatePointerBarrierBuilder javaBuilder = CreatePointerBarrier.builder();
     byte majorOpcode = in.readCard8();
@@ -66,6 +78,11 @@ public final class CreatePointerBarrier implements OneWayRequest {
     out.writePadAlign(getSize());
   }
 
+  /**
+   * 判断是否为DirectionsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isDirectionsEnabled(BarrierDirections... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -83,6 +100,11 @@ public final class CreatePointerBarrier implements OneWayRequest {
     return 28 + 2 * devices.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -106,6 +128,11 @@ public final class CreatePointerBarrier implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private short[] devices;
 
+    /**
+     * 判断是否为DirectionsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isDirectionsEnabled(BarrierDirections... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -118,6 +145,11 @@ public final class CreatePointerBarrier implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取directionsEnable
+     *
+     * @return 处理结果
+     */
     public CreatePointerBarrier.CreatePointerBarrierBuilder directionsEnable(BarrierDirections... maskEnums) {
       for (BarrierDirections m : maskEnums) {
         directions((int) m.enableFor(directions));
@@ -125,6 +157,11 @@ public final class CreatePointerBarrier implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取directionsDisable
+     *
+     * @return 处理结果
+     */
     public CreatePointerBarrier.CreatePointerBarrierBuilder directionsDisable(BarrierDirections... maskEnums) {
       for (BarrierDirections m : maskEnums) {
         directions((int) m.disableFor(directions));
@@ -132,10 +169,18 @@ public final class CreatePointerBarrier implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 28 + 2 * devices.length;
     }
 
+    /**
+     * 构造CreatePointerBarrierBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CreatePointerBarrierBuilder() {
     }
@@ -215,6 +260,11 @@ public final class CreatePointerBarrier implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CreatePointerBarrier build() {
       return new CreatePointerBarrier(this.barrier, this.window, this.x1, this.y1, this.x2, this.y2, this.directions, this.devices);
@@ -227,6 +277,18 @@ public final class CreatePointerBarrier implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造CreatePointerBarrier实例
+   *
+   * @param barrier barrier
+   * @param window 窗口
+   * @param x1 x1
+   * @param y1 y1
+   * @param x2 x2
+   * @param y2 y2
+   * @param directions directions
+   * @param devices devices
+   */
   @java.lang.SuppressWarnings("all")
   CreatePointerBarrier(final int barrier, final int window, final short x1, final short y1, final short x2, final short y2, final int directions, final short[] devices) {
     if (devices == null) {
@@ -242,46 +304,91 @@ public final class CreatePointerBarrier implements OneWayRequest {
     this.devices = devices;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CreatePointerBarrier.CreatePointerBarrierBuilder builder() {
     return new CreatePointerBarrier.CreatePointerBarrierBuilder();
   }
 
+  /**
+   * 获取Barrier
+   *
+   * @return 获取到的Barrier
+   */
   @java.lang.SuppressWarnings("all")
   public int getBarrier() {
     return this.barrier;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取X1
+   *
+   * @return 获取到的X1
+   */
   @java.lang.SuppressWarnings("all")
   public short getX1() {
     return this.x1;
   }
 
+  /**
+   * 获取Y1
+   *
+   * @return 获取到的Y1
+   */
   @java.lang.SuppressWarnings("all")
   public short getY1() {
     return this.y1;
   }
 
+  /**
+   * 获取X2
+   *
+   * @return 获取到的X2
+   */
   @java.lang.SuppressWarnings("all")
   public short getX2() {
     return this.x2;
   }
 
+  /**
+   * 获取Y2
+   *
+   * @return 获取到的Y2
+   */
   @java.lang.SuppressWarnings("all")
   public short getY2() {
     return this.y2;
   }
 
+  /**
+   * 获取Directions
+   *
+   * @return 获取到的Directions
+   */
   @java.lang.SuppressWarnings("all")
   public int getDirections() {
     return this.directions;
   }
 
+  /**
+   * 获取Devices
+   *
+   * @return 获取到的Devices
+   */
   @java.lang.SuppressWarnings("all")
   public short[] getDevices() {
     return this.devices;

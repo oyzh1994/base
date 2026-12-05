@@ -10,6 +10,13 @@ public final class Pictvisual implements XStruct {
   private final int visual;
   private final int format;
 
+  /**
+   * 读取Pictvisual
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Pictvisual readPictvisual(X11Input in) throws IOException {
     Pictvisual.PictvisualBuilder javaBuilder = Pictvisual.builder();
     int visual = in.readCard32();
@@ -30,6 +37,11 @@ public final class Pictvisual implements XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -41,10 +53,18 @@ public final class Pictvisual implements XStruct {
     @java.lang.SuppressWarnings("all")
     private int format;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造PictvisualBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     PictvisualBuilder() {
     }
@@ -67,6 +87,11 @@ public final class Pictvisual implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Pictvisual build() {
       return new Pictvisual(this.visual, this.format);
@@ -79,22 +104,43 @@ public final class Pictvisual implements XStruct {
     }
   }
 
+  /**
+   * 构造Pictvisual实例
+   *
+   * @param visual visual
+   * @param format 格式
+   */
   @java.lang.SuppressWarnings("all")
   Pictvisual(final int visual, final int format) {
     this.visual = visual;
     this.format = format;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Pictvisual.PictvisualBuilder builder() {
     return new Pictvisual.PictvisualBuilder();
   }
 
+  /**
+   * 获取Visual
+   *
+   * @return 获取到的Visual
+   */
   @java.lang.SuppressWarnings("all")
   public int getVisual() {
     return this.visual;
   }
 
+  /**
+   * 获取格式
+   *
+   * @return 获取到的格式
+   */
   @java.lang.SuppressWarnings("all")
   public int getFormat() {
     return this.format;

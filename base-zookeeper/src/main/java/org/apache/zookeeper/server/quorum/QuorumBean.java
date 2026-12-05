@@ -24,19 +24,39 @@ public class QuorumBean implements QuorumMXBean, ZKMBeanInfo {
     private final QuorumPeer peer;
     private final String name;
 
+    /**
+     * 构造QuorumBean实例
+     *
+     * @param peer peer
+     */
     public QuorumBean(QuorumPeer peer){
         this.peer = peer;
         name = "ReplicatedServer_id" + peer.getId();
     }
 
+    /**
+     * 获取名称
+     *
+     * @return 获取到的名称
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * 判断是否为Hidden
+     *
+     * @return 是否满足条件
+     */
     public boolean isHidden() {
         return false;
     }
 
+    /**
+     * 获取Quorum大小
+     *
+     * @return 获取到的Quorum大小
+     */
     public int getQuorumSize() {
         return peer.getQuorumSize();
     }

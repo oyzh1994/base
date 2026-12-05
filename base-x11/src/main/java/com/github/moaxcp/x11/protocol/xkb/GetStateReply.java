@@ -26,6 +26,15 @@ public final class GetStateReply implements XReply {
   private final byte compatLookupMods;
   private final short ptrBtnState;
 
+  /**
+   * 读取Get状态Reply
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetStateReply readGetStateReply(byte deviceID, short sequenceNumber, X11Input in) throws IOException {
     GetStateReply.GetStateReplyBuilder javaBuilder = GetStateReply.builder();
     int length = in.readCard32();
@@ -88,6 +97,11 @@ public final class GetStateReply implements XReply {
     out.writePad(6);
   }
 
+  /**
+   * 判断是否为ModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -100,6 +114,11 @@ public final class GetStateReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为BaseModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isBaseModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -112,6 +131,11 @@ public final class GetStateReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为LatchedModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isLatchedModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -124,6 +148,11 @@ public final class GetStateReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为LockedModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isLockedModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -136,6 +165,11 @@ public final class GetStateReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为Compat状态Enabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isCompatStateEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -148,6 +182,11 @@ public final class GetStateReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为GrabModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isGrabModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -160,6 +199,11 @@ public final class GetStateReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为CompatGrabModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isCompatGrabModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -172,6 +216,11 @@ public final class GetStateReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为LookupModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isLookupModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -184,6 +233,11 @@ public final class GetStateReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为CompatLookupModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isCompatLookupModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -196,6 +250,11 @@ public final class GetStateReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为PtrBtn状态Enabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isPtrBtnStateEnabled(KeyButMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -213,6 +272,11 @@ public final class GetStateReply implements XReply {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -252,6 +316,11 @@ public final class GetStateReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private short ptrBtnState;
 
+    /**
+     * 判断是否为ModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -264,6 +333,11 @@ public final class GetStateReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取modsEnable
+     *
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder modsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         mods((byte) m.enableFor(mods));
@@ -271,6 +345,11 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取modsDisable
+     *
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder modsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         mods((byte) m.disableFor(mods));
@@ -278,6 +357,11 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为BaseModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isBaseModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -290,6 +374,11 @@ public final class GetStateReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取baseModsEnable
+     *
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder baseModsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         baseMods((byte) m.enableFor(baseMods));
@@ -297,6 +386,11 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取baseModsDisable
+     *
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder baseModsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         baseMods((byte) m.disableFor(baseMods));
@@ -304,6 +398,11 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为LatchedModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isLatchedModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -316,6 +415,11 @@ public final class GetStateReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取latchedModsEnable
+     *
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder latchedModsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         latchedMods((byte) m.enableFor(latchedMods));
@@ -323,6 +427,11 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取latchedModsDisable
+     *
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder latchedModsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         latchedMods((byte) m.disableFor(latchedMods));
@@ -330,6 +439,11 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为LockedModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isLockedModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -342,6 +456,11 @@ public final class GetStateReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取lockedModsEnable
+     *
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder lockedModsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         lockedMods((byte) m.enableFor(lockedMods));
@@ -349,6 +468,11 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取lockedModsDisable
+     *
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder lockedModsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         lockedMods((byte) m.disableFor(lockedMods));
@@ -356,26 +480,55 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取组
+     *
+     * @param group 组
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder group(Group group) {
       this.group = (byte) group.getValue();
       return this;
     }
 
+    /**
+     * 获取组
+     *
+     * @param group 组
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder group(byte group) {
       this.group = group;
       return this;
     }
 
+    /**
+     * 获取locked组
+     *
+     * @param lockedGroup locked组
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder lockedGroup(Group lockedGroup) {
       this.lockedGroup = (byte) lockedGroup.getValue();
       return this;
     }
 
+    /**
+     * 获取locked组
+     *
+     * @param lockedGroup locked组
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder lockedGroup(byte lockedGroup) {
       this.lockedGroup = lockedGroup;
       return this;
     }
 
+    /**
+     * 判断是否为Compat状态Enabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isCompatStateEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -388,6 +541,11 @@ public final class GetStateReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取compat状态Enable
+     *
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder compatStateEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         compatState((byte) m.enableFor(compatState));
@@ -395,6 +553,11 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取compat状态Disable
+     *
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder compatStateDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         compatState((byte) m.disableFor(compatState));
@@ -402,6 +565,11 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为GrabModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isGrabModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -414,6 +582,11 @@ public final class GetStateReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取grabModsEnable
+     *
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder grabModsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         grabMods((byte) m.enableFor(grabMods));
@@ -421,6 +594,11 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取grabModsDisable
+     *
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder grabModsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         grabMods((byte) m.disableFor(grabMods));
@@ -428,6 +606,11 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为CompatGrabModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isCompatGrabModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -440,6 +623,11 @@ public final class GetStateReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取compatGrabModsEnable
+     *
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder compatGrabModsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         compatGrabMods((byte) m.enableFor(compatGrabMods));
@@ -447,6 +635,11 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取compatGrabModsDisable
+     *
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder compatGrabModsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         compatGrabMods((byte) m.disableFor(compatGrabMods));
@@ -454,6 +647,11 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为LookupModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isLookupModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -466,6 +664,11 @@ public final class GetStateReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取lookupModsEnable
+     *
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder lookupModsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         lookupMods((byte) m.enableFor(lookupMods));
@@ -473,6 +676,11 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取lookupModsDisable
+     *
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder lookupModsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         lookupMods((byte) m.disableFor(lookupMods));
@@ -480,6 +688,11 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为CompatLookupModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isCompatLookupModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -492,6 +705,11 @@ public final class GetStateReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取compatLookupModsEnable
+     *
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder compatLookupModsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         compatLookupMods((byte) m.enableFor(compatLookupMods));
@@ -499,6 +717,11 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取compatLookupModsDisable
+     *
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder compatLookupModsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         compatLookupMods((byte) m.disableFor(compatLookupMods));
@@ -506,6 +729,11 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为PtrBtn状态Enabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isPtrBtnStateEnabled(KeyButMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -518,6 +746,11 @@ public final class GetStateReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取ptrBtn状态Enable
+     *
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder ptrBtnStateEnable(KeyButMask... maskEnums) {
       for (KeyButMask m : maskEnums) {
         ptrBtnState((short) m.enableFor(ptrBtnState));
@@ -525,6 +758,11 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取ptrBtn状态Disable
+     *
+     * @return 处理结果
+     */
     public GetStateReply.GetStateReplyBuilder ptrBtnStateDisable(KeyButMask... maskEnums) {
       for (KeyButMask m : maskEnums) {
         ptrBtnState((short) m.disableFor(ptrBtnState));
@@ -532,10 +770,18 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造GetStateReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetStateReplyBuilder() {
     }
@@ -666,6 +912,11 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetStateReply build() {
       return new GetStateReply(this.deviceID, this.sequenceNumber, this.mods, this.baseMods, this.latchedMods, this.lockedMods, this.group, this.lockedGroup, this.baseGroup, this.latchedGroup, this.compatState, this.grabMods, this.compatGrabMods, this.lookupMods, this.compatLookupMods, this.ptrBtnState);
@@ -678,6 +929,26 @@ public final class GetStateReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetStateReply实例
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param mods mods
+   * @param baseMods baseMods
+   * @param latchedMods latchedMods
+   * @param lockedMods lockedMods
+   * @param group 组
+   * @param lockedGroup locked组
+   * @param baseGroup base组
+   * @param latchedGroup latched组
+   * @param compatState compat状态
+   * @param grabMods grabMods
+   * @param compatGrabMods compatGrabMods
+   * @param lookupMods lookupMods
+   * @param compatLookupMods compatLookupMods
+   * @param ptrBtnState ptrBtn状态
+   */
   @java.lang.SuppressWarnings("all")
   GetStateReply(final byte deviceID, final short sequenceNumber, final byte mods, final byte baseMods, final byte latchedMods, final byte lockedMods, final byte group, final byte lockedGroup, final short baseGroup, final short latchedGroup, final byte compatState, final byte grabMods, final byte compatGrabMods, final byte lookupMods, final byte compatLookupMods, final short ptrBtnState) {
     this.deviceID = deviceID;
@@ -698,86 +969,171 @@ public final class GetStateReply implements XReply {
     this.ptrBtnState = ptrBtnState;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetStateReply.GetStateReplyBuilder builder() {
     return new GetStateReply.GetStateReplyBuilder();
   }
 
+  /**
+   * 获取Device标识
+   *
+   * @return 获取到的Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceID() {
     return this.deviceID;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Mods
+   *
+   * @return 获取到的Mods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMods() {
     return this.mods;
   }
 
+  /**
+   * 获取BaseMods
+   *
+   * @return 获取到的BaseMods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getBaseMods() {
     return this.baseMods;
   }
 
+  /**
+   * 获取LatchedMods
+   *
+   * @return 获取到的LatchedMods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getLatchedMods() {
     return this.latchedMods;
   }
 
+  /**
+   * 获取LockedMods
+   *
+   * @return 获取到的LockedMods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getLockedMods() {
     return this.lockedMods;
   }
 
+  /**
+   * 获取组
+   *
+   * @return 获取到的组
+   */
   @java.lang.SuppressWarnings("all")
   public byte getGroup() {
     return this.group;
   }
 
+  /**
+   * 获取Locked组
+   *
+   * @return 获取到的Locked组
+   */
   @java.lang.SuppressWarnings("all")
   public byte getLockedGroup() {
     return this.lockedGroup;
   }
 
+  /**
+   * 获取Base组
+   *
+   * @return 获取到的Base组
+   */
   @java.lang.SuppressWarnings("all")
   public short getBaseGroup() {
     return this.baseGroup;
   }
 
+  /**
+   * 获取Latched组
+   *
+   * @return 获取到的Latched组
+   */
   @java.lang.SuppressWarnings("all")
   public short getLatchedGroup() {
     return this.latchedGroup;
   }
 
+  /**
+   * 获取Compat状态
+   *
+   * @return 获取到的Compat状态
+   */
   @java.lang.SuppressWarnings("all")
   public byte getCompatState() {
     return this.compatState;
   }
 
+  /**
+   * 获取GrabMods
+   *
+   * @return 获取到的GrabMods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getGrabMods() {
     return this.grabMods;
   }
 
+  /**
+   * 获取CompatGrabMods
+   *
+   * @return 获取到的CompatGrabMods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getCompatGrabMods() {
     return this.compatGrabMods;
   }
 
+  /**
+   * 获取LookupMods
+   *
+   * @return 获取到的LookupMods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getLookupMods() {
     return this.lookupMods;
   }
 
+  /**
+   * 获取CompatLookupMods
+   *
+   * @return 获取到的CompatLookupMods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getCompatLookupMods() {
     return this.compatLookupMods;
   }
 
+  /**
+   * 获取PtrBtn状态
+   *
+   * @return 获取到的PtrBtn状态
+   */
   @java.lang.SuppressWarnings("all")
   public short getPtrBtnState() {
     return this.ptrBtnState;

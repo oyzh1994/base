@@ -21,6 +21,11 @@ import java.util.List;
  * @since 2026-09-19
  */
 public class WoaUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private WoaUtil() {
+    }
 
     /**
      * 获取jfx的lib路径

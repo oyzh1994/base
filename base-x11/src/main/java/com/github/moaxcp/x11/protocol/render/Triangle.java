@@ -11,6 +11,13 @@ public final class Triangle implements XStruct {
   private final Pointfix p2;
   private final Pointfix p3;
 
+  /**
+   * 读取Triangle
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Triangle readTriangle(X11Input in) throws IOException {
     Triangle.TriangleBuilder javaBuilder = Triangle.builder();
     Pointfix p1 = Pointfix.readPointfix(in);
@@ -34,6 +41,11 @@ public final class Triangle implements XStruct {
     return 24;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -47,10 +59,18 @@ public final class Triangle implements XStruct {
     @java.lang.SuppressWarnings("all")
     private Pointfix p3;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 24;
     }
 
+    /**
+     * 构造TriangleBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     TriangleBuilder() {
     }
@@ -91,6 +111,11 @@ public final class Triangle implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Triangle build() {
       return new Triangle(this.p1, this.p2, this.p3);
@@ -103,6 +128,13 @@ public final class Triangle implements XStruct {
     }
   }
 
+  /**
+   * 构造Triangle实例
+   *
+   * @param p1 p1
+   * @param p2 p2
+   * @param p3 p3
+   */
   @java.lang.SuppressWarnings("all")
   Triangle(final Pointfix p1, final Pointfix p2, final Pointfix p3) {
     if (p1 == null) {
@@ -119,21 +151,41 @@ public final class Triangle implements XStruct {
     this.p3 = p3;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Triangle.TriangleBuilder builder() {
     return new Triangle.TriangleBuilder();
   }
 
+  /**
+   * 获取P1
+   *
+   * @return 获取到的P1
+   */
   @java.lang.SuppressWarnings("all")
   public Pointfix getP1() {
     return this.p1;
   }
 
+  /**
+   * 获取P2
+   *
+   * @return 获取到的P2
+   */
   @java.lang.SuppressWarnings("all")
   public Pointfix getP2() {
     return this.p2;
   }
 
+  /**
+   * 获取P3
+   *
+   * @return 获取到的P3
+   */
   @java.lang.SuppressWarnings("all")
   public Pointfix getP3() {
     return this.p3;

@@ -11,6 +11,15 @@ public final class QueryBestSizeReply implements XReply {
   private final short width;
   private final short height;
 
+  /**
+   * 读取查询Best大小Reply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryBestSizeReply readQueryBestSizeReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     QueryBestSizeReply.QueryBestSizeReplyBuilder javaBuilder = QueryBestSizeReply.builder();
     int length = in.readCard32();
@@ -38,6 +47,11 @@ public final class QueryBestSizeReply implements XReply {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -51,10 +65,18 @@ public final class QueryBestSizeReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private short height;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造QueryBestSizeReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryBestSizeReplyBuilder() {
     }
@@ -86,6 +108,11 @@ public final class QueryBestSizeReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryBestSizeReply build() {
       return new QueryBestSizeReply(this.sequenceNumber, this.width, this.height);
@@ -98,6 +125,13 @@ public final class QueryBestSizeReply implements XReply {
     }
   }
 
+  /**
+   * 构造QueryBestSizeReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param width 宽度
+   * @param height 高度
+   */
   @java.lang.SuppressWarnings("all")
   QueryBestSizeReply(final short sequenceNumber, final short width, final short height) {
     this.sequenceNumber = sequenceNumber;
@@ -105,21 +139,41 @@ public final class QueryBestSizeReply implements XReply {
     this.height = height;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryBestSizeReply.QueryBestSizeReplyBuilder builder() {
     return new QueryBestSizeReply.QueryBestSizeReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;

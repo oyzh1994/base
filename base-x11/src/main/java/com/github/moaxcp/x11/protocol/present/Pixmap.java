@@ -27,10 +27,22 @@ public final class Pixmap implements OneWayRequest {
   private final long remainder;
   private final List<Notify> notifies;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Pixmap
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Pixmap readPixmap(X11Input in) throws IOException {
     Pixmap.PixmapBuilder javaBuilder = Pixmap.builder();
     int javaStart = 1;
@@ -124,6 +136,11 @@ public final class Pixmap implements OneWayRequest {
     return 72 + XObject.sizeOf(notifies);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -161,10 +178,18 @@ public final class Pixmap implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private List<Notify> notifies;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 72 + XObject.sizeOf(notifies);
     }
 
+    /**
+     * 构造PixmapBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     PixmapBuilder() {
     }
@@ -307,6 +332,11 @@ public final class Pixmap implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Pixmap build() {
       return new Pixmap(this.window, this.pixmap, this.serial, this.valid, this.update, this.xOff, this.yOff, this.targetCrtc, this.waitFence, this.idleFence, this.options, this.targetMsc, this.divisor, this.remainder, this.notifies);
@@ -319,6 +349,25 @@ public final class Pixmap implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造Pixmap实例
+   *
+   * @param window 窗口
+   * @param pixmap pixmap
+   * @param serial serial
+   * @param valid valid
+   * @param update 更新
+   * @param xOff xOff
+   * @param yOff yOff
+   * @param targetCrtc 目标Crtc
+   * @param waitFence waitFence
+   * @param idleFence idleFence
+   * @param options options
+   * @param targetMsc 目标Msc
+   * @param divisor divisor
+   * @param remainder remainder
+   * @param notifies notifies
+   */
   @java.lang.SuppressWarnings("all")
   Pixmap(final int window, final int pixmap, final int serial, final int valid, final int update, final short xOff, final short yOff, final int targetCrtc, final int waitFence, final int idleFence, final int options, final long targetMsc, final long divisor, final long remainder, final List<Notify> notifies) {
     if (notifies == null) {
@@ -341,81 +390,161 @@ public final class Pixmap implements OneWayRequest {
     this.notifies = notifies;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Pixmap.PixmapBuilder builder() {
     return new Pixmap.PixmapBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Pixmap
+   *
+   * @return 获取到的Pixmap
+   */
   @java.lang.SuppressWarnings("all")
   public int getPixmap() {
     return this.pixmap;
   }
 
+  /**
+   * 获取Serial
+   *
+   * @return 获取到的Serial
+   */
   @java.lang.SuppressWarnings("all")
   public int getSerial() {
     return this.serial;
   }
 
+  /**
+   * 获取Valid
+   *
+   * @return 获取到的Valid
+   */
   @java.lang.SuppressWarnings("all")
   public int getValid() {
     return this.valid;
   }
 
+  /**
+   * 获取更新
+   *
+   * @return 获取到的更新
+   */
   @java.lang.SuppressWarnings("all")
   public int getUpdate() {
     return this.update;
   }
 
+  /**
+   * 获取XOff
+   *
+   * @return 获取到的XOff
+   */
   @java.lang.SuppressWarnings("all")
   public short getXOff() {
     return this.xOff;
   }
 
+  /**
+   * 获取YOff
+   *
+   * @return 获取到的YOff
+   */
   @java.lang.SuppressWarnings("all")
   public short getYOff() {
     return this.yOff;
   }
 
+  /**
+   * 获取目标Crtc
+   *
+   * @return 获取到的目标Crtc
+   */
   @java.lang.SuppressWarnings("all")
   public int getTargetCrtc() {
     return this.targetCrtc;
   }
 
+  /**
+   * 获取WaitFence
+   *
+   * @return 获取到的WaitFence
+   */
   @java.lang.SuppressWarnings("all")
   public int getWaitFence() {
     return this.waitFence;
   }
 
+  /**
+   * 获取IdleFence
+   *
+   * @return 获取到的IdleFence
+   */
   @java.lang.SuppressWarnings("all")
   public int getIdleFence() {
     return this.idleFence;
   }
 
+  /**
+   * 获取Options
+   *
+   * @return 获取到的Options
+   */
   @java.lang.SuppressWarnings("all")
   public int getOptions() {
     return this.options;
   }
 
+  /**
+   * 获取目标Msc
+   *
+   * @return 获取到的目标Msc
+   */
   @java.lang.SuppressWarnings("all")
   public long getTargetMsc() {
     return this.targetMsc;
   }
 
+  /**
+   * 获取Divisor
+   *
+   * @return 获取到的Divisor
+   */
   @java.lang.SuppressWarnings("all")
   public long getDivisor() {
     return this.divisor;
   }
 
+  /**
+   * 获取Remainder
+   *
+   * @return 获取到的Remainder
+   */
   @java.lang.SuppressWarnings("all")
   public long getRemainder() {
     return this.remainder;
   }
 
+  /**
+   * 获取Notifies
+   *
+   * @return 获取到的Notifies
+   */
   @java.lang.SuppressWarnings("all")
   public List<Notify> getNotifies() {
     return this.notifies;

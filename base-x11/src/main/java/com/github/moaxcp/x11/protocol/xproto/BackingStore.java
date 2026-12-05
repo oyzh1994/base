@@ -21,6 +21,11 @@ public enum BackingStore implements IntValue {
 
   private int value;
 
+  /**
+   * 构造BackingStore实例
+   *
+   * @param value 值
+   */
   BackingStore(int value) {
     this.value = value;
   }
@@ -30,6 +35,12 @@ public enum BackingStore implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static BackingStore getByCode(int code) {
     return byCode.get(code);
   }

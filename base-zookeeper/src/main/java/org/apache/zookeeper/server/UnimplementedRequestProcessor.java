@@ -30,6 +30,12 @@ import java.io.IOException;
  */
 public class UnimplementedRequestProcessor implements RequestProcessor {
 
+    /**
+     * 处理请求
+     *
+     * @param request 请求
+     * @throws RequestProcessorException 异常
+     */
     public void processRequest(Request request) throws RequestProcessorException {
         KeeperException ke = new KeeperException.UnimplementedException();
         request.setException(ke);
@@ -43,6 +49,9 @@ public class UnimplementedRequestProcessor implements RequestProcessor {
         request.cnxn.sendCloseSession();
     }
 
+    /**
+     * 关闭
+     */
     public void shutdown() {
     }
 }

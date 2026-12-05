@@ -25,10 +25,22 @@ public final class ChangePicture implements OneWayRequest {
   private final int dither;
   private final int componentalpha;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取ChangePicture
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ChangePicture readChangePicture(X11Input in) throws IOException {
     ChangePicture.ChangePictureBuilder javaBuilder = ChangePicture.builder();
     byte majorOpcode = in.readCard8();
@@ -155,6 +167,11 @@ public final class ChangePicture implements OneWayRequest {
     out.writePadAlign(getSize());
   }
 
+  /**
+   * 判断是否为值MaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isValueMaskEnabled(Cp... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -172,6 +189,11 @@ public final class ChangePicture implements OneWayRequest {
     return 12 + (Cp.REPEAT.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.ALPHA_MAP.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.ALPHA_X_ORIGIN.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.ALPHA_Y_ORIGIN.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.CLIP_X_ORIGIN.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.CLIP_Y_ORIGIN.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.CLIP_MASK.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.GRAPHICS_EXPOSURE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.SUBWINDOW_MODE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.POLY_EDGE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.POLY_MODE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.DITHER.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.COMPONENT_ALPHA.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -209,11 +231,22 @@ public final class ChangePicture implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int componentalpha;
 
+    /**
+     * 获取值Mask
+     *
+     * @param valueMask 值Mask
+     * @return 处理结果
+     */
     private ChangePicture.ChangePictureBuilder valueMask(int valueMask) {
       this.valueMask = valueMask;
       return this;
     }
 
+    /**
+     * 判断是否为值MaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isValueMaskEnabled(Cp... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -226,6 +259,11 @@ public final class ChangePicture implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取值MaskEnable
+     *
+     * @return 处理结果
+     */
     private ChangePicture.ChangePictureBuilder valueMaskEnable(Cp... maskEnums) {
       for (Cp m : maskEnums) {
         valueMask((int) m.enableFor(valueMask));
@@ -233,6 +271,11 @@ public final class ChangePicture implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取值MaskDisable
+     *
+     * @return 处理结果
+     */
     private ChangePicture.ChangePictureBuilder valueMaskDisable(Cp... maskEnums) {
       for (Cp m : maskEnums) {
         valueMask((int) m.disableFor(valueMask));
@@ -240,112 +283,222 @@ public final class ChangePicture implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取repeat
+     *
+     * @param repeat repeat
+     * @return 处理结果
+     */
     public ChangePicture.ChangePictureBuilder repeat(int repeat) {
       this.repeat = repeat;
       valueMaskEnable(Cp.REPEAT);
       return this;
     }
 
+    /**
+     * 获取repeat
+     *
+     * @param repeat repeat
+     * @return 处理结果
+     */
     public ChangePicture.ChangePictureBuilder repeat(Repeat repeat) {
       this.repeat = (int) repeat.getValue();
       valueMaskEnable(Cp.REPEAT);
       return this;
     }
 
+    /**
+     * 获取alphamap
+     *
+     * @param alphamap alphamap
+     * @return 处理结果
+     */
     public ChangePicture.ChangePictureBuilder alphamap(int alphamap) {
       this.alphamap = alphamap;
       valueMaskEnable(Cp.ALPHA_MAP);
       return this;
     }
 
+    /**
+     * 获取alphaxorigin
+     *
+     * @param alphaxorigin alphaxorigin
+     * @return 处理结果
+     */
     public ChangePicture.ChangePictureBuilder alphaxorigin(int alphaxorigin) {
       this.alphaxorigin = alphaxorigin;
       valueMaskEnable(Cp.ALPHA_X_ORIGIN);
       return this;
     }
 
+    /**
+     * 获取alphayorigin
+     *
+     * @param alphayorigin alphayorigin
+     * @return 处理结果
+     */
     public ChangePicture.ChangePictureBuilder alphayorigin(int alphayorigin) {
       this.alphayorigin = alphayorigin;
       valueMaskEnable(Cp.ALPHA_Y_ORIGIN);
       return this;
     }
 
+    /**
+     * 获取clipxorigin
+     *
+     * @param clipxorigin clipxorigin
+     * @return 处理结果
+     */
     public ChangePicture.ChangePictureBuilder clipxorigin(int clipxorigin) {
       this.clipxorigin = clipxorigin;
       valueMaskEnable(Cp.CLIP_X_ORIGIN);
       return this;
     }
 
+    /**
+     * 获取clipyorigin
+     *
+     * @param clipyorigin clipyorigin
+     * @return 处理结果
+     */
     public ChangePicture.ChangePictureBuilder clipyorigin(int clipyorigin) {
       this.clipyorigin = clipyorigin;
       valueMaskEnable(Cp.CLIP_Y_ORIGIN);
       return this;
     }
 
+    /**
+     * 获取clipmask
+     *
+     * @param clipmask clipmask
+     * @return 处理结果
+     */
     public ChangePicture.ChangePictureBuilder clipmask(int clipmask) {
       this.clipmask = clipmask;
       valueMaskEnable(Cp.CLIP_MASK);
       return this;
     }
 
+    /**
+     * 获取graphicsexposure
+     *
+     * @param graphicsexposure graphicsexposure
+     * @return 处理结果
+     */
     public ChangePicture.ChangePictureBuilder graphicsexposure(int graphicsexposure) {
       this.graphicsexposure = graphicsexposure;
       valueMaskEnable(Cp.GRAPHICS_EXPOSURE);
       return this;
     }
 
+    /**
+     * 获取subwindowmode
+     *
+     * @param subwindowmode subwindowmode
+     * @return 处理结果
+     */
     public ChangePicture.ChangePictureBuilder subwindowmode(int subwindowmode) {
       this.subwindowmode = subwindowmode;
       valueMaskEnable(Cp.SUBWINDOW_MODE);
       return this;
     }
 
+    /**
+     * 获取subwindowmode
+     *
+     * @param subwindowmode subwindowmode
+     * @return 处理结果
+     */
     public ChangePicture.ChangePictureBuilder subwindowmode(SubwindowMode subwindowmode) {
       this.subwindowmode = (int) subwindowmode.getValue();
       valueMaskEnable(Cp.SUBWINDOW_MODE);
       return this;
     }
 
+    /**
+     * 获取polyedge
+     *
+     * @param polyedge polyedge
+     * @return 处理结果
+     */
     public ChangePicture.ChangePictureBuilder polyedge(int polyedge) {
       this.polyedge = polyedge;
       valueMaskEnable(Cp.POLY_EDGE);
       return this;
     }
 
+    /**
+     * 获取polyedge
+     *
+     * @param polyedge polyedge
+     * @return 处理结果
+     */
     public ChangePicture.ChangePictureBuilder polyedge(PolyEdge polyedge) {
       this.polyedge = (int) polyedge.getValue();
       valueMaskEnable(Cp.POLY_EDGE);
       return this;
     }
 
+    /**
+     * 获取polymode
+     *
+     * @param polymode polymode
+     * @return 处理结果
+     */
     public ChangePicture.ChangePictureBuilder polymode(int polymode) {
       this.polymode = polymode;
       valueMaskEnable(Cp.POLY_MODE);
       return this;
     }
 
+    /**
+     * 获取polymode
+     *
+     * @param polymode polymode
+     * @return 处理结果
+     */
     public ChangePicture.ChangePictureBuilder polymode(PolyMode polymode) {
       this.polymode = (int) polymode.getValue();
       valueMaskEnable(Cp.POLY_MODE);
       return this;
     }
 
+    /**
+     * 获取dither
+     *
+     * @param dither dither
+     * @return 处理结果
+     */
     public ChangePicture.ChangePictureBuilder dither(int dither) {
       this.dither = dither;
       valueMaskEnable(Cp.DITHER);
       return this;
     }
 
+    /**
+     * 获取componentalpha
+     *
+     * @param componentalpha componentalpha
+     * @return 处理结果
+     */
     public ChangePicture.ChangePictureBuilder componentalpha(int componentalpha) {
       this.componentalpha = componentalpha;
       valueMaskEnable(Cp.COMPONENT_ALPHA);
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12 + (Cp.REPEAT.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.ALPHA_MAP.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.ALPHA_X_ORIGIN.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.ALPHA_Y_ORIGIN.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.CLIP_X_ORIGIN.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.CLIP_Y_ORIGIN.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.CLIP_MASK.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.GRAPHICS_EXPOSURE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.SUBWINDOW_MODE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.POLY_EDGE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.POLY_MODE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.DITHER.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Cp.COMPONENT_ALPHA.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0);
     }
 
+    /**
+     * 构造ChangePictureBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ChangePictureBuilder() {
     }
@@ -359,6 +512,11 @@ public final class ChangePicture implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ChangePicture build() {
       return new ChangePicture(this.picture, this.valueMask, this.repeat, this.alphamap, this.alphaxorigin, this.alphayorigin, this.clipxorigin, this.clipyorigin, this.clipmask, this.graphicsexposure, this.subwindowmode, this.polyedge, this.polymode, this.dither, this.componentalpha);
@@ -371,6 +529,25 @@ public final class ChangePicture implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造ChangePicture实例
+   *
+   * @param picture picture
+   * @param valueMask 值Mask
+   * @param repeat repeat
+   * @param alphamap alphamap
+   * @param alphaxorigin alphaxorigin
+   * @param alphayorigin alphayorigin
+   * @param clipxorigin clipxorigin
+   * @param clipyorigin clipyorigin
+   * @param clipmask clipmask
+   * @param graphicsexposure graphicsexposure
+   * @param subwindowmode subwindowmode
+   * @param polyedge polyedge
+   * @param polymode polymode
+   * @param dither dither
+   * @param componentalpha componentalpha
+   */
   @java.lang.SuppressWarnings("all")
   ChangePicture(final int picture, final int valueMask, final int repeat, final int alphamap, final int alphaxorigin, final int alphayorigin, final int clipxorigin, final int clipyorigin, final int clipmask, final int graphicsexposure, final int subwindowmode, final int polyedge, final int polymode, final int dither, final int componentalpha) {
     this.picture = picture;
@@ -390,81 +567,161 @@ public final class ChangePicture implements OneWayRequest {
     this.componentalpha = componentalpha;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ChangePicture.ChangePictureBuilder builder() {
     return new ChangePicture.ChangePictureBuilder();
   }
 
+  /**
+   * 获取Picture
+   *
+   * @return 获取到的Picture
+   */
   @java.lang.SuppressWarnings("all")
   public int getPicture() {
     return this.picture;
   }
 
+  /**
+   * 获取值Mask
+   *
+   * @return 获取到的值Mask
+   */
   @java.lang.SuppressWarnings("all")
   public int getValueMask() {
     return this.valueMask;
   }
 
+  /**
+   * 获取Repeat
+   *
+   * @return 获取到的Repeat
+   */
   @java.lang.SuppressWarnings("all")
   public int getRepeat() {
     return this.repeat;
   }
 
+  /**
+   * 获取Alphamap
+   *
+   * @return 获取到的Alphamap
+   */
   @java.lang.SuppressWarnings("all")
   public int getAlphamap() {
     return this.alphamap;
   }
 
+  /**
+   * 获取Alphaxorigin
+   *
+   * @return 获取到的Alphaxorigin
+   */
   @java.lang.SuppressWarnings("all")
   public int getAlphaxorigin() {
     return this.alphaxorigin;
   }
 
+  /**
+   * 获取Alphayorigin
+   *
+   * @return 获取到的Alphayorigin
+   */
   @java.lang.SuppressWarnings("all")
   public int getAlphayorigin() {
     return this.alphayorigin;
   }
 
+  /**
+   * 获取Clipxorigin
+   *
+   * @return 获取到的Clipxorigin
+   */
   @java.lang.SuppressWarnings("all")
   public int getClipxorigin() {
     return this.clipxorigin;
   }
 
+  /**
+   * 获取Clipyorigin
+   *
+   * @return 获取到的Clipyorigin
+   */
   @java.lang.SuppressWarnings("all")
   public int getClipyorigin() {
     return this.clipyorigin;
   }
 
+  /**
+   * 获取Clipmask
+   *
+   * @return 获取到的Clipmask
+   */
   @java.lang.SuppressWarnings("all")
   public int getClipmask() {
     return this.clipmask;
   }
 
+  /**
+   * 获取Graphicsexposure
+   *
+   * @return 获取到的Graphicsexposure
+   */
   @java.lang.SuppressWarnings("all")
   public int getGraphicsexposure() {
     return this.graphicsexposure;
   }
 
+  /**
+   * 获取Subwindowmode
+   *
+   * @return 获取到的Subwindowmode
+   */
   @java.lang.SuppressWarnings("all")
   public int getSubwindowmode() {
     return this.subwindowmode;
   }
 
+  /**
+   * 获取Polyedge
+   *
+   * @return 获取到的Polyedge
+   */
   @java.lang.SuppressWarnings("all")
   public int getPolyedge() {
     return this.polyedge;
   }
 
+  /**
+   * 获取Polymode
+   *
+   * @return 获取到的Polymode
+   */
   @java.lang.SuppressWarnings("all")
   public int getPolymode() {
     return this.polymode;
   }
 
+  /**
+   * 获取Dither
+   *
+   * @return 获取到的Dither
+   */
   @java.lang.SuppressWarnings("all")
   public int getDither() {
     return this.dither;
   }
 
+  /**
+   * 获取Componentalpha
+   *
+   * @return 获取到的Componentalpha
+   */
   @java.lang.SuppressWarnings("all")
   public int getComponentalpha() {
     return this.componentalpha;

@@ -68,6 +68,11 @@ public class LearnerSnapshotThrottler {
         }
     }
 
+    /**
+     * 构造LearnerSnapshotThrottler实例
+     *
+     * @param maxConcurrentSnapshots 最大值ConcurrentSnapshots
+     */
     public LearnerSnapshotThrottler(int maxConcurrentSnapshots) {
         this(maxConcurrentSnapshots, 0);
     }

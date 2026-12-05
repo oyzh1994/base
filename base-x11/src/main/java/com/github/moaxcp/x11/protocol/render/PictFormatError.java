@@ -18,6 +18,14 @@ public final class PictFormatError implements XError {
     return (byte) (firstErrorOffset + CODE);
   }
 
+  /**
+   * 读取Pict格式错误
+   *
+   * @param firstErrorOffset first错误偏移量
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static PictFormatError readPictFormatError(byte firstErrorOffset, X11Input in) throws IOException {
     PictFormatError.PictFormatErrorBuilder javaBuilder = PictFormatError.builder();
     short sequenceNumber = in.readCard16();
@@ -46,6 +54,11 @@ public final class PictFormatError implements XError {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -61,10 +74,18 @@ public final class PictFormatError implements XError {
     @java.lang.SuppressWarnings("all")
     private byte majorOpcode;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造PictFormatErrorBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     PictFormatErrorBuilder() {
     }
@@ -105,6 +126,11 @@ public final class PictFormatError implements XError {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public PictFormatError build() {
       return new PictFormatError(this.firstErrorOffset, this.sequenceNumber, this.minorOpcode, this.majorOpcode);
@@ -117,6 +143,14 @@ public final class PictFormatError implements XError {
     }
   }
 
+  /**
+   * 构造PictFormatError实例
+   *
+   * @param firstErrorOffset first错误偏移量
+   * @param sequenceNumber sequence数值
+   * @param minorOpcode minorOpcode
+   * @param majorOpcode majorOpcode
+   */
   @java.lang.SuppressWarnings("all")
   PictFormatError(final byte firstErrorOffset, final short sequenceNumber, final short minorOpcode, final byte majorOpcode) {
     this.firstErrorOffset = firstErrorOffset;
@@ -125,26 +159,51 @@ public final class PictFormatError implements XError {
     this.majorOpcode = majorOpcode;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static PictFormatError.PictFormatErrorBuilder builder() {
     return new PictFormatError.PictFormatErrorBuilder();
   }
 
+  /**
+   * 获取First错误偏移量
+   *
+   * @return 获取到的First错误偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstErrorOffset() {
     return this.firstErrorOffset;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取MinorOpcode
+   *
+   * @return 获取到的MinorOpcode
+   */
   @java.lang.SuppressWarnings("all")
   public short getMinorOpcode() {
     return this.minorOpcode;
   }
 
+  /**
+   * 获取MajorOpcode
+   *
+   * @return 获取到的MajorOpcode
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMajorOpcode() {
     return this.majorOpcode;

@@ -24,6 +24,15 @@ public final class MapRequestEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取映射请求事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static MapRequestEvent readMapRequestEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     MapRequestEvent.MapRequestEventBuilder javaBuilder = MapRequestEvent.builder();
     byte[] pad1 = in.readPad(1);
@@ -54,6 +63,11 @@ public final class MapRequestEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -71,10 +85,18 @@ public final class MapRequestEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private int window;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造MapRequestEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     MapRequestEventBuilder() {
     }
@@ -124,6 +146,11 @@ public final class MapRequestEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public MapRequestEvent build() {
       return new MapRequestEvent(this.firstEventOffset, this.sentEvent, this.sequenceNumber, this.parent, this.window);
@@ -136,6 +163,15 @@ public final class MapRequestEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造MapRequestEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param sequenceNumber sequence数值
+   * @param parent 父级
+   * @param window 窗口
+   */
   @java.lang.SuppressWarnings("all")
   MapRequestEvent(final byte firstEventOffset, final boolean sentEvent, final short sequenceNumber, final int parent, final int window) {
     this.firstEventOffset = firstEventOffset;
@@ -145,31 +181,61 @@ public final class MapRequestEvent implements XEvent {
     this.window = window;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static MapRequestEvent.MapRequestEventBuilder builder() {
     return new MapRequestEvent.MapRequestEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取父级
+   *
+   * @return 获取到的父级
+   */
   @java.lang.SuppressWarnings("all")
   public int getParent() {
     return this.parent;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;

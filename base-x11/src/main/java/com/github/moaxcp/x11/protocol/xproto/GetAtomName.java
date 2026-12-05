@@ -11,14 +11,31 @@ public final class GetAtomName implements TwoWayRequest<GetAtomNameReply> {
   public static final byte OPCODE = 17;
   private final int atom;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetAtomNameReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetAtomNameReply.readGetAtomNameReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetAtom名称
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetAtomName readGetAtomName(X11Input in) throws IOException {
     GetAtomName.GetAtomNameBuilder javaBuilder = GetAtomName.builder();
     byte[] pad1 = in.readPad(1);
@@ -41,6 +58,11 @@ public final class GetAtomName implements TwoWayRequest<GetAtomNameReply> {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +72,18 @@ public final class GetAtomName implements TwoWayRequest<GetAtomNameReply> {
     @java.lang.SuppressWarnings("all")
     private int atom;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造GetAtomNameBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetAtomNameBuilder() {
     }
@@ -67,6 +97,11 @@ public final class GetAtomName implements TwoWayRequest<GetAtomNameReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetAtomName build() {
       return new GetAtomName(this.atom);
@@ -79,16 +114,31 @@ public final class GetAtomName implements TwoWayRequest<GetAtomNameReply> {
     }
   }
 
+  /**
+   * 构造GetAtomName实例
+   *
+   * @param atom atom
+   */
   @java.lang.SuppressWarnings("all")
   GetAtomName(final int atom) {
     this.atom = atom;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetAtomName.GetAtomNameBuilder builder() {
     return new GetAtomName.GetAtomNameBuilder();
   }
 
+  /**
+   * 获取Atom
+   *
+   * @return 获取到的Atom
+   */
   @java.lang.SuppressWarnings("all")
   public int getAtom() {
     return this.atom;

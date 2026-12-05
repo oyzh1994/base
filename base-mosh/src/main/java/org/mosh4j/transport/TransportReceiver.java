@@ -67,10 +67,20 @@ public class TransportReceiver {
         return latestStateNum;
     }
 
+    /**
+     * 获取Latest状态数值
+     *
+     * @return 获取到的Latest状态数值
+     */
     public long getLatestStateNum() {
         return latestStateNum;
     }
 
+    /**
+     * 获取Latest状态
+     *
+     * @return 获取到的Latest状态
+     */
     public byte[] getLatestState() {
         return latestState;
     }

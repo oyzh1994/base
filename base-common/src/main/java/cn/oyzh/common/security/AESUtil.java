@@ -17,6 +17,11 @@ import java.util.Base64;
  * @since 2025-10-11
  */
 public class AESUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private AESUtil() {
+    }
 
     /** 算法模式：AES-128-CBC（固定128位密钥，CBC模式带IV，PKCS5填充） */
     private static final String ALGORITHM = "AES/CBC/PKCS5Padding";

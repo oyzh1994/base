@@ -43,6 +43,11 @@ public enum StatePart implements IntValue {
 
   private int value;
 
+  /**
+   * 构造StatePart实例
+   *
+   * @param value 值
+   */
   StatePart(int value) {
     this.value = value;
   }
@@ -52,6 +57,12 @@ public enum StatePart implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static StatePart getByCode(int code) {
     return byCode.get(code);
   }

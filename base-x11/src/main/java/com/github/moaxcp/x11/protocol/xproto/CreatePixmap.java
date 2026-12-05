@@ -14,10 +14,22 @@ public final class CreatePixmap implements OneWayRequest {
   private final short width;
   private final short height;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取创建Pixmap
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CreatePixmap readCreatePixmap(X11Input in) throws IOException {
     CreatePixmap.CreatePixmapBuilder javaBuilder = CreatePixmap.builder();
     byte depth = in.readCard8();
@@ -50,6 +62,11 @@ public final class CreatePixmap implements OneWayRequest {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -67,10 +84,18 @@ public final class CreatePixmap implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private short height;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造CreatePixmapBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CreatePixmapBuilder() {
     }
@@ -120,6 +145,11 @@ public final class CreatePixmap implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CreatePixmap build() {
       return new CreatePixmap(this.depth, this.pid, this.drawable, this.width, this.height);
@@ -132,6 +162,15 @@ public final class CreatePixmap implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造CreatePixmap实例
+   *
+   * @param depth depth
+   * @param pid pid
+   * @param drawable drawable
+   * @param width 宽度
+   * @param height 高度
+   */
   @java.lang.SuppressWarnings("all")
   CreatePixmap(final byte depth, final int pid, final int drawable, final short width, final short height) {
     this.depth = depth;
@@ -141,31 +180,61 @@ public final class CreatePixmap implements OneWayRequest {
     this.height = height;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CreatePixmap.CreatePixmapBuilder builder() {
     return new CreatePixmap.CreatePixmapBuilder();
   }
 
+  /**
+   * 获取Depth
+   *
+   * @return 获取到的Depth
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDepth() {
     return this.depth;
   }
 
+  /**
+   * 获取Pid
+   *
+   * @return 获取到的Pid
+   */
   @java.lang.SuppressWarnings("all")
   public int getPid() {
     return this.pid;
   }
 
+  /**
+   * 获取Drawable
+   *
+   * @return 获取到的Drawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDrawable() {
     return this.drawable;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;

@@ -10,6 +10,15 @@ public final class GetModifierMappingReply implements XReply {
   private final short sequenceNumber;
   private final byte[] keycodes;
 
+  /**
+   * 读取GetModifierMappingReply
+   *
+   * @param keycodesPerModifier keycodesPerModifier
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static GetModifierMappingReply readGetModifierMappingReply(byte keycodesPerModifier, short sequenceNumber, X11Input in) throws IOException {
     GetModifierMappingReply.GetModifierMappingReplyBuilder javaBuilder = GetModifierMappingReply.builder();
     int length = in.readCard32();
@@ -41,6 +50,11 @@ public final class GetModifierMappingReply implements XReply {
     return 32 + 1 * keycodes.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -52,10 +66,18 @@ public final class GetModifierMappingReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private byte[] keycodes;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + 1 * keycodes.length;
     }
 
+    /**
+     * 构造GetModifierMappingReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetModifierMappingReplyBuilder() {
     }
@@ -81,6 +103,11 @@ public final class GetModifierMappingReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public GetModifierMappingReply build() {
       return new GetModifierMappingReply(this.sequenceNumber, this.keycodes);
@@ -93,6 +120,12 @@ public final class GetModifierMappingReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetModifierMappingReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param keycodes keycodes
+   */
   @java.lang.SuppressWarnings("all")
   GetModifierMappingReply(final short sequenceNumber, final byte[] keycodes) {
     if (keycodes == null) {
@@ -102,16 +135,31 @@ public final class GetModifierMappingReply implements XReply {
     this.keycodes = keycodes;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static GetModifierMappingReply.GetModifierMappingReplyBuilder builder() {
     return new GetModifierMappingReply.GetModifierMappingReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Keycodes
+   *
+   * @return 获取到的Keycodes
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getKeycodes() {
     return this.keycodes;

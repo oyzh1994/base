@@ -12,10 +12,22 @@ public final class ChangeHosts implements OneWayRequest {
   private final byte family;
   private final byte[] address;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取ChangeHosts
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ChangeHosts readChangeHosts(X11Input in) throws IOException {
     ChangeHosts.ChangeHostsBuilder javaBuilder = ChangeHosts.builder();
     byte mode = in.readCard8();
@@ -49,6 +61,11 @@ public final class ChangeHosts implements OneWayRequest {
     return 8 + 1 * address.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -62,30 +79,62 @@ public final class ChangeHosts implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte[] address;
 
+    /**
+     * 获取模式
+     *
+     * @param mode 模式
+     * @return 处理结果
+     */
     public ChangeHosts.ChangeHostsBuilder mode(HostMode mode) {
       this.mode = (byte) mode.getValue();
       return this;
     }
 
+    /**
+     * 获取模式
+     *
+     * @param mode 模式
+     * @return 处理结果
+     */
     public ChangeHosts.ChangeHostsBuilder mode(byte mode) {
       this.mode = mode;
       return this;
     }
 
+    /**
+     * 获取family
+     *
+     * @param family family
+     * @return 处理结果
+     */
     public ChangeHosts.ChangeHostsBuilder family(Family family) {
       this.family = (byte) family.getValue();
       return this;
     }
 
+    /**
+     * 获取family
+     *
+     * @param family family
+     * @return 处理结果
+     */
     public ChangeHosts.ChangeHostsBuilder family(byte family) {
       this.family = family;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8 + 1 * address.length;
     }
 
+    /**
+     * 构造ChangeHostsBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ChangeHostsBuilder() {
     }
@@ -102,6 +151,11 @@ public final class ChangeHosts implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ChangeHosts build() {
       return new ChangeHosts(this.mode, this.family, this.address);
@@ -114,6 +168,13 @@ public final class ChangeHosts implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造ChangeHosts实例
+   *
+   * @param mode 模式
+   * @param family family
+   * @param address 地址
+   */
   @java.lang.SuppressWarnings("all")
   ChangeHosts(final byte mode, final byte family, final byte[] address) {
     if (address == null) {
@@ -124,21 +185,41 @@ public final class ChangeHosts implements OneWayRequest {
     this.address = address;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ChangeHosts.ChangeHostsBuilder builder() {
     return new ChangeHosts.ChangeHostsBuilder();
   }
 
+  /**
+   * 获取模式
+   *
+   * @return 获取到的模式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMode() {
     return this.mode;
   }
 
+  /**
+   * 获取Family
+   *
+   * @return 获取到的Family
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFamily() {
     return this.family;
   }
 
+  /**
+   * 获取地址
+   *
+   * @return 获取到的地址
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getAddress() {
     return this.address;

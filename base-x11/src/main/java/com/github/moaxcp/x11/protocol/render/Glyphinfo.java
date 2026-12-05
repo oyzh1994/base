@@ -14,6 +14,13 @@ public final class Glyphinfo implements XStruct {
   private final short xOff;
   private final short yOff;
 
+  /**
+   * 读取Glyphinfo
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Glyphinfo readGlyphinfo(X11Input in) throws IOException {
     Glyphinfo.GlyphinfoBuilder javaBuilder = Glyphinfo.builder();
     short width = in.readCard16();
@@ -46,6 +53,11 @@ public final class Glyphinfo implements XStruct {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -65,10 +77,18 @@ public final class Glyphinfo implements XStruct {
     @java.lang.SuppressWarnings("all")
     private short yOff;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造GlyphinfoBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GlyphinfoBuilder() {
     }
@@ -127,6 +147,11 @@ public final class Glyphinfo implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Glyphinfo build() {
       return new Glyphinfo(this.width, this.height, this.x, this.y, this.xOff, this.yOff);
@@ -139,6 +164,16 @@ public final class Glyphinfo implements XStruct {
     }
   }
 
+  /**
+   * 构造Glyphinfo实例
+   *
+   * @param width 宽度
+   * @param height 高度
+   * @param x 参数
+   * @param y 参数
+   * @param xOff xOff
+   * @param yOff yOff
+   */
   @java.lang.SuppressWarnings("all")
   Glyphinfo(final short width, final short height, final short x, final short y, final short xOff, final short yOff) {
     this.width = width;
@@ -149,36 +184,71 @@ public final class Glyphinfo implements XStruct {
     this.yOff = yOff;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Glyphinfo.GlyphinfoBuilder builder() {
     return new Glyphinfo.GlyphinfoBuilder();
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;
   }
 
+  /**
+   * 获取X
+   *
+   * @return 获取到的X
+   */
   @java.lang.SuppressWarnings("all")
   public short getX() {
     return this.x;
   }
 
+  /**
+   * 获取Y
+   *
+   * @return 获取到的Y
+   */
   @java.lang.SuppressWarnings("all")
   public short getY() {
     return this.y;
   }
 
+  /**
+   * 获取XOff
+   *
+   * @return 获取到的XOff
+   */
   @java.lang.SuppressWarnings("all")
   public short getXOff() {
     return this.xOff;
   }
 
+  /**
+   * 获取YOff
+   *
+   * @return 获取到的YOff
+   */
   @java.lang.SuppressWarnings("all")
   public short getYOff() {
     return this.yOff;

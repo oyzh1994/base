@@ -39,6 +39,11 @@ public class H2SqliteMigratorTest {
     private Path h2Database;
     private Path sqliteDatabase;
 
+    /**
+     * 初始化测试环境
+     *
+     * @throws IOException 异常
+     */
     @Before
     public void setUp() throws IOException {
         this.databaseDir = Files.createTempDirectory("base-store-migration-");
@@ -47,6 +52,11 @@ public class H2SqliteMigratorTest {
         this.sqliteDatabase = this.databaseDir.resolve("app.db");
     }
 
+    /**
+     * 清理测试环境
+     *
+     * @throws IOException 异常
+     */
     @After
     public void tearDown() throws IOException {
         try (Stream<Path> paths = Files.walk(this.databaseDir)) {
@@ -54,6 +64,11 @@ public class H2SqliteMigratorTest {
         }
     }
 
+    /**
+     * 执行migratesOncePreservesH2来源处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void migratesOnceAndPreservesH2Source() throws Exception {
         createH2Database(this.h2Base);
@@ -84,6 +99,11 @@ public class H2SqliteMigratorTest {
         assertEquals(sqliteSha256, sha256(this.sqliteDatabase));
     }
 
+    /**
+     * 创建InstallWithoutH2SkipsMigration
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void newInstallWithoutH2SkipsMigration() throws Exception {
         H2SqliteMigrator.Result result =
@@ -101,6 +121,11 @@ public class H2SqliteMigratorTest {
         assertTrue(Files.isRegularFile(this.sqliteDatabase));
     }
 
+    /**
+     * 执行existing记录WinsEvenIfSqliteIsEmpty处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void existingRecordWinsEvenIfSqliteIsEmpty() throws Exception {
         createH2Database(this.h2Base);
@@ -116,6 +141,11 @@ public class H2SqliteMigratorTest {
         assertEquals("existing-record", Files.readString(recordFile));
     }
 
+    /**
+     * 执行existing记录WinsEvenIfSqliteIsMissing处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void existingRecordWinsEvenIfSqliteIsMissing() throws Exception {
         createH2Database(this.h2Base);
@@ -130,6 +160,11 @@ public class H2SqliteMigratorTest {
         assertEquals("existing-record", Files.readString(recordFile));
     }
 
+    /**
+     * 执行missing记录ForNonEmptySqliteIsRegenerated处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void missingRecordForNonEmptySqliteIsRegenerated() throws Exception {
         createH2Database(this.h2Base);
@@ -161,6 +196,11 @@ public class H2SqliteMigratorTest {
         assertEquals(sqliteSha256, sha256(this.sqliteDatabase));
     }
 
+    /**
+     * 执行corruptH2DoesNotBlock记录Regeneration处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void corruptH2DoesNotBlockRecordRegeneration() throws Exception {
         Files.write(this.h2Database, "not-an-h2-database".getBytes(StandardCharsets.UTF_8));
@@ -185,6 +225,11 @@ public class H2SqliteMigratorTest {
         assertEquals("REGENERATED", record.getProperty("record_origin"));
     }
 
+    /**
+     * 执行stalePending记录IsDiscarded处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void stalePendingRecordIsDiscarded() throws Exception {
         try (Connection connection = DriverManager.getConnection("jdbc:sqlite:" + this.sqliteDatabase);
@@ -213,6 +258,11 @@ public class H2SqliteMigratorTest {
         assertEquals("REGENERATED", record.getProperty("record_origin"));
     }
 
+    /**
+     * 执行stalePending记录DoesNotBlockMigrationIntoEmpty目标处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void stalePendingRecordDoesNotBlockMigrationIntoEmptyTarget() throws Exception {
         createH2Database(this.h2Base);
@@ -233,6 +283,11 @@ public class H2SqliteMigratorTest {
         verifyMigratedData();
     }
 
+    /**
+     * 执行emptySqliteWithout记录ContinuesMigration处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void emptySqliteWithoutRecordContinuesMigration() throws Exception {
         createH2Database(this.h2Base);
@@ -245,6 +300,11 @@ public class H2SqliteMigratorTest {
         verifyMigratedData();
     }
 
+    /**
+     * 执行failedMigration叶子节点目标Untouched处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void failedMigrationLeavesTargetUntouched() throws Exception {
         createH2Database(this.h2Base);
@@ -262,6 +322,12 @@ public class H2SqliteMigratorTest {
         }
     }
 
+    /**
+     * 创建H2数据库
+     *
+     * @param databaseBase 数据库Base
+     * @throws Exception 异常
+     */
     private void createH2Database(Path databaseBase) throws Exception {
         String url = "jdbc:h2:file:" + databaseBase + ";DB_CLOSE_DELAY=0;DB_CLOSE_ON_EXIT=FALSE";
         try (Connection connection = DriverManager.getConnection(url, "", "");
@@ -290,6 +356,11 @@ public class H2SqliteMigratorTest {
         }
     }
 
+    /**
+     * 验证Migrated数据
+     *
+     * @throws Exception 异常
+     */
     private void verifyMigratedData() throws Exception {
         try (Connection connection = DriverManager.getConnection("jdbc:sqlite:" + this.sqliteDatabase);
              Statement statement = connection.createStatement()) {
@@ -334,6 +405,13 @@ public class H2SqliteMigratorTest {
         assertEquals(sha256(this.h2Database), record.getProperty("source_sha256"));
     }
 
+    /**
+     * 获取sha256
+     *
+     * @param file 文件
+     * @return 结果字符串
+     * @throws Exception 异常
+     */
     private String sha256(Path file) throws Exception {
         MessageDigest digest = MessageDigest.getInstance("SHA-256");
         StringBuilder result = new StringBuilder();
@@ -343,6 +421,11 @@ public class H2SqliteMigratorTest {
         return result.toString();
     }
 
+    /**
+     * 删除Quietly
+     *
+     * @param path 路径
+     */
     private void deleteQuietly(Path path) {
         try {
             Files.deleteIfExists(path);

@@ -16,6 +16,11 @@ import java.util.List;
  * @since 2024-10-18
  */
 public class JSONUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private JSONUtil() {
+    }
 
     /**
      * 美化

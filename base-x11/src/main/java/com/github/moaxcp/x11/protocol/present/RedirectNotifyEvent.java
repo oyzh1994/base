@@ -48,6 +48,19 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取RedirectNotify事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param extension extension
+   * @param sequenceNumber sequence数值
+   * @param length 长度
+   * @param eventType 事件类型
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static RedirectNotifyEvent readRedirectNotifyEvent(byte firstEventOffset, boolean sentEvent, byte extension, short sequenceNumber, int length, short eventType, X11Input in) throws IOException {
     RedirectNotifyEvent.RedirectNotifyEventBuilder javaBuilder = RedirectNotifyEvent.builder();
     int javaStart = 10;
@@ -169,6 +182,11 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     return 104 + XObject.sizeOf(notifies);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -226,10 +244,18 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     @java.lang.SuppressWarnings("all")
     private List<Notify> notifies;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 104 + XObject.sizeOf(notifies);
     }
 
+    /**
+     * 构造RedirectNotifyEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     RedirectNotifyEventBuilder() {
     }
@@ -468,6 +494,11 @@ public final class RedirectNotifyEvent implements XGenericEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public RedirectNotifyEvent build() {
       return new RedirectNotifyEvent(this.firstEventOffset, this.sentEvent, this.extension, this.sequenceNumber, this.eventType, this.updateWindow, this.event, this.eventWindow, this.window, this.pixmap, this.serial, this.validRegion, this.updateRegion, this.validRect, this.updateRect, this.xOff, this.yOff, this.targetCrtc, this.waitFence, this.idleFence, this.options, this.targetMsc, this.divisor, this.remainder, this.notifies);
@@ -480,6 +511,35 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
   }
 
+  /**
+   * 构造RedirectNotifyEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param extension extension
+   * @param sequenceNumber sequence数值
+   * @param eventType 事件类型
+   * @param updateWindow 更新窗口
+   * @param event 事件
+   * @param eventWindow 事件窗口
+   * @param window 窗口
+   * @param pixmap pixmap
+   * @param serial serial
+   * @param validRegion validRegion
+   * @param updateRegion 更新Region
+   * @param validRect validRect
+   * @param updateRect 更新Rect
+   * @param xOff xOff
+   * @param yOff yOff
+   * @param targetCrtc 目标Crtc
+   * @param waitFence waitFence
+   * @param idleFence idleFence
+   * @param options options
+   * @param targetMsc 目标Msc
+   * @param divisor divisor
+   * @param remainder remainder
+   * @param notifies notifies
+   */
   @java.lang.SuppressWarnings("all")
   RedirectNotifyEvent(final byte firstEventOffset, final boolean sentEvent, final byte extension, final short sequenceNumber, final short eventType, final boolean updateWindow, final int event, final int eventWindow, final int window, final int pixmap, final int serial, final int validRegion, final int updateRegion, final Rectangle validRect, final Rectangle updateRect, final short xOff, final short yOff, final int targetCrtc, final int waitFence, final int idleFence, final int options, final long targetMsc, final long divisor, final long remainder, final List<Notify> notifies) {
     if (validRect == null) {
@@ -518,131 +578,261 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     this.notifies = notifies;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static RedirectNotifyEvent.RedirectNotifyEventBuilder builder() {
     return new RedirectNotifyEvent.RedirectNotifyEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Extension
+   *
+   * @return 获取到的Extension
+   */
   @java.lang.SuppressWarnings("all")
   public byte getExtension() {
     return this.extension;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取事件类型
+   *
+   * @return 获取到的事件类型
+   */
   @java.lang.SuppressWarnings("all")
   public short getEventType() {
     return this.eventType;
   }
 
+  /**
+   * 判断是否为更新窗口
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isUpdateWindow() {
     return this.updateWindow;
   }
 
+  /**
+   * 获取事件
+   *
+   * @return 获取到的事件
+   */
   @java.lang.SuppressWarnings("all")
   public int getEvent() {
     return this.event;
   }
 
+  /**
+   * 获取事件窗口
+   *
+   * @return 获取到的事件窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getEventWindow() {
     return this.eventWindow;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Pixmap
+   *
+   * @return 获取到的Pixmap
+   */
   @java.lang.SuppressWarnings("all")
   public int getPixmap() {
     return this.pixmap;
   }
 
+  /**
+   * 获取Serial
+   *
+   * @return 获取到的Serial
+   */
   @java.lang.SuppressWarnings("all")
   public int getSerial() {
     return this.serial;
   }
 
+  /**
+   * 获取ValidRegion
+   *
+   * @return 获取到的ValidRegion
+   */
   @java.lang.SuppressWarnings("all")
   public int getValidRegion() {
     return this.validRegion;
   }
 
+  /**
+   * 获取更新Region
+   *
+   * @return 获取到的更新Region
+   */
   @java.lang.SuppressWarnings("all")
   public int getUpdateRegion() {
     return this.updateRegion;
   }
 
+  /**
+   * 获取ValidRect
+   *
+   * @return 获取到的ValidRect
+   */
   @java.lang.SuppressWarnings("all")
   public Rectangle getValidRect() {
     return this.validRect;
   }
 
+  /**
+   * 获取更新Rect
+   *
+   * @return 获取到的更新Rect
+   */
   @java.lang.SuppressWarnings("all")
   public Rectangle getUpdateRect() {
     return this.updateRect;
   }
 
+  /**
+   * 获取XOff
+   *
+   * @return 获取到的XOff
+   */
   @java.lang.SuppressWarnings("all")
   public short getXOff() {
     return this.xOff;
   }
 
+  /**
+   * 获取YOff
+   *
+   * @return 获取到的YOff
+   */
   @java.lang.SuppressWarnings("all")
   public short getYOff() {
     return this.yOff;
   }
 
+  /**
+   * 获取目标Crtc
+   *
+   * @return 获取到的目标Crtc
+   */
   @java.lang.SuppressWarnings("all")
   public int getTargetCrtc() {
     return this.targetCrtc;
   }
 
+  /**
+   * 获取WaitFence
+   *
+   * @return 获取到的WaitFence
+   */
   @java.lang.SuppressWarnings("all")
   public int getWaitFence() {
     return this.waitFence;
   }
 
+  /**
+   * 获取IdleFence
+   *
+   * @return 获取到的IdleFence
+   */
   @java.lang.SuppressWarnings("all")
   public int getIdleFence() {
     return this.idleFence;
   }
 
+  /**
+   * 获取Options
+   *
+   * @return 获取到的Options
+   */
   @java.lang.SuppressWarnings("all")
   public int getOptions() {
     return this.options;
   }
 
+  /**
+   * 获取目标Msc
+   *
+   * @return 获取到的目标Msc
+   */
   @java.lang.SuppressWarnings("all")
   public long getTargetMsc() {
     return this.targetMsc;
   }
 
+  /**
+   * 获取Divisor
+   *
+   * @return 获取到的Divisor
+   */
   @java.lang.SuppressWarnings("all")
   public long getDivisor() {
     return this.divisor;
   }
 
+  /**
+   * 获取Remainder
+   *
+   * @return 获取到的Remainder
+   */
   @java.lang.SuppressWarnings("all")
   public long getRemainder() {
     return this.remainder;
   }
 
+  /**
+   * 获取Notifies
+   *
+   * @return 获取到的Notifies
+   */
   @java.lang.SuppressWarnings("all")
   public List<Notify> getNotifies() {
     return this.notifies;

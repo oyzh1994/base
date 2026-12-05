@@ -41,6 +41,9 @@ public class PurgeTxnLog {
 
     private static final String COUNT_ERR_MSG = "count should be greater than or equal to 3";
 
+    /**
+     * 打印Usage
+     */
     static void printUsage(){
         System.out.println("Usage:");
         System.out.println("PurgeTxnLog dataLogDir [snapDir] -n count");
@@ -86,9 +89,20 @@ public class PurgeTxnLog {
 
         class MyFileFilter implements FileFilter{
             private final String prefix;
+            /**
+             * 构造MyFileFilter实例
+             *
+             * @param prefix 前缀
+             */
             MyFileFilter(String prefix){
                 this.prefix=prefix;
             }
+            /**
+             * 接受
+             *
+             * @param f f
+             * @return 是否满足条件
+             */
             public boolean accept(File f){
                 if(!f.getName().startsWith(prefix + "."))
                     return false;
@@ -185,6 +199,9 @@ public class PurgeTxnLog {
         return result;
     }
 
+    /**
+     * 打印UsageThenExit
+     */
     private static void printUsageThenExit() {
         printUsage();
         System.exit(1);

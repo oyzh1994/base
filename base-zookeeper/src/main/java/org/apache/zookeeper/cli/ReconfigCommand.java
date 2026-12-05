@@ -71,6 +71,9 @@ public class ReconfigCommand extends CliCommand {
         options.addOption("remove", true, "comma-separated list of server IDs to remove");
     }
 
+    /**
+     * 构造ReconfigCommand实例
+     */
     public ReconfigCommand() {
         super("reconfig", "[-s] " +
         		"[-v version] " +

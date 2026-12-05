@@ -48,30 +48,65 @@ public class JRecord extends JCompType {
         mFields = flist;
     }
 
+    /**
+     * 获取名称
+     *
+     * @return 获取到的名称
+     */
     public String getName() {
         return mName;
     }
 
+    /**
+     * 获取Csharp名称
+     *
+     * @return 获取到的Csharp名称
+     */
     public String getCsharpName() {
         return "Id".equals(mName) ? "ZKId" : mName;
     }
 
+    /**
+     * 获取JavaFQ名称
+     *
+     * @return 获取到的JavaFQ名称
+     */
     public String getJavaFQName() {
         return mFQName;
     }
 
+    /**
+     * 获取CppFQ名称
+     *
+     * @return 获取到的CppFQ名称
+     */
     public String getCppFQName() {
         return mFQName.replaceAll("\\.", "::");
     }
 
+    /**
+     * 获取JavaPackage
+     *
+     * @return 获取到的JavaPackage
+     */
     public String getJavaPackage() {
         return mModule;
     }
 
+    /**
+     * 获取Cpp名称Space
+     *
+     * @return 获取到的Cpp名称Space
+     */
     public String getCppNameSpace() {
         return mModule.replaceAll("\\.", "::");
     }
 
+    /**
+     * 获取Csharp名称Space
+     *
+     * @return 获取到的Csharp名称Space
+     */
     public String getCsharpNameSpace() {
         String[] parts = mModule.split("\\.");
         StringBuffer namespace = new StringBuffer();
@@ -83,10 +118,20 @@ public class JRecord extends JCompType {
         return namespace.toString();
     }
 
+    /**
+     * 获取Fields
+     *
+     * @return 获取到的Fields
+     */
     public ArrayList<JField> getFields() {
         return mFields;
     }
 
+    /**
+     * 获取Signature
+     *
+     * @return 获取到的Signature
+     */
     public String getSignature() {
         StringBuilder sb = new StringBuilder();
         sb.append("L").append(mName).append("(");
@@ -98,14 +143,35 @@ public class JRecord extends JCompType {
         return sb.toString();
     }
 
+    /**
+     * 获取genCppDecl
+     *
+     * @param fname fname
+     * @return 结果字符串
+     */
     public String genCppDecl(String fname) {
         return "  "+ getCppNameSpace() + "::" + mName+" m"+fname+";\n";
     }
 
+    /**
+     * 获取genJava读取方法
+     *
+     * @param fname fname
+     * @param tag tag
+     * @return 结果字符串
+     */
     public String genJavaReadMethod(String fname, String tag) {
         return genJavaReadWrapper(fname, tag, false);
     }
 
+    /**
+     * 获取genJava读取包装器
+     *
+     * @param fname fname
+     * @param tag tag
+     * @param decl decl
+     * @return 结果字符串
+     */
     public String genJavaReadWrapper(String fname, String tag, boolean decl) {
         StringBuilder ret = new StringBuilder("");
         if (decl) {
@@ -116,15 +182,37 @@ public class JRecord extends JCompType {
         return ret.toString();
     }
 
+    /**
+     * 获取genJava写入包装器
+     *
+     * @param fname fname
+     * @param tag tag
+     * @return 结果字符串
+     */
     public String genJavaWriteWrapper(String fname, String tag) {
         return "    a_.writeRecord("+fname+",\""+tag+"\");\n";
     }
 
+    /**
+     * 获取genCsharp读取方法
+     *
+     * @param fname fname
+     * @param tag tag
+     * @return 结果字符串
+     */
     String genCsharpReadMethod(String fname, String tag) {
         //return "    "+capitalize(fname)+"=a_.Read"+mMethodSuffix+"(" + capitalize(fname) + ",\""+tag+"\");\n";
         return genCsharpReadWrapper(capitalize(fname), tag, false);
     }
 
+    /**
+     * 获取genCsharp读取包装器
+     *
+     * @param fname fname
+     * @param tag tag
+     * @param decl decl
+     * @return 结果字符串
+     */
     public String genCsharpReadWrapper(String fname, String tag, boolean decl) {
         StringBuilder ret = new StringBuilder("");
         if (decl) {
@@ -135,11 +223,25 @@ public class JRecord extends JCompType {
         return ret.toString();
     }
 
+    /**
+     * 获取genCsharp写入包装器
+     *
+     * @param fname fname
+     * @param tag tag
+     * @return 结果字符串
+     */
     public String genCsharpWriteWrapper(String fname, String tag) {
         return "    a_.WriteRecord("+fname+",\""+tag+"\");\n";
     }
 
     static HashMap<String, String> vectorStructs = new HashMap<String, String>();
+    /**
+     * 执行genC代码处理
+     *
+     * @param h h
+     * @param c 参数
+     * @throws IOException 异常
+     */
     public void genCCode(FileWriter h, FileWriter c) throws IOException {
         for (JField f : mFields) {
             if (f.getType() instanceof JVector) {
@@ -246,6 +348,15 @@ public class JRecord extends JCompType {
         c.write("}\n");
     }
 
+    /**
+     * 执行genSerialize处理
+     *
+     * @param c 参数
+     * @param type 类型
+     * @param tag tag
+     * @param name 名称
+     * @throws IOException 异常
+     */
     private void genSerialize(FileWriter c, JType type, String tag, String name) throws IOException {
         if (type instanceof JRecord) {
             c.write("    rc = rc ? rc : serialize_" + extractStructName(type) + "(out, \"" + tag + "\", &v->" + name + ");\n");
@@ -256,6 +367,15 @@ public class JRecord extends JCompType {
         }
     }
 
+    /**
+     * 执行genDeserialize处理
+     *
+     * @param c 参数
+     * @param type 类型
+     * @param tag tag
+     * @param name 名称
+     * @throws IOException 异常
+     */
     private void genDeserialize(FileWriter c, JType type, String tag, String name) throws IOException {
         if (type instanceof JRecord) {
             c.write("    rc = rc ? rc : deserialize_" + extractStructName(type) + "(in, \"" + tag + "\", &v->" + name + ");\n");
@@ -266,6 +386,12 @@ public class JRecord extends JCompType {
         }
     }
 
+    /**
+     * 提取方法后缀
+     *
+     * @param t 参数
+     * @return 结果字符串
+     */
     static String extractMethodSuffix(JType t) {
         if (t instanceof JRecord) {
             return extractStructName(t);
@@ -273,12 +399,25 @@ public class JRecord extends JCompType {
         return t.getMethodSuffix();
     }
 
+    /**
+     * 提取Struct名称
+     *
+     * @param t 参数
+     * @return 结果字符串
+     */
     static private String extractStructName(JType t) {
         String type = t.getCType();
         if (!type.startsWith("struct ")) return type;
         return type.substring("struct ".length());
     }
 
+    /**
+     * 执行genCpp代码处理
+     *
+     * @param hh hh
+     * @param cc cc
+     * @throws IOException 异常
+     */
     public void genCppCode(FileWriter hh, FileWriter cc)
         throws IOException {
         String[] ns = getCppNameSpace().split("::");
@@ -391,6 +530,12 @@ public class JRecord extends JCompType {
 
     }
 
+    /**
+     * 执行genJava代码处理
+     *
+     * @param outputDirectory 输出目录
+     * @throws IOException 异常
+     */
     public void genJavaCode(File outputDirectory) throws IOException {
         String pkg = getJavaPackage();
         String pkgpath = pkg.replaceAll("\\.", "/");
@@ -567,6 +712,12 @@ public class JRecord extends JCompType {
         jj.close();
     }
 
+    /**
+     * 执行genCsharp代码处理
+     *
+     * @param outputDirectory 输出目录
+     * @throws IOException 异常
+     */
     public void genCsharpCode(File outputDirectory) throws IOException {
         if (!outputDirectory.exists()) {
             // create the pkg directory
@@ -746,6 +897,12 @@ public class JRecord extends JCompType {
         cs.close();
     }
 
+    /**
+     * 获取CsharpFQ名称
+     *
+     * @param name 名称
+     * @return 获取到的CsharpFQ名称
+     */
     public static String getCsharpFQName(String name) {
         String[] packages = name.split("\\.");
         StringBuffer fQName = new StringBuffer();

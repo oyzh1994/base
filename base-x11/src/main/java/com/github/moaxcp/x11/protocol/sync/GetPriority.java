@@ -11,14 +11,31 @@ public final class GetPriority implements TwoWayRequest<GetPriorityReply> {
   public static final byte OPCODE = 13;
   private final int id;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetPriorityReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetPriorityReply.readGetPriorityReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetPriority
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetPriority readGetPriority(X11Input in) throws IOException {
     GetPriority.GetPriorityBuilder javaBuilder = GetPriority.builder();
     byte majorOpcode = in.readCard8();
@@ -41,6 +58,11 @@ public final class GetPriority implements TwoWayRequest<GetPriorityReply> {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +72,18 @@ public final class GetPriority implements TwoWayRequest<GetPriorityReply> {
     @java.lang.SuppressWarnings("all")
     private int id;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造GetPriorityBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetPriorityBuilder() {
     }
@@ -67,6 +97,11 @@ public final class GetPriority implements TwoWayRequest<GetPriorityReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetPriority build() {
       return new GetPriority(this.id);
@@ -79,16 +114,31 @@ public final class GetPriority implements TwoWayRequest<GetPriorityReply> {
     }
   }
 
+  /**
+   * 构造GetPriority实例
+   *
+   * @param id 标识
+   */
   @java.lang.SuppressWarnings("all")
   GetPriority(final int id) {
     this.id = id;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetPriority.GetPriorityBuilder builder() {
     return new GetPriority.GetPriorityBuilder();
   }
 
+  /**
+   * 获取标识
+   *
+   * @return 获取到的标识
+   */
   @java.lang.SuppressWarnings("all")
   public int getId() {
     return this.id;

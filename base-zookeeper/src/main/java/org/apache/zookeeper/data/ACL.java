@@ -29,32 +29,75 @@ import org.apache.jute.Record;
 public class ACL implements Record {
   private int perms;
   private Id id;
+  /**
+   * 构造ACL实例
+   */
   public ACL() {
   }
+  /**
+   * 构造ACL实例
+   *
+   * @param perms perms
+   * @param id 标识
+   */
   public ACL(
         int perms,
         Id id) {
     this.perms=perms;
     this.id=id;
   }
+  /**
+   * 获取Perms
+   *
+   * @return 获取到的Perms
+   */
   public int getPerms() {
     return perms;
   }
+  /**
+   * 设置Perms
+   *
+   * @param m_ m
+   */
   public void setPerms(int m_) {
     perms=m_;
   }
+  /**
+   * 获取标识
+   *
+   * @return 获取到的标识
+   */
   public Id getId() {
     return id;
   }
+  /**
+   * 设置标识
+   *
+   * @param m_ m
+   */
   public void setId(Id m_) {
     id=m_;
   }
+  /**
+   * 序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void serialize(OutputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(this,tag);
     a_.writeInt(perms,"perms");
     a_.writeRecord(id,"id");
     a_.endRecord(this,tag);
   }
+  /**
+   * 反序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void deserialize(InputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(tag);
     perms=a_.readInt("perms");
@@ -62,6 +105,11 @@ public class ACL implements Record {
     a_.readRecord(id,"id");
     a_.endRecord(tag);
 }
+  /**
+   * 转换为字符串
+   *
+   * @return 结果字符串
+   */
   public String toString() {
     try {
       java.io.ByteArrayOutputStream s =
@@ -78,14 +126,33 @@ public class ACL implements Record {
     }
     return "ERROR";
   }
+  /**
+   * 写入
+   *
+   * @param out out
+   * @throws java.io.IOException 异常
+   */
   public void write(java.io.DataOutput out) throws java.io.IOException {
     BinaryOutputArchive archive = new BinaryOutputArchive(out);
     serialize(archive, "");
   }
+  /**
+   * 读取Fields
+   *
+   * @param in in
+   * @throws java.io.IOException 异常
+   */
   public void readFields(java.io.DataInput in) throws java.io.IOException {
     BinaryInputArchive archive = new BinaryInputArchive(in);
     deserialize(archive, "");
   }
+  /**
+   * 比较大小
+   *
+   * @param peer_ peer
+   * @return 处理结果
+   * @throws ClassCastException 异常
+   */
   public int compareTo (Object peer_) throws ClassCastException {
     if (!(peer_ instanceof ACL)) {
       throw new ClassCastException("Comparing different types of records.");
@@ -98,6 +165,12 @@ public class ACL implements Record {
     if (ret != 0) return ret;
      return ret;
   }
+  /**
+   * 比较对象是否相等
+   *
+   * @param peer_ peer
+   * @return 是否满足条件
+   */
   public boolean equals(Object peer_) {
     if (!(peer_ instanceof ACL)) {
       return false;
@@ -113,6 +186,11 @@ public class ACL implements Record {
     if (!ret) return ret;
      return ret;
   }
+  /**
+   * 获取哈希码
+   *
+   * @return 判断是否成立
+   */
   public int hashCode() {
     int result = 17;
     int ret;
@@ -122,6 +200,11 @@ public class ACL implements Record {
     result = 37*result + ret;
     return result;
   }
+  /**
+   * 获取signature
+   *
+   * @return 结果字符串
+   */
   public static String signature() {
     return "LACL(iLId(ss))";
   }

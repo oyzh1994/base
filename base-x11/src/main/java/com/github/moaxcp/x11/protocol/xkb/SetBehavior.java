@@ -10,6 +10,13 @@ public final class SetBehavior implements XStruct {
   private final byte keycode;
   private final BehaviorUnion behavior;
 
+  /**
+   * 读取SetBehavior
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetBehavior readSetBehavior(X11Input in) throws IOException {
     SetBehavior.SetBehaviorBuilder javaBuilder = SetBehavior.builder();
     byte keycode = in.readCard8();
@@ -32,6 +39,11 @@ public final class SetBehavior implements XStruct {
     return 23;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -43,10 +55,18 @@ public final class SetBehavior implements XStruct {
     @java.lang.SuppressWarnings("all")
     private BehaviorUnion behavior;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 23;
     }
 
+    /**
+     * 构造SetBehaviorBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetBehaviorBuilder() {
     }
@@ -72,6 +92,11 @@ public final class SetBehavior implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetBehavior build() {
       return new SetBehavior(this.keycode, this.behavior);
@@ -84,6 +109,12 @@ public final class SetBehavior implements XStruct {
     }
   }
 
+  /**
+   * 构造SetBehavior实例
+   *
+   * @param keycode keycode
+   * @param behavior behavior
+   */
   @java.lang.SuppressWarnings("all")
   SetBehavior(final byte keycode, final BehaviorUnion behavior) {
     if (behavior == null) {
@@ -93,16 +124,31 @@ public final class SetBehavior implements XStruct {
     this.behavior = behavior;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetBehavior.SetBehaviorBuilder builder() {
     return new SetBehavior.SetBehaviorBuilder();
   }
 
+  /**
+   * 获取Keycode
+   *
+   * @return 获取到的Keycode
+   */
   @java.lang.SuppressWarnings("all")
   public byte getKeycode() {
     return this.keycode;
   }
 
+  /**
+   * 获取Behavior
+   *
+   * @return 获取到的Behavior
+   */
   @java.lang.SuppressWarnings("all")
   public BehaviorUnion getBehavior() {
     return this.behavior;

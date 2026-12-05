@@ -14,6 +14,11 @@ import java.security.MessageDigest;
  * @since 2026-06-29
  */
 public class SHA256Util {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private SHA256Util() {
+    }
 
     /**
      * SHA256 哈希，返回十六进制字符串

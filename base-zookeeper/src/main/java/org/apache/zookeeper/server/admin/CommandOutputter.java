@@ -30,5 +30,11 @@ public interface CommandOutputter {
     /** The MIME type of this output (e.g., "application/json") */
     String getContentType();
 
+    /**
+     * 执行输出处理
+     *
+     * @param response 响应
+     * @param pw pw
+     */
     void output(CommandResponse response, PrintWriter pw);
 }

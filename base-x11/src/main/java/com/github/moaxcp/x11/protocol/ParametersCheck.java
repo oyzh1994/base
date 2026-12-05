@@ -49,6 +49,9 @@ final class ParametersCheck {
     return value;
   }
 
+  /**
+   * 构造ParametersCheck实例
+   */
   @java.lang.SuppressWarnings("all")
   private ParametersCheck() {
     throw new java.lang.UnsupportedOperationException("This is a utility class and cannot be instantiated");

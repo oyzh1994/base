@@ -31,6 +31,9 @@ public class GetAllChildrenNumberCommand extends CliCommand {
     private static Options options = new Options();
     private String[] args;
 
+    /**
+     * 构造GetAllChildrenNumberCommand实例
+     */
     public GetAllChildrenNumberCommand() {
         super("getAllChildrenNumber", "path");
     }

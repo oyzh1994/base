@@ -36,14 +36,49 @@ public class ServerStats {
     private final Provider provider;
 
     public interface Provider {
+        /**
+         * 获取OutstandingRequests
+         *
+         * @return 获取到的OutstandingRequests
+         */
         public long getOutstandingRequests();
+        /**
+         * 获取LastProcessedZXID
+         *
+         * @return 获取到的LastProcessedZXID
+         */
         public long getLastProcessedZxid();
+        /**
+         * 获取状态
+         *
+         * @return 获取到的状态
+         */
         public String getState();
+        /**
+         * 获取数值AliveConnections
+         *
+         * @return 获取到的数值AliveConnections
+         */
         public int getNumAliveConnections();
+        /**
+         * 获取数据目录大小
+         *
+         * @return 获取到的数据目录大小
+         */
         public long getDataDirSize();
+        /**
+         * 获取日志目录大小
+         *
+         * @return 获取到的日志目录大小
+         */
         public long getLogDirSize();
     }
     
+    /**
+     * 构造ServerStats实例
+     *
+     * @param provider provider
+     */
     public ServerStats(Provider provider) {
         this.provider = provider;
     }
@@ -53,6 +88,11 @@ public class ServerStats {
         return minLatency == Long.MAX_VALUE ? 0 : minLatency;
     }
 
+    /**
+     * 获取AvgLatency
+     *
+     * @return 获取到的AvgLatency
+     */
     synchronized public long getAvgLatency() {
         if (count != 0) {
             return totalLatency / count;
@@ -60,34 +100,74 @@ public class ServerStats {
         return 0;
     }
 
+    /**
+     * 获取最大值Latency
+     *
+     * @return 获取到的最大值Latency
+     */
     synchronized public long getMaxLatency() {
         return maxLatency;
     }
 
+    /**
+     * 获取OutstandingRequests
+     *
+     * @return 获取到的OutstandingRequests
+     */
     public long getOutstandingRequests() {
         return provider.getOutstandingRequests();
     }
     
+    /**
+     * 获取LastProcessedZXID
+     *
+     * @return 获取到的LastProcessedZXID
+     */
     public long getLastProcessedZxid(){
         return provider.getLastProcessedZxid();
     }
 
+    /**
+     * 获取数据目录大小
+     *
+     * @return 获取到的数据目录大小
+     */
     public long getDataDirSize() {
         return provider.getDataDirSize();
     }
 
+    /**
+     * 获取日志目录大小
+     *
+     * @return 获取到的日志目录大小
+     */
     public long getLogDirSize() {
         return provider.getLogDirSize();
     }
     
+    /**
+     * 获取PacketsReceived
+     *
+     * @return 获取到的PacketsReceived
+     */
     synchronized public long getPacketsReceived() {
         return packetsReceived;
     }
 
+    /**
+     * 获取PacketsSent
+     *
+     * @return 获取到的PacketsSent
+     */
     synchronized public long getPacketsSent() {
         return packetsSent;
     }
 
+    /**
+     * 获取服务端状态
+     *
+     * @return 获取到的服务端状态
+     */
     public String getServerState() {
         return provider.getState();
     }
@@ -97,6 +177,11 @@ public class ServerStats {
     	return provider.getNumAliveConnections();
     }
 
+    /**
+     * 判断是否为ProviderNull
+     *
+     * @return 是否满足条件
+     */
     public boolean isProviderNull() {
         return provider == null;
     }
@@ -129,25 +214,43 @@ public class ServerStats {
             maxLatency = latency;
         }
     }
+    /**
+     * 重置Latency
+     */
     synchronized public void resetLatency(){
         totalLatency = 0;
         count = 0;
         maxLatency = 0;
         minLatency = Long.MAX_VALUE;
     }
+    /**
+     * 重置最大值Latency
+     */
     synchronized public void resetMaxLatency(){
         maxLatency = getMinLatency();
     }
+    /**
+     * 执行incrementPacketsReceived处理
+     */
     synchronized public void incrementPacketsReceived() {
         packetsReceived++;
     }
+    /**
+     * 执行incrementPacketsSent处理
+     */
     synchronized public void incrementPacketsSent() {
         packetsSent++;
     }
+    /**
+     * 重置请求Counters
+     */
     synchronized public void resetRequestCounters(){
         packetsReceived = 0;
         packetsSent = 0;
     }
+    /**
+     * 重置
+     */
     synchronized public void reset() {
         resetLatency();
         resetRequestCounters();

@@ -12,10 +12,22 @@ public final class SetDashes implements OneWayRequest {
   private final short dashOffset;
   private final byte[] dashes;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetDashes
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetDashes readSetDashes(X11Input in) throws IOException {
     SetDashes.SetDashesBuilder javaBuilder = SetDashes.builder();
     byte[] pad1 = in.readPad(1);
@@ -49,6 +61,11 @@ public final class SetDashes implements OneWayRequest {
     return 12 + 1 * dashes.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -62,10 +79,18 @@ public final class SetDashes implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte[] dashes;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12 + 1 * dashes.length;
     }
 
+    /**
+     * 构造SetDashesBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetDashesBuilder() {
     }
@@ -100,6 +125,11 @@ public final class SetDashes implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetDashes build() {
       return new SetDashes(this.gc, this.dashOffset, this.dashes);
@@ -112,6 +142,13 @@ public final class SetDashes implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetDashes实例
+   *
+   * @param gc gc
+   * @param dashOffset dash偏移量
+   * @param dashes dashes
+   */
   @java.lang.SuppressWarnings("all")
   SetDashes(final int gc, final short dashOffset, final byte[] dashes) {
     if (dashes == null) {
@@ -122,21 +159,41 @@ public final class SetDashes implements OneWayRequest {
     this.dashes = dashes;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetDashes.SetDashesBuilder builder() {
     return new SetDashes.SetDashesBuilder();
   }
 
+  /**
+   * 获取Gc
+   *
+   * @return 获取到的Gc
+   */
   @java.lang.SuppressWarnings("all")
   public int getGc() {
     return this.gc;
   }
 
+  /**
+   * 获取Dash偏移量
+   *
+   * @return 获取到的Dash偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public short getDashOffset() {
     return this.dashOffset;
   }
 
+  /**
+   * 获取Dashes
+   *
+   * @return 获取到的Dashes
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getDashes() {
     return this.dashes;

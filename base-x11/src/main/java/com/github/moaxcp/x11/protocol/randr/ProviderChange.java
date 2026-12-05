@@ -11,6 +11,13 @@ public final class ProviderChange implements NotifyDataUnion, XStruct {
   private final int window;
   private final int provider;
 
+  /**
+   * 读取ProviderChange
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ProviderChange readProviderChange(X11Input in) throws IOException {
     ProviderChange.ProviderChangeBuilder javaBuilder = ProviderChange.builder();
     int timestamp = in.readCard32();
@@ -36,6 +43,11 @@ public final class ProviderChange implements NotifyDataUnion, XStruct {
     return 28;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -49,10 +61,18 @@ public final class ProviderChange implements NotifyDataUnion, XStruct {
     @java.lang.SuppressWarnings("all")
     private int provider;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 28;
     }
 
+    /**
+     * 构造ProviderChangeBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ProviderChangeBuilder() {
     }
@@ -84,6 +104,11 @@ public final class ProviderChange implements NotifyDataUnion, XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ProviderChange build() {
       return new ProviderChange(this.timestamp, this.window, this.provider);
@@ -96,6 +121,13 @@ public final class ProviderChange implements NotifyDataUnion, XStruct {
     }
   }
 
+  /**
+   * 构造ProviderChange实例
+   *
+   * @param timestamp timestamp
+   * @param window 窗口
+   * @param provider provider
+   */
   @java.lang.SuppressWarnings("all")
   ProviderChange(final int timestamp, final int window, final int provider) {
     this.timestamp = timestamp;
@@ -103,21 +135,41 @@ public final class ProviderChange implements NotifyDataUnion, XStruct {
     this.provider = provider;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ProviderChange.ProviderChangeBuilder builder() {
     return new ProviderChange.ProviderChangeBuilder();
   }
 
+  /**
+   * 获取Timestamp
+   *
+   * @return 获取到的Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getTimestamp() {
     return this.timestamp;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Provider
+   *
+   * @return 获取到的Provider
+   */
   @java.lang.SuppressWarnings("all")
   public int getProvider() {
     return this.provider;

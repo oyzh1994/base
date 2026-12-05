@@ -14,10 +14,22 @@ public final class ImageText8 implements OneWayRequest {
   private final short y;
   private final byte[] string;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取图片Text8
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ImageText8 readImageText8(X11Input in) throws IOException {
     ImageText8.ImageText8Builder javaBuilder = ImageText8.builder();
     byte stringLen = in.readByte();
@@ -55,6 +67,11 @@ public final class ImageText8 implements OneWayRequest {
     return 16 + 1 * string.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -72,10 +89,18 @@ public final class ImageText8 implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte[] string;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16 + 1 * string.length;
     }
 
+    /**
+     * 构造ImageText8Builder实例
+     */
     @java.lang.SuppressWarnings("all")
     ImageText8Builder() {
     }
@@ -128,6 +153,11 @@ public final class ImageText8 implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ImageText8 build() {
       return new ImageText8(this.drawable, this.gc, this.x, this.y, this.string);
@@ -140,6 +170,15 @@ public final class ImageText8 implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造ImageText8实例
+   *
+   * @param drawable drawable
+   * @param gc gc
+   * @param x 参数
+   * @param y 参数
+   * @param string 字符串
+   */
   @java.lang.SuppressWarnings("all")
   ImageText8(final int drawable, final int gc, final short x, final short y, final byte[] string) {
     if (string == null) {
@@ -152,31 +191,61 @@ public final class ImageText8 implements OneWayRequest {
     this.string = string;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ImageText8.ImageText8Builder builder() {
     return new ImageText8.ImageText8Builder();
   }
 
+  /**
+   * 获取Drawable
+   *
+   * @return 获取到的Drawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDrawable() {
     return this.drawable;
   }
 
+  /**
+   * 获取Gc
+   *
+   * @return 获取到的Gc
+   */
   @java.lang.SuppressWarnings("all")
   public int getGc() {
     return this.gc;
   }
 
+  /**
+   * 获取X
+   *
+   * @return 获取到的X
+   */
   @java.lang.SuppressWarnings("all")
   public short getX() {
     return this.x;
   }
 
+  /**
+   * 获取Y
+   *
+   * @return 获取到的Y
+   */
   @java.lang.SuppressWarnings("all")
   public short getY() {
     return this.y;
   }
 
+  /**
+   * 获取字符串
+   *
+   * @return 获取到的字符串
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getString() {
     return this.string;

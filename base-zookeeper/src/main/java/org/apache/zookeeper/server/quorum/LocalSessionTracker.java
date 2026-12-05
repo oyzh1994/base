@@ -26,20 +26,48 @@ import java.util.concurrent.ConcurrentMap;
  * Local session tracker.
  */
 public class LocalSessionTracker extends SessionTrackerImpl {
+    /**
+     * 构造LocalSessionTracker实例
+     *
+     * @param expirer expirer
+     * @param sessionsWithTimeouts sessionsTimeouts
+     * @param tickTime tick时间
+     * @param id 标识
+     * @param listener 监听器
+     */
     public LocalSessionTracker(SessionExpirer expirer,
             ConcurrentMap<Long, Integer> sessionsWithTimeouts,
             int tickTime, long id, ZooKeeperServerListener listener) {
         super(expirer, sessionsWithTimeouts, tickTime, id, listener);
     }
 
+    /**
+     * 判断是否为Local会话
+     *
+     * @param sessionId 会话标识
+     * @return 是否满足条件
+     */
     public boolean isLocalSession(long sessionId) {
         return isTrackingSession(sessionId);
     }
 
+    /**
+     * 判断是否为Global会话
+     *
+     * @param sessionId 会话标识
+     * @return 是否满足条件
+     */
     public boolean isGlobalSession(long sessionId) {
         return false;
     }
 
+    /**
+     * 添加Global会话
+     *
+     * @param sessionId 会话标识
+     * @param sessionTimeout 会话超时时间
+     * @return 是否满足条件
+     */
     public boolean addGlobalSession(long sessionId, int sessionTimeout) {
         throw new UnsupportedOperationException();
     }

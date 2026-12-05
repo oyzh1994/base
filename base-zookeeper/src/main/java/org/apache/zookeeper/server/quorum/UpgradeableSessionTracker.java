@@ -33,8 +33,19 @@ public abstract class UpgradeableSessionTracker implements SessionTracker {
     private ConcurrentMap<Long, Integer> localSessionsWithTimeouts;
     protected LocalSessionTracker localSessionTracker;
 
+    /**
+     * 启动
+     */
     public void start() {}
 
+    /**
+     * 创建Local会话跟踪器
+     *
+     * @param expirer expirer
+     * @param tickTime tick时间
+     * @param id 标识
+     * @param listener 监听器
+     */
     public void createLocalSessionTracker(SessionExpirer expirer,
             int tickTime, long id, ZooKeeperServerListener listener) {
         this.localSessionsWithTimeouts =
@@ -43,15 +54,33 @@ public abstract class UpgradeableSessionTracker implements SessionTracker {
             expirer, this.localSessionsWithTimeouts, tickTime, id, listener);
     }
 
+    /**
+     * 判断是否为Tracking会话
+     *
+     * @param sessionId 会话标识
+     * @return 是否满足条件
+     */
     public boolean isTrackingSession(long sessionId) {
         return isLocalSession(sessionId) || isGlobalSession(sessionId);
     }
 
+    /**
+     * 判断是否为Local会话
+     *
+     * @param sessionId 会话标识
+     * @return 是否满足条件
+     */
     public boolean isLocalSession(long sessionId) {
         return localSessionTracker != null &&
             localSessionTracker.isTrackingSession(sessionId);
     }
 
+    /**
+     * 判断是否为Global会话
+     *
+     * @param sessionId 会话标识
+     * @return 是否满足条件
+     */
     abstract public boolean isGlobalSession(long sessionId);
 
     /**
@@ -80,6 +109,14 @@ public abstract class UpgradeableSessionTracker implements SessionTracker {
         return -1;
     }
 
+    /**
+     * 检查Global会话
+     *
+     * @param sessionId 会话标识
+     * @param owner owner
+     * @throws KeeperException.SessionExpiredException 异常
+     * @throws KeeperException.SessionMovedException 异常
+     */
     public void checkGlobalSession(long sessionId, Object owner)
             throws KeeperException.SessionExpiredException,
             KeeperException.SessionMovedException {

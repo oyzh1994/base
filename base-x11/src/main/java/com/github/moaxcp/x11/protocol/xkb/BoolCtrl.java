@@ -41,6 +41,11 @@ public enum BoolCtrl implements IntValue {
 
   private int value;
 
+  /**
+   * 构造BoolCtrl实例
+   *
+   * @param value 值
+   */
   BoolCtrl(int value) {
     this.value = value;
   }
@@ -50,6 +55,12 @@ public enum BoolCtrl implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static BoolCtrl getByCode(int code) {
     return byCode.get(code);
   }

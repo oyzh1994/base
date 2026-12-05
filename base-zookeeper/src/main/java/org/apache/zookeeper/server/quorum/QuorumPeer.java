@@ -120,16 +120,37 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
 
         private List<InetSocketAddress> myAddrs;
 
+        /**
+         * 构造QuorumServer实例
+         *
+         * @param id 标识
+         * @param addr addr
+         * @param electionAddr electionAddr
+         * @param clientAddr 客户端Addr
+         */
         public QuorumServer(long id, InetSocketAddress addr,
                 InetSocketAddress electionAddr, InetSocketAddress clientAddr) {
             this(id, addr, electionAddr, clientAddr, LearnerType.PARTICIPANT);
         }
 
+        /**
+         * 构造QuorumServer实例
+         *
+         * @param id 标识
+         * @param addr addr
+         * @param electionAddr electionAddr
+         */
         public QuorumServer(long id, InetSocketAddress addr,
                 InetSocketAddress electionAddr) {
             this(id, addr, electionAddr, (InetSocketAddress)null, LearnerType.PARTICIPANT);
         }
 
+        /**
+         * 构造QuorumServer实例
+         *
+         * @param id 标识
+         * @param addr addr
+         */
         public QuorumServer(long id, InetSocketAddress addr) {
             this(id, addr, (InetSocketAddress)null, (InetSocketAddress)null, LearnerType.PARTICIPANT);
         }
@@ -164,6 +185,12 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
             this.electionAddr = new InetSocketAddress(address, port);
         }
 
+        /**
+         * 设置类型
+         *
+         * @param s 参数
+         * @throws ConfigException 异常
+         */
         private void setType(String s) throws ConfigException {
             if (s.toLowerCase().equals("observer")) {
                type = LearnerType.OBSERVER;
@@ -174,6 +201,13 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
             }
         }
 
+        /**
+         * 拆分LeadingHostname
+         *
+         * @param s 参数
+         * @return 结果字符串
+         * @throws ConfigException 异常
+         */
         private static String[] splitWithLeadingHostname(String s)
                 throws ConfigException
         {
@@ -198,6 +232,13 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         private static final String wrongFormat = " does not have the form server_config or server_config;client_config"+
         " where server_config is host:port:port or host:port:port:type and client_config is port or host:port";
 
+        /**
+         * 构造QuorumServer实例
+         *
+         * @param sid sid
+         * @param addressStr 地址字符串
+         * @throws ConfigException 异常
+         */
         public QuorumServer(long sid, String addressStr) throws ConfigException {
             // JulLog.warn("sid = " + sid + " addressStr = " + addressStr);
             this.id = sid;
@@ -247,11 +288,28 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
             setMyAddrs();
         }
 
+        /**
+         * 构造QuorumServer实例
+         *
+         * @param id 标识
+         * @param addr addr
+         * @param electionAddr electionAddr
+         * @param type 类型
+         */
         public QuorumServer(long id, InetSocketAddress addr,
                     InetSocketAddress electionAddr, LearnerType type) {
             this(id, addr, electionAddr, (InetSocketAddress)null, type);
         }
 
+        /**
+         * 构造QuorumServer实例
+         *
+         * @param id 标识
+         * @param addr addr
+         * @param electionAddr electionAddr
+         * @param clientAddr 客户端Addr
+         * @param type 类型
+         */
         public QuorumServer(long id, InetSocketAddress addr,
                 InetSocketAddress electionAddr, InetSocketAddress clientAddr, LearnerType type) {
             this.id = id;
@@ -263,6 +321,9 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
             setMyAddrs();
         }
 
+        /**
+         * 设置MyAddrs
+         */
         private void setMyAddrs() {
             this.myAddrs = new ArrayList<InetSocketAddress>();
             this.myAddrs.add(this.addr);
@@ -271,6 +332,12 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
             this.myAddrs = excludedSpecialAddresses(this.myAddrs);
         }
 
+        /**
+         * 获取delimited主机字符串
+         *
+         * @param addr addr
+         * @return 结果字符串
+         */
         private static String delimitedHostString(InetSocketAddress addr)
         {
             String host = addr.getHostString();
@@ -281,6 +348,11 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
             }
         }
 
+        /**
+         * 转换为字符串
+         *
+         * @return 结果字符串
+         */
         public String toString(){
             StringWriter sw = new StringWriter();
             //addr should never be null, but just to make sure
@@ -304,11 +376,23 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
             return sw.toString();
         }
 
+        /**
+         * 获取哈希码
+         *
+         * @return 判断是否成立
+         */
         public int hashCode() {
           assert false : "hashCode not designed";
           return 42; // any arbitrary constant will do
         }
 
+        /**
+         * 检查地址列表Equal
+         *
+         * @param addr1 addr1
+         * @param addr2 addr2
+         * @return 是否满足条件
+         */
         private boolean checkAddressesEqual(InetSocketAddress addr1, InetSocketAddress addr2){
             if ((addr1 == null && addr2!=null) ||
                 (addr1!=null && addr2==null) ||
@@ -316,6 +400,12 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
             return true;
         }
 
+        /**
+         * 比较对象是否相等
+         *
+         * @param o 参数
+         * @return 是否满足条件
+         */
         public boolean equals(Object o){
             if (!(o instanceof QuorumServer)) return false;
             QuorumServer qs = (QuorumServer)o;
@@ -326,6 +416,12 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
             return true;
         }
 
+        /**
+         * 检查地址Duplicate
+         *
+         * @param s 参数
+         * @throws BadArgumentsException 异常
+         */
         public void checkAddressDuplicate(QuorumServer s) throws BadArgumentsException {
             List<InetSocketAddress> otherAddrs = new ArrayList<InetSocketAddress>();
             otherAddrs.add(s.addr);
@@ -344,6 +440,12 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
             }
         }
 
+        /**
+         * 获取excludedSpecial地址列表
+         *
+         * @param addrs addrs
+         * @return 结果集合
+         */
         private List<InetSocketAddress> excludedSpecialAddresses(List<InetSocketAddress> addrs) {
             List<InetSocketAddress> included = new ArrayList<InetSocketAddress>();
             InetAddress wcAddr = new InetSocketAddress(0).getAddress();
@@ -401,6 +503,11 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
      */
     private LearnerType learnerType = LearnerType.PARTICIPANT;
 
+    /**
+     * 获取Learner类型
+     *
+     * @return 获取到的Learner类型
+     */
     public LearnerType getLearnerType() {
         return learnerType;
     }
@@ -412,12 +519,22 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         learnerType = p;
     }
 
+    /**
+     * 设置配置文件名称
+     *
+     * @param s 参数
+     */
     protected synchronized void setConfigFileName(String s) {
         configFilename = s;
     }
 
     private String configFilename = null;
 
+    /**
+     * 获取Quorum大小
+     *
+     * @return 获取到的Quorum大小
+     */
     public int getQuorumSize(){
         return getVotingView().size();
     }
@@ -450,10 +567,20 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
      */
     volatile private Vote currentVote;
 
+    /**
+     * 获取当前Vote
+     *
+     * @return 获取到的当前Vote
+     */
     public synchronized Vote getCurrentVote(){
         return currentVote;
     }
 
+    /**
+     * 设置当前Vote
+     *
+     * @param v v
+     */
     public synchronized void setCurrentVote(Vote v){
         currentVote = v;
     }
@@ -534,6 +661,9 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
      */
     @Deprecated
     class ResponderThread extends ZooKeeperThread {
+        /**
+         * 构造ResponderThread实例
+         */
         ResponderThread() {
             super("ResponderThread");
         }
@@ -607,18 +737,39 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
 
     private boolean reconfigFlag = false; // indicates that a reconfig just committed
 
+    /**
+     * 设置Peer状态
+     *
+     * @param newState new状态
+     */
     public synchronized void setPeerState(ServerState newState){
         state=newState;
     }
+    /**
+     * 执行reconfig标志Set处理
+     */
     public synchronized void reconfigFlagSet(){
        reconfigFlag = true;
     }
+    /**
+     * 执行reconfig标志清空处理
+     */
     public synchronized void reconfigFlagClear(){
        reconfigFlag = false;
     }
+    /**
+     * 判断是否为Reconfig状态Change
+     *
+     * @return 是否满足条件
+     */
     public synchronized boolean isReconfigStateChange(){
        return reconfigFlag;
     }
+    /**
+     * 获取Peer状态
+     *
+     * @return 获取到的Peer状态
+     */
     public synchronized ServerState getPeerState(){
         return state;
     }
@@ -657,26 +808,56 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         }
     }
 
+    /**
+     * 获取Quorum地址
+     *
+     * @return 获取到的Quorum地址
+     */
     public synchronized InetSocketAddress getQuorumAddress(){
         return myQuorumAddr;
     }
 
+    /**
+     * 设置Quorum地址
+     *
+     * @param addr addr
+     */
     public synchronized void setQuorumAddress(InetSocketAddress addr){
         myQuorumAddr = addr;
     }
 
+    /**
+     * 获取Election地址
+     *
+     * @return 获取到的Election地址
+     */
     public InetSocketAddress getElectionAddress(){
         return myElectionAddr;
     }
 
+    /**
+     * 设置Election地址
+     *
+     * @param addr addr
+     */
     public void setElectionAddress(InetSocketAddress addr){
         myElectionAddr = addr;
     }
 
+    /**
+     * 获取客户端地址
+     *
+     * @return 获取到的客户端地址
+     */
     public InetSocketAddress getClientAddress(){
         return myClientAddr;
     }
 
+    /**
+     * 设置客户端地址
+     *
+     * @param addr addr
+     */
     public void setClientAddress(InetSocketAddress addr){
         myClientAddr = addr;
     }
@@ -694,6 +875,9 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
 
     AdminServer adminServer;
 
+    /**
+     * 构造QuorumPeer实例
+     */
     public QuorumPeer() {
         super("QuorumPeer");
         quorumStats = new QuorumStats(this);
@@ -715,6 +899,22 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
                 new QuorumMaj(quorumPeers));
     }
 
+    /**
+     * 构造QuorumPeer实例
+     *
+     * @param quorumPeers quorumPeers
+     * @param dataDir 数据目录
+     * @param dataLogDir 数据日志目录
+     * @param electionType election类型
+     * @param myid myid
+     * @param tickTime tick时间
+     * @param initLimit init限制
+     * @param syncLimit sync限制
+     * @param quorumListenOnAllIPs quorumListenOnAllIPs
+     * @param cnxnFactory 连接工厂
+     * @param quorumConfig quorum配置
+     * @throws IOException 异常
+     */
     public QuorumPeer(Map<Long, QuorumServer> quorumPeers, File dataDir,
             File dataLogDir, int electionType,
             long myid, int tickTime, int initLimit, int syncLimit,
@@ -736,6 +936,11 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         adminServer = AdminServerFactory.createAdminServer();
     }
 
+    /**
+     * 获取quorum统计信息
+     *
+     * @return 处理结果
+     */
     QuorumStats quorumStats() {
         return quorumStats;
     }
@@ -757,6 +962,9 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         super.start();
     }
 
+    /**
+     * 加载数据Base
+     */
     private void loadDataBase() {
         try {
             zkDb.loadDataBase();
@@ -802,10 +1010,16 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
 
     ResponderThread responder;
 
+    /**
+     * 停止LeaderElection
+     */
     synchronized public void stopLeaderElection() {
         responder.running = false;
         responder.interrupt();
     }
+    /**
+     * 启动LeaderElection
+     */
     synchronized public void startLeaderElection() {
        try {
            if (getPeerState() == ServerState.LOOKING) {
@@ -878,6 +1092,15 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
                 quorumConfig);
     }
 
+    /**
+     * 获取客户端地址
+     *
+     * @param quorumPeers quorumPeers
+     * @param myid myid
+     * @param clientPort 客户端端口
+     * @return 获取到的客户端地址
+     * @throws IOException 异常
+     */
     private static InetSocketAddress getClientAddress(Map<Long, QuorumServer> quorumPeers, long myid, int clientPort)
             throws IOException {
         QuorumServer quorumServer = quorumPeers.get(myid);
@@ -910,18 +1133,45 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
     public Leader leader;
     public Observer observer;
 
+    /**
+     * 构造Follower
+     *
+     * @param logFactory 日志工厂
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     protected Follower makeFollower(FileTxnSnapLog logFactory) throws IOException {
         return new Follower(this, new FollowerZooKeeperServer(logFactory, this, this.zkDb));
     }
 
+    /**
+     * 构造Leader
+     *
+     * @param logFactory 日志工厂
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     protected Leader makeLeader(FileTxnSnapLog logFactory) throws IOException {
         return new Leader(this, new LeaderZooKeeperServer(logFactory, this, this.zkDb));
     }
 
+    /**
+     * 构造Observer
+     *
+     * @param logFactory 日志工厂
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     protected Observer makeObserver(FileTxnSnapLog logFactory) throws IOException {
         return new Observer(this, new ObserverZooKeeperServer(logFactory, this, this.zkDb));
     }
 
+    /**
+     * 创建ElectionAlgorithm
+     *
+     * @param electionAlgorithm electionAlgorithm
+     * @return 处理结果
+     */
     @SuppressWarnings("deprecation")
     protected Election createElectionAlgorithm(int electionAlgorithm){
         Election le=null;
@@ -955,6 +1205,11 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         return le;
     }
 
+    /**
+     * 构造LEStrategy
+     *
+     * @return 处理结果
+     */
     @SuppressWarnings("deprecation")
     protected Election makeLEStrategy(){
         JulLog.debug("Initializing leader election protocol...");
@@ -964,18 +1219,38 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         return electionAlg;
     }
 
+    /**
+     * 设置Leader
+     *
+     * @param newLeader newLeader
+     */
     synchronized protected void setLeader(Leader newLeader){
         leader=newLeader;
     }
 
+    /**
+     * 设置Follower
+     *
+     * @param newFollower newFollower
+     */
     synchronized protected void setFollower(Follower newFollower){
         follower=newFollower;
     }
 
+    /**
+     * 设置Observer
+     *
+     * @param newObserver newObserver
+     */
     synchronized protected void setObserver(Observer newObserver){
         observer=newObserver;
     }
 
+    /**
+     * 获取Active服务端
+     *
+     * @return 获取到的Active服务端
+     */
     synchronized public ZooKeeperServer getActiveServer(){
         if(leader!=null)
             return leader.zk;
@@ -1044,6 +1319,9 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
                         // changes in each of election strategy classes which is
                         // unnecessary code coupling.
                         Thread roZkMgr = new Thread() {
+                            /**
+                             * 执行运行逻辑
+                             */
                             public void run() {
                                 try {
                                     // lower-bound grace period to 2 secs
@@ -1150,6 +1428,9 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         }
     }
 
+    /**
+     * 更新服务端状态
+     */
     private synchronized void updateServerState(){
        if (!reconfigFlag) {
            setPeerState(ServerState.LOOKING);
@@ -1173,6 +1454,9 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
        reconfigFlag = false;
     }
 
+    /**
+     * 关闭
+     */
     public void shutdown() {
         running = false;
         if (leader != null) {
@@ -1226,6 +1510,11 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
        return getQuorumVerifier().getObservingMembers();
     }
 
+    /**
+     * 获取当前下一个配置Voters
+     *
+     * @return 获取到的当前下一个配置Voters
+     */
     public synchronized Set<Long> getCurrentAndNextConfigVoters() {
         Set<Long> voterIds = new HashSet<Long>(getQuorumVerifier()
                 .getVotingMembers().keySet());
@@ -1267,6 +1556,11 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         return l.toArray(new String[0]);
     }
 
+    /**
+     * 获取服务端状态
+     *
+     * @return 获取到的服务端状态
+     */
     public String getServerState() {
         switch (getPeerState()) {
         case LOOKING:
@@ -1381,6 +1675,14 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         return tick.get();
     }
 
+    /**
+     * 获取配置From字符串
+     *
+     * @param s 参数
+     * @return 处理结果
+     * @throws IOException 异常
+     * @throws ConfigException 异常
+     */
     public QuorumVerifier configFromString(String s) throws IOException, ConfigException{
         Properties props = new Properties();
         props.load(new StringReader(s));
@@ -1396,10 +1698,18 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
 
     }
 
+    /**
+     * 获取LastSeenQuorumVerifier
+     *
+     * @return 获取到的LastSeenQuorumVerifier
+     */
     public synchronized QuorumVerifier getLastSeenQuorumVerifier(){
         return lastSeenQuorumVerifier;
     }
 
+    /**
+     * 连接NewPeers
+     */
     public synchronized void connectNewPeers(){
        if (qcm!=null && getQuorumVerifier()!=null && getLastSeenQuorumVerifier()!=null) {
            Map<Long, QuorumServer> committedView = getQuorumVerifier().getAllMembers();
@@ -1410,6 +1720,12 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         }
     }
 
+    /**
+     * 执行restartLeaderElection处理
+     *
+     * @param qvOLD qv旧
+     * @param qvNEW qvNEW
+     */
     public synchronized void restartLeaderElection(QuorumVerifier qvOLD, QuorumVerifier qvNEW){
         if (qvOLD == null || !qvOLD.equals(qvNEW)) {
             JulLog.warn("Restarting Leader Election");
@@ -1419,10 +1735,21 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         }
     }
 
+    /**
+     * 获取下一个Dynamic配置文件名
+     *
+     * @return 获取到的下一个Dynamic配置文件名
+     */
     public String getNextDynamicConfigFilename() {
         return configFilename + QuorumPeerConfig.nextDynamicConfigFileSuffix;
     }
 
+    /**
+     * 设置LastSeenQuorumVerifier
+     *
+     * @param qv qv
+     * @param writeToDisk 写入ToDisk
+     */
     public synchronized void setLastSeenQuorumVerifier(QuorumVerifier qv, boolean writeToDisk){
         if (lastSeenQuorumVerifier!=null && lastSeenQuorumVerifier.getVersion() > qv.getVersion()) {
            JulLog.error("setLastSeenQuorumVerifier called with stale config " + qv.getVersion() +
@@ -1448,6 +1775,13 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
 
      }
 
+    /**
+     * 设置QuorumVerifier
+     *
+     * @param qv qv
+     * @param writeToDisk 写入ToDisk
+     * @return 处理结果
+     */
     public synchronized QuorumVerifier setQuorumVerifier(QuorumVerifier qv, boolean writeToDisk){
         if ((quorumVerifier != null) && (quorumVerifier.getVersion() >= qv.getVersion())) {
             // this is normal. For example - server found out about new config through FastLeaderElection gossiping
@@ -1492,10 +1826,21 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         return prevQV;
     }
 
+    /**
+     * 构造Dynamic配置文件名
+     *
+     * @param version 版本
+     * @return 结果字符串
+     */
     private String makeDynamicConfigFilename(long version) {
         return configFilename + ".dynamic." + Long.toHexString(version);
     }
 
+    /**
+     * 判断是否needErase客户端信息FromStatic配置
+     *
+     * @return 是否满足条件
+     */
     private boolean needEraseClientInfoFromStaticConfig() {
         QuorumServer server = quorumVerifier.getAllMembers().get(getId());
         return (server != null && server.clientAddr != null);
@@ -1565,22 +1910,45 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         this.electionType = electionType;
     }
 
+    /**
+     * 获取QuorumListenOnAllIPs
+     *
+     * @return 是否满足条件
+     */
     public boolean getQuorumListenOnAllIPs() {
         return quorumListenOnAllIPs;
     }
 
+    /**
+     * 设置QuorumListenOnAllIPs
+     *
+     * @param quorumListenOnAllIPs quorumListenOnAllIPs
+     */
     public void setQuorumListenOnAllIPs(boolean quorumListenOnAllIPs) {
         this.quorumListenOnAllIPs = quorumListenOnAllIPs;
     }
 
+    /**
+     * 设置连接工厂
+     *
+     * @param cnxnFactory 连接工厂
+     */
     public void setCnxnFactory(ServerCnxnFactory cnxnFactory) {
         this.cnxnFactory = cnxnFactory;
     }
 
+    /**
+     * 设置Secure连接工厂
+     *
+     * @param secureCnxnFactory secure连接工厂
+     */
     public void setSecureCnxnFactory(ServerCnxnFactory secureCnxnFactory) {
         this.secureCnxnFactory = secureCnxnFactory;
     }
 
+    /**
+     * 启动服务端连接工厂
+     */
     private void startServerCnxnFactory() {
         if (cnxnFactory != null) {
             cnxnFactory.start();
@@ -1590,6 +1958,9 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         }
     }
 
+    /**
+     * 关闭服务端连接工厂
+     */
     private void shutdownServerCnxnFactory() {
         if (cnxnFactory != null) {
             cnxnFactory.shutdown();
@@ -1609,6 +1980,9 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         }
     }
 
+    /**
+     * 关闭AllConnections
+     */
     public void closeAllConnections() {
         if (cnxnFactory != null) {
             cnxnFactory.closeAll();
@@ -1618,6 +1992,11 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         }
     }
 
+    /**
+     * 获取客户端端口
+     *
+     * @return 获取到的客户端端口
+     */
     public int getClientPort() {
         if (cnxnFactory != null) {
             return cnxnFactory.getLocalPort();
@@ -1625,10 +2004,20 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         return -1;
     }
 
+    /**
+     * 设置Txn工厂
+     *
+     * @param factory 工厂
+     */
     public void setTxnFactory(FileTxnSnapLog factory) {
         this.logFactory = factory;
     }
 
+    /**
+     * 获取Txn工厂
+     *
+     * @return 获取到的Txn工厂
+     */
     public FileTxnSnapLog getTxnFactory() {
         return this.logFactory;
     }
@@ -1641,18 +2030,36 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         this.zkDb = database;
     }
 
+    /**
+     * 获取Zk数据库
+     *
+     * @return 获取到的Zk数据库
+     */
     protected ZKDatabase getZkDb() {
         return zkDb;
     }
 
+    /**
+     * 初始化配置InZK数据库
+     */
     public synchronized void initConfigInZKDatabase() {
         if (zkDb != null) zkDb.initConfigInZKDatabase(getQuorumVerifier());
     }
 
+    /**
+     * 设置Running
+     *
+     * @param running running
+     */
     public void setRunning(boolean running) {
         this.running = running;
     }
 
+    /**
+     * 判断是否为Running
+     *
+     * @return 是否满足条件
+     */
     public boolean isRunning() {
         return running;
     }
@@ -1663,6 +2070,13 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
     public QuorumCnxManager getQuorumCnxManager() {
         return qcm;
     }
+    /**
+     * 读取LongFrom文件
+     *
+     * @param name 名称
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     private long readLongFromFile(String name) throws IOException {
         File file = new File(logFactory.getSnapDir(), name);
         BufferedReader br = new BufferedReader(new FileReader(file));
@@ -1701,6 +2115,12 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         });
     }
 
+    /**
+     * 获取当前纪元
+     *
+     * @return 获取到的当前纪元
+     * @throws IOException 异常
+     */
     public long getCurrentEpoch() throws IOException {
         if (currentEpoch == -1) {
             currentEpoch = readLongFromFile(CURRENT_EPOCH_FILENAME);
@@ -1708,6 +2128,12 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         return currentEpoch;
     }
 
+    /**
+     * 获取Accepted纪元
+     *
+     * @return 获取到的Accepted纪元
+     * @throws IOException 异常
+     */
     public long getAcceptedEpoch() throws IOException {
         if (acceptedEpoch == -1) {
             acceptedEpoch = readLongFromFile(ACCEPTED_EPOCH_FILENAME);
@@ -1715,17 +2141,38 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         return acceptedEpoch;
     }
 
+    /**
+     * 设置当前纪元
+     *
+     * @param e 参数
+     * @throws IOException 异常
+     */
     public void setCurrentEpoch(long e) throws IOException {
         currentEpoch = e;
         writeLongToFile(CURRENT_EPOCH_FILENAME, e);
 
     }
 
+    /**
+     * 设置Accepted纪元
+     *
+     * @param e 参数
+     * @throws IOException 异常
+     */
     public void setAcceptedEpoch(long e) throws IOException {
         acceptedEpoch = e;
         writeLongToFile(ACCEPTED_EPOCH_FILENAME, e);
     }
 
+    /**
+     * 处理Reconfig
+     *
+     * @param qv qv
+     * @param suggestedLeaderId suggestedLeader标识
+     * @param zxid ZXID
+     * @param restartLE restartLE
+     * @return 是否满足条件
+     */
     public boolean processReconfig(QuorumVerifier qv, Long suggestedLeaderId, Long zxid, boolean restartLE) {
        InetSocketAddress oldClientAddr = getClientAddress();
 
@@ -1779,6 +2226,11 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
 
    }
 
+    /**
+     * 更新RemotePeerMXBeans
+     *
+     * @param newMembers newMembers
+     */
     private void updateRemotePeerMXBeans(Map<Long, QuorumServer> newMembers) {
         Set<Long> existingMembers = new HashSet<Long>(newMembers.keySet());
         existingMembers.retainAll(jmxRemotePeerBean.keySet());
@@ -1813,6 +2265,12 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         }
     }
 
+   /**
+    * 更新Learner类型
+    *
+    * @param newQV newQV
+    * @return 是否满足条件
+    */
    private boolean updateLearnerType(QuorumVerifier newQV) {
        //check if I'm an observer in new config
        if (newQV.getObservingMembers().containsKey(getId())) {
@@ -1844,6 +2302,13 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
       return false;
    }
 
+   /**
+    * 更新Vote
+    *
+    * @param designatedLeader designatedLeader
+    * @param zxid ZXID
+    * @return 是否满足条件
+    */
    private boolean updateVote(long designatedLeader, long zxid){
        Vote currentVote = getCurrentVote();
        if (currentVote!=null && designatedLeader != currentVote.getId()) {
@@ -1872,6 +2337,9 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         }
     }
 
+    /**
+     * 更新线程名称
+     */
     private void updateThreadName() {
         String plain = cnxnFactory != null ?
                 cnxnFactory.getLocalAddress() != null ?

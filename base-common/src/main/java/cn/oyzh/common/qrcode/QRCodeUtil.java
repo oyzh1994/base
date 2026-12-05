@@ -22,6 +22,11 @@ import java.util.Map;
  * @since 2024-10-18
  */
 public class QRCodeUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private QRCodeUtil() {
+    }
 
     /**
      * 生成二维码

@@ -33,6 +33,11 @@ public enum ModMask implements IntValue {
 
   private int value;
 
+  /**
+   * 构造ModMask实例
+   *
+   * @param value 值
+   */
   ModMask(int value) {
     this.value = value;
   }
@@ -42,6 +47,12 @@ public enum ModMask implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static ModMask getByCode(int code) {
     return byCode.get(code);
   }

@@ -24,14 +24,31 @@ public final class SetPanning implements TwoWayRequest<SetPanningReply> {
   private final short borderRight;
   private final short borderBottom;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<SetPanningReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> SetPanningReply.readSetPanningReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetPanning
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetPanning readSetPanning(X11Input in) throws IOException {
     SetPanning.SetPanningBuilder javaBuilder = SetPanning.builder();
     byte majorOpcode = in.readCard8();
@@ -93,6 +110,11 @@ public final class SetPanning implements TwoWayRequest<SetPanningReply> {
     return 36;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -128,10 +150,18 @@ public final class SetPanning implements TwoWayRequest<SetPanningReply> {
     @java.lang.SuppressWarnings("all")
     private short borderBottom;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 36;
     }
 
+    /**
+     * 构造SetPanningBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetPanningBuilder() {
     }
@@ -262,6 +292,11 @@ public final class SetPanning implements TwoWayRequest<SetPanningReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetPanning build() {
       return new SetPanning(this.crtc, this.timestamp, this.left, this.top, this.width, this.height, this.trackLeft, this.trackTop, this.trackWidth, this.trackHeight, this.borderLeft, this.borderTop, this.borderRight, this.borderBottom);
@@ -274,6 +309,24 @@ public final class SetPanning implements TwoWayRequest<SetPanningReply> {
     }
   }
 
+  /**
+   * 构造SetPanning实例
+   *
+   * @param crtc crtc
+   * @param timestamp timestamp
+   * @param left left
+   * @param top top
+   * @param width 宽度
+   * @param height 高度
+   * @param trackLeft trackLeft
+   * @param trackTop trackTop
+   * @param trackWidth track宽度
+   * @param trackHeight track高度
+   * @param borderLeft borderLeft
+   * @param borderTop borderTop
+   * @param borderRight borderRight
+   * @param borderBottom borderBottom
+   */
   @java.lang.SuppressWarnings("all")
   SetPanning(final int crtc, final int timestamp, final short left, final short top, final short width, final short height, final short trackLeft, final short trackTop, final short trackWidth, final short trackHeight, final short borderLeft, final short borderTop, final short borderRight, final short borderBottom) {
     this.crtc = crtc;
@@ -292,76 +345,151 @@ public final class SetPanning implements TwoWayRequest<SetPanningReply> {
     this.borderBottom = borderBottom;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetPanning.SetPanningBuilder builder() {
     return new SetPanning.SetPanningBuilder();
   }
 
+  /**
+   * 获取Crtc
+   *
+   * @return 获取到的Crtc
+   */
   @java.lang.SuppressWarnings("all")
   public int getCrtc() {
     return this.crtc;
   }
 
+  /**
+   * 获取Timestamp
+   *
+   * @return 获取到的Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getTimestamp() {
     return this.timestamp;
   }
 
+  /**
+   * 获取Left
+   *
+   * @return 获取到的Left
+   */
   @java.lang.SuppressWarnings("all")
   public short getLeft() {
     return this.left;
   }
 
+  /**
+   * 获取Top
+   *
+   * @return 获取到的Top
+   */
   @java.lang.SuppressWarnings("all")
   public short getTop() {
     return this.top;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;
   }
 
+  /**
+   * 获取TrackLeft
+   *
+   * @return 获取到的TrackLeft
+   */
   @java.lang.SuppressWarnings("all")
   public short getTrackLeft() {
     return this.trackLeft;
   }
 
+  /**
+   * 获取TrackTop
+   *
+   * @return 获取到的TrackTop
+   */
   @java.lang.SuppressWarnings("all")
   public short getTrackTop() {
     return this.trackTop;
   }
 
+  /**
+   * 获取Track宽度
+   *
+   * @return 获取到的Track宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getTrackWidth() {
     return this.trackWidth;
   }
 
+  /**
+   * 获取Track高度
+   *
+   * @return 获取到的Track高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getTrackHeight() {
     return this.trackHeight;
   }
 
+  /**
+   * 获取BorderLeft
+   *
+   * @return 获取到的BorderLeft
+   */
   @java.lang.SuppressWarnings("all")
   public short getBorderLeft() {
     return this.borderLeft;
   }
 
+  /**
+   * 获取BorderTop
+   *
+   * @return 获取到的BorderTop
+   */
   @java.lang.SuppressWarnings("all")
   public short getBorderTop() {
     return this.borderTop;
   }
 
+  /**
+   * 获取BorderRight
+   *
+   * @return 获取到的BorderRight
+   */
   @java.lang.SuppressWarnings("all")
   public short getBorderRight() {
     return this.borderRight;
   }
 
+  /**
+   * 获取BorderBottom
+   *
+   * @return 获取到的BorderBottom
+   */
   @java.lang.SuppressWarnings("all")
   public short getBorderBottom() {
     return this.borderBottom;

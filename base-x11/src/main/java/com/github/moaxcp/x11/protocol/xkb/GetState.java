@@ -11,14 +11,31 @@ public final class GetState implements TwoWayRequest<GetStateReply> {
   public static final byte OPCODE = 4;
   private final short deviceSpec;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetStateReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetStateReply.readGetStateReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Get状态
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetState readGetState(X11Input in) throws IOException {
     GetState.GetStateBuilder javaBuilder = GetState.builder();
     byte majorOpcode = in.readCard8();
@@ -43,6 +60,11 @@ public final class GetState implements TwoWayRequest<GetStateReply> {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -52,10 +74,18 @@ public final class GetState implements TwoWayRequest<GetStateReply> {
     @java.lang.SuppressWarnings("all")
     private short deviceSpec;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造GetStateBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetStateBuilder() {
     }
@@ -69,6 +99,11 @@ public final class GetState implements TwoWayRequest<GetStateReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetState build() {
       return new GetState(this.deviceSpec);
@@ -81,16 +116,31 @@ public final class GetState implements TwoWayRequest<GetStateReply> {
     }
   }
 
+  /**
+   * 构造GetState实例
+   *
+   * @param deviceSpec deviceSpec
+   */
   @java.lang.SuppressWarnings("all")
   GetState(final short deviceSpec) {
     this.deviceSpec = deviceSpec;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetState.GetStateBuilder builder() {
     return new GetState.GetStateBuilder();
   }
 
+  /**
+   * 获取DeviceSpec
+   *
+   * @return 获取到的DeviceSpec
+   */
   @java.lang.SuppressWarnings("all")
   public short getDeviceSpec() {
     return this.deviceSpec;

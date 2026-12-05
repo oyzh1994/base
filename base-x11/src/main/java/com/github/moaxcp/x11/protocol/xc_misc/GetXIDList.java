@@ -11,14 +11,31 @@ public final class GetXIDList implements TwoWayRequest<GetXIDListReply> {
   public static final byte OPCODE = 2;
   private final int count;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetXIDListReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetXIDListReply.readGetXIDListReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetXID列表
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static GetXIDList readGetXIDList(X11Input in) throws IOException {
     GetXIDList.GetXIDListBuilder javaBuilder = GetXIDList.builder();
     byte majorOpcode = in.readCard8();
@@ -41,6 +58,11 @@ public final class GetXIDList implements TwoWayRequest<GetXIDListReply> {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +72,18 @@ public final class GetXIDList implements TwoWayRequest<GetXIDListReply> {
     @java.lang.SuppressWarnings("all")
     private int count;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造GetXIDListBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetXIDListBuilder() {
     }
@@ -67,6 +97,11 @@ public final class GetXIDList implements TwoWayRequest<GetXIDListReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public GetXIDList build() {
       return new GetXIDList(this.count);
@@ -79,16 +114,31 @@ public final class GetXIDList implements TwoWayRequest<GetXIDListReply> {
     }
   }
 
+  /**
+   * 构造GetXIDList实例
+   *
+   * @param count 数量
+   */
   @java.lang.SuppressWarnings("all")
   GetXIDList(final int count) {
     this.count = count;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static GetXIDList.GetXIDListBuilder builder() {
     return new GetXIDList.GetXIDListBuilder();
   }
 
+  /**
+   * 获取数量
+   *
+   * @return 获取到的数量
+   */
   @java.lang.SuppressWarnings("all")
   public int getCount() {
     return this.count;

@@ -15,10 +15,22 @@ public final class SetWindowShapeRegion implements OneWayRequest {
   private final short yOffset;
   private final int region;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Set窗口ShapeRegion
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetWindowShapeRegion readSetWindowShapeRegion(X11Input in) throws IOException {
     SetWindowShapeRegion.SetWindowShapeRegionBuilder javaBuilder = SetWindowShapeRegion.builder();
     byte majorOpcode = in.readCard8();
@@ -55,6 +67,11 @@ public final class SetWindowShapeRegion implements OneWayRequest {
     return 20;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -72,20 +89,40 @@ public final class SetWindowShapeRegion implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int region;
 
+    /**
+     * 获取destKind
+     *
+     * @param destKind destKind
+     * @return 结果集合
+     */
     public SetWindowShapeRegion.SetWindowShapeRegionBuilder destKind(Sk destKind) {
       this.destKind = (byte) destKind.getValue();
       return this;
     }
 
+    /**
+     * 获取destKind
+     *
+     * @param destKind destKind
+     * @return 结果集合
+     */
     public SetWindowShapeRegion.SetWindowShapeRegionBuilder destKind(byte destKind) {
       this.destKind = destKind;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 20;
     }
 
+    /**
+     * 构造SetWindowShapeRegionBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetWindowShapeRegionBuilder() {
     }
@@ -126,6 +163,11 @@ public final class SetWindowShapeRegion implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetWindowShapeRegion build() {
       return new SetWindowShapeRegion(this.dest, this.destKind, this.xOffset, this.yOffset, this.region);
@@ -138,6 +180,15 @@ public final class SetWindowShapeRegion implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetWindowShapeRegion实例
+   *
+   * @param dest dest
+   * @param destKind destKind
+   * @param xOffset x偏移量
+   * @param yOffset y偏移量
+   * @param region region
+   */
   @java.lang.SuppressWarnings("all")
   SetWindowShapeRegion(final int dest, final byte destKind, final short xOffset, final short yOffset, final int region) {
     this.dest = dest;
@@ -147,31 +198,61 @@ public final class SetWindowShapeRegion implements OneWayRequest {
     this.region = region;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetWindowShapeRegion.SetWindowShapeRegionBuilder builder() {
     return new SetWindowShapeRegion.SetWindowShapeRegionBuilder();
   }
 
+  /**
+   * 获取Dest
+   *
+   * @return 获取到的Dest
+   */
   @java.lang.SuppressWarnings("all")
   public int getDest() {
     return this.dest;
   }
 
+  /**
+   * 获取DestKind
+   *
+   * @return 获取到的DestKind
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDestKind() {
     return this.destKind;
   }
 
+  /**
+   * 获取X偏移量
+   *
+   * @return 获取到的X偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public short getXOffset() {
     return this.xOffset;
   }
 
+  /**
+   * 获取Y偏移量
+   *
+   * @return 获取到的Y偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public short getYOffset() {
     return this.yOffset;
   }
 
+  /**
+   * 获取Region
+   *
+   * @return 获取到的Region
+   */
   @java.lang.SuppressWarnings("all")
   public int getRegion() {
     return this.region;

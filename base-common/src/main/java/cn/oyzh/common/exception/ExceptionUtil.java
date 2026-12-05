@@ -9,6 +9,11 @@ import cn.oyzh.common.util.StringUtil;
  * @since 2024-11-08
  */
 public class ExceptionUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private ExceptionUtil() {
+    }
 
     /**
      * 抛出runtime异常

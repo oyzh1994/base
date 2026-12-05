@@ -11,6 +11,11 @@ import java.util.Locale;
  * @since 2026-09-29
  */
 public class NativeLibUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private NativeLibUtil() {
+    }
 
     /**
      * 判断是否是原生库文件名（不限平台）

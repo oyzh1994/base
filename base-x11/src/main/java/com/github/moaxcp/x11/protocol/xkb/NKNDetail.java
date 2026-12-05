@@ -21,6 +21,11 @@ public enum NKNDetail implements IntValue {
 
   private int value;
 
+  /**
+   * 构造NKNDetail实例
+   *
+   * @param value 值
+   */
   NKNDetail(int value) {
     this.value = value;
   }
@@ -30,6 +35,12 @@ public enum NKNDetail implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static NKNDetail getByCode(int code) {
     return byCode.get(code);
   }

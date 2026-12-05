@@ -11,6 +11,9 @@ import static org.junit.Assert.assertTrue;
 
 public class CompactJarSanitizerTest {
 
+    /**
+     * 执行enabledBy默认值处理
+     */
     @Test
     public void enabledByDefault() {
         String property = "compact.jar.sanitize.dependencies";
@@ -31,6 +34,9 @@ public class CompactJarSanitizerTest {
         }
     }
 
+    /**
+     * 执行detectsJarSignatureEntries处理
+     */
     @Test
     public void detectsJarSignatureEntries() {
         assertTrue(CompactJarSanitizer.isSignatureEntry("META-INF/TEST.SF"));
@@ -41,6 +47,9 @@ public class CompactJarSanitizerTest {
         assertFalse(CompactJarSanitizer.isSignatureEntry("TEST.SF"));
     }
 
+    /**
+     * 执行removesPer条目ManifestSections处理
+     */
     @Test
     public void removesPerEntryManifestSections() {
         byte[] manifest = ("Manifest-Version: 1.0\r\n"
@@ -58,6 +67,9 @@ public class CompactJarSanitizerTest {
         assertFalse(sanitized.contains("SHA-256-Digest"));
     }
 
+    /**
+     * 执行keepsManifestWithoutSignature数据Unchanged处理
+     */
     @Test
     public void keepsManifestWithoutSignatureDataUnchanged() {
         byte[] manifest = ("Manifest-Version: 1.0\r\n"
@@ -66,6 +78,9 @@ public class CompactJarSanitizerTest {
         assertArrayEquals(manifest, CompactJarSanitizer.sanitizeManifest(manifest));
     }
 
+    /**
+     * 执行removesManifestDigest属性处理
+     */
     @Test
     public void removesManifestDigestAttributes() {
         byte[] manifest = ("Manifest-Version: 1.0\r\n"

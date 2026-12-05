@@ -16,10 +16,22 @@ public final class PolyPoint implements OneWayRequest {
   private final int gc;
   private final List<Point> points;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Poly点
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static PolyPoint readPolyPoint(X11Input in) throws IOException {
     PolyPoint.PolyPointBuilder javaBuilder = PolyPoint.builder();
     int javaStart = 1;
@@ -63,6 +75,11 @@ public final class PolyPoint implements OneWayRequest {
     return 12 + XObject.sizeOf(points);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -78,20 +95,40 @@ public final class PolyPoint implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private List<Point> points;
 
+    /**
+     * 获取coordinate模式
+     *
+     * @param coordinateMode coordinate模式
+     * @return 处理结果
+     */
     public PolyPoint.PolyPointBuilder coordinateMode(CoordMode coordinateMode) {
       this.coordinateMode = (byte) coordinateMode.getValue();
       return this;
     }
 
+    /**
+     * 获取coordinate模式
+     *
+     * @param coordinateMode coordinate模式
+     * @return 处理结果
+     */
     public PolyPoint.PolyPointBuilder coordinateMode(byte coordinateMode) {
       this.coordinateMode = coordinateMode;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12 + XObject.sizeOf(points);
     }
 
+    /**
+     * 构造PolyPointBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     PolyPointBuilder() {
     }
@@ -126,6 +163,11 @@ public final class PolyPoint implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public PolyPoint build() {
       return new PolyPoint(this.coordinateMode, this.drawable, this.gc, this.points);
@@ -138,6 +180,14 @@ public final class PolyPoint implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造PolyPoint实例
+   *
+   * @param coordinateMode coordinate模式
+   * @param drawable drawable
+   * @param gc gc
+   * @param points points
+   */
   @java.lang.SuppressWarnings("all")
   PolyPoint(final byte coordinateMode, final int drawable, final int gc, final List<Point> points) {
     if (points == null) {
@@ -149,26 +199,51 @@ public final class PolyPoint implements OneWayRequest {
     this.points = points;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static PolyPoint.PolyPointBuilder builder() {
     return new PolyPoint.PolyPointBuilder();
   }
 
+  /**
+   * 获取Coordinate模式
+   *
+   * @return 获取到的Coordinate模式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getCoordinateMode() {
     return this.coordinateMode;
   }
 
+  /**
+   * 获取Drawable
+   *
+   * @return 获取到的Drawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDrawable() {
     return this.drawable;
   }
 
+  /**
+   * 获取Gc
+   *
+   * @return 获取到的Gc
+   */
   @java.lang.SuppressWarnings("all")
   public int getGc() {
     return this.gc;
   }
 
+  /**
+   * 获取Points
+   *
+   * @return 获取到的Points
+   */
   @java.lang.SuppressWarnings("all")
   public List<Point> getPoints() {
     return this.points;

@@ -22,6 +22,15 @@ public final class GetScreenInfoReply implements XReply {
   private final List<ScreenSize> sizes;
   private final List<RefreshRates> rates;
 
+  /**
+   * 读取GetScreen信息Reply
+   *
+   * @param rotations rotations
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetScreenInfoReply readGetScreenInfoReply(byte rotations, short sequenceNumber, X11Input in) throws IOException {
     GetScreenInfoReply.GetScreenInfoReplyBuilder javaBuilder = GetScreenInfoReply.builder();
     int length = in.readCard32();
@@ -85,6 +94,11 @@ public final class GetScreenInfoReply implements XReply {
     out.writePadAlign(getSize());
   }
 
+  /**
+   * 判断是否为RotationsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isRotationsEnabled(Rotation... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -97,6 +111,11 @@ public final class GetScreenInfoReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为RotationEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isRotationEnabled(Rotation... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -114,6 +133,11 @@ public final class GetScreenInfoReply implements XReply {
     return 32 + XObject.sizeOf(sizes) + XObject.sizeOf(rates);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -143,6 +167,11 @@ public final class GetScreenInfoReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private List<RefreshRates> rates;
 
+    /**
+     * 判断是否为RotationsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isRotationsEnabled(Rotation... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -155,6 +184,11 @@ public final class GetScreenInfoReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取rotationsEnable
+     *
+     * @return 处理结果
+     */
     public GetScreenInfoReply.GetScreenInfoReplyBuilder rotationsEnable(Rotation... maskEnums) {
       for (Rotation m : maskEnums) {
         rotations((byte) m.enableFor(rotations));
@@ -162,6 +196,11 @@ public final class GetScreenInfoReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取rotationsDisable
+     *
+     * @return 处理结果
+     */
     public GetScreenInfoReply.GetScreenInfoReplyBuilder rotationsDisable(Rotation... maskEnums) {
       for (Rotation m : maskEnums) {
         rotations((byte) m.disableFor(rotations));
@@ -169,6 +208,11 @@ public final class GetScreenInfoReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为RotationEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isRotationEnabled(Rotation... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -181,6 +225,11 @@ public final class GetScreenInfoReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取rotationEnable
+     *
+     * @return 处理结果
+     */
     public GetScreenInfoReply.GetScreenInfoReplyBuilder rotationEnable(Rotation... maskEnums) {
       for (Rotation m : maskEnums) {
         rotation((short) m.enableFor(rotation));
@@ -188,6 +237,11 @@ public final class GetScreenInfoReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取rotationDisable
+     *
+     * @return 处理结果
+     */
     public GetScreenInfoReply.GetScreenInfoReplyBuilder rotationDisable(Rotation... maskEnums) {
       for (Rotation m : maskEnums) {
         rotation((short) m.disableFor(rotation));
@@ -195,10 +249,18 @@ public final class GetScreenInfoReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + XObject.sizeOf(sizes) + XObject.sizeOf(rates);
     }
 
+    /**
+     * 构造GetScreenInfoReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetScreenInfoReplyBuilder() {
     }
@@ -308,6 +370,11 @@ public final class GetScreenInfoReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetScreenInfoReply build() {
       return new GetScreenInfoReply(this.rotations, this.sequenceNumber, this.root, this.timestamp, this.configTimestamp, this.sizeID, this.rotation, this.rate, this.nInfo, this.sizes, this.rates);
@@ -320,6 +387,21 @@ public final class GetScreenInfoReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetScreenInfoReply实例
+   *
+   * @param rotations rotations
+   * @param sequenceNumber sequence数值
+   * @param root 根
+   * @param timestamp timestamp
+   * @param configTimestamp 配置Timestamp
+   * @param sizeID 大小标识
+   * @param rotation rotation
+   * @param rate 比率
+   * @param nInfo n信息
+   * @param sizes sizes
+   * @param rates rates
+   */
   @java.lang.SuppressWarnings("all")
   GetScreenInfoReply(final byte rotations, final short sequenceNumber, final int root, final int timestamp, final int configTimestamp, final short sizeID, final short rotation, final short rate, final short nInfo, final List<ScreenSize> sizes, final List<RefreshRates> rates) {
     if (sizes == null) {
@@ -341,61 +423,121 @@ public final class GetScreenInfoReply implements XReply {
     this.rates = rates;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetScreenInfoReply.GetScreenInfoReplyBuilder builder() {
     return new GetScreenInfoReply.GetScreenInfoReplyBuilder();
   }
 
+  /**
+   * 获取Rotations
+   *
+   * @return 获取到的Rotations
+   */
   @java.lang.SuppressWarnings("all")
   public byte getRotations() {
     return this.rotations;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取根
+   *
+   * @return 获取到的根
+   */
   @java.lang.SuppressWarnings("all")
   public int getRoot() {
     return this.root;
   }
 
+  /**
+   * 获取Timestamp
+   *
+   * @return 获取到的Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getTimestamp() {
     return this.timestamp;
   }
 
+  /**
+   * 获取配置Timestamp
+   *
+   * @return 获取到的配置Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getConfigTimestamp() {
     return this.configTimestamp;
   }
 
+  /**
+   * 获取大小标识
+   *
+   * @return 获取到的大小标识
+   */
   @java.lang.SuppressWarnings("all")
   public short getSizeID() {
     return this.sizeID;
   }
 
+  /**
+   * 获取Rotation
+   *
+   * @return 获取到的Rotation
+   */
   @java.lang.SuppressWarnings("all")
   public short getRotation() {
     return this.rotation;
   }
 
+  /**
+   * 获取比率
+   *
+   * @return 获取到的比率
+   */
   @java.lang.SuppressWarnings("all")
   public short getRate() {
     return this.rate;
   }
 
+  /**
+   * 获取N信息
+   *
+   * @return 获取到的N信息
+   */
   @java.lang.SuppressWarnings("all")
   public short getNInfo() {
     return this.nInfo;
   }
 
+  /**
+   * 获取Sizes
+   *
+   * @return 获取到的Sizes
+   */
   @java.lang.SuppressWarnings("all")
   public List<ScreenSize> getSizes() {
     return this.sizes;
   }
 
+  /**
+   * 获取Rates
+   *
+   * @return 获取到的Rates
+   */
   @java.lang.SuppressWarnings("all")
   public List<RefreshRates> getRates() {
     return this.rates;

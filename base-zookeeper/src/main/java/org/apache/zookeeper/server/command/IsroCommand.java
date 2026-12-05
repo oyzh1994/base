@@ -25,6 +25,12 @@ import java.io.PrintWriter;
 
 public class IsroCommand extends AbstractFourLetterCommand {
 
+    /**
+     * 构造IsroCommand实例
+     *
+     * @param pw pw
+     * @param serverCnxn 服务端连接
+     */
     public IsroCommand(PrintWriter pw, ServerCnxn serverCnxn) {
         super(pw, serverCnxn);
     }

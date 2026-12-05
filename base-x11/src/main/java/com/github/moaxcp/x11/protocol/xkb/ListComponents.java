@@ -12,14 +12,31 @@ public final class ListComponents implements TwoWayRequest<ListComponentsReply> 
   private final short deviceSpec;
   private final short maxNames;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<ListComponentsReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> ListComponentsReply.readListComponentsReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取列表Components
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static ListComponents readListComponents(X11Input in) throws IOException {
     ListComponents.ListComponentsBuilder javaBuilder = ListComponents.builder();
     byte majorOpcode = in.readCard8();
@@ -45,6 +62,11 @@ public final class ListComponents implements TwoWayRequest<ListComponentsReply> 
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -56,10 +78,18 @@ public final class ListComponents implements TwoWayRequest<ListComponentsReply> 
     @java.lang.SuppressWarnings("all")
     private short maxNames;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造ListComponentsBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ListComponentsBuilder() {
     }
@@ -82,6 +112,11 @@ public final class ListComponents implements TwoWayRequest<ListComponentsReply> 
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public ListComponents build() {
       return new ListComponents(this.deviceSpec, this.maxNames);
@@ -94,22 +129,43 @@ public final class ListComponents implements TwoWayRequest<ListComponentsReply> 
     }
   }
 
+  /**
+   * 构造ListComponents实例
+   *
+   * @param deviceSpec deviceSpec
+   * @param maxNames 最大值Names
+   */
   @java.lang.SuppressWarnings("all")
   ListComponents(final short deviceSpec, final short maxNames) {
     this.deviceSpec = deviceSpec;
     this.maxNames = maxNames;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static ListComponents.ListComponentsBuilder builder() {
     return new ListComponents.ListComponentsBuilder();
   }
 
+  /**
+   * 获取DeviceSpec
+   *
+   * @return 获取到的DeviceSpec
+   */
   @java.lang.SuppressWarnings("all")
   public short getDeviceSpec() {
     return this.deviceSpec;
   }
 
+  /**
+   * 获取最大值Names
+   *
+   * @return 获取到的最大值Names
+   */
   @java.lang.SuppressWarnings("all")
   public short getMaxNames() {
     return this.maxNames;

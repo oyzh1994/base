@@ -28,14 +28,29 @@ import java.util.Date;
 public class LeaderElectionBean implements LeaderElectionMXBean, ZKMBeanInfo {
     private final Date startTime = new Date();
 
+    /**
+     * 获取名称
+     *
+     * @return 获取到的名称
+     */
     public String getName() {
         return "LeaderElection";
     }
 
+    /**
+     * 判断是否为Hidden
+     *
+     * @return 是否满足条件
+     */
     public boolean isHidden() {
         return false;
     }
 
+    /**
+     * 获取Start时间
+     *
+     * @return 获取到的Start时间
+     */
     public String getStartTime() {
         return startTime.toString();
     }

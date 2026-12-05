@@ -27,23 +27,49 @@ import org.apache.zookeeper.server.ZooKeeperServerBean;
 public class FollowerBean extends ZooKeeperServerBean implements FollowerMXBean {
     private final Follower follower;
 
+    /**
+     * 构造FollowerBean实例
+     *
+     * @param follower follower
+     * @param zks zks
+     */
     public FollowerBean(Follower follower, ZooKeeperServer zks) {
         super(zks);
         this.follower = follower;
     }
     
+    /**
+     * 获取名称
+     *
+     * @return 获取到的名称
+     */
     public String getName() {
         return "Follower";
     }
 
+    /**
+     * 获取Quorum地址
+     *
+     * @return 获取到的Quorum地址
+     */
     public String getQuorumAddress() {
         return follower.sock.toString();
     }
     
+    /**
+     * 获取LastQueuedZXID
+     *
+     * @return 获取到的LastQueuedZXID
+     */
     public String getLastQueuedZxid() {
         return "0x" + Long.toHexString(follower.getLastQueued());
     }
     
+    /**
+     * 获取PendingRevalidation数量
+     *
+     * @return 获取到的PendingRevalidation数量
+     */
     public int getPendingRevalidationCount() {
         return follower.getPendingRevalidationsCount();
     }

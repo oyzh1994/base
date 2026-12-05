@@ -10,6 +10,13 @@ public final class Linefix implements XStruct {
   private final Pointfix p1;
   private final Pointfix p2;
 
+  /**
+   * 读取Linefix
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Linefix readLinefix(X11Input in) throws IOException {
     Linefix.LinefixBuilder javaBuilder = Linefix.builder();
     Pointfix p1 = Pointfix.readPointfix(in);
@@ -30,6 +37,11 @@ public final class Linefix implements XStruct {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -41,10 +53,18 @@ public final class Linefix implements XStruct {
     @java.lang.SuppressWarnings("all")
     private Pointfix p2;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造LinefixBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     LinefixBuilder() {
     }
@@ -73,6 +93,11 @@ public final class Linefix implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Linefix build() {
       return new Linefix(this.p1, this.p2);
@@ -85,6 +110,12 @@ public final class Linefix implements XStruct {
     }
   }
 
+  /**
+   * 构造Linefix实例
+   *
+   * @param p1 p1
+   * @param p2 p2
+   */
   @java.lang.SuppressWarnings("all")
   Linefix(final Pointfix p1, final Pointfix p2) {
     if (p1 == null) {
@@ -97,16 +128,31 @@ public final class Linefix implements XStruct {
     this.p2 = p2;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Linefix.LinefixBuilder builder() {
     return new Linefix.LinefixBuilder();
   }
 
+  /**
+   * 获取P1
+   *
+   * @return 获取到的P1
+   */
   @java.lang.SuppressWarnings("all")
   public Pointfix getP1() {
     return this.p1;
   }
 
+  /**
+   * 获取P2
+   *
+   * @return 获取到的P2
+   */
   @java.lang.SuppressWarnings("all")
   public Pointfix getP2() {
     return this.p2;

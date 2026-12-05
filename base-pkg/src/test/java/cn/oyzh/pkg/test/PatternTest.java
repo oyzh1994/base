@@ -13,12 +13,18 @@ import java.util.regex.Pattern;
 public class PatternTest {
 
 
+    /**
+     * 执行test1处理
+     */
     @Test
     public void test1(){
         Pattern pattern = Pattern.compile(".*.MF", Pattern.CASE_INSENSITIVE);
         System.out.println(pattern.matcher("xx/xx.MF").matches());
     }
 
+    /**
+     * 执行test2处理
+     */
     @Test
     public void test2(){
         System.out.println("xx".endsWith(""));

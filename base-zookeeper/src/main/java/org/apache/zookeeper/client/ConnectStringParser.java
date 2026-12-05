@@ -80,10 +80,20 @@ public final class ConnectStringParser {
         }
     }
 
+    /**
+     * 获取Chroot路径
+     *
+     * @return 获取到的Chroot路径
+     */
     public String getChrootPath() {
         return chrootPath;
     }
 
+    /**
+     * 获取服务端地址列表
+     *
+     * @return 获取到的服务端地址列表
+     */
     public ArrayList<InetSocketAddress> getServerAddresses() {
         return serverAddresses;
     }

@@ -31,6 +31,11 @@ public enum Kb implements IntValue {
 
   private int value;
 
+  /**
+   * 构造Kb实例
+   *
+   * @param value 值
+   */
   Kb(int value) {
     this.value = value;
   }
@@ -40,6 +45,12 @@ public enum Kb implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static Kb getByCode(int code) {
     return byCode.get(code);
   }

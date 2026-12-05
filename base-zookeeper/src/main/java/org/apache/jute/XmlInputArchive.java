@@ -37,14 +37,36 @@ class XmlInputArchive implements InputArchive {
         private String type;
         private StringBuffer sb;
 
+        /**
+         * 构造Value实例
+         *
+         * @param t 参数
+         */
         public Value(String t) {
             type = t;
             sb = new StringBuffer();
         }
+        /**
+         * 添加Chars
+         *
+         * @param buf buf
+         * @param offset 偏移量
+         * @param len len
+         */
         public void addChars(char[] buf, int offset, int len) {
             sb.append(buf, offset, len);
         }
+        /**
+         * 获取值
+         *
+         * @return 获取到的值
+         */
         public String getValue() { return sb.toString(); }
+        /**
+         * 获取类型
+         *
+         * @return 获取到的类型
+         */
         public String getType() { return type; }
     }
 
@@ -53,14 +75,38 @@ class XmlInputArchive implements InputArchive {
 
         private ArrayList<Value> valList;
 
+        /**
+         * 构造XMLParser实例
+         *
+         * @param vlist vlist
+         */
         private XMLParser(ArrayList<Value> vlist) {
             valList = vlist;
         }
 
+        /**
+         * 启动文档
+         *
+         * @throws SAXException 异常
+         */
         public void startDocument() throws SAXException {}
 
+        /**
+         * 执行end文档处理
+         *
+         * @throws SAXException 异常
+         */
         public void endDocument() throws SAXException {}
 
+        /**
+         * 启动元素
+         *
+         * @param ns ns
+         * @param sname sname
+         * @param qname qname
+         * @param attrs attrs
+         * @throws SAXException 异常
+         */
         public void startElement(String ns,
                 String sname,
                 String qname,
@@ -82,6 +128,14 @@ class XmlInputArchive implements InputArchive {
             }
         }
 
+        /**
+         * 执行end元素处理
+         *
+         * @param ns ns
+         * @param sname sname
+         * @param qname qname
+         * @throws SAXException 异常
+         */
         public void endElement(String ns,
                 String sname,
                 String qname) throws SAXException {
@@ -92,6 +146,14 @@ class XmlInputArchive implements InputArchive {
             }
         }
 
+        /**
+         * 执行characters处理
+         *
+         * @param buf buf
+         * @param offset 偏移量
+         * @param len len
+         * @throws SAXException 异常
+         */
         public void characters(char buf[], int offset, int len)
         throws SAXException {
             if (charsValid) {
@@ -103,6 +165,11 @@ class XmlInputArchive implements InputArchive {
     }
 
     private class XmlIndex implements Index {
+        /**
+         * 判断是否done
+         *
+         * @return 是否满足条件
+         */
         public boolean done() {
             Value v = valList.get(vIdx);
             if ("/array".equals(v.getType())) {
@@ -113,6 +180,9 @@ class XmlInputArchive implements InputArchive {
                 return false;
             }
         }
+        /**
+         * 执行incr处理
+         */
         public void incr() {}
     }
 
@@ -120,6 +190,12 @@ class XmlInputArchive implements InputArchive {
     private int vLen;
     private int vIdx;
 
+    /**
+     * 获取下一个
+     *
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     private Value next() throws IOException {
         if (vIdx < vLen) {
             Value v = valList.get(vIdx);
@@ -131,6 +207,15 @@ class XmlInputArchive implements InputArchive {
         }
     }
 
+    /**
+     * 获取Archive
+     *
+     * @param strm strm
+     * @return 获取到的Archive
+     * @throws ParserConfigurationException 异常
+     * @throws SAXException 异常
+     * @throws IOException 异常
+     */
     static XmlInputArchive getArchive(InputStream strm)
     throws ParserConfigurationException, SAXException, IOException {
         return new XmlInputArchive(strm);
@@ -148,6 +233,13 @@ class XmlInputArchive implements InputArchive {
         vIdx = 0;
     }
 
+    /**
+     * 读取字节
+     *
+     * @param tag tag
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     public byte readByte(String tag) throws IOException {
         Value v = next();
         if (!"ex:i1".equals(v.getType())) {
@@ -156,6 +248,13 @@ class XmlInputArchive implements InputArchive {
         return Byte.parseByte(v.getValue());
     }
 
+    /**
+     * 读取Bool
+     *
+     * @param tag tag
+     * @return 是否满足条件
+     * @throws IOException 异常
+     */
     public boolean readBool(String tag) throws IOException {
         Value v = next();
         if (!"boolean".equals(v.getType())) {
@@ -164,6 +263,13 @@ class XmlInputArchive implements InputArchive {
         return "1".equals(v.getValue());
     }
 
+    /**
+     * 读取Int
+     *
+     * @param tag tag
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     public int readInt(String tag) throws IOException {
         Value v = next();
         if (!"i4".equals(v.getType()) &&
@@ -173,6 +279,13 @@ class XmlInputArchive implements InputArchive {
         return Integer.parseInt(v.getValue());
     }
 
+    /**
+     * 读取Long
+     *
+     * @param tag tag
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     public long readLong(String tag) throws IOException {
         Value v = next();
         if (!"ex:i8".equals(v.getType())) {
@@ -181,6 +294,13 @@ class XmlInputArchive implements InputArchive {
         return Long.parseLong(v.getValue());
     }
 
+    /**
+     * 读取Float
+     *
+     * @param tag tag
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     public float readFloat(String tag) throws IOException {
         Value v = next();
         if (!"ex:float".equals(v.getType())) {
@@ -189,6 +309,13 @@ class XmlInputArchive implements InputArchive {
         return Float.parseFloat(v.getValue());
     }
 
+    /**
+     * 读取Double
+     *
+     * @param tag tag
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     public double readDouble(String tag) throws IOException {
         Value v = next();
         if (!"double".equals(v.getType())) {
@@ -197,6 +324,13 @@ class XmlInputArchive implements InputArchive {
         return Double.parseDouble(v.getValue());
     }
 
+    /**
+     * 读取字符串
+     *
+     * @param tag tag
+     * @return 结果字符串
+     * @throws IOException 异常
+     */
     public String readString(String tag) throws IOException {
         Value v = next();
         if (!"string".equals(v.getType())) {
@@ -205,6 +339,13 @@ class XmlInputArchive implements InputArchive {
         return Utils.fromXMLString(v.getValue());
     }
 
+    /**
+     * 读取缓冲区
+     *
+     * @param tag tag
+     * @return 结果集合
+     * @throws IOException 异常
+     */
     public byte[] readBuffer(String tag) throws IOException {
         Value v = next();
         if (!"string".equals(v.getType())) {
@@ -213,10 +354,23 @@ class XmlInputArchive implements InputArchive {
         return Utils.fromXMLBuffer(v.getValue());
     }
 
+    /**
+     * 读取记录
+     *
+     * @param r r
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void readRecord(Record r, String tag) throws IOException {
         r.deserialize(this, tag);
     }
 
+    /**
+     * 启动记录
+     *
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void startRecord(String tag) throws IOException {
         Value v = next();
         if (!"struct".equals(v.getType())) {
@@ -224,6 +378,12 @@ class XmlInputArchive implements InputArchive {
         }
     }
 
+    /**
+     * 执行end记录处理
+     *
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void endRecord(String tag) throws IOException {
         Value v = next();
         if (!"/struct".equals(v.getType())) {
@@ -231,6 +391,13 @@ class XmlInputArchive implements InputArchive {
         }
     }
 
+    /**
+     * 启动Vector
+     *
+     * @param tag tag
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     public Index startVector(String tag) throws IOException {
         Value v = next();
         if (!"array".equals(v.getType())) {
@@ -239,12 +406,31 @@ class XmlInputArchive implements InputArchive {
         return new XmlIndex();
     }
 
+    /**
+     * 执行endVector处理
+     *
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void endVector(String tag) throws IOException {}
 
+    /**
+     * 启动映射
+     *
+     * @param tag tag
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     public Index startMap(String tag) throws IOException {
         return startVector(tag);
     }
 
+    /**
+     * 执行end映射处理
+     *
+     * @param tag tag
+     * @throws IOException 异常
+     */
     public void endMap(String tag) throws IOException { endVector(tag); }
 
 }

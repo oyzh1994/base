@@ -16,9 +16,14 @@ import java.util.List;
  * windows on arm 工具类
  *
  * @author oyzh
- * @since 2026-09-19
+ * @since 2026-10-17
  */
 public class MacosUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private MacosUtil() {
+    }
 
     /**
      * 获取jfx的lib路径

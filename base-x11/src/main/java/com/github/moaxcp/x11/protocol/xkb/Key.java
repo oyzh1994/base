@@ -12,6 +12,13 @@ public final class Key implements XStruct {
   private final byte shapeNdx;
   private final byte colorNdx;
 
+  /**
+   * 读取键
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Key readKey(X11Input in) throws IOException {
     Key.KeyBuilder javaBuilder = Key.builder();
     byte[] name = in.readChar(4);
@@ -38,6 +45,11 @@ public final class Key implements XStruct {
     return 4 + 1 * name.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -53,10 +65,18 @@ public final class Key implements XStruct {
     @java.lang.SuppressWarnings("all")
     private byte colorNdx;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 4 + 1 * name.length;
     }
 
+    /**
+     * 构造KeyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     KeyBuilder() {
     }
@@ -100,6 +120,11 @@ public final class Key implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Key build() {
       return new Key(this.name, this.gap, this.shapeNdx, this.colorNdx);
@@ -112,6 +137,14 @@ public final class Key implements XStruct {
     }
   }
 
+  /**
+   * 构造Key实例
+   *
+   * @param name 名称
+   * @param gap gap
+   * @param shapeNdx shapeNdx
+   * @param colorNdx 颜色Ndx
+   */
   @java.lang.SuppressWarnings("all")
   Key(final byte[] name, final short gap, final byte shapeNdx, final byte colorNdx) {
     if (name == null) {
@@ -123,26 +156,51 @@ public final class Key implements XStruct {
     this.colorNdx = colorNdx;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Key.KeyBuilder builder() {
     return new Key.KeyBuilder();
   }
 
+  /**
+   * 获取名称
+   *
+   * @return 获取到的名称
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getName() {
     return this.name;
   }
 
+  /**
+   * 获取Gap
+   *
+   * @return 获取到的Gap
+   */
   @java.lang.SuppressWarnings("all")
   public short getGap() {
     return this.gap;
   }
 
+  /**
+   * 获取ShapeNdx
+   *
+   * @return 获取到的ShapeNdx
+   */
   @java.lang.SuppressWarnings("all")
   public byte getShapeNdx() {
     return this.shapeNdx;
   }
 
+  /**
+   * 获取颜色Ndx
+   *
+   * @return 获取到的颜色Ndx
+   */
   @java.lang.SuppressWarnings("all")
   public byte getColorNdx() {
     return this.colorNdx;

@@ -11,6 +11,15 @@ public final class GetScreenCountReply implements XReply {
   private final short sequenceNumber;
   private final int window;
 
+  /**
+   * 读取GetScreen数量Reply
+   *
+   * @param screenCount screen数量
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetScreenCountReply readGetScreenCountReply(byte screenCount, short sequenceNumber, X11Input in) throws IOException {
     GetScreenCountReply.GetScreenCountReplyBuilder javaBuilder = GetScreenCountReply.builder();
     int length = in.readCard32();
@@ -36,6 +45,11 @@ public final class GetScreenCountReply implements XReply {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -49,10 +63,18 @@ public final class GetScreenCountReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int window;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造GetScreenCountReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetScreenCountReplyBuilder() {
     }
@@ -84,6 +106,11 @@ public final class GetScreenCountReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetScreenCountReply build() {
       return new GetScreenCountReply(this.screenCount, this.sequenceNumber, this.window);
@@ -96,6 +123,13 @@ public final class GetScreenCountReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetScreenCountReply实例
+   *
+   * @param screenCount screen数量
+   * @param sequenceNumber sequence数值
+   * @param window 窗口
+   */
   @java.lang.SuppressWarnings("all")
   GetScreenCountReply(final byte screenCount, final short sequenceNumber, final int window) {
     this.screenCount = screenCount;
@@ -103,21 +137,41 @@ public final class GetScreenCountReply implements XReply {
     this.window = window;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetScreenCountReply.GetScreenCountReplyBuilder builder() {
     return new GetScreenCountReply.GetScreenCountReplyBuilder();
   }
 
+  /**
+   * 获取Screen数量
+   *
+   * @return 获取到的Screen数量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getScreenCount() {
     return this.screenCount;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;

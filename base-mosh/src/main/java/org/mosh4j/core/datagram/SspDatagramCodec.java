@@ -20,6 +20,11 @@ public final class SspDatagramCodec {
 
     private final SspCipher cipher;
 
+    /**
+     * 构造SspDatagramCodec实例
+     *
+     * @param cipher cipher
+     */
     public SspDatagramCodec(SspCipher cipher) {
         this.cipher = cipher;
     }

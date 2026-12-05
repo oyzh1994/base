@@ -39,6 +39,11 @@ public enum EventType implements IntValue {
 
   private int value;
 
+  /**
+   * 构造EventType实例
+   *
+   * @param value 值
+   */
   EventType(int value) {
     this.value = value;
   }
@@ -48,6 +53,12 @@ public enum EventType implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static EventType getByCode(int code) {
     return byCode.get(code);
   }

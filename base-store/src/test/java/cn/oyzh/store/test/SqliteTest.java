@@ -18,6 +18,9 @@ import static org.junit.Assert.assertTrue;
  */
 public class SqliteTest {
 
+    /**
+     * 将mapsJavaTypes转换为SqliteAffinity
+     */
     @Test
     public void mapsJavaTypesToSqliteAffinity() {
         assertEquals("integer", SqliteUtil.toSqlType(long.class));
@@ -30,6 +33,9 @@ public class SqliteTest {
         assertEquals("blob", SqliteUtil.toSqlType(byte[].class));
     }
 
+    /**
+     * 执行normalizesSqlite类型Aliases处理
+     */
     @Test
     public void normalizesSqliteTypeAliases() {
         assertTrue(SqliteUtil.checkSqlType("text", "VARCHAR(255)"));
@@ -38,6 +44,9 @@ public class SqliteTest {
         assertTrue(SqliteUtil.checkSqlType("blob", "BINARY LARGE OBJECT"));
     }
 
+    /**
+     * 执行wrapsIdentifiersEscapes数据处理
+     */
     @Test
     public void wrapsIdentifiersAndEscapesData() {
         assertEquals("\"select\"\"table\"", SqliteUtil.wrap("select\"table"));

@@ -11,14 +11,31 @@ public final class GetSelectionOwner implements TwoWayRequest<GetSelectionOwnerR
   public static final byte OPCODE = 23;
   private final int selection;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetSelectionOwnerReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetSelectionOwnerReply.readGetSelectionOwnerReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetSelectionOwner
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetSelectionOwner readGetSelectionOwner(X11Input in) throws IOException {
     GetSelectionOwner.GetSelectionOwnerBuilder javaBuilder = GetSelectionOwner.builder();
     byte[] pad1 = in.readPad(1);
@@ -41,6 +58,11 @@ public final class GetSelectionOwner implements TwoWayRequest<GetSelectionOwnerR
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +72,18 @@ public final class GetSelectionOwner implements TwoWayRequest<GetSelectionOwnerR
     @java.lang.SuppressWarnings("all")
     private int selection;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造GetSelectionOwnerBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetSelectionOwnerBuilder() {
     }
@@ -67,6 +97,11 @@ public final class GetSelectionOwner implements TwoWayRequest<GetSelectionOwnerR
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetSelectionOwner build() {
       return new GetSelectionOwner(this.selection);
@@ -79,16 +114,31 @@ public final class GetSelectionOwner implements TwoWayRequest<GetSelectionOwnerR
     }
   }
 
+  /**
+   * 构造GetSelectionOwner实例
+   *
+   * @param selection selection
+   */
   @java.lang.SuppressWarnings("all")
   GetSelectionOwner(final int selection) {
     this.selection = selection;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetSelectionOwner.GetSelectionOwnerBuilder builder() {
     return new GetSelectionOwner.GetSelectionOwnerBuilder();
   }
 
+  /**
+   * 获取Selection
+   *
+   * @return 获取到的Selection
+   */
   @java.lang.SuppressWarnings("all")
   public int getSelection() {
     return this.selection;

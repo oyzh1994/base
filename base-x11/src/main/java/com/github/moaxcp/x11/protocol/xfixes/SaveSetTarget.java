@@ -19,6 +19,11 @@ public enum SaveSetTarget implements IntValue {
 
   private int value;
 
+  /**
+   * 构造SaveSetTarget实例
+   *
+   * @param value 值
+   */
   SaveSetTarget(int value) {
     this.value = value;
   }
@@ -28,6 +33,12 @@ public enum SaveSetTarget implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static SaveSetTarget getByCode(int code) {
     return byCode.get(code);
   }

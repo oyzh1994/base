@@ -14,6 +14,13 @@ public final class SetupRequest implements XStruct {
   private final byte[] authorizationProtocolName;
   private final byte[] authorizationProtocolData;
 
+  /**
+   * 读取Setup请求
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetupRequest readSetupRequest(X11Input in) throws IOException {
     SetupRequest.SetupRequestBuilder javaBuilder = SetupRequest.builder();
     byte byteOrder = in.readCard8();
@@ -57,6 +64,11 @@ public final class SetupRequest implements XStruct {
     return 12 + 1 * authorizationProtocolName.length + XObject.getSizeForPadAlign(4, 1 * authorizationProtocolName.length) + 1 * authorizationProtocolData.length + XObject.getSizeForPadAlign(4, 1 * authorizationProtocolData.length);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -74,10 +86,18 @@ public final class SetupRequest implements XStruct {
     @java.lang.SuppressWarnings("all")
     private byte[] authorizationProtocolData;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12 + 1 * authorizationProtocolName.length + XObject.getSizeForPadAlign(4, 1 * authorizationProtocolName.length) + 1 * authorizationProtocolData.length + XObject.getSizeForPadAlign(4, 1 * authorizationProtocolData.length);
     }
 
+    /**
+     * 构造SetupRequestBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetupRequestBuilder() {
     }
@@ -133,6 +153,11 @@ public final class SetupRequest implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetupRequest build() {
       return new SetupRequest(this.byteOrder, this.protocolMajorVersion, this.protocolMinorVersion, this.authorizationProtocolName, this.authorizationProtocolData);
@@ -145,6 +170,15 @@ public final class SetupRequest implements XStruct {
     }
   }
 
+  /**
+   * 构造SetupRequest实例
+   *
+   * @param byteOrder 字节Order
+   * @param protocolMajorVersion protocolMajor版本
+   * @param protocolMinorVersion protocolMinor版本
+   * @param authorizationProtocolName authorizationProtocol名称
+   * @param authorizationProtocolData authorizationProtocol数据
+   */
   @java.lang.SuppressWarnings("all")
   SetupRequest(final byte byteOrder, final short protocolMajorVersion, final short protocolMinorVersion, final byte[] authorizationProtocolName, final byte[] authorizationProtocolData) {
     if (authorizationProtocolName == null) {
@@ -160,31 +194,61 @@ public final class SetupRequest implements XStruct {
     this.authorizationProtocolData = authorizationProtocolData;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetupRequest.SetupRequestBuilder builder() {
     return new SetupRequest.SetupRequestBuilder();
   }
 
+  /**
+   * 获取字节Order
+   *
+   * @return 获取到的字节Order
+   */
   @java.lang.SuppressWarnings("all")
   public byte getByteOrder() {
     return this.byteOrder;
   }
 
+  /**
+   * 获取ProtocolMajor版本
+   *
+   * @return 获取到的ProtocolMajor版本
+   */
   @java.lang.SuppressWarnings("all")
   public short getProtocolMajorVersion() {
     return this.protocolMajorVersion;
   }
 
+  /**
+   * 获取ProtocolMinor版本
+   *
+   * @return 获取到的ProtocolMinor版本
+   */
   @java.lang.SuppressWarnings("all")
   public short getProtocolMinorVersion() {
     return this.protocolMinorVersion;
   }
 
+  /**
+   * 获取AuthorizationProtocol名称
+   *
+   * @return 获取到的AuthorizationProtocol名称
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getAuthorizationProtocolName() {
     return this.authorizationProtocolName;
   }
 
+  /**
+   * 获取AuthorizationProtocol数据
+   *
+   * @return 获取到的AuthorizationProtocol数据
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getAuthorizationProtocolData() {
     return this.authorizationProtocolData;

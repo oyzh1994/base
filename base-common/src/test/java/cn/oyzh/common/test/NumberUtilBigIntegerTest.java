@@ -14,6 +14,9 @@ public class NumberUtilBigIntegerTest {
 
     private static final String LARGE_INTEGER = "9999999999999999999999999999";
 
+    /**
+     * 执行parsesIntegersBeyondLongWithoutPrecisionLoss处理
+     */
     @Test
     public void parsesIntegersBeyondLongWithoutPrecisionLoss() {
         Number value = NumberUtil.parseNumber(LARGE_INTEGER);
@@ -21,6 +24,9 @@ public class NumberUtilBigIntegerTest {
         assertEquals(new BigInteger(LARGE_INTEGER), value);
     }
 
+    /**
+     * 执行parsesDecimalsBeyondDoublePrecisionWithoutPrecisionLoss处理
+     */
     @Test
     public void parsesDecimalsBeyondDoublePrecisionWithoutPrecisionLoss() {
         Number value = NumberUtil.parseNumber("12345678901234567890.123456789");
@@ -28,6 +34,9 @@ public class NumberUtilBigIntegerTest {
         assertEquals(new BigDecimal("12345678901234567890.123456789"), value);
     }
 
+    /**
+     * 执行parsesScientificNotationAsBigDecimal处理
+     */
     @Test
     public void parsesScientificNotationAsBigDecimal() {
         Number value = NumberUtil.parseNumber("1.0000E+28");
@@ -35,6 +44,9 @@ public class NumberUtilBigIntegerTest {
         assertEquals(new BigDecimal("1.0000E+28"), value);
     }
 
+    /**
+     * 执行comparesBothOperandsExactly处理
+     */
     @Test
     public void comparesBothOperandsExactly() {
         BigInteger small = new BigInteger(LARGE_INTEGER);

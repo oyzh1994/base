@@ -10,10 +10,22 @@ public final class Detach implements OneWayRequest {
   public static final byte OPCODE = 2;
   private final int shmseg;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Detach
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Detach readDetach(X11Input in) throws IOException {
     Detach.DetachBuilder javaBuilder = Detach.builder();
     byte majorOpcode = in.readCard8();
@@ -36,6 +48,11 @@ public final class Detach implements OneWayRequest {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -45,10 +62,18 @@ public final class Detach implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int shmseg;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造DetachBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     DetachBuilder() {
     }
@@ -62,6 +87,11 @@ public final class Detach implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Detach build() {
       return new Detach(this.shmseg);
@@ -74,16 +104,31 @@ public final class Detach implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造Detach实例
+   *
+   * @param shmseg shmseg
+   */
   @java.lang.SuppressWarnings("all")
   Detach(final int shmseg) {
     this.shmseg = shmseg;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Detach.DetachBuilder builder() {
     return new Detach.DetachBuilder();
   }
 
+  /**
+   * 获取Shmseg
+   *
+   * @return 获取到的Shmseg
+   */
   @java.lang.SuppressWarnings("all")
   public int getShmseg() {
     return this.shmseg;

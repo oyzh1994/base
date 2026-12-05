@@ -34,6 +34,15 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取ExtensionDeviceNotify事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ExtensionDeviceNotifyEvent readExtensionDeviceNotifyEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     ExtensionDeviceNotifyEvent.ExtensionDeviceNotifyEventBuilder javaBuilder = ExtensionDeviceNotifyEvent.builder();
     byte xkbType = in.readCard8();
@@ -89,6 +98,11 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     out.writePad(2);
   }
 
+  /**
+   * 判断是否为ReasonEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isReasonEnabled(XIFeature... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -101,6 +115,11 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     return true;
   }
 
+  /**
+   * 判断是否为SupportedEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isSupportedEnabled(XIFeature... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -113,6 +132,11 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     return true;
   }
 
+  /**
+   * 判断是否为UnsupportedEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isUnsupportedEnabled(XIFeature... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -130,6 +154,11 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -167,6 +196,11 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private short unsupported;
 
+    /**
+     * 判断是否为ReasonEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isReasonEnabled(XIFeature... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -179,6 +213,11 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
       return true;
     }
 
+    /**
+     * 获取reasonEnable
+     *
+     * @return 处理结果
+     */
     public ExtensionDeviceNotifyEvent.ExtensionDeviceNotifyEventBuilder reasonEnable(XIFeature... maskEnums) {
       for (XIFeature m : maskEnums) {
         reason((short) m.enableFor(reason));
@@ -186,6 +225,11 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取reasonDisable
+     *
+     * @return 处理结果
+     */
     public ExtensionDeviceNotifyEvent.ExtensionDeviceNotifyEventBuilder reasonDisable(XIFeature... maskEnums) {
       for (XIFeature m : maskEnums) {
         reason((short) m.disableFor(reason));
@@ -193,16 +237,33 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取led类
+     *
+     * @param ledClass led类
+     * @return 处理结果
+     */
     public ExtensionDeviceNotifyEvent.ExtensionDeviceNotifyEventBuilder ledClass(LedClassResult ledClass) {
       this.ledClass = (short) ledClass.getValue();
       return this;
     }
 
+    /**
+     * 获取led类
+     *
+     * @param ledClass led类
+     * @return 处理结果
+     */
     public ExtensionDeviceNotifyEvent.ExtensionDeviceNotifyEventBuilder ledClass(short ledClass) {
       this.ledClass = ledClass;
       return this;
     }
 
+    /**
+     * 判断是否为SupportedEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isSupportedEnabled(XIFeature... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -215,6 +276,11 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
       return true;
     }
 
+    /**
+     * 获取supportedEnable
+     *
+     * @return 处理结果
+     */
     public ExtensionDeviceNotifyEvent.ExtensionDeviceNotifyEventBuilder supportedEnable(XIFeature... maskEnums) {
       for (XIFeature m : maskEnums) {
         supported((short) m.enableFor(supported));
@@ -222,6 +288,11 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取supportedDisable
+     *
+     * @return 处理结果
+     */
     public ExtensionDeviceNotifyEvent.ExtensionDeviceNotifyEventBuilder supportedDisable(XIFeature... maskEnums) {
       for (XIFeature m : maskEnums) {
         supported((short) m.disableFor(supported));
@@ -229,6 +300,11 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 判断是否为UnsupportedEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isUnsupportedEnabled(XIFeature... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -241,6 +317,11 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
       return true;
     }
 
+    /**
+     * 获取unsupportedEnable
+     *
+     * @return 处理结果
+     */
     public ExtensionDeviceNotifyEvent.ExtensionDeviceNotifyEventBuilder unsupportedEnable(XIFeature... maskEnums) {
       for (XIFeature m : maskEnums) {
         unsupported((short) m.enableFor(unsupported));
@@ -248,6 +329,11 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取unsupportedDisable
+     *
+     * @return 处理结果
+     */
     public ExtensionDeviceNotifyEvent.ExtensionDeviceNotifyEventBuilder unsupportedDisable(XIFeature... maskEnums) {
       for (XIFeature m : maskEnums) {
         unsupported((short) m.disableFor(unsupported));
@@ -255,10 +341,18 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造ExtensionDeviceNotifyEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ExtensionDeviceNotifyEventBuilder() {
     }
@@ -389,6 +483,11 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ExtensionDeviceNotifyEvent build() {
       return new ExtensionDeviceNotifyEvent(this.firstEventOffset, this.sentEvent, this.xkbType, this.sequenceNumber, this.time, this.deviceID, this.reason, this.ledClass, this.ledID, this.ledsDefined, this.ledState, this.firstButton, this.nButtons, this.supported, this.unsupported);
@@ -401,6 +500,25 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造ExtensionDeviceNotifyEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param xkbType xkb类型
+   * @param sequenceNumber sequence数值
+   * @param time 时间
+   * @param deviceID device标识
+   * @param reason reason
+   * @param ledClass led类
+   * @param ledID led标识
+   * @param ledsDefined ledsDefined
+   * @param ledState led状态
+   * @param firstButton firstButton
+   * @param nButtons nButtons
+   * @param supported supported
+   * @param unsupported unsupported
+   */
   @java.lang.SuppressWarnings("all")
   ExtensionDeviceNotifyEvent(final byte firstEventOffset, final boolean sentEvent, final byte xkbType, final short sequenceNumber, final int time, final byte deviceID, final short reason, final short ledClass, final short ledID, final int ledsDefined, final int ledState, final byte firstButton, final byte nButtons, final short supported, final short unsupported) {
     this.firstEventOffset = firstEventOffset;
@@ -420,81 +538,161 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     this.unsupported = unsupported;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ExtensionDeviceNotifyEvent.ExtensionDeviceNotifyEventBuilder builder() {
     return new ExtensionDeviceNotifyEvent.ExtensionDeviceNotifyEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Xkb类型
+   *
+   * @return 获取到的Xkb类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getXkbType() {
     return this.xkbType;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取时间
+   *
+   * @return 获取到的时间
+   */
   @java.lang.SuppressWarnings("all")
   public int getTime() {
     return this.time;
   }
 
+  /**
+   * 获取Device标识
+   *
+   * @return 获取到的Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceID() {
     return this.deviceID;
   }
 
+  /**
+   * 获取Reason
+   *
+   * @return 获取到的Reason
+   */
   @java.lang.SuppressWarnings("all")
   public short getReason() {
     return this.reason;
   }
 
+  /**
+   * 获取Led类
+   *
+   * @return 获取到的Led类
+   */
   @java.lang.SuppressWarnings("all")
   public short getLedClass() {
     return this.ledClass;
   }
 
+  /**
+   * 获取Led标识
+   *
+   * @return 获取到的Led标识
+   */
   @java.lang.SuppressWarnings("all")
   public short getLedID() {
     return this.ledID;
   }
 
+  /**
+   * 获取LedsDefined
+   *
+   * @return 获取到的LedsDefined
+   */
   @java.lang.SuppressWarnings("all")
   public int getLedsDefined() {
     return this.ledsDefined;
   }
 
+  /**
+   * 获取Led状态
+   *
+   * @return 获取到的Led状态
+   */
   @java.lang.SuppressWarnings("all")
   public int getLedState() {
     return this.ledState;
   }
 
+  /**
+   * 获取FirstButton
+   *
+   * @return 获取到的FirstButton
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstButton() {
     return this.firstButton;
   }
 
+  /**
+   * 获取NButtons
+   *
+   * @return 获取到的NButtons
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNButtons() {
     return this.nButtons;
   }
 
+  /**
+   * 获取Supported
+   *
+   * @return 获取到的Supported
+   */
   @java.lang.SuppressWarnings("all")
   public short getSupported() {
     return this.supported;
   }
 
+  /**
+   * 获取Unsupported
+   *
+   * @return 获取到的Unsupported
+   */
   @java.lang.SuppressWarnings("all")
   public short getUnsupported() {
     return this.unsupported;

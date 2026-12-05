@@ -12,14 +12,31 @@ public final class GetKeyboardMapping implements TwoWayRequest<GetKeyboardMappin
   private final byte firstKeycode;
   private final byte count;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetKeyboardMappingReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetKeyboardMappingReply.readGetKeyboardMappingReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetKeyboardMapping
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static GetKeyboardMapping readGetKeyboardMapping(X11Input in) throws IOException {
     GetKeyboardMapping.GetKeyboardMappingBuilder javaBuilder = GetKeyboardMapping.builder();
     byte[] pad1 = in.readPad(1);
@@ -47,6 +64,11 @@ public final class GetKeyboardMapping implements TwoWayRequest<GetKeyboardMappin
     return 6;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -58,10 +80,18 @@ public final class GetKeyboardMapping implements TwoWayRequest<GetKeyboardMappin
     @java.lang.SuppressWarnings("all")
     private byte count;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 6;
     }
 
+    /**
+     * 构造GetKeyboardMappingBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetKeyboardMappingBuilder() {
     }
@@ -84,6 +114,11 @@ public final class GetKeyboardMapping implements TwoWayRequest<GetKeyboardMappin
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public GetKeyboardMapping build() {
       return new GetKeyboardMapping(this.firstKeycode, this.count);
@@ -96,22 +131,43 @@ public final class GetKeyboardMapping implements TwoWayRequest<GetKeyboardMappin
     }
   }
 
+  /**
+   * 构造GetKeyboardMapping实例
+   *
+   * @param firstKeycode firstKeycode
+   * @param count 数量
+   */
   @java.lang.SuppressWarnings("all")
   GetKeyboardMapping(final byte firstKeycode, final byte count) {
     this.firstKeycode = firstKeycode;
     this.count = count;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static GetKeyboardMapping.GetKeyboardMappingBuilder builder() {
     return new GetKeyboardMapping.GetKeyboardMappingBuilder();
   }
 
+  /**
+   * 获取FirstKeycode
+   *
+   * @return 获取到的FirstKeycode
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstKeycode() {
     return this.firstKeycode;
   }
 
+  /**
+   * 获取数量
+   *
+   * @return 获取到的数量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getCount() {
     return this.count;

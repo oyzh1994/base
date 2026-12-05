@@ -121,6 +121,11 @@ public enum PictOp implements IntValue {
 
   private int value;
 
+  /**
+   * 构造PictOp实例
+   *
+   * @param value 值
+   */
   PictOp(int value) {
     this.value = value;
   }
@@ -130,6 +135,12 @@ public enum PictOp implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static PictOp getByCode(int code) {
     return byCode.get(code);
   }

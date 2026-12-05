@@ -30,6 +30,15 @@ public final class NotifyEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取Notify事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static NotifyEvent readNotifyEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     NotifyEvent.NotifyEventBuilder javaBuilder = NotifyEvent.builder();
     byte shapeKind = in.readCard8();
@@ -76,6 +85,11 @@ public final class NotifyEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -105,20 +119,40 @@ public final class NotifyEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private boolean shaped;
 
+    /**
+     * 获取shapeKind
+     *
+     * @param shapeKind shapeKind
+     * @return 处理结果
+     */
     public NotifyEvent.NotifyEventBuilder shapeKind(Sk shapeKind) {
       this.shapeKind = (byte) shapeKind.getValue();
       return this;
     }
 
+    /**
+     * 获取shapeKind
+     *
+     * @param shapeKind shapeKind
+     * @return 处理结果
+     */
     public NotifyEvent.NotifyEventBuilder shapeKind(byte shapeKind) {
       this.shapeKind = shapeKind;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造NotifyEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     NotifyEventBuilder() {
     }
@@ -213,6 +247,11 @@ public final class NotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public NotifyEvent build() {
       return new NotifyEvent(this.firstEventOffset, this.sentEvent, this.shapeKind, this.sequenceNumber, this.affectedWindow, this.extentsX, this.extentsY, this.extentsWidth, this.extentsHeight, this.serverTime, this.shaped);
@@ -225,6 +264,21 @@ public final class NotifyEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造NotifyEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param shapeKind shapeKind
+   * @param sequenceNumber sequence数值
+   * @param affectedWindow affected窗口
+   * @param extentsX extentsX
+   * @param extentsY extentsY
+   * @param extentsWidth extents宽度
+   * @param extentsHeight extents高度
+   * @param serverTime 服务端时间
+   * @param shaped shaped
+   */
   @java.lang.SuppressWarnings("all")
   NotifyEvent(final byte firstEventOffset, final boolean sentEvent, final byte shapeKind, final short sequenceNumber, final int affectedWindow, final short extentsX, final short extentsY, final short extentsWidth, final short extentsHeight, final int serverTime, final boolean shaped) {
     this.firstEventOffset = firstEventOffset;
@@ -240,61 +294,121 @@ public final class NotifyEvent implements XEvent {
     this.shaped = shaped;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static NotifyEvent.NotifyEventBuilder builder() {
     return new NotifyEvent.NotifyEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取ShapeKind
+   *
+   * @return 获取到的ShapeKind
+   */
   @java.lang.SuppressWarnings("all")
   public byte getShapeKind() {
     return this.shapeKind;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Affected窗口
+   *
+   * @return 获取到的Affected窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getAffectedWindow() {
     return this.affectedWindow;
   }
 
+  /**
+   * 获取ExtentsX
+   *
+   * @return 获取到的ExtentsX
+   */
   @java.lang.SuppressWarnings("all")
   public short getExtentsX() {
     return this.extentsX;
   }
 
+  /**
+   * 获取ExtentsY
+   *
+   * @return 获取到的ExtentsY
+   */
   @java.lang.SuppressWarnings("all")
   public short getExtentsY() {
     return this.extentsY;
   }
 
+  /**
+   * 获取Extents宽度
+   *
+   * @return 获取到的Extents宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getExtentsWidth() {
     return this.extentsWidth;
   }
 
+  /**
+   * 获取Extents高度
+   *
+   * @return 获取到的Extents高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getExtentsHeight() {
     return this.extentsHeight;
   }
 
+  /**
+   * 获取服务端时间
+   *
+   * @return 获取到的服务端时间
+   */
   @java.lang.SuppressWarnings("all")
   public int getServerTime() {
     return this.serverTime;
   }
 
+  /**
+   * 判断是否为Shaped
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isShaped() {
     return this.shaped;

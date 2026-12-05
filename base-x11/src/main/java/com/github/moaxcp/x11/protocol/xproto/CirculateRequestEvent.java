@@ -25,6 +25,15 @@ public final class CirculateRequestEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取Circulate请求事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CirculateRequestEvent readCirculateRequestEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     CirculateRequestEvent.CirculateRequestEventBuilder javaBuilder = CirculateRequestEvent.builder();
     byte[] pad1 = in.readPad(1);
@@ -62,6 +71,11 @@ public final class CirculateRequestEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -81,20 +95,40 @@ public final class CirculateRequestEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private byte place;
 
+    /**
+     * 获取place
+     *
+     * @param place place
+     * @return 处理结果
+     */
     public CirculateRequestEvent.CirculateRequestEventBuilder place(Place place) {
       this.place = (byte) place.getValue();
       return this;
     }
 
+    /**
+     * 获取place
+     *
+     * @param place place
+     * @return 处理结果
+     */
     public CirculateRequestEvent.CirculateRequestEventBuilder place(byte place) {
       this.place = place;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造CirculateRequestEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CirculateRequestEventBuilder() {
     }
@@ -144,6 +178,11 @@ public final class CirculateRequestEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CirculateRequestEvent build() {
       return new CirculateRequestEvent(this.firstEventOffset, this.sentEvent, this.sequenceNumber, this.event, this.window, this.place);
@@ -156,6 +195,16 @@ public final class CirculateRequestEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造CirculateRequestEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param sequenceNumber sequence数值
+   * @param event 事件
+   * @param window 窗口
+   * @param place place
+   */
   @java.lang.SuppressWarnings("all")
   CirculateRequestEvent(final byte firstEventOffset, final boolean sentEvent, final short sequenceNumber, final int event, final int window, final byte place) {
     this.firstEventOffset = firstEventOffset;
@@ -166,36 +215,71 @@ public final class CirculateRequestEvent implements XEvent {
     this.place = place;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CirculateRequestEvent.CirculateRequestEventBuilder builder() {
     return new CirculateRequestEvent.CirculateRequestEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取事件
+   *
+   * @return 获取到的事件
+   */
   @java.lang.SuppressWarnings("all")
   public int getEvent() {
     return this.event;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Place
+   *
+   * @return 获取到的Place
+   */
   @java.lang.SuppressWarnings("all")
   public byte getPlace() {
     return this.place;

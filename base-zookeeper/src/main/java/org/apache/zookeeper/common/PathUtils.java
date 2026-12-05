@@ -23,6 +23,11 @@ package org.apache.zookeeper.common;
  * Path related utilities
  */
 public class PathUtils {
+	/**
+	 * 私有构造，禁止实例化
+	 */
+	private PathUtils() {
+	}
 
 	/** validate the provided znode path string
 	 * @param path znode path string

@@ -24,6 +24,15 @@ public final class NotifyEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取Notify事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static NotifyEvent readNotifyEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     NotifyEvent.NotifyEventBuilder javaBuilder = NotifyEvent.builder();
     byte subCode = in.readCard8();
@@ -50,6 +59,11 @@ public final class NotifyEvent implements XEvent {
     return 200;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -67,20 +81,40 @@ public final class NotifyEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private NotifyDataUnion u;
 
+    /**
+     * 获取sub代码
+     *
+     * @param subCode sub代码
+     * @return 处理结果
+     */
     public NotifyEvent.NotifyEventBuilder subCode(Notify subCode) {
       this.subCode = (byte) subCode.getValue();
       return this;
     }
 
+    /**
+     * 获取sub代码
+     *
+     * @param subCode sub代码
+     * @return 处理结果
+     */
     public NotifyEvent.NotifyEventBuilder subCode(byte subCode) {
       this.subCode = subCode;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 200;
     }
 
+    /**
+     * 构造NotifyEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     NotifyEventBuilder() {
     }
@@ -124,6 +158,11 @@ public final class NotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public NotifyEvent build() {
       return new NotifyEvent(this.firstEventOffset, this.sentEvent, this.subCode, this.sequenceNumber, this.u);
@@ -136,6 +175,15 @@ public final class NotifyEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造NotifyEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param subCode sub代码
+   * @param sequenceNumber sequence数值
+   * @param u u
+   */
   @java.lang.SuppressWarnings("all")
   NotifyEvent(final byte firstEventOffset, final boolean sentEvent, final byte subCode, final short sequenceNumber, final NotifyDataUnion u) {
     if (u == null) {
@@ -148,31 +196,61 @@ public final class NotifyEvent implements XEvent {
     this.u = u;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static NotifyEvent.NotifyEventBuilder builder() {
     return new NotifyEvent.NotifyEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Sub代码
+   *
+   * @return 获取到的Sub代码
+   */
   @java.lang.SuppressWarnings("all")
   public byte getSubCode() {
     return this.subCode;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取U
+   *
+   * @return 获取到的U
+   */
   @java.lang.SuppressWarnings("all")
   public NotifyDataUnion getU() {
     return this.u;

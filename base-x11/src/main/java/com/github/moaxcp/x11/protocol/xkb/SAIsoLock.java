@@ -17,6 +17,13 @@ public final class SAIsoLock implements ActionUnion, XStruct {
   private final byte vmodsHigh;
   private final byte vmodsLow;
 
+  /**
+   * 读取SAIso锁
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static SAIsoLock readSAIsoLock(X11Input in) throws IOException {
     SAIsoLock.SAIsoLockBuilder javaBuilder = SAIsoLock.builder();
     byte type = in.readCard8();
@@ -50,6 +57,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
     out.writeCard8(vmodsLow);
   }
 
+  /**
+   * 判断是否为FlagsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isFlagsEnabled(SAIsoLockFlag... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -62,6 +74,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为MaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isMaskEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -74,6 +91,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为RealModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isRealModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -86,6 +108,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为AffectEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAffectEnabled(SAIsoLockNoAffect... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -98,6 +125,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为VmodsHighEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isVmodsHighEnabled(VModsHigh... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -110,6 +142,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为VmodsLowEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isVmodsLowEnabled(VModsLow... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -127,6 +164,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -150,16 +192,33 @@ public final class SAIsoLock implements ActionUnion, XStruct {
     @java.lang.SuppressWarnings("all")
     private byte vmodsLow;
 
+    /**
+     * 获取类型
+     *
+     * @param type 类型
+     * @return 处理结果
+     */
     public SAIsoLock.SAIsoLockBuilder type(SAType type) {
       this.type = (byte) type.getValue();
       return this;
     }
 
+    /**
+     * 获取类型
+     *
+     * @param type 类型
+     * @return 处理结果
+     */
     public SAIsoLock.SAIsoLockBuilder type(byte type) {
       this.type = type;
       return this;
     }
 
+    /**
+     * 判断是否为FlagsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isFlagsEnabled(SAIsoLockFlag... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -172,6 +231,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取flagsEnable
+     *
+     * @return 处理结果
+     */
     public SAIsoLock.SAIsoLockBuilder flagsEnable(SAIsoLockFlag... maskEnums) {
       for (SAIsoLockFlag m : maskEnums) {
         flags((byte) m.enableFor(flags));
@@ -179,6 +243,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取flagsDisable
+     *
+     * @return 处理结果
+     */
     public SAIsoLock.SAIsoLockBuilder flagsDisable(SAIsoLockFlag... maskEnums) {
       for (SAIsoLockFlag m : maskEnums) {
         flags((byte) m.disableFor(flags));
@@ -186,6 +255,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为MaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isMaskEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -198,6 +272,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取maskEnable
+     *
+     * @return 处理结果
+     */
     public SAIsoLock.SAIsoLockBuilder maskEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         mask((byte) m.enableFor(mask));
@@ -205,6 +284,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取maskDisable
+     *
+     * @return 处理结果
+     */
     public SAIsoLock.SAIsoLockBuilder maskDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         mask((byte) m.disableFor(mask));
@@ -212,6 +296,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为RealModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isRealModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -224,6 +313,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取realModsEnable
+     *
+     * @return 处理结果
+     */
     public SAIsoLock.SAIsoLockBuilder realModsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         realMods((byte) m.enableFor(realMods));
@@ -231,6 +325,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取realModsDisable
+     *
+     * @return 处理结果
+     */
     public SAIsoLock.SAIsoLockBuilder realModsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         realMods((byte) m.disableFor(realMods));
@@ -238,6 +337,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为AffectEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAffectEnabled(SAIsoLockNoAffect... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -250,6 +354,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取affectEnable
+     *
+     * @return 处理结果
+     */
     public SAIsoLock.SAIsoLockBuilder affectEnable(SAIsoLockNoAffect... maskEnums) {
       for (SAIsoLockNoAffect m : maskEnums) {
         affect((byte) m.enableFor(affect));
@@ -257,6 +366,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取affectDisable
+     *
+     * @return 处理结果
+     */
     public SAIsoLock.SAIsoLockBuilder affectDisable(SAIsoLockNoAffect... maskEnums) {
       for (SAIsoLockNoAffect m : maskEnums) {
         affect((byte) m.disableFor(affect));
@@ -264,6 +378,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为VmodsHighEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isVmodsHighEnabled(VModsHigh... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -276,6 +395,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取vmodsHighEnable
+     *
+     * @return 处理结果
+     */
     public SAIsoLock.SAIsoLockBuilder vmodsHighEnable(VModsHigh... maskEnums) {
       for (VModsHigh m : maskEnums) {
         vmodsHigh((byte) m.enableFor(vmodsHigh));
@@ -283,6 +407,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取vmodsHighDisable
+     *
+     * @return 处理结果
+     */
     public SAIsoLock.SAIsoLockBuilder vmodsHighDisable(VModsHigh... maskEnums) {
       for (VModsHigh m : maskEnums) {
         vmodsHigh((byte) m.disableFor(vmodsHigh));
@@ -290,6 +419,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为VmodsLowEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isVmodsLowEnabled(VModsLow... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -302,6 +436,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取vmodsLowEnable
+     *
+     * @return 处理结果
+     */
     public SAIsoLock.SAIsoLockBuilder vmodsLowEnable(VModsLow... maskEnums) {
       for (VModsLow m : maskEnums) {
         vmodsLow((byte) m.enableFor(vmodsLow));
@@ -309,6 +448,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取vmodsLowDisable
+     *
+     * @return 处理结果
+     */
     public SAIsoLock.SAIsoLockBuilder vmodsLowDisable(VModsLow... maskEnums) {
       for (VModsLow m : maskEnums) {
         vmodsLow((byte) m.disableFor(vmodsLow));
@@ -316,10 +460,18 @@ public final class SAIsoLock implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造SAIsoLockBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SAIsoLockBuilder() {
     }
@@ -387,6 +539,11 @@ public final class SAIsoLock implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public SAIsoLock build() {
       return new SAIsoLock(this.type, this.flags, this.mask, this.realMods, this.group, this.affect, this.vmodsHigh, this.vmodsLow);
@@ -399,6 +556,18 @@ public final class SAIsoLock implements ActionUnion, XStruct {
     }
   }
 
+  /**
+   * 构造SAIsoLock实例
+   *
+   * @param type 类型
+   * @param flags flags
+   * @param mask mask
+   * @param realMods realMods
+   * @param group 组
+   * @param affect affect
+   * @param vmodsHigh vmodsHigh
+   * @param vmodsLow vmodsLow
+   */
   @java.lang.SuppressWarnings("all")
   SAIsoLock(final byte type, final byte flags, final byte mask, final byte realMods, final byte group, final byte affect, final byte vmodsHigh, final byte vmodsLow) {
     this.type = type;
@@ -411,46 +580,91 @@ public final class SAIsoLock implements ActionUnion, XStruct {
     this.vmodsLow = vmodsLow;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static SAIsoLock.SAIsoLockBuilder builder() {
     return new SAIsoLock.SAIsoLockBuilder();
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getType() {
     return this.type;
   }
 
+  /**
+   * 获取Flags
+   *
+   * @return 获取到的Flags
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFlags() {
     return this.flags;
   }
 
+  /**
+   * 获取Mask
+   *
+   * @return 获取到的Mask
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMask() {
     return this.mask;
   }
 
+  /**
+   * 获取RealMods
+   *
+   * @return 获取到的RealMods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getRealMods() {
     return this.realMods;
   }
 
+  /**
+   * 获取组
+   *
+   * @return 获取到的组
+   */
   @java.lang.SuppressWarnings("all")
   public byte getGroup() {
     return this.group;
   }
 
+  /**
+   * 获取Affect
+   *
+   * @return 获取到的Affect
+   */
   @java.lang.SuppressWarnings("all")
   public byte getAffect() {
     return this.affect;
   }
 
+  /**
+   * 获取VmodsHigh
+   *
+   * @return 获取到的VmodsHigh
+   */
   @java.lang.SuppressWarnings("all")
   public byte getVmodsHigh() {
     return this.vmodsHigh;
   }
 
+  /**
+   * 获取VmodsLow
+   *
+   * @return 获取到的VmodsLow
+   */
   @java.lang.SuppressWarnings("all")
   public byte getVmodsLow() {
     return this.vmodsLow;

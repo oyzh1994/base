@@ -20,6 +20,15 @@ package org.apache.zookeeper.server.quorum;
 
 
 public interface Election {
+    /**
+     * 获取lookForLeader
+     *
+     * @return 处理结果
+     * @throws InterruptedException 异常
+     */
     public Vote lookForLeader() throws InterruptedException;
+    /**
+     * 关闭
+     */
     public void shutdown();
 }

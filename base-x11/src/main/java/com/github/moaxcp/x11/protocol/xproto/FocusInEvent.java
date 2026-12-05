@@ -25,6 +25,15 @@ public final class FocusInEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取FocusIn事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static FocusInEvent readFocusInEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     FocusInEvent.FocusInEventBuilder javaBuilder = FocusInEvent.builder();
     byte detail = in.readByte();
@@ -58,6 +67,11 @@ public final class FocusInEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -77,30 +91,62 @@ public final class FocusInEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private byte mode;
 
+    /**
+     * 获取detail
+     *
+     * @param detail detail
+     * @return 处理结果
+     */
     public FocusInEvent.FocusInEventBuilder detail(NotifyDetail detail) {
       this.detail = (byte) detail.getValue();
       return this;
     }
 
+    /**
+     * 获取detail
+     *
+     * @param detail detail
+     * @return 处理结果
+     */
     public FocusInEvent.FocusInEventBuilder detail(byte detail) {
       this.detail = detail;
       return this;
     }
 
+    /**
+     * 获取模式
+     *
+     * @param mode 模式
+     * @return 处理结果
+     */
     public FocusInEvent.FocusInEventBuilder mode(NotifyMode mode) {
       this.mode = (byte) mode.getValue();
       return this;
     }
 
+    /**
+     * 获取模式
+     *
+     * @param mode 模式
+     * @return 处理结果
+     */
     public FocusInEvent.FocusInEventBuilder mode(byte mode) {
       this.mode = mode;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造FocusInEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     FocusInEventBuilder() {
     }
@@ -141,6 +187,11 @@ public final class FocusInEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public FocusInEvent build() {
       return new FocusInEvent(this.firstEventOffset, this.sentEvent, this.detail, this.sequenceNumber, this.event, this.mode);
@@ -153,6 +204,16 @@ public final class FocusInEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造FocusInEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param detail detail
+   * @param sequenceNumber sequence数值
+   * @param event 事件
+   * @param mode 模式
+   */
   @java.lang.SuppressWarnings("all")
   FocusInEvent(final byte firstEventOffset, final boolean sentEvent, final byte detail, final short sequenceNumber, final int event, final byte mode) {
     this.firstEventOffset = firstEventOffset;
@@ -163,36 +224,71 @@ public final class FocusInEvent implements XEvent {
     this.mode = mode;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static FocusInEvent.FocusInEventBuilder builder() {
     return new FocusInEvent.FocusInEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Detail
+   *
+   * @return 获取到的Detail
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDetail() {
     return this.detail;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取事件
+   *
+   * @return 获取到的事件
+   */
   @java.lang.SuppressWarnings("all")
   public int getEvent() {
     return this.event;
   }
 
+  /**
+   * 获取模式
+   *
+   * @return 获取到的模式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMode() {
     return this.mode;

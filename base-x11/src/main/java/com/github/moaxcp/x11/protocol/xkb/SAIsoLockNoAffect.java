@@ -23,6 +23,11 @@ public enum SAIsoLockNoAffect implements IntValue {
 
   private int value;
 
+  /**
+   * 构造SAIsoLockNoAffect实例
+   *
+   * @param value 值
+   */
   SAIsoLockNoAffect(int value) {
     this.value = value;
   }
@@ -32,6 +37,12 @@ public enum SAIsoLockNoAffect implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static SAIsoLockNoAffect getByCode(int code) {
     return byCode.get(code);
   }

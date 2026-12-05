@@ -29,6 +29,13 @@ public final class Setup implements XStruct {
   private final List<Format> pixmapFormats;
   private final List<Screen> roots;
 
+  /**
+   * 读取Setup
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static Setup readSetup(X11Input in) throws IOException {
     Setup.SetupBuilder javaBuilder = Setup.builder();
     byte status = in.readCard8();
@@ -122,6 +129,11 @@ public final class Setup implements XStruct {
     return 40 + 1 * vendor.length + XObject.getSizeForPadAlign(4, 1 * vendor.length) + XObject.sizeOf(pixmapFormats) + XObject.sizeOf(roots);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -165,30 +177,62 @@ public final class Setup implements XStruct {
     @java.lang.SuppressWarnings("all")
     private List<Screen> roots;
 
+    /**
+     * 获取图片字节Order
+     *
+     * @param imageByteOrder 图片字节Order
+     * @return 结果集合
+     */
     public Setup.SetupBuilder imageByteOrder(ImageOrder imageByteOrder) {
       this.imageByteOrder = (byte) imageByteOrder.getValue();
       return this;
     }
 
+    /**
+     * 获取图片字节Order
+     *
+     * @param imageByteOrder 图片字节Order
+     * @return 结果集合
+     */
     public Setup.SetupBuilder imageByteOrder(byte imageByteOrder) {
       this.imageByteOrder = imageByteOrder;
       return this;
     }
 
+    /**
+     * 获取bitmap格式BitOrder
+     *
+     * @param bitmapFormatBitOrder bitmap格式BitOrder
+     * @return 结果集合
+     */
     public Setup.SetupBuilder bitmapFormatBitOrder(ImageOrder bitmapFormatBitOrder) {
       this.bitmapFormatBitOrder = (byte) bitmapFormatBitOrder.getValue();
       return this;
     }
 
+    /**
+     * 获取bitmap格式BitOrder
+     *
+     * @param bitmapFormatBitOrder bitmap格式BitOrder
+     * @return 结果集合
+     */
     public Setup.SetupBuilder bitmapFormatBitOrder(byte bitmapFormatBitOrder) {
       this.bitmapFormatBitOrder = bitmapFormatBitOrder;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 40 + 1 * vendor.length + XObject.getSizeForPadAlign(4, 1 * vendor.length) + XObject.sizeOf(pixmapFormats) + XObject.sizeOf(roots);
     }
 
+    /**
+     * 构造SetupBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetupBuilder() {
     }
@@ -346,6 +390,11 @@ public final class Setup implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public Setup build() {
       return new Setup(this.status, this.protocolMajorVersion, this.protocolMinorVersion, this.length, this.releaseNumber, this.resourceIdBase, this.resourceIdMask, this.motionBufferSize, this.maximumRequestLength, this.imageByteOrder, this.bitmapFormatBitOrder, this.bitmapFormatScanlineUnit, this.bitmapFormatScanlinePad, this.minKeycode, this.maxKeycode, this.vendor, this.pixmapFormats, this.roots);
@@ -358,6 +407,28 @@ public final class Setup implements XStruct {
     }
   }
 
+  /**
+   * 构造Setup实例
+   *
+   * @param status 状态
+   * @param protocolMajorVersion protocolMajor版本
+   * @param protocolMinorVersion protocolMinor版本
+   * @param length 长度
+   * @param releaseNumber release数值
+   * @param resourceIdBase resource标识Base
+   * @param resourceIdMask resource标识Mask
+   * @param motionBufferSize motion缓冲区大小
+   * @param maximumRequestLength maximum请求长度
+   * @param imageByteOrder 图片字节Order
+   * @param bitmapFormatBitOrder bitmap格式BitOrder
+   * @param bitmapFormatScanlineUnit bitmap格式ScanlineUnit
+   * @param bitmapFormatScanlinePad bitmap格式ScanlinePad
+   * @param minKeycode 最小值Keycode
+   * @param maxKeycode 最大值Keycode
+   * @param vendor vendor
+   * @param pixmapFormats pixmapFormats
+   * @param roots roots
+   */
   @java.lang.SuppressWarnings("all")
   Setup(final byte status, final short protocolMajorVersion, final short protocolMinorVersion, final short length, final int releaseNumber, final int resourceIdBase, final int resourceIdMask, final int motionBufferSize, final short maximumRequestLength, final byte imageByteOrder, final byte bitmapFormatBitOrder, final byte bitmapFormatScanlineUnit, final byte bitmapFormatScanlinePad, final byte minKeycode, final byte maxKeycode, final byte[] vendor, final List<Format> pixmapFormats, final List<Screen> roots) {
     if (vendor == null) {
@@ -389,96 +460,191 @@ public final class Setup implements XStruct {
     this.roots = roots;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static Setup.SetupBuilder builder() {
     return new Setup.SetupBuilder();
   }
 
+  /**
+   * 获取状态
+   *
+   * @return 获取到的状态
+   */
   @java.lang.SuppressWarnings("all")
   public byte getStatus() {
     return this.status;
   }
 
+  /**
+   * 获取ProtocolMajor版本
+   *
+   * @return 获取到的ProtocolMajor版本
+   */
   @java.lang.SuppressWarnings("all")
   public short getProtocolMajorVersion() {
     return this.protocolMajorVersion;
   }
 
+  /**
+   * 获取ProtocolMinor版本
+   *
+   * @return 获取到的ProtocolMinor版本
+   */
   @java.lang.SuppressWarnings("all")
   public short getProtocolMinorVersion() {
     return this.protocolMinorVersion;
   }
 
+  /**
+   * 获取长度
+   *
+   * @return 获取到的长度
+   */
   @java.lang.SuppressWarnings("all")
   public short getLength() {
     return this.length;
   }
 
+  /**
+   * 获取Release数值
+   *
+   * @return 获取到的Release数值
+   */
   @java.lang.SuppressWarnings("all")
   public int getReleaseNumber() {
     return this.releaseNumber;
   }
 
+  /**
+   * 获取Resource标识Base
+   *
+   * @return 获取到的Resource标识Base
+   */
   @java.lang.SuppressWarnings("all")
   public int getResourceIdBase() {
     return this.resourceIdBase;
   }
 
+  /**
+   * 获取Resource标识Mask
+   *
+   * @return 获取到的Resource标识Mask
+   */
   @java.lang.SuppressWarnings("all")
   public int getResourceIdMask() {
     return this.resourceIdMask;
   }
 
+  /**
+   * 获取Motion缓冲区大小
+   *
+   * @return 获取到的Motion缓冲区大小
+   */
   @java.lang.SuppressWarnings("all")
   public int getMotionBufferSize() {
     return this.motionBufferSize;
   }
 
+  /**
+   * 获取Maximum请求长度
+   *
+   * @return 获取到的Maximum请求长度
+   */
   @java.lang.SuppressWarnings("all")
   public short getMaximumRequestLength() {
     return this.maximumRequestLength;
   }
 
+  /**
+   * 获取图片字节Order
+   *
+   * @return 获取到的图片字节Order
+   */
   @java.lang.SuppressWarnings("all")
   public byte getImageByteOrder() {
     return this.imageByteOrder;
   }
 
+  /**
+   * 获取Bitmap格式BitOrder
+   *
+   * @return 获取到的Bitmap格式BitOrder
+   */
   @java.lang.SuppressWarnings("all")
   public byte getBitmapFormatBitOrder() {
     return this.bitmapFormatBitOrder;
   }
 
+  /**
+   * 获取Bitmap格式ScanlineUnit
+   *
+   * @return 获取到的Bitmap格式ScanlineUnit
+   */
   @java.lang.SuppressWarnings("all")
   public byte getBitmapFormatScanlineUnit() {
     return this.bitmapFormatScanlineUnit;
   }
 
+  /**
+   * 获取Bitmap格式ScanlinePad
+   *
+   * @return 获取到的Bitmap格式ScanlinePad
+   */
   @java.lang.SuppressWarnings("all")
   public byte getBitmapFormatScanlinePad() {
     return this.bitmapFormatScanlinePad;
   }
 
+  /**
+   * 获取最小值Keycode
+   *
+   * @return 获取到的最小值Keycode
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMinKeycode() {
     return this.minKeycode;
   }
 
+  /**
+   * 获取最大值Keycode
+   *
+   * @return 获取到的最大值Keycode
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMaxKeycode() {
     return this.maxKeycode;
   }
 
+  /**
+   * 获取Vendor
+   *
+   * @return 获取到的Vendor
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getVendor() {
     return this.vendor;
   }
 
+  /**
+   * 获取PixmapFormats
+   *
+   * @return 获取到的PixmapFormats
+   */
   @java.lang.SuppressWarnings("all")
   public List<Format> getPixmapFormats() {
     return this.pixmapFormats;
   }
 
+  /**
+   * 获取Roots
+   *
+   * @return 获取到的Roots
+   */
   @java.lang.SuppressWarnings("all")
   public List<Screen> getRoots() {
     return this.roots;

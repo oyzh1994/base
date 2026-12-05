@@ -11,6 +11,13 @@ public final class Spanfix implements XStruct {
   private final int r;
   private final int y;
 
+  /**
+   * 读取Spanfix
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Spanfix readSpanfix(X11Input in) throws IOException {
     Spanfix.SpanfixBuilder javaBuilder = Spanfix.builder();
     int l = in.readInt32();
@@ -34,6 +41,11 @@ public final class Spanfix implements XStruct {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -47,10 +59,18 @@ public final class Spanfix implements XStruct {
     @java.lang.SuppressWarnings("all")
     private int y;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造SpanfixBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SpanfixBuilder() {
     }
@@ -82,6 +102,11 @@ public final class Spanfix implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Spanfix build() {
       return new Spanfix(this.l, this.r, this.y);
@@ -94,6 +119,13 @@ public final class Spanfix implements XStruct {
     }
   }
 
+  /**
+   * 构造Spanfix实例
+   *
+   * @param l l
+   * @param r r
+   * @param y 参数
+   */
   @java.lang.SuppressWarnings("all")
   Spanfix(final int l, final int r, final int y) {
     this.l = l;
@@ -101,21 +133,41 @@ public final class Spanfix implements XStruct {
     this.y = y;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Spanfix.SpanfixBuilder builder() {
     return new Spanfix.SpanfixBuilder();
   }
 
+  /**
+   * 获取L
+   *
+   * @return 获取到的L
+   */
   @java.lang.SuppressWarnings("all")
   public int getL() {
     return this.l;
   }
 
+  /**
+   * 获取R
+   *
+   * @return 获取到的R
+   */
   @java.lang.SuppressWarnings("all")
   public int getR() {
     return this.r;
   }
 
+  /**
+   * 获取Y
+   *
+   * @return 获取到的Y
+   */
   @java.lang.SuppressWarnings("all")
   public int getY() {
     return this.y;

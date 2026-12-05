@@ -14,6 +14,11 @@ import java.lang.reflect.Method;
  * @since 2024-11-18
  */
 public class BeanUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private BeanUtil() {
+    }
 
     /**
      * 获取属性值

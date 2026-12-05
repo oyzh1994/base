@@ -8,6 +8,13 @@ import java.util.zip.Deflater;
 
 public class JarRecompressor {
 
+    /**
+     * 执行recompress处理
+     *
+     * @param src src
+     * @param dst dst
+     * @throws IOException 异常
+     */
     public static void recompress(File src, File dst) throws IOException {
         try (ZipFile zip = ZipFile.builder().setFile(src).get();
              ZipArchiveOutputStream out = new ZipArchiveOutputStream(dst)) {
@@ -63,12 +70,24 @@ public class JarRecompressor {
         }
     }
 
+    /**
+     * 获取crc32
+     *
+     * @param data 数据
+     * @return 处理结果
+     */
     private static long crc32(byte[] data) {
         CRC32 crc = new CRC32();
         crc.update(data);
         return crc.getValue();
     }
 
+    /**
+     * 获取deflate
+     *
+     * @param data 数据
+     * @return 结果集合
+     */
     private static byte[] deflate(byte[] data) {
         Deflater deflater = new Deflater(Deflater.BEST_COMPRESSION, true);
         deflater.setInput(data);
@@ -83,6 +102,12 @@ public class JarRecompressor {
         return bos.toByteArray();
     }
 
+    /**
+     * 程序入口
+     *
+     * @param args 参数
+     * @throws IOException 异常
+     */
     public static void main(String[] args) throws IOException {
         File f1= new File("C:\\Users\\Administrator\\IdeaProjects\\easyshell\\target\\easyshell-1.2.2.jar");
         File f2 = new File("C:\\Users\\Administrator\\IdeaProjects\\easyshell\\target\\easyshell-1.2.2_compress3.jar");

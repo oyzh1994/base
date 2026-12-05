@@ -16,6 +16,13 @@ public final class Directformat implements XStruct {
   private final short alphaShift;
   private final short alphaMask;
 
+  /**
+   * 读取Directformat
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Directformat readDirectformat(X11Input in) throws IOException {
     Directformat.DirectformatBuilder javaBuilder = Directformat.builder();
     short redShift = in.readCard16();
@@ -54,6 +61,11 @@ public final class Directformat implements XStruct {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -77,10 +89,18 @@ public final class Directformat implements XStruct {
     @java.lang.SuppressWarnings("all")
     private short alphaMask;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造DirectformatBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     DirectformatBuilder() {
     }
@@ -157,6 +177,11 @@ public final class Directformat implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Directformat build() {
       return new Directformat(this.redShift, this.redMask, this.greenShift, this.greenMask, this.blueShift, this.blueMask, this.alphaShift, this.alphaMask);
@@ -169,6 +194,18 @@ public final class Directformat implements XStruct {
     }
   }
 
+  /**
+   * 构造Directformat实例
+   *
+   * @param redShift redShift
+   * @param redMask redMask
+   * @param greenShift greenShift
+   * @param greenMask greenMask
+   * @param blueShift blueShift
+   * @param blueMask blueMask
+   * @param alphaShift alphaShift
+   * @param alphaMask alphaMask
+   */
   @java.lang.SuppressWarnings("all")
   Directformat(final short redShift, final short redMask, final short greenShift, final short greenMask, final short blueShift, final short blueMask, final short alphaShift, final short alphaMask) {
     this.redShift = redShift;
@@ -181,46 +218,91 @@ public final class Directformat implements XStruct {
     this.alphaMask = alphaMask;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Directformat.DirectformatBuilder builder() {
     return new Directformat.DirectformatBuilder();
   }
 
+  /**
+   * 获取RedShift
+   *
+   * @return 获取到的RedShift
+   */
   @java.lang.SuppressWarnings("all")
   public short getRedShift() {
     return this.redShift;
   }
 
+  /**
+   * 获取RedMask
+   *
+   * @return 获取到的RedMask
+   */
   @java.lang.SuppressWarnings("all")
   public short getRedMask() {
     return this.redMask;
   }
 
+  /**
+   * 获取GreenShift
+   *
+   * @return 获取到的GreenShift
+   */
   @java.lang.SuppressWarnings("all")
   public short getGreenShift() {
     return this.greenShift;
   }
 
+  /**
+   * 获取GreenMask
+   *
+   * @return 获取到的GreenMask
+   */
   @java.lang.SuppressWarnings("all")
   public short getGreenMask() {
     return this.greenMask;
   }
 
+  /**
+   * 获取BlueShift
+   *
+   * @return 获取到的BlueShift
+   */
   @java.lang.SuppressWarnings("all")
   public short getBlueShift() {
     return this.blueShift;
   }
 
+  /**
+   * 获取BlueMask
+   *
+   * @return 获取到的BlueMask
+   */
   @java.lang.SuppressWarnings("all")
   public short getBlueMask() {
     return this.blueMask;
   }
 
+  /**
+   * 获取AlphaShift
+   *
+   * @return 获取到的AlphaShift
+   */
   @java.lang.SuppressWarnings("all")
   public short getAlphaShift() {
     return this.alphaShift;
   }
 
+  /**
+   * 获取AlphaMask
+   *
+   * @return 获取到的AlphaMask
+   */
   @java.lang.SuppressWarnings("all")
   public short getAlphaMask() {
     return this.alphaMask;

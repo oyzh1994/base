@@ -11,6 +11,13 @@ public final class Timecoord implements XStruct {
   private final short x;
   private final short y;
 
+  /**
+   * 读取Timecoord
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Timecoord readTimecoord(X11Input in) throws IOException {
     Timecoord.TimecoordBuilder javaBuilder = Timecoord.builder();
     int time = in.readCard32();
@@ -34,6 +41,11 @@ public final class Timecoord implements XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -47,10 +59,18 @@ public final class Timecoord implements XStruct {
     @java.lang.SuppressWarnings("all")
     private short y;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造TimecoordBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     TimecoordBuilder() {
     }
@@ -82,6 +102,11 @@ public final class Timecoord implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Timecoord build() {
       return new Timecoord(this.time, this.x, this.y);
@@ -94,6 +119,13 @@ public final class Timecoord implements XStruct {
     }
   }
 
+  /**
+   * 构造Timecoord实例
+   *
+   * @param time 时间
+   * @param x 参数
+   * @param y 参数
+   */
   @java.lang.SuppressWarnings("all")
   Timecoord(final int time, final short x, final short y) {
     this.time = time;
@@ -101,21 +133,41 @@ public final class Timecoord implements XStruct {
     this.y = y;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Timecoord.TimecoordBuilder builder() {
     return new Timecoord.TimecoordBuilder();
   }
 
+  /**
+   * 获取时间
+   *
+   * @return 获取到的时间
+   */
   @java.lang.SuppressWarnings("all")
   public int getTime() {
     return this.time;
   }
 
+  /**
+   * 获取X
+   *
+   * @return 获取到的X
+   */
   @java.lang.SuppressWarnings("all")
   public short getX() {
     return this.x;
   }
 
+  /**
+   * 获取Y
+   *
+   * @return 获取到的Y
+   */
   @java.lang.SuppressWarnings("all")
   public short getY() {
     return this.y;

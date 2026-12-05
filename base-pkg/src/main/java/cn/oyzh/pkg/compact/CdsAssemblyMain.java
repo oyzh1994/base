@@ -11,9 +11,17 @@ import java.nio.file.Path;
  */
 public final class CdsAssemblyMain {
 
+    /**
+     * 构造CdsAssemblyMain实例
+     */
     private CdsAssemblyMain() {
     }
 
+    /**
+     * 程序入口
+     *
+     * @param args 参数
+     */
     public static void main(String[] args) {
         if (args.length != 2) {
             System.exit(2);

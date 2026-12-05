@@ -11,14 +11,31 @@ public final class QueryInfo implements TwoWayRequest<QueryInfoReply> {
   public static final byte OPCODE = 1;
   private final int drawable;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<QueryInfoReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> QueryInfoReply.readQueryInfoReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取查询信息
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryInfo readQueryInfo(X11Input in) throws IOException {
     QueryInfo.QueryInfoBuilder javaBuilder = QueryInfo.builder();
     byte majorOpcode = in.readCard8();
@@ -41,6 +58,11 @@ public final class QueryInfo implements TwoWayRequest<QueryInfoReply> {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +72,18 @@ public final class QueryInfo implements TwoWayRequest<QueryInfoReply> {
     @java.lang.SuppressWarnings("all")
     private int drawable;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造QueryInfoBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryInfoBuilder() {
     }
@@ -67,6 +97,11 @@ public final class QueryInfo implements TwoWayRequest<QueryInfoReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryInfo build() {
       return new QueryInfo(this.drawable);
@@ -79,16 +114,31 @@ public final class QueryInfo implements TwoWayRequest<QueryInfoReply> {
     }
   }
 
+  /**
+   * 构造QueryInfo实例
+   *
+   * @param drawable drawable
+   */
   @java.lang.SuppressWarnings("all")
   QueryInfo(final int drawable) {
     this.drawable = drawable;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryInfo.QueryInfoBuilder builder() {
     return new QueryInfo.QueryInfoBuilder();
   }
 
+  /**
+   * 获取Drawable
+   *
+   * @return 获取到的Drawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDrawable() {
     return this.drawable;

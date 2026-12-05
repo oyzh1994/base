@@ -19,6 +19,11 @@ import java.util.concurrent.Future;
  * @since 2024-10-18
  */
 public class ThreadUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private ThreadUtil() {
+    }
 
     /**
      * 业务执行器

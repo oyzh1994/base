@@ -30,6 +30,15 @@ public final class GraphicsExposureEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取GraphicsExposure事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GraphicsExposureEvent readGraphicsExposureEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     GraphicsExposureEvent.GraphicsExposureEventBuilder javaBuilder = GraphicsExposureEvent.builder();
     byte[] pad1 = in.readPad(1);
@@ -80,6 +89,11 @@ public final class GraphicsExposureEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -109,10 +123,18 @@ public final class GraphicsExposureEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private byte majorOpcode;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造GraphicsExposureEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GraphicsExposureEventBuilder() {
     }
@@ -216,6 +238,11 @@ public final class GraphicsExposureEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GraphicsExposureEvent build() {
       return new GraphicsExposureEvent(this.firstEventOffset, this.sentEvent, this.sequenceNumber, this.drawable, this.x, this.y, this.width, this.height, this.minorOpcode, this.count, this.majorOpcode);
@@ -228,6 +255,21 @@ public final class GraphicsExposureEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造GraphicsExposureEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param sequenceNumber sequence数值
+   * @param drawable drawable
+   * @param x 参数
+   * @param y 参数
+   * @param width 宽度
+   * @param height 高度
+   * @param minorOpcode minorOpcode
+   * @param count 数量
+   * @param majorOpcode majorOpcode
+   */
   @java.lang.SuppressWarnings("all")
   GraphicsExposureEvent(final byte firstEventOffset, final boolean sentEvent, final short sequenceNumber, final int drawable, final short x, final short y, final short width, final short height, final short minorOpcode, final short count, final byte majorOpcode) {
     this.firstEventOffset = firstEventOffset;
@@ -243,61 +285,121 @@ public final class GraphicsExposureEvent implements XEvent {
     this.majorOpcode = majorOpcode;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GraphicsExposureEvent.GraphicsExposureEventBuilder builder() {
     return new GraphicsExposureEvent.GraphicsExposureEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Drawable
+   *
+   * @return 获取到的Drawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDrawable() {
     return this.drawable;
   }
 
+  /**
+   * 获取X
+   *
+   * @return 获取到的X
+   */
   @java.lang.SuppressWarnings("all")
   public short getX() {
     return this.x;
   }
 
+  /**
+   * 获取Y
+   *
+   * @return 获取到的Y
+   */
   @java.lang.SuppressWarnings("all")
   public short getY() {
     return this.y;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;
   }
 
+  /**
+   * 获取MinorOpcode
+   *
+   * @return 获取到的MinorOpcode
+   */
   @java.lang.SuppressWarnings("all")
   public short getMinorOpcode() {
     return this.minorOpcode;
   }
 
+  /**
+   * 获取数量
+   *
+   * @return 获取到的数量
+   */
   @java.lang.SuppressWarnings("all")
   public short getCount() {
     return this.count;
   }
 
+  /**
+   * 获取MajorOpcode
+   *
+   * @return 获取到的MajorOpcode
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMajorOpcode() {
     return this.majorOpcode;

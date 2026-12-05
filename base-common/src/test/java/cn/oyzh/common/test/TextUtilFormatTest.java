@@ -10,6 +10,9 @@ import static org.junit.Assert.assertFalse;
 
 public class TextUtilFormatTest {
 
+    /**
+     * 执行calculates终端单元格宽度处理
+     */
     @Test
     public void calculatesTerminalCellWidth() {
         assertEquals(3, TextUtil.getDisplayLen("abc"));
@@ -18,6 +21,9 @@ public class TextUtilFormatTest {
         assertEquals(2, TextUtil.getDisplayLen("😀"));
     }
 
+    /**
+     * 执行formatsEqual宽度ColumnsWithoutTabs处理
+     */
     @Test
     public void formatsEqualWidthColumnsWithoutTabs() {
         List<String> values = List.of(

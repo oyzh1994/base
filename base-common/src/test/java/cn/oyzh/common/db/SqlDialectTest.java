@@ -14,6 +14,9 @@ import static org.junit.Assert.assertTrue;
  */
 public class SqlDialectTest {
 
+    /**
+     * 执行resolves数据库Aliases处理
+     */
     @Test
     public void resolvesDatabaseAliases() {
         assertEquals(SqlDatabase.POSTGRESQL, SqlDialects.parse("Postgres"));
@@ -25,6 +28,9 @@ public class SqlDialectTest {
         assertEquals(SqlDatabase.ANSI, SqlDialects.parse(null));
     }
 
+    /**
+     * 执行providesEveryDialect处理
+     */
     @Test
     public void providesEveryDialect() {
         for (SqlDatabase database : SqlDatabase.values()) {
@@ -36,6 +42,9 @@ public class SqlDialectTest {
         }
     }
 
+    /**
+     * 执行paginatesOracleAcross服务端Versions处理
+     */
     @Test
     public void paginatesOracleAcrossServerVersions() {
         OracleSqlDialect dialect = (OracleSqlDialect) SqlDialects.get(SqlDatabase.ORACLE);

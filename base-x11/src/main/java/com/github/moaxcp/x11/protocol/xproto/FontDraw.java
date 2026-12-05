@@ -19,6 +19,11 @@ public enum FontDraw implements IntValue {
 
   private int value;
 
+  /**
+   * 构造FontDraw实例
+   *
+   * @param value 值
+   */
   FontDraw(int value) {
     this.value = value;
   }
@@ -28,6 +33,12 @@ public enum FontDraw implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static FontDraw getByCode(int code) {
     return byCode.get(code);
   }

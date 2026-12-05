@@ -10,6 +10,13 @@ public final class Notify implements XStruct {
   private final int window;
   private final int serial;
 
+  /**
+   * 读取Notify
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Notify readNotify(X11Input in) throws IOException {
     Notify.NotifyBuilder javaBuilder = Notify.builder();
     int window = in.readCard32();
@@ -30,6 +37,11 @@ public final class Notify implements XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -41,10 +53,18 @@ public final class Notify implements XStruct {
     @java.lang.SuppressWarnings("all")
     private int serial;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造NotifyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     NotifyBuilder() {
     }
@@ -67,6 +87,11 @@ public final class Notify implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Notify build() {
       return new Notify(this.window, this.serial);
@@ -79,22 +104,43 @@ public final class Notify implements XStruct {
     }
   }
 
+  /**
+   * 构造Notify实例
+   *
+   * @param window 窗口
+   * @param serial serial
+   */
   @java.lang.SuppressWarnings("all")
   Notify(final int window, final int serial) {
     this.window = window;
     this.serial = serial;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Notify.NotifyBuilder builder() {
     return new Notify.NotifyBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Serial
+   *
+   * @return 获取到的Serial
+   */
   @java.lang.SuppressWarnings("all")
   public int getSerial() {
     return this.serial;

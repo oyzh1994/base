@@ -17,6 +17,15 @@ public final class GetProviderInfoReply implements XReply {
   private final int[] associatedCapability;
   private final byte[] name;
 
+  /**
+   * 读取GetProvider信息Reply
+   *
+   * @param status 状态
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetProviderInfoReply readGetProviderInfoReply(byte status, short sequenceNumber, X11Input in) throws IOException {
     GetProviderInfoReply.GetProviderInfoReplyBuilder javaBuilder = GetProviderInfoReply.builder();
     int length = in.readCard32();
@@ -73,6 +82,11 @@ public final class GetProviderInfoReply implements XReply {
     out.writePadAlign(getSize());
   }
 
+  /**
+   * 判断是否为CapabilitiesEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isCapabilitiesEnabled(ProviderCapability... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -90,6 +104,11 @@ public final class GetProviderInfoReply implements XReply {
     return 32 + 4 * crtcs.length + 4 * outputs.length + 4 * associatedProviders.length + 4 * associatedCapability.length + 1 * name.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -115,6 +134,11 @@ public final class GetProviderInfoReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private byte[] name;
 
+    /**
+     * 判断是否为CapabilitiesEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isCapabilitiesEnabled(ProviderCapability... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -127,6 +151,11 @@ public final class GetProviderInfoReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取capabilitiesEnable
+     *
+     * @return 处理结果
+     */
     public GetProviderInfoReply.GetProviderInfoReplyBuilder capabilitiesEnable(ProviderCapability... maskEnums) {
       for (ProviderCapability m : maskEnums) {
         capabilities((int) m.enableFor(capabilities));
@@ -134,6 +163,11 @@ public final class GetProviderInfoReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取capabilitiesDisable
+     *
+     * @return 处理结果
+     */
     public GetProviderInfoReply.GetProviderInfoReplyBuilder capabilitiesDisable(ProviderCapability... maskEnums) {
       for (ProviderCapability m : maskEnums) {
         capabilities((int) m.disableFor(capabilities));
@@ -141,10 +175,18 @@ public final class GetProviderInfoReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + 4 * crtcs.length + 4 * outputs.length + 4 * associatedProviders.length + 4 * associatedCapability.length + 1 * name.length;
     }
 
+    /**
+     * 构造GetProviderInfoReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetProviderInfoReplyBuilder() {
     }
@@ -245,6 +287,11 @@ public final class GetProviderInfoReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetProviderInfoReply build() {
       return new GetProviderInfoReply(this.status, this.sequenceNumber, this.timestamp, this.capabilities, this.crtcs, this.outputs, this.associatedProviders, this.associatedCapability, this.name);
@@ -257,6 +304,19 @@ public final class GetProviderInfoReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetProviderInfoReply实例
+   *
+   * @param status 状态
+   * @param sequenceNumber sequence数值
+   * @param timestamp timestamp
+   * @param capabilities capabilities
+   * @param crtcs crtcs
+   * @param outputs outputs
+   * @param associatedProviders associatedProviders
+   * @param associatedCapability associatedCapability
+   * @param name 名称
+   */
   @java.lang.SuppressWarnings("all")
   GetProviderInfoReply(final byte status, final short sequenceNumber, final int timestamp, final int capabilities, final int[] crtcs, final int[] outputs, final int[] associatedProviders, final int[] associatedCapability, final byte[] name) {
     if (crtcs == null) {
@@ -285,51 +345,101 @@ public final class GetProviderInfoReply implements XReply {
     this.name = name;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetProviderInfoReply.GetProviderInfoReplyBuilder builder() {
     return new GetProviderInfoReply.GetProviderInfoReplyBuilder();
   }
 
+  /**
+   * 获取状态
+   *
+   * @return 获取到的状态
+   */
   @java.lang.SuppressWarnings("all")
   public byte getStatus() {
     return this.status;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Timestamp
+   *
+   * @return 获取到的Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getTimestamp() {
     return this.timestamp;
   }
 
+  /**
+   * 获取Capabilities
+   *
+   * @return 获取到的Capabilities
+   */
   @java.lang.SuppressWarnings("all")
   public int getCapabilities() {
     return this.capabilities;
   }
 
+  /**
+   * 获取Crtcs
+   *
+   * @return 获取到的Crtcs
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getCrtcs() {
     return this.crtcs;
   }
 
+  /**
+   * 获取Outputs
+   *
+   * @return 获取到的Outputs
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getOutputs() {
     return this.outputs;
   }
 
+  /**
+   * 获取AssociatedProviders
+   *
+   * @return 获取到的AssociatedProviders
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getAssociatedProviders() {
     return this.associatedProviders;
   }
 
+  /**
+   * 获取AssociatedCapability
+   *
+   * @return 获取到的AssociatedCapability
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getAssociatedCapability() {
     return this.associatedCapability;
   }
 
+  /**
+   * 获取名称
+   *
+   * @return 获取到的名称
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getName() {
     return this.name;

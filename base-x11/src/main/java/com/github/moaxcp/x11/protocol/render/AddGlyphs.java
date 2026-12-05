@@ -16,10 +16,22 @@ public final class AddGlyphs implements OneWayRequest {
   private final List<Glyphinfo> glyphs;
   private final byte[] data;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取添加Glyphs
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static AddGlyphs readAddGlyphs(X11Input in) throws IOException {
     AddGlyphs.AddGlyphsBuilder javaBuilder = AddGlyphs.builder();
     int javaStart = 1;
@@ -68,6 +80,11 @@ public final class AddGlyphs implements OneWayRequest {
     return 12 + 4 * glyphids.length + XObject.sizeOf(glyphs) + 1 * data.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -83,10 +100,18 @@ public final class AddGlyphs implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte[] data;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12 + 4 * glyphids.length + XObject.sizeOf(glyphs) + 1 * data.length;
     }
 
+    /**
+     * 构造AddGlyphsBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     AddGlyphsBuilder() {
     }
@@ -136,6 +161,11 @@ public final class AddGlyphs implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public AddGlyphs build() {
       return new AddGlyphs(this.glyphset, this.glyphids, this.glyphs, this.data);
@@ -148,6 +178,14 @@ public final class AddGlyphs implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造AddGlyphs实例
+   *
+   * @param glyphset glyphset
+   * @param glyphids glyphids
+   * @param glyphs glyphs
+   * @param data 数据
+   */
   @java.lang.SuppressWarnings("all")
   AddGlyphs(final int glyphset, final int[] glyphids, final List<Glyphinfo> glyphs, final byte[] data) {
     if (glyphids == null) {
@@ -165,26 +203,51 @@ public final class AddGlyphs implements OneWayRequest {
     this.data = data;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static AddGlyphs.AddGlyphsBuilder builder() {
     return new AddGlyphs.AddGlyphsBuilder();
   }
 
+  /**
+   * 获取Glyphset
+   *
+   * @return 获取到的Glyphset
+   */
   @java.lang.SuppressWarnings("all")
   public int getGlyphset() {
     return this.glyphset;
   }
 
+  /**
+   * 获取Glyphids
+   *
+   * @return 获取到的Glyphids
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getGlyphids() {
     return this.glyphids;
   }
 
+  /**
+   * 获取Glyphs
+   *
+   * @return 获取到的Glyphs
+   */
   @java.lang.SuppressWarnings("all")
   public List<Glyphinfo> getGlyphs() {
     return this.glyphs;
   }
 
+  /**
+   * 获取数据
+   *
+   * @return 获取到的数据
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getData() {
     return this.data;

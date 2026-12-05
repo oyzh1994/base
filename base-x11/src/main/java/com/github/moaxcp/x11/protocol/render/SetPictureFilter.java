@@ -13,10 +13,22 @@ public final class SetPictureFilter implements OneWayRequest {
   private final byte[] filter;
   private final int[] values;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetPictureFilter
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetPictureFilter readSetPictureFilter(X11Input in) throws IOException {
     SetPictureFilter.SetPictureFilterBuilder javaBuilder = SetPictureFilter.builder();
     int javaStart = 1;
@@ -62,6 +74,11 @@ public final class SetPictureFilter implements OneWayRequest {
     return 12 + 1 * filter.length + XObject.getSizeForPadAlign(4, 1 * filter.length) + 4 * values.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -75,10 +92,18 @@ public final class SetPictureFilter implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int[] values;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12 + 1 * filter.length + XObject.getSizeForPadAlign(4, 1 * filter.length) + 4 * values.length;
     }
 
+    /**
+     * 构造SetPictureFilterBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetPictureFilterBuilder() {
     }
@@ -116,6 +141,11 @@ public final class SetPictureFilter implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetPictureFilter build() {
       return new SetPictureFilter(this.picture, this.filter, this.values);
@@ -128,6 +158,13 @@ public final class SetPictureFilter implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetPictureFilter实例
+   *
+   * @param picture picture
+   * @param filter filter
+   * @param values 值列表
+   */
   @java.lang.SuppressWarnings("all")
   SetPictureFilter(final int picture, final byte[] filter, final int[] values) {
     if (filter == null) {
@@ -141,21 +178,41 @@ public final class SetPictureFilter implements OneWayRequest {
     this.values = values;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetPictureFilter.SetPictureFilterBuilder builder() {
     return new SetPictureFilter.SetPictureFilterBuilder();
   }
 
+  /**
+   * 获取Picture
+   *
+   * @return 获取到的Picture
+   */
   @java.lang.SuppressWarnings("all")
   public int getPicture() {
     return this.picture;
   }
 
+  /**
+   * 获取Filter
+   *
+   * @return 获取到的Filter
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getFilter() {
     return this.filter;
   }
 
+  /**
+   * 获取值列表
+   *
+   * @return 获取到的值列表
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getValues() {
     return this.values;

@@ -13,6 +13,15 @@ public final class QueryProviderPropertyReply implements XReply {
   private final boolean immutable;
   private final int[] validValues;
 
+  /**
+   * 读取查询Provider属性Reply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryProviderPropertyReply readQueryProviderPropertyReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     QueryProviderPropertyReply.QueryProviderPropertyReplyBuilder javaBuilder = QueryProviderPropertyReply.builder();
     int length = in.readCard32();
@@ -53,6 +62,11 @@ public final class QueryProviderPropertyReply implements XReply {
     return 32 + 4 * validValues.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -70,10 +84,18 @@ public final class QueryProviderPropertyReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int[] validValues;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + 4 * validValues.length;
     }
 
+    /**
+     * 构造QueryProviderPropertyReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryProviderPropertyReplyBuilder() {
     }
@@ -126,6 +148,11 @@ public final class QueryProviderPropertyReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryProviderPropertyReply build() {
       return new QueryProviderPropertyReply(this.sequenceNumber, this.pending, this.range, this.immutable, this.validValues);
@@ -138,6 +165,15 @@ public final class QueryProviderPropertyReply implements XReply {
     }
   }
 
+  /**
+   * 构造QueryProviderPropertyReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param pending pending
+   * @param range 范围
+   * @param immutable immutable
+   * @param validValues valid值列表
+   */
   @java.lang.SuppressWarnings("all")
   QueryProviderPropertyReply(final short sequenceNumber, final boolean pending, final boolean range, final boolean immutable, final int[] validValues) {
     if (validValues == null) {
@@ -150,31 +186,61 @@ public final class QueryProviderPropertyReply implements XReply {
     this.validValues = validValues;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryProviderPropertyReply.QueryProviderPropertyReplyBuilder builder() {
     return new QueryProviderPropertyReply.QueryProviderPropertyReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 判断是否为Pending
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isPending() {
     return this.pending;
   }
 
+  /**
+   * 判断是否为范围
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isRange() {
     return this.range;
   }
 
+  /**
+   * 判断是否为Immutable
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isImmutable() {
     return this.immutable;
   }
 
+  /**
+   * 获取Valid值列表
+   *
+   * @return 获取到的Valid值列表
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getValidValues() {
     return this.validValues;

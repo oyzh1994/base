@@ -30,8 +30,19 @@ public class ReconfigRequest implements Record {
   private String leavingServers;
   private String newMembers;
   private long curConfigId;
+  /**
+   * 构造ReconfigRequest实例
+   */
   public ReconfigRequest() {
   }
+  /**
+   * 构造ReconfigRequest实例
+   *
+   * @param joiningServers joiningServers
+   * @param leavingServers leavingServers
+   * @param newMembers newMembers
+   * @param curConfigId cur配置标识
+   */
   public ReconfigRequest(
         String joiningServers,
         String leavingServers,
@@ -42,30 +53,77 @@ public class ReconfigRequest implements Record {
     this.newMembers=newMembers;
     this.curConfigId=curConfigId;
   }
+  /**
+   * 获取JoiningServers
+   *
+   * @return 获取到的JoiningServers
+   */
   public String getJoiningServers() {
     return joiningServers;
   }
+  /**
+   * 设置JoiningServers
+   *
+   * @param m_ m
+   */
   public void setJoiningServers(String m_) {
     joiningServers=m_;
   }
+  /**
+   * 获取LeavingServers
+   *
+   * @return 获取到的LeavingServers
+   */
   public String getLeavingServers() {
     return leavingServers;
   }
+  /**
+   * 设置LeavingServers
+   *
+   * @param m_ m
+   */
   public void setLeavingServers(String m_) {
     leavingServers=m_;
   }
+  /**
+   * 获取NewMembers
+   *
+   * @return 获取到的NewMembers
+   */
   public String getNewMembers() {
     return newMembers;
   }
+  /**
+   * 设置NewMembers
+   *
+   * @param m_ m
+   */
   public void setNewMembers(String m_) {
     newMembers=m_;
   }
+  /**
+   * 获取Cur配置标识
+   *
+   * @return 获取到的Cur配置标识
+   */
   public long getCurConfigId() {
     return curConfigId;
   }
+  /**
+   * 设置Cur配置标识
+   *
+   * @param m_ m
+   */
   public void setCurConfigId(long m_) {
     curConfigId=m_;
   }
+  /**
+   * 序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void serialize(OutputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(this,tag);
     a_.writeString(joiningServers,"joiningServers");
@@ -74,6 +132,13 @@ public class ReconfigRequest implements Record {
     a_.writeLong(curConfigId,"curConfigId");
     a_.endRecord(this,tag);
   }
+  /**
+   * 反序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void deserialize(InputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(tag);
     joiningServers=a_.readString("joiningServers");
@@ -82,6 +147,11 @@ public class ReconfigRequest implements Record {
     curConfigId=a_.readLong("curConfigId");
     a_.endRecord(tag);
 }
+  /**
+   * 转换为字符串
+   *
+   * @return 结果字符串
+   */
   public String toString() {
     try {
       java.io.ByteArrayOutputStream s =
@@ -100,14 +170,33 @@ public class ReconfigRequest implements Record {
     }
     return "ERROR";
   }
+  /**
+   * 写入
+   *
+   * @param out out
+   * @throws java.io.IOException 异常
+   */
   public void write(java.io.DataOutput out) throws java.io.IOException {
     BinaryOutputArchive archive = new BinaryOutputArchive(out);
     serialize(archive, "");
   }
+  /**
+   * 读取Fields
+   *
+   * @param in in
+   * @throws java.io.IOException 异常
+   */
   public void readFields(java.io.DataInput in) throws java.io.IOException {
     BinaryInputArchive archive = new BinaryInputArchive(in);
     deserialize(archive, "");
   }
+  /**
+   * 比较大小
+   *
+   * @param peer_ peer
+   * @return 处理结果
+   * @throws ClassCastException 异常
+   */
   public int compareTo (Object peer_) throws ClassCastException {
     if (!(peer_ instanceof ReconfigRequest)) {
       throw new ClassCastException("Comparing different types of records.");
@@ -124,6 +213,12 @@ public class ReconfigRequest implements Record {
     if (ret != 0) return ret;
      return ret;
   }
+  /**
+   * 比较对象是否相等
+   *
+   * @param peer_ peer
+   * @return 是否满足条件
+   */
   public boolean equals(Object peer_) {
     if (!(peer_ instanceof ReconfigRequest)) {
       return false;
@@ -143,6 +238,11 @@ public class ReconfigRequest implements Record {
     if (!ret) return ret;
      return ret;
   }
+  /**
+   * 获取哈希码
+   *
+   * @return 判断是否成立
+   */
   public int hashCode() {
     int result = 17;
     int ret;
@@ -156,6 +256,11 @@ public class ReconfigRequest implements Record {
     result = 37*result + ret;
     return result;
   }
+  /**
+   * 获取signature
+   *
+   * @return 结果字符串
+   */
   public static String signature() {
     return "LReconfigRequest(sssl)";
   }

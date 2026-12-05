@@ -11,10 +11,22 @@ public final class CreateRegionFromBitmap implements OneWayRequest {
   private final int region;
   private final int bitmap;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取创建RegionFromBitmap
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CreateRegionFromBitmap readCreateRegionFromBitmap(X11Input in) throws IOException {
     CreateRegionFromBitmap.CreateRegionFromBitmapBuilder javaBuilder = CreateRegionFromBitmap.builder();
     byte majorOpcode = in.readCard8();
@@ -40,6 +52,11 @@ public final class CreateRegionFromBitmap implements OneWayRequest {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -51,10 +68,18 @@ public final class CreateRegionFromBitmap implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int bitmap;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造CreateRegionFromBitmapBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CreateRegionFromBitmapBuilder() {
     }
@@ -77,6 +102,11 @@ public final class CreateRegionFromBitmap implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CreateRegionFromBitmap build() {
       return new CreateRegionFromBitmap(this.region, this.bitmap);
@@ -89,22 +119,43 @@ public final class CreateRegionFromBitmap implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造CreateRegionFromBitmap实例
+   *
+   * @param region region
+   * @param bitmap bitmap
+   */
   @java.lang.SuppressWarnings("all")
   CreateRegionFromBitmap(final int region, final int bitmap) {
     this.region = region;
     this.bitmap = bitmap;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CreateRegionFromBitmap.CreateRegionFromBitmapBuilder builder() {
     return new CreateRegionFromBitmap.CreateRegionFromBitmapBuilder();
   }
 
+  /**
+   * 获取Region
+   *
+   * @return 获取到的Region
+   */
   @java.lang.SuppressWarnings("all")
   public int getRegion() {
     return this.region;
   }
 
+  /**
+   * 获取Bitmap
+   *
+   * @return 获取到的Bitmap
+   */
   @java.lang.SuppressWarnings("all")
   public int getBitmap() {
     return this.bitmap;

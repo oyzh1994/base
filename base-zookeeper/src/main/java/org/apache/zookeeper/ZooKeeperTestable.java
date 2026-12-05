@@ -25,6 +25,12 @@ class ZooKeeperTestable implements Testable {
     private final ZooKeeper zooKeeper;
     private final ClientCnxn clientCnxn;
 
+    /**
+     * 构造ZooKeeperTestable实例
+     *
+     * @param zooKeeper zooKeeper
+     * @param clientCnxn 客户端连接
+     */
     ZooKeeperTestable(ZooKeeper zooKeeper, ClientCnxn clientCnxn) {
         this.zooKeeper = zooKeeper;
         this.clientCnxn = clientCnxn;

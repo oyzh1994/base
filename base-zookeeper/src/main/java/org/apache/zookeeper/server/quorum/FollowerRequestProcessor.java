@@ -45,6 +45,12 @@ public class FollowerRequestProcessor extends ZooKeeperCriticalThread implements
 
     boolean finished = false;
 
+    /**
+     * 构造FollowerRequestProcessor实例
+     *
+     * @param zks zks
+     * @param nextProcessor 下一个Processor
+     */
     public FollowerRequestProcessor(FollowerZooKeeperServer zks,
             RequestProcessor nextProcessor) {
         super("FollowerRequestProcessor:" + zks.getServerId(), zks
@@ -105,6 +111,11 @@ public class FollowerRequestProcessor extends ZooKeeperCriticalThread implements
         JulLog.getLogger().info("FollowerRequestProcessor exited loop!");
     }
 
+    /**
+     * 处理请求
+     *
+     * @param request 请求
+     */
     public void processRequest(Request request) {
         if (!finished) {
             // Before sending the request, check if the request requires a
@@ -130,6 +141,9 @@ public class FollowerRequestProcessor extends ZooKeeperCriticalThread implements
         }
     }
 
+    /**
+     * 关闭
+     */
     public void shutdown() {
         JulLog.info("Shutting down");
         finished = true;

@@ -15,10 +15,22 @@ public final class PolyFillRectangle implements OneWayRequest {
   private final int gc;
   private final List<Rectangle> rectangles;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取PolyFillRectangle
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static PolyFillRectangle readPolyFillRectangle(X11Input in) throws IOException {
     PolyFillRectangle.PolyFillRectangleBuilder javaBuilder = PolyFillRectangle.builder();
     int javaStart = 1;
@@ -61,6 +73,11 @@ public final class PolyFillRectangle implements OneWayRequest {
     return 12 + XObject.sizeOf(rectangles);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -74,10 +91,18 @@ public final class PolyFillRectangle implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private List<Rectangle> rectangles;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12 + XObject.sizeOf(rectangles);
     }
 
+    /**
+     * 构造PolyFillRectangleBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     PolyFillRectangleBuilder() {
     }
@@ -112,6 +137,11 @@ public final class PolyFillRectangle implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public PolyFillRectangle build() {
       return new PolyFillRectangle(this.drawable, this.gc, this.rectangles);
@@ -124,6 +154,13 @@ public final class PolyFillRectangle implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造PolyFillRectangle实例
+   *
+   * @param drawable drawable
+   * @param gc gc
+   * @param rectangles rectangles
+   */
   @java.lang.SuppressWarnings("all")
   PolyFillRectangle(final int drawable, final int gc, final List<Rectangle> rectangles) {
     if (rectangles == null) {
@@ -134,21 +171,41 @@ public final class PolyFillRectangle implements OneWayRequest {
     this.rectangles = rectangles;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static PolyFillRectangle.PolyFillRectangleBuilder builder() {
     return new PolyFillRectangle.PolyFillRectangleBuilder();
   }
 
+  /**
+   * 获取Drawable
+   *
+   * @return 获取到的Drawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDrawable() {
     return this.drawable;
   }
 
+  /**
+   * 获取Gc
+   *
+   * @return 获取到的Gc
+   */
   @java.lang.SuppressWarnings("all")
   public int getGc() {
     return this.gc;
   }
 
+  /**
+   * 获取Rectangles
+   *
+   * @return 获取到的Rectangles
+   */
   @java.lang.SuppressWarnings("all")
   public List<Rectangle> getRectangles() {
     return this.rectangles;

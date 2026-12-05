@@ -93,10 +93,21 @@ public class ReferenceCountedACLCache {
         return acls;
     }
 
+    /**
+     * 获取increment索引
+     *
+     * @return 处理结果
+     */
     private long incrementIndex() {
         return ++aclIndex;
     }
 
+    /**
+     * 反序列化
+     *
+     * @param ia ia
+     * @throws IOException 异常
+     */
     public synchronized void deserialize(InputArchive ia) throws IOException {
         clear();
         int i = ia.readInt("map");
@@ -120,6 +131,12 @@ public class ReferenceCountedACLCache {
         }
     }
 
+    /**
+     * 序列化
+     *
+     * @param oa oa
+     * @throws IOException 异常
+     */
     public synchronized void serialize(OutputArchive oa) throws IOException {
         oa.writeInt(longKeyMap.size(), "map");
         Set<Map.Entry<Long, List<ACL>>> set = longKeyMap.entrySet();
@@ -134,16 +151,29 @@ public class ReferenceCountedACLCache {
         }
     }
 
+    /**
+     * 获取元素数量
+     *
+     * @return 处理结果
+     */
     public int size() {
         return aclKeyMap.size();
     }
 
+    /**
+     * 清空
+     */
     private void clear() {
         aclKeyMap.clear();
         longKeyMap.clear();
         referenceCounter.clear();
     }
 
+    /**
+     * 添加Usage
+     *
+     * @param acl acl
+     */
     public synchronized void addUsage(Long acl) {
         if (acl == OPEN_UNSAFE_ACL_ID) {
             return;
@@ -162,6 +192,11 @@ public class ReferenceCountedACLCache {
         }
     }
 
+    /**
+     * 删除Usage
+     *
+     * @param acl acl
+     */
     public synchronized void removeUsage(Long acl) {
         if (acl == OPEN_UNSAFE_ACL_ID) {
             return;
@@ -180,6 +215,9 @@ public class ReferenceCountedACLCache {
         }
     }
 
+    /**
+     * 执行purgeUnused处理
+     */
     public synchronized void purgeUnused() {
         Iterator<Map.Entry<Long, AtomicLongWithEquals>> refCountIter = referenceCounter.entrySet().iterator();
         while (refCountIter.hasNext()) {
@@ -197,6 +235,11 @@ public class ReferenceCountedACLCache {
 
         private static final long serialVersionUID = 3355155896813725462L;
 
+        /**
+         * 构造AtomicLongWithEquals实例
+         *
+         * @param i 参数
+         */
         public AtomicLongWithEquals(long i) {
             super(i);
         }
@@ -209,6 +252,12 @@ public class ReferenceCountedACLCache {
             return equals((AtomicLongWithEquals) o);
         }
 
+        /**
+         * 比较对象是否相等
+         *
+         * @param that that
+         * @return 是否满足条件
+         */
         public boolean equals(AtomicLongWithEquals that) {
             return get() == that.get();
         }

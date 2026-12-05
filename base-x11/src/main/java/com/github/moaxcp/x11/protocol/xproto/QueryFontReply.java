@@ -25,6 +25,15 @@ public final class QueryFontReply implements XReply {
   private final List<Fontprop> properties;
   private final List<Charinfo> charInfos;
 
+  /**
+   * 读取查询字体Reply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryFontReply readQueryFontReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     QueryFontReply.QueryFontReplyBuilder javaBuilder = QueryFontReply.builder();
     int length = in.readCard32();
@@ -109,6 +118,11 @@ public final class QueryFontReply implements XReply {
     return 60 + XObject.sizeOf(properties) + XObject.sizeOf(charInfos);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -144,20 +158,40 @@ public final class QueryFontReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private List<Charinfo> charInfos;
 
+    /**
+     * 获取drawDirection
+     *
+     * @param drawDirection drawDirection
+     * @return 处理结果
+     */
     public QueryFontReply.QueryFontReplyBuilder drawDirection(FontDraw drawDirection) {
       this.drawDirection = (byte) drawDirection.getValue();
       return this;
     }
 
+    /**
+     * 获取drawDirection
+     *
+     * @param drawDirection drawDirection
+     * @return 处理结果
+     */
     public QueryFontReply.QueryFontReplyBuilder drawDirection(byte drawDirection) {
       this.drawDirection = drawDirection;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 60 + XObject.sizeOf(properties) + XObject.sizeOf(charInfos);
     }
 
+    /**
+     * 构造QueryFontReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryFontReplyBuilder() {
     }
@@ -291,6 +325,11 @@ public final class QueryFontReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryFontReply build() {
       return new QueryFontReply(this.sequenceNumber, this.minBounds, this.maxBounds, this.minCharOrByte2, this.maxCharOrByte2, this.defaultChar, this.drawDirection, this.minByte1, this.maxByte1, this.allCharsExist, this.fontAscent, this.fontDescent, this.properties, this.charInfos);
@@ -303,6 +342,24 @@ public final class QueryFontReply implements XReply {
     }
   }
 
+  /**
+   * 构造QueryFontReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param minBounds 最小值Bounds
+   * @param maxBounds 最大值Bounds
+   * @param minCharOrByte2 最小值字符OrByte2
+   * @param maxCharOrByte2 最大值字符OrByte2
+   * @param defaultChar 默认值字符
+   * @param drawDirection drawDirection
+   * @param minByte1 最小值Byte1
+   * @param maxByte1 最大值Byte1
+   * @param allCharsExist allCharsExist
+   * @param fontAscent 字体Ascent
+   * @param fontDescent 字体Descent
+   * @param properties properties
+   * @param charInfos 字符Infos
+   */
   @java.lang.SuppressWarnings("all")
   QueryFontReply(final short sequenceNumber, final Charinfo minBounds, final Charinfo maxBounds, final short minCharOrByte2, final short maxCharOrByte2, final short defaultChar, final byte drawDirection, final byte minByte1, final byte maxByte1, final boolean allCharsExist, final short fontAscent, final short fontDescent, final List<Fontprop> properties, final List<Charinfo> charInfos) {
     if (minBounds == null) {
@@ -333,76 +390,151 @@ public final class QueryFontReply implements XReply {
     this.charInfos = charInfos;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryFontReply.QueryFontReplyBuilder builder() {
     return new QueryFontReply.QueryFontReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取最小值Bounds
+   *
+   * @return 获取到的最小值Bounds
+   */
   @java.lang.SuppressWarnings("all")
   public Charinfo getMinBounds() {
     return this.minBounds;
   }
 
+  /**
+   * 获取最大值Bounds
+   *
+   * @return 获取到的最大值Bounds
+   */
   @java.lang.SuppressWarnings("all")
   public Charinfo getMaxBounds() {
     return this.maxBounds;
   }
 
+  /**
+   * 获取最小值字符OrByte2
+   *
+   * @return 获取到的最小值字符OrByte2
+   */
   @java.lang.SuppressWarnings("all")
   public short getMinCharOrByte2() {
     return this.minCharOrByte2;
   }
 
+  /**
+   * 获取最大值字符OrByte2
+   *
+   * @return 获取到的最大值字符OrByte2
+   */
   @java.lang.SuppressWarnings("all")
   public short getMaxCharOrByte2() {
     return this.maxCharOrByte2;
   }
 
+  /**
+   * 获取默认值字符
+   *
+   * @return 获取到的默认值字符
+   */
   @java.lang.SuppressWarnings("all")
   public short getDefaultChar() {
     return this.defaultChar;
   }
 
+  /**
+   * 获取DrawDirection
+   *
+   * @return 获取到的DrawDirection
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDrawDirection() {
     return this.drawDirection;
   }
 
+  /**
+   * 获取最小值Byte1
+   *
+   * @return 获取到的最小值Byte1
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMinByte1() {
     return this.minByte1;
   }
 
+  /**
+   * 获取最大值Byte1
+   *
+   * @return 获取到的最大值Byte1
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMaxByte1() {
     return this.maxByte1;
   }
 
+  /**
+   * 判断是否为AllCharsExist
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isAllCharsExist() {
     return this.allCharsExist;
   }
 
+  /**
+   * 获取字体Ascent
+   *
+   * @return 获取到的字体Ascent
+   */
   @java.lang.SuppressWarnings("all")
   public short getFontAscent() {
     return this.fontAscent;
   }
 
+  /**
+   * 获取字体Descent
+   *
+   * @return 获取到的字体Descent
+   */
   @java.lang.SuppressWarnings("all")
   public short getFontDescent() {
     return this.fontDescent;
   }
 
+  /**
+   * 获取Properties
+   *
+   * @return 获取到的Properties
+   */
   @java.lang.SuppressWarnings("all")
   public List<Fontprop> getProperties() {
     return this.properties;
   }
 
+  /**
+   * 获取字符Infos
+   *
+   * @return 获取到的字符Infos
+   */
   @java.lang.SuppressWarnings("all")
   public List<Charinfo> getCharInfos() {
     return this.charInfos;

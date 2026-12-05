@@ -11,14 +11,31 @@ public final class ListProperties implements TwoWayRequest<ListPropertiesReply> 
   public static final byte OPCODE = 21;
   private final int window;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<ListPropertiesReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> ListPropertiesReply.readListPropertiesReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取列表Properties
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static ListProperties readListProperties(X11Input in) throws IOException {
     ListProperties.ListPropertiesBuilder javaBuilder = ListProperties.builder();
     byte[] pad1 = in.readPad(1);
@@ -41,6 +58,11 @@ public final class ListProperties implements TwoWayRequest<ListPropertiesReply> 
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +72,18 @@ public final class ListProperties implements TwoWayRequest<ListPropertiesReply> 
     @java.lang.SuppressWarnings("all")
     private int window;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造ListPropertiesBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ListPropertiesBuilder() {
     }
@@ -67,6 +97,11 @@ public final class ListProperties implements TwoWayRequest<ListPropertiesReply> 
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public ListProperties build() {
       return new ListProperties(this.window);
@@ -79,16 +114,31 @@ public final class ListProperties implements TwoWayRequest<ListPropertiesReply> 
     }
   }
 
+  /**
+   * 构造ListProperties实例
+   *
+   * @param window 窗口
+   */
   @java.lang.SuppressWarnings("all")
   ListProperties(final int window) {
     this.window = window;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static ListProperties.ListPropertiesBuilder builder() {
     return new ListProperties.ListPropertiesBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;

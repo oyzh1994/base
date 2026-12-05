@@ -29,6 +29,11 @@ public enum Id implements IntValue {
 
   private int value;
 
+  /**
+   * 构造Id实例
+   *
+   * @param value 值
+   */
   Id(int value) {
     this.value = value;
   }
@@ -38,6 +43,12 @@ public enum Id implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static Id getByCode(int code) {
     return byCode.get(code);
   }

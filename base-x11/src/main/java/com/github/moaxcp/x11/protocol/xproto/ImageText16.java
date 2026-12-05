@@ -17,10 +17,22 @@ public final class ImageText16 implements OneWayRequest {
   private final short y;
   private final List<Char2b> string;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取图片Text16
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ImageText16 readImageText16(X11Input in) throws IOException {
     ImageText16.ImageText16Builder javaBuilder = ImageText16.builder();
     byte stringLen = in.readByte();
@@ -63,6 +75,11 @@ public final class ImageText16 implements OneWayRequest {
     return 16 + XObject.sizeOf(string);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -80,10 +97,18 @@ public final class ImageText16 implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private List<Char2b> string;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16 + XObject.sizeOf(string);
     }
 
+    /**
+     * 构造ImageText16Builder实例
+     */
     @java.lang.SuppressWarnings("all")
     ImageText16Builder() {
     }
@@ -136,6 +161,11 @@ public final class ImageText16 implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ImageText16 build() {
       return new ImageText16(this.drawable, this.gc, this.x, this.y, this.string);
@@ -148,6 +178,15 @@ public final class ImageText16 implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造ImageText16实例
+   *
+   * @param drawable drawable
+   * @param gc gc
+   * @param x 参数
+   * @param y 参数
+   * @param string 字符串
+   */
   @java.lang.SuppressWarnings("all")
   ImageText16(final int drawable, final int gc, final short x, final short y, final List<Char2b> string) {
     if (string == null) {
@@ -160,31 +199,61 @@ public final class ImageText16 implements OneWayRequest {
     this.string = string;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ImageText16.ImageText16Builder builder() {
     return new ImageText16.ImageText16Builder();
   }
 
+  /**
+   * 获取Drawable
+   *
+   * @return 获取到的Drawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDrawable() {
     return this.drawable;
   }
 
+  /**
+   * 获取Gc
+   *
+   * @return 获取到的Gc
+   */
   @java.lang.SuppressWarnings("all")
   public int getGc() {
     return this.gc;
   }
 
+  /**
+   * 获取X
+   *
+   * @return 获取到的X
+   */
   @java.lang.SuppressWarnings("all")
   public short getX() {
     return this.x;
   }
 
+  /**
+   * 获取Y
+   *
+   * @return 获取到的Y
+   */
   @java.lang.SuppressWarnings("all")
   public short getY() {
     return this.y;
   }
 
+  /**
+   * 获取字符串
+   *
+   * @return 获取到的字符串
+   */
   @java.lang.SuppressWarnings("all")
   public List<Char2b> getString() {
     return this.string;

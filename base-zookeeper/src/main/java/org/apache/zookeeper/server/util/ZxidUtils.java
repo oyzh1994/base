@@ -19,15 +19,46 @@
 package org.apache.zookeeper.server.util;
 
 public class ZxidUtils {
+	/**
+	 * 私有构造，禁止实例化
+	 */
+	private ZxidUtils() {
+	}
+
+	/**
+	 * 从ZXID获取纪元
+	 *
+	 * @param zxid ZXID
+	 * @return 获取到的纪元
+	 */
 	static public long getEpochFromZxid(long zxid) {
 		return zxid >> 32L;
 	}
+	/**
+	 * 从ZXID获取计数器
+	 *
+	 * @param zxid ZXID
+	 * @return 获取到的计数器
+	 */
 	static public long getCounterFromZxid(long zxid) {
 		return zxid & 0xffffffffL;
 	}
+	/**
+	 * 构造ZXID
+	 *
+	 * @param epoch 纪元
+	 * @param counter 计数器
+	 * @return 处理结果
+	 */
 	static public long makeZxid(long epoch, long counter) {
 		return (epoch << 32L) | (counter & 0xffffffffL);
 	}
+	/**
+	 * 将ZXID转换为字符串
+	 *
+	 * @param zxid ZXID
+	 * @return 结果字符串
+	 */
 	static public String zxidToString(long zxid) {
 		return Long.toHexString(zxid);
 	}

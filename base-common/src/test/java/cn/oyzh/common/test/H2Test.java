@@ -16,6 +16,11 @@ import java.sql.Statement;
  */
 public class H2Test {
 
+    /**
+     * 执行test1处理
+     *
+     * @throws SQLException 异常
+     */
     @Test
     public void test1() throws SQLException {
         Connection connection = null;
@@ -38,6 +43,11 @@ public class H2Test {
         }
     }
 
+    /**
+     * 执行test2处理
+     *
+     * @throws SQLException 异常
+     */
     @Test
     public void test2() throws SQLException {
         Connection connection = null;

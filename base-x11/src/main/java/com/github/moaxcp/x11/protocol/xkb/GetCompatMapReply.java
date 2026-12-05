@@ -18,6 +18,15 @@ public final class GetCompatMapReply implements XReply {
   private final List<SymInterpret> siRtrn;
   private final List<ModDef> groupRtrn;
 
+  /**
+   * 读取GetCompat映射Reply
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static GetCompatMapReply readGetCompatMapReply(byte deviceID, short sequenceNumber, X11Input in) throws IOException {
     GetCompatMapReply.GetCompatMapReplyBuilder javaBuilder = GetCompatMapReply.builder();
     int length = in.readCard32();
@@ -76,6 +85,11 @@ public final class GetCompatMapReply implements XReply {
     return 32 + XObject.sizeOf(siRtrn) + XObject.sizeOf(groupRtrn);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -95,10 +109,18 @@ public final class GetCompatMapReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private List<ModDef> groupRtrn;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + XObject.sizeOf(siRtrn) + XObject.sizeOf(groupRtrn);
     }
 
+    /**
+     * 构造GetCompatMapReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetCompatMapReplyBuilder() {
     }
@@ -163,6 +185,11 @@ public final class GetCompatMapReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public GetCompatMapReply build() {
       return new GetCompatMapReply(this.deviceID, this.sequenceNumber, this.firstSIRtrn, this.nTotalSI, this.siRtrn, this.groupRtrn);
@@ -175,6 +202,16 @@ public final class GetCompatMapReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetCompatMapReply实例
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param firstSIRtrn firstSIRtrn
+   * @param nTotalSI n总数SI
+   * @param siRtrn siRtrn
+   * @param groupRtrn 组Rtrn
+   */
   @java.lang.SuppressWarnings("all")
   GetCompatMapReply(final byte deviceID, final short sequenceNumber, final short firstSIRtrn, final short nTotalSI, final List<SymInterpret> siRtrn, final List<ModDef> groupRtrn) {
     if (siRtrn == null) {
@@ -191,36 +228,71 @@ public final class GetCompatMapReply implements XReply {
     this.groupRtrn = groupRtrn;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static GetCompatMapReply.GetCompatMapReplyBuilder builder() {
     return new GetCompatMapReply.GetCompatMapReplyBuilder();
   }
 
+  /**
+   * 获取Device标识
+   *
+   * @return 获取到的Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceID() {
     return this.deviceID;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取FirstSIRtrn
+   *
+   * @return 获取到的FirstSIRtrn
+   */
   @java.lang.SuppressWarnings("all")
   public short getFirstSIRtrn() {
     return this.firstSIRtrn;
   }
 
+  /**
+   * 获取N总数SI
+   *
+   * @return 获取到的N总数SI
+   */
   @java.lang.SuppressWarnings("all")
   public short getNTotalSI() {
     return this.nTotalSI;
   }
 
+  /**
+   * 获取SiRtrn
+   *
+   * @return 获取到的SiRtrn
+   */
   @java.lang.SuppressWarnings("all")
   public List<SymInterpret> getSiRtrn() {
     return this.siRtrn;
   }
 
+  /**
+   * 获取组Rtrn
+   *
+   * @return 获取到的组Rtrn
+   */
   @java.lang.SuppressWarnings("all")
   public List<ModDef> getGroupRtrn() {
     return this.groupRtrn;

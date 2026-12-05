@@ -121,10 +121,23 @@ private static String AddStrings(String str1, String str2) {
   return result.toString();
 }
 
+/**
+ * 判断是否StringsEqual
+ *
+ * @param str1 str1
+ * @param str2 str2
+ * @return 是否满足条件
+ */
 private static boolean StringsEqual(String str1, String str2) {
   return str1.equals(str2);
 }
 
+/**
+ * 程序入口
+ *
+ * @param argv argv
+ * @throws Exception 异常
+ */
 public static void main(String argv[]) throws Exception {
   ZopfliOptions options=new ZopfliOptions();
   ZopfliFormat output_type = ZOPFLI_FORMAT_GZIP;

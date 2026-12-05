@@ -33,6 +33,14 @@ package org.apache.jute;
  *
  */
 public interface Index {
+    /**
+     * 判断是否done
+     *
+     * @return 是否满足条件
+     */
     public boolean done();
+    /**
+     * 执行incr处理
+     */
     public void incr();
 }

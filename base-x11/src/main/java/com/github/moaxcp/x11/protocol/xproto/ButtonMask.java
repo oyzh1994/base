@@ -27,6 +27,11 @@ public enum ButtonMask implements IntValue {
 
   private int value;
 
+  /**
+   * 构造ButtonMask实例
+   *
+   * @param value 值
+   */
   ButtonMask(int value) {
     this.value = value;
   }
@@ -36,6 +41,12 @@ public enum ButtonMask implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static ButtonMask getByCode(int code) {
     return byCode.get(code);
   }

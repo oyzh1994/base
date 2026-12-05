@@ -37,6 +37,9 @@ public class DeleteCommand extends CliCommand {
         options.addOption("v", true, "version");
     }
 
+    /**
+     * 构造DeleteCommand实例
+     */
     public DeleteCommand() {
         super("delete", "[-v version] path");
     }
@@ -55,6 +58,12 @@ public class DeleteCommand extends CliCommand {
         return this;
     }
 
+    /**
+     * 执行retainCompatibility处理
+     *
+     * @param cmdArgs 命令参数
+     * @throws ParseException 异常
+     */
     private void retainCompatibility(String[] cmdArgs) throws ParseException {
         // delete path [version]
         if (args.length > 2) {

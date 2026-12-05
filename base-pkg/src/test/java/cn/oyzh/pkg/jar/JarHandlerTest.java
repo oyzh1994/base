@@ -29,6 +29,11 @@ public class JarHandlerTest {
     @Rule
     public final TemporaryFolder temporaryFolder = new TemporaryFolder();
 
+    /**
+     * 执行packagesProcessed目录处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void packagesProcessedDirectory() throws Exception {
         Path sourceJar = temporaryFolder.newFile("application.jar").toPath();
@@ -77,6 +82,15 @@ public class JarHandlerTest {
         assertTrue(Files.size(Path.of(config.getCompactMainJar())) > 0);
     }
 
+    /**
+     * 创建ApplicationJar
+     *
+     * @param target 目标
+     * @param emptyLib emptyLib
+     * @param keptLib keptLib
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     private Path createApplicationJar(Path target, Path emptyLib, Path keptLib) throws IOException {
         try (JarOutputStream output = new JarOutputStream(Files.newOutputStream(target), manifest())) {
             addText(output, "BOOT-INF/classes/fxml/removed.fxml",
@@ -93,6 +107,13 @@ public class JarHandlerTest {
         return target;
     }
 
+    /**
+     * 创建ApplicationTinyJar
+     *
+     * @param target 目标
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     private Path createApplicationTinyJar(Path target) throws IOException {
         try (JarOutputStream output = new JarOutputStream(Files.newOutputStream(target), manifest())) {
             addText(output, "fxml/removed.fxml", "<!-- 已停用 -->\n<!-- <VBox/> -->\n");
@@ -104,6 +125,14 @@ public class JarHandlerTest {
         return target;
     }
 
+    /**
+     * 创建Jar
+     *
+     * @param name 名称
+     * @param hasClass has类
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     private Path createJar(String name, boolean hasClass) throws IOException {
         Path jar = temporaryFolder.newFile(name).toPath();
         try (JarOutputStream output = new JarOutputStream(Files.newOutputStream(jar), manifest())) {
@@ -114,6 +143,11 @@ public class JarHandlerTest {
         return jar;
     }
 
+    /**
+     * 获取manifest
+     *
+     * @return 处理结果
+     */
     private Manifest manifest() {
         Manifest manifest = new Manifest();
         manifest.getMainAttributes().put(Attributes.Name.MANIFEST_VERSION, "1.0");
@@ -121,12 +155,28 @@ public class JarHandlerTest {
         return manifest;
     }
 
+    /**
+     * 添加文本
+     *
+     * @param output 输出
+     * @param name 名称
+     * @param value 值
+     * @throws IOException 异常
+     */
     private void addText(JarOutputStream output, String name, String value) throws IOException {
         output.putNextEntry(new JarEntry(name));
         output.write(value.getBytes(StandardCharsets.UTF_8));
         output.closeEntry();
     }
 
+    /**
+     * 添加文件
+     *
+     * @param output 输出
+     * @param name 名称
+     * @param source 来源
+     * @throws IOException 异常
+     */
     private void addFile(JarOutputStream output, String name, Path source) throws IOException {
         output.putNextEntry(new JarEntry(name));
         try (InputStream input = Files.newInputStream(source)) {

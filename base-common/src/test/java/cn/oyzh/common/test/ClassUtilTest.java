@@ -14,6 +14,12 @@ import java.util.function.Predicate;
  */
 public class ClassUtilTest {
 
+    /**
+     * 执行test1处理
+     *
+     * @throws IOException 异常
+     * @throws ClassNotFoundException 异常
+     */
     @Test
     public void test1() throws IOException, ClassNotFoundException {
         ClassUtil.scanClasses("cn.oyzh", new Predicate<Class<?>>() {

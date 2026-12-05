@@ -19,10 +19,22 @@ public final class SetCompatMap implements OneWayRequest {
   private final List<SymInterpret> si;
   private final List<ModDef> groupMaps;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetCompat映射
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetCompatMap readSetCompatMap(X11Input in) throws IOException {
     SetCompatMap.SetCompatMapBuilder javaBuilder = SetCompatMap.builder();
     byte majorOpcode = in.readCard8();
@@ -82,6 +94,11 @@ public final class SetCompatMap implements OneWayRequest {
     return 16 + XObject.sizeOf(si) + XObject.sizeOf(groupMaps);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -101,10 +118,18 @@ public final class SetCompatMap implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private List<ModDef> groupMaps;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16 + XObject.sizeOf(si) + XObject.sizeOf(groupMaps);
     }
 
+    /**
+     * 构造SetCompatMapBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetCompatMapBuilder() {
     }
@@ -169,6 +194,11 @@ public final class SetCompatMap implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetCompatMap build() {
       return new SetCompatMap(this.deviceSpec, this.recomputeActions, this.truncateSI, this.firstSI, this.si, this.groupMaps);
@@ -181,6 +211,16 @@ public final class SetCompatMap implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetCompatMap实例
+   *
+   * @param deviceSpec deviceSpec
+   * @param recomputeActions recomputeActions
+   * @param truncateSI truncateSI
+   * @param firstSI firstSI
+   * @param si si
+   * @param groupMaps 组Maps
+   */
   @java.lang.SuppressWarnings("all")
   SetCompatMap(final short deviceSpec, final boolean recomputeActions, final boolean truncateSI, final short firstSI, final List<SymInterpret> si, final List<ModDef> groupMaps) {
     if (si == null) {
@@ -197,36 +237,71 @@ public final class SetCompatMap implements OneWayRequest {
     this.groupMaps = groupMaps;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetCompatMap.SetCompatMapBuilder builder() {
     return new SetCompatMap.SetCompatMapBuilder();
   }
 
+  /**
+   * 获取DeviceSpec
+   *
+   * @return 获取到的DeviceSpec
+   */
   @java.lang.SuppressWarnings("all")
   public short getDeviceSpec() {
     return this.deviceSpec;
   }
 
+  /**
+   * 判断是否为RecomputeActions
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isRecomputeActions() {
     return this.recomputeActions;
   }
 
+  /**
+   * 判断是否为TruncateSI
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isTruncateSI() {
     return this.truncateSI;
   }
 
+  /**
+   * 获取FirstSI
+   *
+   * @return 获取到的FirstSI
+   */
   @java.lang.SuppressWarnings("all")
   public short getFirstSI() {
     return this.firstSI;
   }
 
+  /**
+   * 获取Si
+   *
+   * @return 获取到的Si
+   */
   @java.lang.SuppressWarnings("all")
   public List<SymInterpret> getSi() {
     return this.si;
   }
 
+  /**
+   * 获取组Maps
+   *
+   * @return 获取到的组Maps
+   */
   @java.lang.SuppressWarnings("all")
   public List<ModDef> getGroupMaps() {
     return this.groupMaps;

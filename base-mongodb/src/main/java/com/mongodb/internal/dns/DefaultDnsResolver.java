@@ -48,26 +48,22 @@ public final class DefaultDnsResolver implements DnsResolver {
 
     private final DnsClient dnsClient;
 
+    /**
+     * 构造DefaultDnsResolver实例
+     */
     public DefaultDnsResolver() {
         this(DEFAULT_DNS_CLIENT);
     }
 
+    /**
+     * 构造DefaultDnsResolver实例
+     *
+     * @param dnsClient dns客户端
+     */
     public DefaultDnsResolver(@Nullable final DnsClient dnsClient) {
         this.dnsClient = dnsClient == null ? DEFAULT_DNS_CLIENT : dnsClient;
     }
 
-    /*
-      The format of SRV record is
-        priority weight port target.
-      e.g.
-        0 5 5060 example.com.
-
-      The priority and weight are ignored, and we just concatenate the host (after removing the ending '.') and port with a
-      ':' in between, as expected by ServerAddress.
-
-      It's required that the srvHost has at least three parts (e.g. foo.bar.baz) and that all of the resolved hosts have a parent
-      domain equal to the domain of the srvHost.
-    */
     @Override
     public List<String> resolveHostFromSrvRecords(final String srvHost, final String srvServiceName) {
         String srvHostDomain = srvHost.substring(srvHost.indexOf('.') + 1);
@@ -98,6 +94,13 @@ public final class DefaultDnsResolver implements DnsResolver {
         return hosts;
     }
 
+    /**
+     * 判断是否same父级Domain
+     *
+     * @param srvHostDomainParts srv主机DomainParts
+     * @param resolvedHostDomain resolved主机Domain
+     * @return 是否满足条件
+     */
     private static boolean sameParentDomain(final List<String> srvHostDomainParts, final String resolvedHostDomain) {
         List<String> resolvedHostDomainParts = asList(resolvedHostDomain.split("\\."));
         if (srvHostDomainParts.size() > resolvedHostDomainParts.size()) {
@@ -107,11 +110,6 @@ public final class DefaultDnsResolver implements DnsResolver {
                 .equals(srvHostDomainParts);
     }
 
-    /*
-      A TXT record is just a string
-      We require each to be one or more query parameters for a MongoDB connection string.
-      Here we concatenate TXT records together with a '&' separator as required by connection strings
-    */
     @Override
     public String resolveAdditionalQueryParametersFromTxtRecords(final String host) {
         try {

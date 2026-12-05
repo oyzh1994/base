@@ -19,6 +19,13 @@ public final class KeyType implements XStruct {
   private final List<KTMapEntry> map;
   private final List<ModDef> preserve;
 
+  /**
+   * 读取键类型
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static KeyType readKeyType(X11Input in) throws IOException {
     KeyType.KeyTypeBuilder javaBuilder = KeyType.builder();
     byte modsMask = in.readCard8();
@@ -64,6 +71,11 @@ public final class KeyType implements XStruct {
     }
   }
 
+  /**
+   * 判断是否为ModsMaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isModsMaskEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -76,6 +88,11 @@ public final class KeyType implements XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为ModsModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isModsModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -88,6 +105,11 @@ public final class KeyType implements XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为ModsVmodsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isModsVmodsEnabled(VMod... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -105,6 +127,11 @@ public final class KeyType implements XStruct {
     return 8 + XObject.sizeOf(map) + XObject.sizeOf(preserve);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -126,6 +153,11 @@ public final class KeyType implements XStruct {
     @java.lang.SuppressWarnings("all")
     private List<ModDef> preserve;
 
+    /**
+     * 判断是否为ModsMaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isModsMaskEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -138,6 +170,11 @@ public final class KeyType implements XStruct {
       return true;
     }
 
+    /**
+     * 获取modsMaskEnable
+     *
+     * @return 处理结果
+     */
     public KeyType.KeyTypeBuilder modsMaskEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         modsMask((byte) m.enableFor(modsMask));
@@ -145,6 +182,11 @@ public final class KeyType implements XStruct {
       return this;
     }
 
+    /**
+     * 获取modsMaskDisable
+     *
+     * @return 处理结果
+     */
     public KeyType.KeyTypeBuilder modsMaskDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         modsMask((byte) m.disableFor(modsMask));
@@ -152,6 +194,11 @@ public final class KeyType implements XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为ModsModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isModsModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -164,6 +211,11 @@ public final class KeyType implements XStruct {
       return true;
     }
 
+    /**
+     * 获取modsModsEnable
+     *
+     * @return 处理结果
+     */
     public KeyType.KeyTypeBuilder modsModsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         modsMods((byte) m.enableFor(modsMods));
@@ -171,6 +223,11 @@ public final class KeyType implements XStruct {
       return this;
     }
 
+    /**
+     * 获取modsModsDisable
+     *
+     * @return 处理结果
+     */
     public KeyType.KeyTypeBuilder modsModsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         modsMods((byte) m.disableFor(modsMods));
@@ -178,6 +235,11 @@ public final class KeyType implements XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为ModsVmodsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isModsVmodsEnabled(VMod... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -190,6 +252,11 @@ public final class KeyType implements XStruct {
       return true;
     }
 
+    /**
+     * 获取modsVmodsEnable
+     *
+     * @return 处理结果
+     */
     public KeyType.KeyTypeBuilder modsVmodsEnable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         modsVmods((short) m.enableFor(modsVmods));
@@ -197,6 +264,11 @@ public final class KeyType implements XStruct {
       return this;
     }
 
+    /**
+     * 获取modsVmodsDisable
+     *
+     * @return 处理结果
+     */
     public KeyType.KeyTypeBuilder modsVmodsDisable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         modsVmods((short) m.disableFor(modsVmods));
@@ -204,10 +276,18 @@ public final class KeyType implements XStruct {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8 + XObject.sizeOf(map) + XObject.sizeOf(preserve);
     }
 
+    /**
+     * 构造KeyTypeBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     KeyTypeBuilder() {
     }
@@ -281,6 +361,11 @@ public final class KeyType implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public KeyType build() {
       return new KeyType(this.modsMask, this.modsMods, this.modsVmods, this.numLevels, this.hasPreserve, this.map, this.preserve);
@@ -293,6 +378,17 @@ public final class KeyType implements XStruct {
     }
   }
 
+  /**
+   * 构造KeyType实例
+   *
+   * @param modsMask modsMask
+   * @param modsMods modsMods
+   * @param modsVmods modsVmods
+   * @param numLevels 数值Levels
+   * @param hasPreserve hasPreserve
+   * @param map 映射
+   * @param preserve preserve
+   */
   @java.lang.SuppressWarnings("all")
   KeyType(final byte modsMask, final byte modsMods, final short modsVmods, final byte numLevels, final boolean hasPreserve, final List<KTMapEntry> map, final List<ModDef> preserve) {
     if (map == null) {
@@ -310,41 +406,81 @@ public final class KeyType implements XStruct {
     this.preserve = preserve;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static KeyType.KeyTypeBuilder builder() {
     return new KeyType.KeyTypeBuilder();
   }
 
+  /**
+   * 获取ModsMask
+   *
+   * @return 获取到的ModsMask
+   */
   @java.lang.SuppressWarnings("all")
   public byte getModsMask() {
     return this.modsMask;
   }
 
+  /**
+   * 获取ModsMods
+   *
+   * @return 获取到的ModsMods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getModsMods() {
     return this.modsMods;
   }
 
+  /**
+   * 获取ModsVmods
+   *
+   * @return 获取到的ModsVmods
+   */
   @java.lang.SuppressWarnings("all")
   public short getModsVmods() {
     return this.modsVmods;
   }
 
+  /**
+   * 获取数值Levels
+   *
+   * @return 获取到的数值Levels
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNumLevels() {
     return this.numLevels;
   }
 
+  /**
+   * 判断是否为HasPreserve
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isHasPreserve() {
     return this.hasPreserve;
   }
 
+  /**
+   * 获取映射
+   *
+   * @return 获取到的映射
+   */
   @java.lang.SuppressWarnings("all")
   public List<KTMapEntry> getMap() {
     return this.map;
   }
 
+  /**
+   * 获取Preserve
+   *
+   * @return 获取到的Preserve
+   */
   @java.lang.SuppressWarnings("all")
   public List<ModDef> getPreserve() {
     return this.preserve;

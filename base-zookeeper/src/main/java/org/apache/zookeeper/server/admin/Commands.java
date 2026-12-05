@@ -129,6 +129,9 @@ public class Commands {
      * Reset all connection statistics.
      */
     public static class CnxnStatResetCommand extends CommandBase {
+        /**
+         * 构造CnxnStatResetCommand实例
+         */
         public CnxnStatResetCommand() {
             super(Arrays.asList("connection_stat_reset", "crst"));
         }
@@ -147,6 +150,9 @@ public class Commands {
      * @see ZooKeeperServer#getConf()
      */
     public static class ConfCommand extends CommandBase {
+        /**
+         * 构造ConfCommand实例
+         */
         public ConfCommand() {
             super(Arrays.asList("configuration", "conf", "config"));
         }
@@ -165,6 +171,9 @@ public class Commands {
      * @see org.apache.zookeeper.server.ServerCnxn#getConnectionInfo(boolean)
      */
     public static class ConsCommand extends CommandBase {
+        /**
+         * 构造ConsCommand实例
+         */
         public ConsCommand() {
             super(Arrays.asList("connections", "cons"));
         }
@@ -181,6 +190,9 @@ public class Commands {
      * Information on ZK datadir and snapdir size in bytes
      */
     public static class DirsCommand extends CommandBase {
+        /**
+         * 构造DirsCommand实例
+         */
         public DirsCommand() {
             super(Arrays.asList("dirs"));
         }
@@ -204,6 +216,9 @@ public class Commands {
      * @see ZooKeeperServer#getEphemerals()
      */
     public static class DumpCommand extends CommandBase {
+        /**
+         * 构造DumpCommand实例
+         */
         public DumpCommand() {
             super(Arrays.asList("dump"));
         }
@@ -221,6 +236,9 @@ public class Commands {
      * All defined environment variables.
      */
     public static class EnvCommand extends CommandBase {
+        /**
+         * 构造EnvCommand实例
+         */
         public EnvCommand() {
             super(Arrays.asList("environment", "env", "envi"));
         }
@@ -240,6 +258,9 @@ public class Commands {
      *   - "tracemask": Long
      */
     public static class GetTraceMaskCommand extends CommandBase {
+        /**
+         * 构造GetTraceMaskCommand实例
+         */
         public GetTraceMaskCommand() {
             super(Arrays.asList("get_trace_mask", "gtmk"));
         }
@@ -257,6 +278,9 @@ public class Commands {
      *   - "is_read_only": Boolean
      */
     public static class IsroCommand extends CommandBase {
+        /**
+         * 构造IsroCommand实例
+         */
         public IsroCommand() {
             super(Arrays.asList("is_read_only", "isro"));
         }
@@ -293,6 +317,9 @@ public class Commands {
      *   - "pending_syncs": Integer (leader only)
      */
     public static class MonitorCommand extends CommandBase {
+        /**
+         * 构造MonitorCommand实例
+         */
         public MonitorCommand() {
             super(Arrays.asList("monitor", "mntr"));
         }
@@ -343,6 +370,9 @@ public class Commands {
      * No-op command, check if the server is running
      */
     public static class RuokCommand extends CommandBase {
+        /**
+         * 构造RuokCommand实例
+         */
         public RuokCommand() {
             super(Arrays.asList("ruok"));
         }
@@ -360,6 +390,9 @@ public class Commands {
      *   - "tracemask": Long
      */
     public static class SetTraceMaskCommand extends CommandBase {
+        /**
+         * 构造SetTraceMaskCommand实例
+         */
         public SetTraceMaskCommand() {
             super(Arrays.asList("set_trace_mask", "stmk"));
         }
@@ -396,6 +429,9 @@ public class Commands {
      *   - "node_count": Integer
      */
     public static class SrvrCommand extends CommandBase {
+        /**
+         * 构造SrvrCommand实例
+         */
         public SrvrCommand() {
             super(Arrays.asList("server_stats", "srvr"));
         }
@@ -422,6 +458,9 @@ public class Commands {
      * Same as SrvrCommand but has extra "connections" entry.
      */
     public static class StatCommand extends SrvrCommand {
+        /**
+         * 构造StatCommand实例
+         */
         public StatCommand() {
             super(Arrays.asList("stats", "stat"));
         }
@@ -438,6 +477,9 @@ public class Commands {
      * Resets server statistics.
      */
     public static class StatResetCommand extends CommandBase {
+        /**
+         * 构造StatResetCommand实例
+         */
         public StatResetCommand() {
             super(Arrays.asList("stat_reset", "srst"));
         }
@@ -456,6 +498,9 @@ public class Commands {
      * @see DataTree#getWatches()
      */
     public static class WatchCommand extends CommandBase {
+        /**
+         * 构造WatchCommand实例
+         */
         public WatchCommand() {
             super(Arrays.asList("watches", "wchc"));
         }
@@ -475,6 +520,9 @@ public class Commands {
      * @see DataTree#getWatchesByPath()
      */
     public static class WatchesByPathCommand extends CommandBase {
+        /**
+         * 构造WatchesByPathCommand实例
+         */
         public WatchesByPathCommand() {
             super(Arrays.asList("watches_by_path", "wchp"));
         }
@@ -493,6 +541,9 @@ public class Commands {
      * @see DataTree#getWatchesSummary()
      */
     public static class WatchSummaryCommand extends CommandBase {
+        /**
+         * 构造WatchSummaryCommand实例
+         */
         public WatchSummaryCommand() {
             super(Arrays.asList("watch_summary", "wchs"));
         }
@@ -506,5 +557,8 @@ public class Commands {
         }
     }
 
+    /**
+     * 构造Commands实例
+     */
     private Commands() {}
 }

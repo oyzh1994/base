@@ -12,10 +12,22 @@ public final class CopyGC implements OneWayRequest {
   private final int dstGc;
   private final int valueMask;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取复制GC
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CopyGC readCopyGC(X11Input in) throws IOException {
     CopyGC.CopyGCBuilder javaBuilder = CopyGC.builder();
     byte[] pad1 = in.readPad(1);
@@ -39,6 +51,11 @@ public final class CopyGC implements OneWayRequest {
     out.writeCard32(valueMask);
   }
 
+  /**
+   * 判断是否为值MaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isValueMaskEnabled(Gc... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -56,6 +73,11 @@ public final class CopyGC implements OneWayRequest {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -69,11 +91,22 @@ public final class CopyGC implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int valueMask;
 
+    /**
+     * 获取值Mask
+     *
+     * @param valueMask 值Mask
+     * @return 处理结果
+     */
     private CopyGC.CopyGCBuilder valueMask(int valueMask) {
       this.valueMask = valueMask;
       return this;
     }
 
+    /**
+     * 判断是否为值MaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isValueMaskEnabled(Gc... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -86,6 +119,11 @@ public final class CopyGC implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取值MaskEnable
+     *
+     * @return 处理结果
+     */
     private CopyGC.CopyGCBuilder valueMaskEnable(Gc... maskEnums) {
       for (Gc m : maskEnums) {
         valueMask((int) m.enableFor(valueMask));
@@ -93,6 +131,11 @@ public final class CopyGC implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取值MaskDisable
+     *
+     * @return 处理结果
+     */
     private CopyGC.CopyGCBuilder valueMaskDisable(Gc... maskEnums) {
       for (Gc m : maskEnums) {
         valueMask((int) m.disableFor(valueMask));
@@ -100,10 +143,18 @@ public final class CopyGC implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造CopyGCBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CopyGCBuilder() {
     }
@@ -126,6 +177,11 @@ public final class CopyGC implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CopyGC build() {
       return new CopyGC(this.srcGc, this.dstGc, this.valueMask);
@@ -138,6 +194,13 @@ public final class CopyGC implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造CopyGC实例
+   *
+   * @param srcGc srcGc
+   * @param dstGc dstGc
+   * @param valueMask 值Mask
+   */
   @java.lang.SuppressWarnings("all")
   CopyGC(final int srcGc, final int dstGc, final int valueMask) {
     this.srcGc = srcGc;
@@ -145,21 +208,41 @@ public final class CopyGC implements OneWayRequest {
     this.valueMask = valueMask;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CopyGC.CopyGCBuilder builder() {
     return new CopyGC.CopyGCBuilder();
   }
 
+  /**
+   * 获取SrcGc
+   *
+   * @return 获取到的SrcGc
+   */
   @java.lang.SuppressWarnings("all")
   public int getSrcGc() {
     return this.srcGc;
   }
 
+  /**
+   * 获取DstGc
+   *
+   * @return 获取到的DstGc
+   */
   @java.lang.SuppressWarnings("all")
   public int getDstGc() {
     return this.dstGc;
   }
 
+  /**
+   * 获取值Mask
+   *
+   * @return 获取到的值Mask
+   */
   @java.lang.SuppressWarnings("all")
   public int getValueMask() {
     return this.valueMask;

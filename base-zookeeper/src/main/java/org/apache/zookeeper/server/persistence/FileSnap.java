@@ -55,6 +55,11 @@ public class FileSnap implements SnapShot {
     private static final long dbId=-1;
     public final static int SNAP_MAGIC
         = ByteBuffer.wrap("ZKSN".getBytes()).getInt();
+    /**
+     * 构造FileSnap实例
+     *
+     * @param snapDir snap目录
+     */
     public FileSnap(File snapDir) {
         this.snapDir = snapDir;
     }
@@ -236,11 +241,6 @@ public class FileSnap implements SnapShot {
         }
     }
 
-    /**
-     * synchronized close just so that if serialize is in place
-     * the close operation will block and will wait till serialize
-     * is done and will set the close flag
-     */
     @Override
     public synchronized void close() throws IOException {
         close = true;

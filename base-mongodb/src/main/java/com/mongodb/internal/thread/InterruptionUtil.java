@@ -72,6 +72,9 @@ public final class InterruptionUtil {
         }
     }
 
+    /**
+     * 构造InterruptionUtil实例
+     */
     private InterruptionUtil() {
     }
 }

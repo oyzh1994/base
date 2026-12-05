@@ -40,6 +40,11 @@ import static org.apache.zookeeper.common.X509Exception.TrustManagerException;
  * Utility code for X509 handling
  */
 public class X509Util {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private X509Util() {
+    }
 
     /**
      * @deprecated Use {@link ZKConfig#SSL_KEYSTORE_LOCATION}
@@ -72,6 +77,12 @@ public class X509Util {
     @Deprecated
     public static final String SSL_AUTHPROVIDER = "zookeeper.ssl.authProvider";
 
+    /**
+     * 创建SSL上下文
+     *
+     * @return 处理结果
+     * @throws SSLContextException 异常
+     */
     public static SSLContext createSSLContext() throws SSLContextException {
         /**
          * Since Configuration initializes the key store and trust store related
@@ -82,6 +93,13 @@ public class X509Util {
         return createSSLContext(config);
     }
 
+    /**
+     * 创建SSL上下文
+     *
+     * @param config 配置
+     * @return 处理结果
+     * @throws SSLContextException 异常
+     */
     public static SSLContext createSSLContext(ZKConfig config) throws SSLContextException {
         KeyManager[] keyManagers = null;
         TrustManager[] trustManagers = null;
@@ -139,6 +157,14 @@ public class X509Util {
         return sslContext;
     }
 
+    /**
+     * 创建键Manager
+     *
+     * @param keyStoreLocation 键StoreLocation
+     * @param keyStorePassword 键Store密码
+     * @return 处理结果
+     * @throws KeyManagerException 异常
+     */
     public static X509KeyManager createKeyManager(String keyStoreLocation, String keyStorePassword)
             throws KeyManagerException {
         FileInputStream inputStream = null;
@@ -169,6 +195,14 @@ public class X509Util {
         }
     }
 
+    /**
+     * 创建TrustManager
+     *
+     * @param trustStoreLocation trustStoreLocation
+     * @param trustStorePassword trustStore密码
+     * @return 处理结果
+     * @throws TrustManagerException 异常
+     */
     public static X509TrustManager createTrustManager(String trustStoreLocation, String trustStorePassword)
             throws TrustManagerException {
         FileInputStream inputStream = null;

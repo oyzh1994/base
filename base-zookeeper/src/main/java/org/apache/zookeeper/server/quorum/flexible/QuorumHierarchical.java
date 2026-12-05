@@ -77,11 +77,22 @@ public class QuorumHierarchical implements QuorumVerifier {
 
     private long version = 0;
 
+    /**
+     * 获取哈希码
+     *
+     * @return 判断是否成立
+     */
     public int hashCode() {
          assert false : "hashCode not designed";
          return 42; // any arbitrary constant will do
     }
 
+   /**
+    * 比较对象是否相等
+    *
+    * @param o 参数
+    * @return 是否满足条件
+    */
    public boolean equals(Object o){
        if (!(o instanceof QuorumHierarchical)) {
            return false;
@@ -234,9 +245,19 @@ public class QuorumHierarchical implements QuorumVerifier {
         computeGroupWeight();
     }
 
+    /**
+     * 获取AllMembers
+     *
+     * @return 获取到的AllMembers
+     */
     public Map<Long, QuorumServer> getAllMembers() {
        return allMembers;
     }
+    /**
+     * 转换为字符串
+     *
+     * @return 结果字符串
+     */
     public String toString(){
        StringWriter sw = new StringWriter();
 
@@ -356,18 +377,38 @@ public class QuorumHierarchical implements QuorumVerifier {
             return false;
         }
     }
+    /**
+     * 获取VotingMembers
+     *
+     * @return 获取到的VotingMembers
+     */
     public Map<Long, QuorumServer> getVotingMembers() {
        return participatingMembers;
    }
 
+   /**
+    * 获取ObservingMembers
+    *
+    * @return 获取到的ObservingMembers
+    */
    public Map<Long, QuorumServer> getObservingMembers() {
        return observingMembers;
    }
 
+   /**
+    * 获取版本
+    *
+    * @return 获取到的版本
+    */
    public long getVersion() {
        return version;
    }
 
+   /**
+    * 设置版本
+    *
+    * @param ver ver
+    */
    public void setVersion(long ver) {
        version = ver;
    }

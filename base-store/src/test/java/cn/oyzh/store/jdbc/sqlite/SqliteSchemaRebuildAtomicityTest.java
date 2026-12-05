@@ -39,6 +39,11 @@ public class SqliteSchemaRebuildAtomicityTest {
 
     private Path database;
 
+    /**
+     * 初始化测试环境
+     *
+     * @throws Exception 异常
+     */
     @Before
     public void setUp() throws Exception {
         this.databaseDir = Files.createTempDirectory("base-store-rebuild-atomicity-");
@@ -55,6 +60,11 @@ public class SqliteSchemaRebuildAtomicityTest {
         JdbcManager.dialect = JdbcDialect.SQLITE;
     }
 
+    /**
+     * 清理测试环境
+     *
+     * @throws IOException 异常
+     */
     @After
     public void tearDown() throws IOException {
         JdbcManager.destroy();
@@ -65,6 +75,11 @@ public class SqliteSchemaRebuildAtomicityTest {
         }
     }
 
+    /**
+     * 执行failedSchemaRebuildRollsBackCompletely处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void failedSchemaRebuildRollsBackCompletely() throws Exception {
         try {
@@ -85,6 +100,12 @@ public class SqliteSchemaRebuildAtomicityTest {
         }
     }
 
+    /**
+     * 获取列Definitions
+     *
+     * @return 结果字符串
+     * @throws Exception 异常
+     */
     private List<String> columnDefinitions() throws Exception {
         List<String> columns = new ArrayList<>();
         try (Connection connection = DriverManager.getConnection("jdbc:sqlite:" + this.database);
@@ -98,6 +119,12 @@ public class SqliteSchemaRebuildAtomicityTest {
         return columns;
     }
 
+    /**
+     * 获取rows
+     *
+     * @return 结果字符串
+     * @throws Exception 异常
+     */
     private List<String> rows() throws Exception {
         List<String> rows = new ArrayList<>();
         try (Connection connection = DriverManager.getConnection("jdbc:sqlite:" + this.database);
@@ -111,6 +138,12 @@ public class SqliteSchemaRebuildAtomicityTest {
         return rows;
     }
 
+    /**
+     * 备份表数量
+     *
+     * @return 处理结果
+     * @throws Exception 异常
+     */
     private long backupTableCount() throws Exception {
         try (Connection connection = DriverManager.getConnection("jdbc:sqlite:" + this.database);
              Statement statement = connection.createStatement();
@@ -121,6 +154,11 @@ public class SqliteSchemaRebuildAtomicityTest {
         }
     }
 
+    /**
+     * 删除Quietly
+     *
+     * @param path 路径
+     */
     private void deleteQuietly(Path path) {
         try {
             Files.deleteIfExists(path);
@@ -157,6 +195,14 @@ public class SqliteSchemaRebuildAtomicityTest {
         }
     }
 
+    /**
+     * 获取列
+     *
+     * @param name 名称
+     * @param type 类型
+     * @param primaryKey primary键
+     * @return 处理结果
+     */
     private static ColumnDefinition column(String name, String type, boolean primaryKey) {
         ColumnDefinition definition = new ColumnDefinition();
         definition.setColumnName(name);

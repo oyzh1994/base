@@ -13,6 +13,15 @@ public final class AllocColorReply implements XReply {
   private final short blue;
   private final int pixel;
 
+  /**
+   * 读取Alloc颜色Reply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static AllocColorReply readAllocColorReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     AllocColorReply.AllocColorReplyBuilder javaBuilder = AllocColorReply.builder();
     int length = in.readCard32();
@@ -48,6 +57,11 @@ public final class AllocColorReply implements XReply {
     return 20;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -65,10 +79,18 @@ public final class AllocColorReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int pixel;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 20;
     }
 
+    /**
+     * 构造AllocColorReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     AllocColorReplyBuilder() {
     }
@@ -118,6 +140,11 @@ public final class AllocColorReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public AllocColorReply build() {
       return new AllocColorReply(this.sequenceNumber, this.red, this.green, this.blue, this.pixel);
@@ -130,6 +157,15 @@ public final class AllocColorReply implements XReply {
     }
   }
 
+  /**
+   * 构造AllocColorReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param red red
+   * @param green green
+   * @param blue blue
+   * @param pixel pixel
+   */
   @java.lang.SuppressWarnings("all")
   AllocColorReply(final short sequenceNumber, final short red, final short green, final short blue, final int pixel) {
     this.sequenceNumber = sequenceNumber;
@@ -139,31 +175,61 @@ public final class AllocColorReply implements XReply {
     this.pixel = pixel;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static AllocColorReply.AllocColorReplyBuilder builder() {
     return new AllocColorReply.AllocColorReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Red
+   *
+   * @return 获取到的Red
+   */
   @java.lang.SuppressWarnings("all")
   public short getRed() {
     return this.red;
   }
 
+  /**
+   * 获取Green
+   *
+   * @return 获取到的Green
+   */
   @java.lang.SuppressWarnings("all")
   public short getGreen() {
     return this.green;
   }
 
+  /**
+   * 获取Blue
+   *
+   * @return 获取到的Blue
+   */
   @java.lang.SuppressWarnings("all")
   public short getBlue() {
     return this.blue;
   }
 
+  /**
+   * 获取Pixel
+   *
+   * @return 获取到的Pixel
+   */
   @java.lang.SuppressWarnings("all")
   public int getPixel() {
     return this.pixel;

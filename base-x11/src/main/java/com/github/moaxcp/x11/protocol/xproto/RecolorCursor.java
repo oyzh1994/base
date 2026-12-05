@@ -16,10 +16,22 @@ public final class RecolorCursor implements OneWayRequest {
   private final short backGreen;
   private final short backBlue;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取RecolorCursor
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static RecolorCursor readRecolorCursor(X11Input in) throws IOException {
     RecolorCursor.RecolorCursorBuilder javaBuilder = RecolorCursor.builder();
     byte[] pad1 = in.readPad(1);
@@ -60,6 +72,11 @@ public final class RecolorCursor implements OneWayRequest {
     return 20;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -81,10 +98,18 @@ public final class RecolorCursor implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private short backBlue;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 20;
     }
 
+    /**
+     * 构造RecolorCursorBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     RecolorCursorBuilder() {
     }
@@ -152,6 +177,11 @@ public final class RecolorCursor implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public RecolorCursor build() {
       return new RecolorCursor(this.cursor, this.foreRed, this.foreGreen, this.foreBlue, this.backRed, this.backGreen, this.backBlue);
@@ -164,6 +194,17 @@ public final class RecolorCursor implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造RecolorCursor实例
+   *
+   * @param cursor cursor
+   * @param foreRed foreRed
+   * @param foreGreen foreGreen
+   * @param foreBlue foreBlue
+   * @param backRed backRed
+   * @param backGreen backGreen
+   * @param backBlue backBlue
+   */
   @java.lang.SuppressWarnings("all")
   RecolorCursor(final int cursor, final short foreRed, final short foreGreen, final short foreBlue, final short backRed, final short backGreen, final short backBlue) {
     this.cursor = cursor;
@@ -175,41 +216,81 @@ public final class RecolorCursor implements OneWayRequest {
     this.backBlue = backBlue;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static RecolorCursor.RecolorCursorBuilder builder() {
     return new RecolorCursor.RecolorCursorBuilder();
   }
 
+  /**
+   * 获取Cursor
+   *
+   * @return 获取到的Cursor
+   */
   @java.lang.SuppressWarnings("all")
   public int getCursor() {
     return this.cursor;
   }
 
+  /**
+   * 获取ForeRed
+   *
+   * @return 获取到的ForeRed
+   */
   @java.lang.SuppressWarnings("all")
   public short getForeRed() {
     return this.foreRed;
   }
 
+  /**
+   * 获取ForeGreen
+   *
+   * @return 获取到的ForeGreen
+   */
   @java.lang.SuppressWarnings("all")
   public short getForeGreen() {
     return this.foreGreen;
   }
 
+  /**
+   * 获取ForeBlue
+   *
+   * @return 获取到的ForeBlue
+   */
   @java.lang.SuppressWarnings("all")
   public short getForeBlue() {
     return this.foreBlue;
   }
 
+  /**
+   * 获取BackRed
+   *
+   * @return 获取到的BackRed
+   */
   @java.lang.SuppressWarnings("all")
   public short getBackRed() {
     return this.backRed;
   }
 
+  /**
+   * 获取BackGreen
+   *
+   * @return 获取到的BackGreen
+   */
   @java.lang.SuppressWarnings("all")
   public short getBackGreen() {
     return this.backGreen;
   }
 
+  /**
+   * 获取BackBlue
+   *
+   * @return 获取到的BackBlue
+   */
   @java.lang.SuppressWarnings("all")
   public short getBackBlue() {
     return this.backBlue;

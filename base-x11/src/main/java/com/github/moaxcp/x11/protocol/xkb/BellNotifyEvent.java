@@ -33,6 +33,15 @@ public final class BellNotifyEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取BellNotify事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static BellNotifyEvent readBellNotifyEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     BellNotifyEvent.BellNotifyEventBuilder javaBuilder = BellNotifyEvent.builder();
     byte xkbType = in.readCard8();
@@ -88,6 +97,11 @@ public final class BellNotifyEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -123,20 +137,40 @@ public final class BellNotifyEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private boolean eventOnly;
 
+    /**
+     * 获取bell类
+     *
+     * @param bellClass bell类
+     * @return 处理结果
+     */
     public BellNotifyEvent.BellNotifyEventBuilder bellClass(BellClassResult bellClass) {
       this.bellClass = (byte) bellClass.getValue();
       return this;
     }
 
+    /**
+     * 获取bell类
+     *
+     * @param bellClass bell类
+     * @return 处理结果
+     */
     public BellNotifyEvent.BellNotifyEventBuilder bellClass(byte bellClass) {
       this.bellClass = bellClass;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造BellNotifyEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     BellNotifyEventBuilder() {
     }
@@ -258,6 +292,11 @@ public final class BellNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public BellNotifyEvent build() {
       return new BellNotifyEvent(this.firstEventOffset, this.sentEvent, this.xkbType, this.sequenceNumber, this.time, this.deviceID, this.bellClass, this.bellID, this.percent, this.pitch, this.duration, this.name, this.window, this.eventOnly);
@@ -270,6 +309,24 @@ public final class BellNotifyEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造BellNotifyEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param xkbType xkb类型
+   * @param sequenceNumber sequence数值
+   * @param time 时间
+   * @param deviceID device标识
+   * @param bellClass bell类
+   * @param bellID bell标识
+   * @param percent percent
+   * @param pitch pitch
+   * @param duration 时长
+   * @param name 名称
+   * @param window 窗口
+   * @param eventOnly 事件Only
+   */
   @java.lang.SuppressWarnings("all")
   BellNotifyEvent(final byte firstEventOffset, final boolean sentEvent, final byte xkbType, final short sequenceNumber, final int time, final byte deviceID, final byte bellClass, final byte bellID, final byte percent, final short pitch, final short duration, final int name, final int window, final boolean eventOnly) {
     this.firstEventOffset = firstEventOffset;
@@ -288,76 +345,151 @@ public final class BellNotifyEvent implements XEvent {
     this.eventOnly = eventOnly;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static BellNotifyEvent.BellNotifyEventBuilder builder() {
     return new BellNotifyEvent.BellNotifyEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Xkb类型
+   *
+   * @return 获取到的Xkb类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getXkbType() {
     return this.xkbType;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取时间
+   *
+   * @return 获取到的时间
+   */
   @java.lang.SuppressWarnings("all")
   public int getTime() {
     return this.time;
   }
 
+  /**
+   * 获取Device标识
+   *
+   * @return 获取到的Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceID() {
     return this.deviceID;
   }
 
+  /**
+   * 获取Bell类
+   *
+   * @return 获取到的Bell类
+   */
   @java.lang.SuppressWarnings("all")
   public byte getBellClass() {
     return this.bellClass;
   }
 
+  /**
+   * 获取Bell标识
+   *
+   * @return 获取到的Bell标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getBellID() {
     return this.bellID;
   }
 
+  /**
+   * 获取Percent
+   *
+   * @return 获取到的Percent
+   */
   @java.lang.SuppressWarnings("all")
   public byte getPercent() {
     return this.percent;
   }
 
+  /**
+   * 获取Pitch
+   *
+   * @return 获取到的Pitch
+   */
   @java.lang.SuppressWarnings("all")
   public short getPitch() {
     return this.pitch;
   }
 
+  /**
+   * 获取时长
+   *
+   * @return 获取到的时长
+   */
   @java.lang.SuppressWarnings("all")
   public short getDuration() {
     return this.duration;
   }
 
+  /**
+   * 获取名称
+   *
+   * @return 获取到的名称
+   */
   @java.lang.SuppressWarnings("all")
   public int getName() {
     return this.name;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 判断是否为事件Only
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isEventOnly() {
     return this.eventOnly;

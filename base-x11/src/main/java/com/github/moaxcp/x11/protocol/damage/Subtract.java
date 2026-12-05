@@ -12,10 +12,22 @@ public final class Subtract implements OneWayRequest {
   private final int repair;
   private final int parts;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Subtract
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Subtract readSubtract(X11Input in) throws IOException {
     Subtract.SubtractBuilder javaBuilder = Subtract.builder();
     byte majorOpcode = in.readCard8();
@@ -44,6 +56,11 @@ public final class Subtract implements OneWayRequest {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -57,10 +74,18 @@ public final class Subtract implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int parts;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造SubtractBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SubtractBuilder() {
     }
@@ -92,6 +117,11 @@ public final class Subtract implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Subtract build() {
       return new Subtract(this.damage, this.repair, this.parts);
@@ -104,6 +134,13 @@ public final class Subtract implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造Subtract实例
+   *
+   * @param damage damage
+   * @param repair repair
+   * @param parts parts
+   */
   @java.lang.SuppressWarnings("all")
   Subtract(final int damage, final int repair, final int parts) {
     this.damage = damage;
@@ -111,21 +148,41 @@ public final class Subtract implements OneWayRequest {
     this.parts = parts;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Subtract.SubtractBuilder builder() {
     return new Subtract.SubtractBuilder();
   }
 
+  /**
+   * 获取Damage
+   *
+   * @return 获取到的Damage
+   */
   @java.lang.SuppressWarnings("all")
   public int getDamage() {
     return this.damage;
   }
 
+  /**
+   * 获取Repair
+   *
+   * @return 获取到的Repair
+   */
   @java.lang.SuppressWarnings("all")
   public int getRepair() {
     return this.repair;
   }
 
+  /**
+   * 获取Parts
+   *
+   * @return 获取到的Parts
+   */
   @java.lang.SuppressWarnings("all")
   public int getParts() {
     return this.parts;

@@ -33,10 +33,18 @@ public class DeleteAllCommand extends CliCommand {
     private static Options options = new Options();
     private String[] args;
 
+    /**
+     * 构造DeleteAllCommand实例
+     */
     public DeleteAllCommand() {
         this("deleteall");
     }
 
+    /**
+     * 构造DeleteAllCommand实例
+     *
+     * @param cmdStr 命令字符串
+     */
     public DeleteAllCommand(String cmdStr) {
         super(cmdStr, "path");
     }
@@ -63,6 +71,9 @@ public class DeleteAllCommand extends CliCommand {
         return false;
     }
     
+    /**
+     * 打印Deprecated警告
+     */
     private void printDeprecatedWarning() {
         if("rmr".equals(args[0])) {
             err.println("The command 'rmr' has been deprecated. " +

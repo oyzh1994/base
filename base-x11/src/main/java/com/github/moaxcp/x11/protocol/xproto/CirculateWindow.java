@@ -11,10 +11,22 @@ public final class CirculateWindow implements OneWayRequest {
   private final byte direction;
   private final int window;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Circulate窗口
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CirculateWindow readCirculateWindow(X11Input in) throws IOException {
     CirculateWindow.CirculateWindowBuilder javaBuilder = CirculateWindow.builder();
     byte direction = in.readCard8();
@@ -38,6 +50,11 @@ public final class CirculateWindow implements OneWayRequest {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -49,20 +66,40 @@ public final class CirculateWindow implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int window;
 
+    /**
+     * 获取direction
+     *
+     * @param direction direction
+     * @return 处理结果
+     */
     public CirculateWindow.CirculateWindowBuilder direction(Circulate direction) {
       this.direction = (byte) direction.getValue();
       return this;
     }
 
+    /**
+     * 获取direction
+     *
+     * @param direction direction
+     * @return 处理结果
+     */
     public CirculateWindow.CirculateWindowBuilder direction(byte direction) {
       this.direction = direction;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造CirculateWindowBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CirculateWindowBuilder() {
     }
@@ -76,6 +113,11 @@ public final class CirculateWindow implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CirculateWindow build() {
       return new CirculateWindow(this.direction, this.window);
@@ -88,22 +130,43 @@ public final class CirculateWindow implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造CirculateWindow实例
+   *
+   * @param direction direction
+   * @param window 窗口
+   */
   @java.lang.SuppressWarnings("all")
   CirculateWindow(final byte direction, final int window) {
     this.direction = direction;
     this.window = window;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CirculateWindow.CirculateWindowBuilder builder() {
     return new CirculateWindow.CirculateWindowBuilder();
   }
 
+  /**
+   * 获取Direction
+   *
+   * @return 获取到的Direction
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDirection() {
     return this.direction;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;

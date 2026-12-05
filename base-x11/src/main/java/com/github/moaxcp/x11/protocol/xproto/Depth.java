@@ -13,6 +13,13 @@ public final class Depth implements XStruct {
   private final byte depth;
   private final List<Visualtype> visuals;
 
+  /**
+   * 读取Depth
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Depth readDepth(X11Input in) throws IOException {
     Depth.DepthBuilder javaBuilder = Depth.builder();
     byte depth = in.readCard8();
@@ -45,6 +52,11 @@ public final class Depth implements XStruct {
     return 8 + XObject.sizeOf(visuals);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -56,10 +68,18 @@ public final class Depth implements XStruct {
     @java.lang.SuppressWarnings("all")
     private List<Visualtype> visuals;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8 + XObject.sizeOf(visuals);
     }
 
+    /**
+     * 构造DepthBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     DepthBuilder() {
     }
@@ -85,6 +105,11 @@ public final class Depth implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Depth build() {
       return new Depth(this.depth, this.visuals);
@@ -97,6 +122,12 @@ public final class Depth implements XStruct {
     }
   }
 
+  /**
+   * 构造Depth实例
+   *
+   * @param depth depth
+   * @param visuals visuals
+   */
   @java.lang.SuppressWarnings("all")
   Depth(final byte depth, final List<Visualtype> visuals) {
     if (visuals == null) {
@@ -106,16 +137,31 @@ public final class Depth implements XStruct {
     this.visuals = visuals;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Depth.DepthBuilder builder() {
     return new Depth.DepthBuilder();
   }
 
+  /**
+   * 获取Depth
+   *
+   * @return 获取到的Depth
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDepth() {
     return this.depth;
   }
 
+  /**
+   * 获取Visuals
+   *
+   * @return 获取到的Visuals
+   */
   @java.lang.SuppressWarnings("all")
   public List<Visualtype> getVisuals() {
     return this.visuals;

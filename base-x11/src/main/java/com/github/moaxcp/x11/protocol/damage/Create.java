@@ -12,10 +12,22 @@ public final class Create implements OneWayRequest {
   private final int drawable;
   private final byte level;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取创建
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Create readCreate(X11Input in) throws IOException {
     Create.CreateBuilder javaBuilder = Create.builder();
     byte majorOpcode = in.readCard8();
@@ -46,6 +58,11 @@ public final class Create implements OneWayRequest {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -59,20 +76,40 @@ public final class Create implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte level;
 
+    /**
+     * 获取级别
+     *
+     * @param level 级别
+     * @return 处理结果
+     */
     public Create.CreateBuilder level(ReportLevel level) {
       this.level = (byte) level.getValue();
       return this;
     }
 
+    /**
+     * 获取级别
+     *
+     * @param level 级别
+     * @return 处理结果
+     */
     public Create.CreateBuilder level(byte level) {
       this.level = level;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造CreateBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CreateBuilder() {
     }
@@ -95,6 +132,11 @@ public final class Create implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Create build() {
       return new Create(this.damage, this.drawable, this.level);
@@ -107,6 +149,13 @@ public final class Create implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造Create实例
+   *
+   * @param damage damage
+   * @param drawable drawable
+   * @param level 级别
+   */
   @java.lang.SuppressWarnings("all")
   Create(final int damage, final int drawable, final byte level) {
     this.damage = damage;
@@ -114,21 +163,41 @@ public final class Create implements OneWayRequest {
     this.level = level;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Create.CreateBuilder builder() {
     return new Create.CreateBuilder();
   }
 
+  /**
+   * 获取Damage
+   *
+   * @return 获取到的Damage
+   */
   @java.lang.SuppressWarnings("all")
   public int getDamage() {
     return this.damage;
   }
 
+  /**
+   * 获取Drawable
+   *
+   * @return 获取到的Drawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDrawable() {
     return this.drawable;
   }
 
+  /**
+   * 获取级别
+   *
+   * @return 获取到的级别
+   */
   @java.lang.SuppressWarnings("all")
   public byte getLevel() {
     return this.level;

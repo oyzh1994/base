@@ -47,6 +47,11 @@ public enum VMod implements IntValue {
 
   private int value;
 
+  /**
+   * 构造VMod实例
+   *
+   * @param value 值
+   */
   VMod(int value) {
     this.value = value;
   }
@@ -56,6 +61,12 @@ public enum VMod implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static VMod getByCode(int code) {
     return byCode.get(code);
   }

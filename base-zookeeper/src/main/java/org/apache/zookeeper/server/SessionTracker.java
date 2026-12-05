@@ -34,16 +34,47 @@ import java.util.Set;
  */
 public interface SessionTracker {
     public static interface Session {
+        /**
+         * 获取会话标识
+         *
+         * @return 获取到的会话标识
+         */
         long getSessionId();
+        /**
+         * 获取超时时间
+         *
+         * @return 获取到的超时时间
+         */
         int getTimeout();
+        /**
+         * 判断是否为Closing
+         *
+         * @return 是否满足条件
+         */
         boolean isClosing();
     }
     public static interface SessionExpirer {
+        /**
+         * 执行expire处理
+         *
+         * @param session 会话
+         */
         void expire(Session session);
 
+        /**
+         * 获取服务端标识
+         *
+         * @return 获取到的服务端标识
+         */
         long getServerId();
     }
 
+    /**
+     * 创建会话
+     *
+     * @param sessionTimeout 会话超时时间
+     * @return 处理结果
+     */
     long createSession(int sessionTimeout);
 
     /**
@@ -120,6 +151,13 @@ public interface SessionTracker {
             throws SessionExpiredException,
             SessionMovedException;
 
+    /**
+     * 设置Owner
+     *
+     * @param id 标识
+     * @param owner owner
+     * @throws SessionExpiredException 异常
+     */
     void setOwner(long id, Object owner) throws SessionExpiredException;
 
     /**

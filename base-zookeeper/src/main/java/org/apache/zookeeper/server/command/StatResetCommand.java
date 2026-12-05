@@ -23,6 +23,12 @@ import org.apache.zookeeper.server.ServerCnxn;
 import java.io.PrintWriter;
 
 public class StatResetCommand extends AbstractFourLetterCommand {
+    /**
+     * 构造StatResetCommand实例
+     *
+     * @param pw pw
+     * @param serverCnxn 服务端连接
+     */
     public StatResetCommand(PrintWriter pw, ServerCnxn serverCnxn) {
         super(pw, serverCnxn);
     }

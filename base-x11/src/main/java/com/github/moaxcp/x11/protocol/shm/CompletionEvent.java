@@ -27,6 +27,15 @@ public final class CompletionEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取Completion事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CompletionEvent readCompletionEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     CompletionEvent.CompletionEventBuilder javaBuilder = CompletionEvent.builder();
     byte[] pad1 = in.readPad(1);
@@ -68,6 +77,11 @@ public final class CompletionEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -91,10 +105,18 @@ public final class CompletionEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private int offset;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造CompletionEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CompletionEventBuilder() {
     }
@@ -171,6 +193,11 @@ public final class CompletionEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CompletionEvent build() {
       return new CompletionEvent(this.firstEventOffset, this.sentEvent, this.sequenceNumber, this.drawable, this.minorEvent, this.majorEvent, this.shmseg, this.offset);
@@ -183,6 +210,18 @@ public final class CompletionEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造CompletionEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param sequenceNumber sequence数值
+   * @param drawable drawable
+   * @param minorEvent minor事件
+   * @param majorEvent major事件
+   * @param shmseg shmseg
+   * @param offset 偏移量
+   */
   @java.lang.SuppressWarnings("all")
   CompletionEvent(final byte firstEventOffset, final boolean sentEvent, final short sequenceNumber, final int drawable, final short minorEvent, final byte majorEvent, final int shmseg, final int offset) {
     this.firstEventOffset = firstEventOffset;
@@ -195,46 +234,91 @@ public final class CompletionEvent implements XEvent {
     this.offset = offset;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CompletionEvent.CompletionEventBuilder builder() {
     return new CompletionEvent.CompletionEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Drawable
+   *
+   * @return 获取到的Drawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDrawable() {
     return this.drawable;
   }
 
+  /**
+   * 获取Minor事件
+   *
+   * @return 获取到的Minor事件
+   */
   @java.lang.SuppressWarnings("all")
   public short getMinorEvent() {
     return this.minorEvent;
   }
 
+  /**
+   * 获取Major事件
+   *
+   * @return 获取到的Major事件
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMajorEvent() {
     return this.majorEvent;
   }
 
+  /**
+   * 获取Shmseg
+   *
+   * @return 获取到的Shmseg
+   */
   @java.lang.SuppressWarnings("all")
   public int getShmseg() {
     return this.shmseg;
   }
 
+  /**
+   * 获取偏移量
+   *
+   * @return 获取到的偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public int getOffset() {
     return this.offset;

@@ -15,6 +15,11 @@ import java.util.function.Predicate;
  * @since 2026-09-07
  */
 public class CoverUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private CoverUtil() {
+    }
 
     /**
      * 获取项目类路径

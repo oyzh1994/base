@@ -19,6 +19,11 @@ public enum CMDetail implements IntValue {
 
   private int value;
 
+  /**
+   * 构造CMDetail实例
+   *
+   * @param value 值
+   */
   CMDetail(int value) {
     this.value = value;
   }
@@ -28,6 +33,12 @@ public enum CMDetail implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static CMDetail getByCode(int code) {
     return byCode.get(code);
   }

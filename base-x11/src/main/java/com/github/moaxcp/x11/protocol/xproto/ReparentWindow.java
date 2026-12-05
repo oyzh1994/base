@@ -13,10 +13,22 @@ public final class ReparentWindow implements OneWayRequest {
   private final short x;
   private final short y;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Reparent窗口
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ReparentWindow readReparentWindow(X11Input in) throws IOException {
     ReparentWindow.ReparentWindowBuilder javaBuilder = ReparentWindow.builder();
     byte[] pad1 = in.readPad(1);
@@ -48,6 +60,11 @@ public final class ReparentWindow implements OneWayRequest {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -63,10 +80,18 @@ public final class ReparentWindow implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private short y;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造ReparentWindowBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ReparentWindowBuilder() {
     }
@@ -107,6 +132,11 @@ public final class ReparentWindow implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ReparentWindow build() {
       return new ReparentWindow(this.window, this.parent, this.x, this.y);
@@ -119,6 +149,14 @@ public final class ReparentWindow implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造ReparentWindow实例
+   *
+   * @param window 窗口
+   * @param parent 父级
+   * @param x 参数
+   * @param y 参数
+   */
   @java.lang.SuppressWarnings("all")
   ReparentWindow(final int window, final int parent, final short x, final short y) {
     this.window = window;
@@ -127,26 +165,51 @@ public final class ReparentWindow implements OneWayRequest {
     this.y = y;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ReparentWindow.ReparentWindowBuilder builder() {
     return new ReparentWindow.ReparentWindowBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取父级
+   *
+   * @return 获取到的父级
+   */
   @java.lang.SuppressWarnings("all")
   public int getParent() {
     return this.parent;
   }
 
+  /**
+   * 获取X
+   *
+   * @return 获取到的X
+   */
   @java.lang.SuppressWarnings("all")
   public short getX() {
     return this.x;
   }
 
+  /**
+   * 获取Y
+   *
+   * @return 获取到的Y
+   */
   @java.lang.SuppressWarnings("all")
   public short getY() {
     return this.y;

@@ -10,10 +10,22 @@ public final class SetCloseDownMode implements OneWayRequest {
   public static final byte OPCODE = 112;
   private final byte mode;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetCloseDown模式
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetCloseDownMode readSetCloseDownMode(X11Input in) throws IOException {
     SetCloseDownMode.SetCloseDownModeBuilder javaBuilder = SetCloseDownMode.builder();
     byte mode = in.readCard8();
@@ -34,6 +46,11 @@ public final class SetCloseDownMode implements OneWayRequest {
     return 4;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -43,24 +60,49 @@ public final class SetCloseDownMode implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte mode;
 
+    /**
+     * 获取模式
+     *
+     * @param mode 模式
+     * @return 结果集合
+     */
     public SetCloseDownMode.SetCloseDownModeBuilder mode(CloseDown mode) {
       this.mode = (byte) mode.getValue();
       return this;
     }
 
+    /**
+     * 获取模式
+     *
+     * @param mode 模式
+     * @return 结果集合
+     */
     public SetCloseDownMode.SetCloseDownModeBuilder mode(byte mode) {
       this.mode = mode;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 4;
     }
 
+    /**
+     * 构造SetCloseDownModeBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetCloseDownModeBuilder() {
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetCloseDownMode build() {
       return new SetCloseDownMode(this.mode);
@@ -73,16 +115,31 @@ public final class SetCloseDownMode implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetCloseDownMode实例
+   *
+   * @param mode 模式
+   */
   @java.lang.SuppressWarnings("all")
   SetCloseDownMode(final byte mode) {
     this.mode = mode;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetCloseDownMode.SetCloseDownModeBuilder builder() {
     return new SetCloseDownMode.SetCloseDownModeBuilder();
   }
 
+  /**
+   * 获取模式
+   *
+   * @return 获取到的模式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMode() {
     return this.mode;

@@ -12,14 +12,31 @@ public final class GetMonitors implements TwoWayRequest<GetMonitorsReply> {
   private final int window;
   private final boolean getActive;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetMonitorsReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetMonitorsReply.readGetMonitorsReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetMonitors
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetMonitors readGetMonitors(X11Input in) throws IOException {
     GetMonitors.GetMonitorsBuilder javaBuilder = GetMonitors.builder();
     byte majorOpcode = in.readCard8();
@@ -47,6 +64,11 @@ public final class GetMonitors implements TwoWayRequest<GetMonitorsReply> {
     return 9;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -58,10 +80,18 @@ public final class GetMonitors implements TwoWayRequest<GetMonitorsReply> {
     @java.lang.SuppressWarnings("all")
     private boolean getActive;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 9;
     }
 
+    /**
+     * 构造GetMonitorsBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetMonitorsBuilder() {
     }
@@ -84,6 +114,11 @@ public final class GetMonitors implements TwoWayRequest<GetMonitorsReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetMonitors build() {
       return new GetMonitors(this.window, this.getActive);
@@ -96,22 +131,43 @@ public final class GetMonitors implements TwoWayRequest<GetMonitorsReply> {
     }
   }
 
+  /**
+   * 构造GetMonitors实例
+   *
+   * @param window 窗口
+   * @param getActive getActive
+   */
   @java.lang.SuppressWarnings("all")
   GetMonitors(final int window, final boolean getActive) {
     this.window = window;
     this.getActive = getActive;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetMonitors.GetMonitorsBuilder builder() {
     return new GetMonitors.GetMonitorsBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 判断是否为GetActive
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isGetActive() {
     return this.getActive;

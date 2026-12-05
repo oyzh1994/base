@@ -10,6 +10,13 @@ public final class OverlayKey implements XStruct {
   private final byte[] over;
   private final byte[] under;
 
+  /**
+   * 读取Overlay键
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static OverlayKey readOverlayKey(X11Input in) throws IOException {
     OverlayKey.OverlayKeyBuilder javaBuilder = OverlayKey.builder();
     byte[] over = in.readChar(4);
@@ -30,6 +37,11 @@ public final class OverlayKey implements XStruct {
     return 0 + 1 * over.length + 1 * under.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -41,10 +53,18 @@ public final class OverlayKey implements XStruct {
     @java.lang.SuppressWarnings("all")
     private byte[] under;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 0 + 1 * over.length + 1 * under.length;
     }
 
+    /**
+     * 构造OverlayKeyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     OverlayKeyBuilder() {
     }
@@ -73,6 +93,11 @@ public final class OverlayKey implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public OverlayKey build() {
       return new OverlayKey(this.over, this.under);
@@ -85,6 +110,12 @@ public final class OverlayKey implements XStruct {
     }
   }
 
+  /**
+   * 构造OverlayKey实例
+   *
+   * @param over over
+   * @param under under
+   */
   @java.lang.SuppressWarnings("all")
   OverlayKey(final byte[] over, final byte[] under) {
     if (over == null) {
@@ -97,16 +128,31 @@ public final class OverlayKey implements XStruct {
     this.under = under;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static OverlayKey.OverlayKeyBuilder builder() {
     return new OverlayKey.OverlayKeyBuilder();
   }
 
+  /**
+   * 获取Over
+   *
+   * @return 获取到的Over
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getOver() {
     return this.over;
   }
 
+  /**
+   * 获取Under
+   *
+   * @return 获取到的Under
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getUnder() {
     return this.under;

@@ -8,6 +8,11 @@ public final class ClientMessageData16 implements ClientMessageDataUnion {
   private final short[] data16;
   private final byte format = 16;
 
+  /**
+   * 构造ClientMessageData16实例
+   *
+   * @param data16 data16
+   */
   public ClientMessageData16(short[] data16) {
     if (data16 == null) {
       throw new java.lang.NullPointerException("data16 is marked non-null but is null");
@@ -28,15 +33,31 @@ public final class ClientMessageData16 implements ClientMessageDataUnion {
     return PLUGIN_NAME;
   }
 
+  /**
+   * 写入
+   *
+   * @param out out
+   * @throws IOException 异常
+   */
   public void write(X11Output out) throws IOException {
     out.writeCard16(data16);
   }
 
+  /**
+   * 获取Data16
+   *
+   * @return 获取到的Data16
+   */
   @java.lang.SuppressWarnings("all")
   public short[] getData16() {
     return this.data16;
   }
 
+  /**
+   * 获取格式
+   *
+   * @return 获取到的格式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFormat() {
     return this.format;

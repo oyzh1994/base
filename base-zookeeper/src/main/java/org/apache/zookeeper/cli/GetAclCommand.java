@@ -41,6 +41,9 @@ public class GetAclCommand extends CliCommand {
         options.addOption("s", false, "stats");
     }
 
+    /**
+     * 构造GetAclCommand实例
+     */
     public GetAclCommand() {
         super("getAcl", "[-s] path");
     }
@@ -73,6 +76,12 @@ public class GetAclCommand extends CliCommand {
         return false;
     }
 
+    /**
+     * 获取Perm字符串
+     *
+     * @param perms perms
+     * @return 获取到的Perm字符串
+     */
     private static String getPermString(int perms) {
         StringBuilder p = new StringBuilder();
         if ((perms & ZooDefs.Perms.CREATE) != 0) {

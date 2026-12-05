@@ -12,6 +12,9 @@ import java.util.Locale;
  */
 public class I18nTest1 {
 
+    /**
+     * 执行test1处理
+     */
     @Test
     public void test1() {
         System.out.println(Locale.PRC.toString());

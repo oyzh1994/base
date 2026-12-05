@@ -13,14 +13,31 @@ public final class CreateMode implements TwoWayRequest<CreateModeReply> {
   private final ModeInfo modeInfo;
   private final byte[] name;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<CreateModeReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> CreateModeReply.readCreateModeReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取创建模式
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CreateMode readCreateMode(X11Input in) throws IOException {
     CreateMode.CreateModeBuilder javaBuilder = CreateMode.builder();
     int javaStart = 1;
@@ -56,6 +73,11 @@ public final class CreateMode implements TwoWayRequest<CreateModeReply> {
     return 40 + 1 * name.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -69,10 +91,18 @@ public final class CreateMode implements TwoWayRequest<CreateModeReply> {
     @java.lang.SuppressWarnings("all")
     private byte[] name;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 40 + 1 * name.length;
     }
 
+    /**
+     * 构造CreateModeBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CreateModeBuilder() {
     }
@@ -110,6 +140,11 @@ public final class CreateMode implements TwoWayRequest<CreateModeReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CreateMode build() {
       return new CreateMode(this.window, this.modeInfo, this.name);
@@ -122,6 +157,13 @@ public final class CreateMode implements TwoWayRequest<CreateModeReply> {
     }
   }
 
+  /**
+   * 构造CreateMode实例
+   *
+   * @param window 窗口
+   * @param modeInfo 模式信息
+   * @param name 名称
+   */
   @java.lang.SuppressWarnings("all")
   CreateMode(final int window, final ModeInfo modeInfo, final byte[] name) {
     if (modeInfo == null) {
@@ -135,21 +177,41 @@ public final class CreateMode implements TwoWayRequest<CreateModeReply> {
     this.name = name;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CreateMode.CreateModeBuilder builder() {
     return new CreateMode.CreateModeBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取模式信息
+   *
+   * @return 获取到的模式信息
+   */
   @java.lang.SuppressWarnings("all")
   public ModeInfo getModeInfo() {
     return this.modeInfo;
   }
 
+  /**
+   * 获取名称
+   *
+   * @return 获取到的名称
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getName() {
     return this.name;

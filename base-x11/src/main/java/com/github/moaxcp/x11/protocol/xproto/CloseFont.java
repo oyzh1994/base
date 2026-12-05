@@ -10,10 +10,22 @@ public final class CloseFont implements OneWayRequest {
   public static final byte OPCODE = 46;
   private final int font;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Close字体
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CloseFont readCloseFont(X11Input in) throws IOException {
     CloseFont.CloseFontBuilder javaBuilder = CloseFont.builder();
     byte[] pad1 = in.readPad(1);
@@ -36,6 +48,11 @@ public final class CloseFont implements OneWayRequest {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -45,10 +62,18 @@ public final class CloseFont implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int font;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造CloseFontBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CloseFontBuilder() {
     }
@@ -62,6 +87,11 @@ public final class CloseFont implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CloseFont build() {
       return new CloseFont(this.font);
@@ -74,16 +104,31 @@ public final class CloseFont implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造CloseFont实例
+   *
+   * @param font 字体
+   */
   @java.lang.SuppressWarnings("all")
   CloseFont(final int font) {
     this.font = font;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CloseFont.CloseFontBuilder builder() {
     return new CloseFont.CloseFontBuilder();
   }
 
+  /**
+   * 获取字体
+   *
+   * @return 获取到的字体
+   */
   @java.lang.SuppressWarnings("all")
   public int getFont() {
     return this.font;

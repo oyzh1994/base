@@ -47,6 +47,12 @@ public class ClientCnxnSocketNIO extends ClientCnxnSocket {
 
     private SocketAddress remoteSocketAddress;
 
+    /**
+     * 构造ClientCnxnSocketNIO实例
+     *
+     * @param clientConfig 客户端配置
+     * @throws IOException 异常
+     */
     public ClientCnxnSocketNIO(ZKClientConfig clientConfig) throws IOException {
         this.clientConfig = clientConfig;
         initProperties();
@@ -155,6 +161,13 @@ public class ClientCnxnSocketNIO extends ClientCnxnSocket {
         }
     }
 
+    /**
+     * 查找Sendable数据包
+     *
+     * @param outgoingQueue outgoing队列
+     * @param tunneledAuthInProgres tunneledAuthInProgres
+     * @return 处理结果
+     */
     private Packet findSendablePacket(LinkedBlockingDeque<Packet> outgoingQueue,
                                       boolean tunneledAuthInProgres) {
         if (outgoingQueue.isEmpty()) {
@@ -294,28 +307,19 @@ public class ClientCnxnSocketNIO extends ClientCnxnSocket {
         incomingBuffer = lenBuffer;
     }
 
-    /**
-     * Returns the address to which the socket is connected.
-     *
-     * @return ip address of the remote side of the connection or null if not
-     *         connected
-     */
     @Override
     SocketAddress getRemoteSocketAddress() {
         return remoteSocketAddress;
     }
 
-    /**
-     * Returns the local address to which the socket is bound.
-     *
-     * @return ip address of the remote side of the connection or null if not
-     *         connected
-     */
     @Override
     SocketAddress getLocalSocketAddress() {
         return localSocketAddress;
     }
 
+    /**
+     * 更新Socket地址列表
+     */
     private void updateSocketAddresses() {
         Socket socket = ((SocketChannel) sockKey.channel()).socket();
         localSocketAddress = socket.getLocalSocketAddress();
@@ -332,6 +336,9 @@ public class ClientCnxnSocketNIO extends ClientCnxnSocket {
         wakeupCnxn();
     }
 
+    /**
+     * 执行wakeup连接处理
+     */
     private synchronized void wakeupCnxn() {
         selector.wakeup();
     }
@@ -369,7 +376,6 @@ public class ClientCnxnSocketNIO extends ClientCnxnSocket {
         selected.clear();
     }
 
-    //TODO should this be synchronized?
     @Override
     void testableCloseSocket() throws IOException {
         JulLog.info("testableCloseSocket() called");
@@ -386,6 +392,9 @@ public class ClientCnxnSocketNIO extends ClientCnxnSocket {
         enableWrite();
     }
 
+    /**
+     * 启用写入
+     */
     synchronized void enableWrite() {
         int i = sockKey.interestOps();
         if ((i & SelectionKey.OP_WRITE) == 0) {
@@ -393,6 +402,9 @@ public class ClientCnxnSocketNIO extends ClientCnxnSocket {
         }
     }
 
+    /**
+     * 禁用写入
+     */
     private synchronized void disableWrite() {
         int i = sockKey.interestOps();
         if ((i & SelectionKey.OP_WRITE) != 0) {
@@ -400,6 +412,9 @@ public class ClientCnxnSocketNIO extends ClientCnxnSocket {
         }
     }
 
+    /**
+     * 启用读取
+     */
     synchronized private void enableRead() {
         int i = sockKey.interestOps();
         if ((i & SelectionKey.OP_READ) == 0) {
@@ -412,6 +427,11 @@ public class ClientCnxnSocketNIO extends ClientCnxnSocket {
         sockKey.interestOps(SelectionKey.OP_READ | SelectionKey.OP_WRITE);
     }
 
+    /**
+     * 获取Selector
+     *
+     * @return 获取到的Selector
+     */
     Selector getSelector() {
         return selector;
     }

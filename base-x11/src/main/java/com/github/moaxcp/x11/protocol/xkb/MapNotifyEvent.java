@@ -44,6 +44,15 @@ public final class MapNotifyEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取映射Notify事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static MapNotifyEvent readMapNotifyEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     MapNotifyEvent.MapNotifyEventBuilder javaBuilder = MapNotifyEvent.builder();
     byte xkbType = in.readCard8();
@@ -127,6 +136,11 @@ public final class MapNotifyEvent implements XEvent {
     out.writePad(2);
   }
 
+  /**
+   * 判断是否为ChangedEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isChangedEnabled(MapPart... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -139,6 +153,11 @@ public final class MapNotifyEvent implements XEvent {
     return true;
   }
 
+  /**
+   * 判断是否为VirtualModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isVirtualModsEnabled(VMod... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -156,6 +175,11 @@ public final class MapNotifyEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -213,6 +237,11 @@ public final class MapNotifyEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private short virtualMods;
 
+    /**
+     * 判断是否为ChangedEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isChangedEnabled(MapPart... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -225,6 +254,11 @@ public final class MapNotifyEvent implements XEvent {
       return true;
     }
 
+    /**
+     * 获取changedEnable
+     *
+     * @return 结果集合
+     */
     public MapNotifyEvent.MapNotifyEventBuilder changedEnable(MapPart... maskEnums) {
       for (MapPart m : maskEnums) {
         changed((short) m.enableFor(changed));
@@ -232,6 +266,11 @@ public final class MapNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取changedDisable
+     *
+     * @return 结果集合
+     */
     public MapNotifyEvent.MapNotifyEventBuilder changedDisable(MapPart... maskEnums) {
       for (MapPart m : maskEnums) {
         changed((short) m.disableFor(changed));
@@ -239,6 +278,11 @@ public final class MapNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 判断是否为VirtualModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isVirtualModsEnabled(VMod... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -251,6 +295,11 @@ public final class MapNotifyEvent implements XEvent {
       return true;
     }
 
+    /**
+     * 获取virtualModsEnable
+     *
+     * @return 结果集合
+     */
     public MapNotifyEvent.MapNotifyEventBuilder virtualModsEnable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         virtualMods((short) m.enableFor(virtualMods));
@@ -258,6 +307,11 @@ public final class MapNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取virtualModsDisable
+     *
+     * @return 结果集合
+     */
     public MapNotifyEvent.MapNotifyEventBuilder virtualModsDisable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         virtualMods((short) m.disableFor(virtualMods));
@@ -265,10 +319,18 @@ public final class MapNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造MapNotifyEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     MapNotifyEventBuilder() {
     }
@@ -498,6 +560,11 @@ public final class MapNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public MapNotifyEvent build() {
       return new MapNotifyEvent(this.firstEventOffset, this.sentEvent, this.xkbType, this.sequenceNumber, this.time, this.deviceID, this.ptrBtnActions, this.changed, this.minKeyCode, this.maxKeyCode, this.firstType, this.nTypes, this.firstKeySym, this.nKeySyms, this.firstKeyAct, this.nKeyActs, this.firstKeyBehavior, this.nKeyBehavior, this.firstKeyExplicit, this.nKeyExplicit, this.firstModMapKey, this.nModMapKeys, this.firstVModMapKey, this.nVModMapKeys, this.virtualMods);
@@ -510,6 +577,35 @@ public final class MapNotifyEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造MapNotifyEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param xkbType xkb类型
+   * @param sequenceNumber sequence数值
+   * @param time 时间
+   * @param deviceID device标识
+   * @param ptrBtnActions ptrBtnActions
+   * @param changed changed
+   * @param minKeyCode 最小值键代码
+   * @param maxKeyCode 最大值键代码
+   * @param firstType first类型
+   * @param nTypes nTypes
+   * @param firstKeySym first键Sym
+   * @param nKeySyms n键Syms
+   * @param firstKeyAct first键Act
+   * @param nKeyActs n键Acts
+   * @param firstKeyBehavior first键Behavior
+   * @param nKeyBehavior n键Behavior
+   * @param firstKeyExplicit first键Explicit
+   * @param nKeyExplicit n键Explicit
+   * @param firstModMapKey firstMod映射键
+   * @param nModMapKeys nMod映射Keys
+   * @param firstVModMapKey firstVMod映射键
+   * @param nVModMapKeys nVMod映射Keys
+   * @param virtualMods virtualMods
+   */
   @java.lang.SuppressWarnings("all")
   MapNotifyEvent(final byte firstEventOffset, final boolean sentEvent, final byte xkbType, final short sequenceNumber, final int time, final byte deviceID, final byte ptrBtnActions, final short changed, final byte minKeyCode, final byte maxKeyCode, final byte firstType, final byte nTypes, final byte firstKeySym, final byte nKeySyms, final byte firstKeyAct, final byte nKeyActs, final byte firstKeyBehavior, final byte nKeyBehavior, final byte firstKeyExplicit, final byte nKeyExplicit, final byte firstModMapKey, final byte nModMapKeys, final byte firstVModMapKey, final byte nVModMapKeys, final short virtualMods) {
     this.firstEventOffset = firstEventOffset;
@@ -539,131 +635,261 @@ public final class MapNotifyEvent implements XEvent {
     this.virtualMods = virtualMods;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static MapNotifyEvent.MapNotifyEventBuilder builder() {
     return new MapNotifyEvent.MapNotifyEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Xkb类型
+   *
+   * @return 获取到的Xkb类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getXkbType() {
     return this.xkbType;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取时间
+   *
+   * @return 获取到的时间
+   */
   @java.lang.SuppressWarnings("all")
   public int getTime() {
     return this.time;
   }
 
+  /**
+   * 获取Device标识
+   *
+   * @return 获取到的Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceID() {
     return this.deviceID;
   }
 
+  /**
+   * 获取PtrBtnActions
+   *
+   * @return 获取到的PtrBtnActions
+   */
   @java.lang.SuppressWarnings("all")
   public byte getPtrBtnActions() {
     return this.ptrBtnActions;
   }
 
+  /**
+   * 获取Changed
+   *
+   * @return 获取到的Changed
+   */
   @java.lang.SuppressWarnings("all")
   public short getChanged() {
     return this.changed;
   }
 
+  /**
+   * 获取最小值键代码
+   *
+   * @return 获取到的最小值键代码
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMinKeyCode() {
     return this.minKeyCode;
   }
 
+  /**
+   * 获取最大值键代码
+   *
+   * @return 获取到的最大值键代码
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMaxKeyCode() {
     return this.maxKeyCode;
   }
 
+  /**
+   * 获取First类型
+   *
+   * @return 获取到的First类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstType() {
     return this.firstType;
   }
 
+  /**
+   * 获取NTypes
+   *
+   * @return 获取到的NTypes
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNTypes() {
     return this.nTypes;
   }
 
+  /**
+   * 获取First键Sym
+   *
+   * @return 获取到的First键Sym
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstKeySym() {
     return this.firstKeySym;
   }
 
+  /**
+   * 获取N键Syms
+   *
+   * @return 获取到的N键Syms
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNKeySyms() {
     return this.nKeySyms;
   }
 
+  /**
+   * 获取First键Act
+   *
+   * @return 获取到的First键Act
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstKeyAct() {
     return this.firstKeyAct;
   }
 
+  /**
+   * 获取N键Acts
+   *
+   * @return 获取到的N键Acts
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNKeyActs() {
     return this.nKeyActs;
   }
 
+  /**
+   * 获取First键Behavior
+   *
+   * @return 获取到的First键Behavior
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstKeyBehavior() {
     return this.firstKeyBehavior;
   }
 
+  /**
+   * 获取N键Behavior
+   *
+   * @return 获取到的N键Behavior
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNKeyBehavior() {
     return this.nKeyBehavior;
   }
 
+  /**
+   * 获取First键Explicit
+   *
+   * @return 获取到的First键Explicit
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstKeyExplicit() {
     return this.firstKeyExplicit;
   }
 
+  /**
+   * 获取N键Explicit
+   *
+   * @return 获取到的N键Explicit
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNKeyExplicit() {
     return this.nKeyExplicit;
   }
 
+  /**
+   * 获取FirstMod映射键
+   *
+   * @return 获取到的FirstMod映射键
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstModMapKey() {
     return this.firstModMapKey;
   }
 
+  /**
+   * 获取NMod映射Keys
+   *
+   * @return 获取到的NMod映射Keys
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNModMapKeys() {
     return this.nModMapKeys;
   }
 
+  /**
+   * 获取FirstVMod映射键
+   *
+   * @return 获取到的FirstVMod映射键
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstVModMapKey() {
     return this.firstVModMapKey;
   }
 
+  /**
+   * 获取NVMod映射Keys
+   *
+   * @return 获取到的NVMod映射Keys
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNVModMapKeys() {
     return this.nVModMapKeys;
   }
 
+  /**
+   * 获取VirtualMods
+   *
+   * @return 获取到的VirtualMods
+   */
   @java.lang.SuppressWarnings("all")
   public short getVirtualMods() {
     return this.virtualMods;

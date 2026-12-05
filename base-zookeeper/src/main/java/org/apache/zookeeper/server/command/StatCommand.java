@@ -27,6 +27,13 @@ import java.io.PrintWriter;
 
 public class StatCommand extends AbstractFourLetterCommand {
     private int len;
+    /**
+     * 构造StatCommand实例
+     *
+     * @param pw pw
+     * @param serverCnxn 服务端连接
+     * @param len len
+     */
     public StatCommand(PrintWriter pw, ServerCnxn serverCnxn, int len) {
         super(pw, serverCnxn);
         this.len = len;

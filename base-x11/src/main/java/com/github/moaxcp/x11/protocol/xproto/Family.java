@@ -25,6 +25,11 @@ public enum Family implements IntValue {
 
   private int value;
 
+  /**
+   * 构造Family实例
+   *
+   * @param value 值
+   */
   Family(int value) {
     this.value = value;
   }
@@ -34,6 +39,12 @@ public enum Family implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static Family getByCode(int code) {
     return byCode.get(code);
   }

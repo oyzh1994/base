@@ -25,6 +25,12 @@ import java.io.PrintWriter;
 import java.util.List;
 
 public class EnvCommand extends AbstractFourLetterCommand {
+    /**
+     * 构造EnvCommand实例
+     *
+     * @param pw pw
+     * @param serverCnxn 服务端连接
+     */
     EnvCommand(PrintWriter pw, ServerCnxn serverCnxn) {
         super(pw, serverCnxn);
     }

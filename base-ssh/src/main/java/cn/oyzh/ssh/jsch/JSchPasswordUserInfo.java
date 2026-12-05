@@ -12,10 +12,21 @@ public class JSchPasswordUserInfo implements UserInfo, UIKeyboardInteractive {
 
     private String passphrase;
 
+    /**
+     * 构造JSchPasswordUserInfo实例
+     *
+     * @param password 密码
+     */
     public JSchPasswordUserInfo(String password) {
         this(password, null);
     }
 
+    /**
+     * 构造JSchPasswordUserInfo实例
+     *
+     * @param password 密码
+     * @param passphrase passphrase
+     */
     public JSchPasswordUserInfo(String password, String passphrase) {
         this.password = password;
         this.passphrase = passphrase;

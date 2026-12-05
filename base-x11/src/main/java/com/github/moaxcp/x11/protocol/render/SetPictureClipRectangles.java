@@ -17,10 +17,22 @@ public final class SetPictureClipRectangles implements OneWayRequest {
   private final short clipYOrigin;
   private final List<Rectangle> rectangles;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetPictureClipRectangles
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetPictureClipRectangles readSetPictureClipRectangles(X11Input in) throws IOException {
     SetPictureClipRectangles.SetPictureClipRectanglesBuilder javaBuilder = SetPictureClipRectangles.builder();
     int javaStart = 1;
@@ -67,6 +79,11 @@ public final class SetPictureClipRectangles implements OneWayRequest {
     return 12 + XObject.sizeOf(rectangles);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -82,10 +99,18 @@ public final class SetPictureClipRectangles implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private List<Rectangle> rectangles;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12 + XObject.sizeOf(rectangles);
     }
 
+    /**
+     * 构造SetPictureClipRectanglesBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetPictureClipRectanglesBuilder() {
     }
@@ -129,6 +154,11 @@ public final class SetPictureClipRectangles implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetPictureClipRectangles build() {
       return new SetPictureClipRectangles(this.picture, this.clipXOrigin, this.clipYOrigin, this.rectangles);
@@ -141,6 +171,14 @@ public final class SetPictureClipRectangles implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetPictureClipRectangles实例
+   *
+   * @param picture picture
+   * @param clipXOrigin clipX原始值
+   * @param clipYOrigin clipY原始值
+   * @param rectangles rectangles
+   */
   @java.lang.SuppressWarnings("all")
   SetPictureClipRectangles(final int picture, final short clipXOrigin, final short clipYOrigin, final List<Rectangle> rectangles) {
     if (rectangles == null) {
@@ -152,26 +190,51 @@ public final class SetPictureClipRectangles implements OneWayRequest {
     this.rectangles = rectangles;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetPictureClipRectangles.SetPictureClipRectanglesBuilder builder() {
     return new SetPictureClipRectangles.SetPictureClipRectanglesBuilder();
   }
 
+  /**
+   * 获取Picture
+   *
+   * @return 获取到的Picture
+   */
   @java.lang.SuppressWarnings("all")
   public int getPicture() {
     return this.picture;
   }
 
+  /**
+   * 获取ClipX原始值
+   *
+   * @return 获取到的ClipX原始值
+   */
   @java.lang.SuppressWarnings("all")
   public short getClipXOrigin() {
     return this.clipXOrigin;
   }
 
+  /**
+   * 获取ClipY原始值
+   *
+   * @return 获取到的ClipY原始值
+   */
   @java.lang.SuppressWarnings("all")
   public short getClipYOrigin() {
     return this.clipYOrigin;
   }
 
+  /**
+   * 获取Rectangles
+   *
+   * @return 获取到的Rectangles
+   */
   @java.lang.SuppressWarnings("all")
   public List<Rectangle> getRectangles() {
     return this.rectangles;

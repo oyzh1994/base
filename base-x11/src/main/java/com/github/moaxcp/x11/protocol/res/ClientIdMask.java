@@ -19,6 +19,11 @@ public enum ClientIdMask implements IntValue {
 
   private int value;
 
+  /**
+   * 构造ClientIdMask实例
+   *
+   * @param value 值
+   */
   ClientIdMask(int value) {
     this.value = value;
   }
@@ -28,6 +33,12 @@ public enum ClientIdMask implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static ClientIdMask getByCode(int code) {
     return byCode.get(code);
   }

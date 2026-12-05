@@ -20,6 +20,11 @@ import static org.junit.Assert.assertNull;
  */
 public class FileXmlUtilTest {
 
+    /**
+     * 执行appendsSplitCharacterEvents处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void appendsSplitCharacterEvents() throws Exception {
         XMLEventReader reader = positionedReader("""
@@ -36,6 +41,13 @@ public class FileXmlUtilTest {
         reader.close();
     }
 
+    /**
+     * 获取positioned读取器
+     *
+     * @param xml XML
+     * @return 处理结果
+     * @throws Exception 异常
+     */
     private static XMLEventReader positionedReader(String xml) throws Exception {
         XMLEventReader reader = XMLInputFactory.newInstance()
                 .createXMLEventReader(new StringReader(xml));

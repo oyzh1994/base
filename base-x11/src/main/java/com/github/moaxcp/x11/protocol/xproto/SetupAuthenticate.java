@@ -10,6 +10,13 @@ public final class SetupAuthenticate implements XStruct {
   private final byte status;
   private final byte[] reason;
 
+  /**
+   * 读取SetupAuthenticate
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetupAuthenticate readSetupAuthenticate(X11Input in) throws IOException {
     SetupAuthenticate.SetupAuthenticateBuilder javaBuilder = SetupAuthenticate.builder();
     byte status = in.readCard8();
@@ -35,6 +42,11 @@ public final class SetupAuthenticate implements XStruct {
     return 8 + 1 * reason.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -46,10 +58,18 @@ public final class SetupAuthenticate implements XStruct {
     @java.lang.SuppressWarnings("all")
     private byte[] reason;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8 + 1 * reason.length;
     }
 
+    /**
+     * 构造SetupAuthenticateBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetupAuthenticateBuilder() {
     }
@@ -75,6 +95,11 @@ public final class SetupAuthenticate implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetupAuthenticate build() {
       return new SetupAuthenticate(this.status, this.reason);
@@ -87,6 +112,12 @@ public final class SetupAuthenticate implements XStruct {
     }
   }
 
+  /**
+   * 构造SetupAuthenticate实例
+   *
+   * @param status 状态
+   * @param reason reason
+   */
   @java.lang.SuppressWarnings("all")
   SetupAuthenticate(final byte status, final byte[] reason) {
     if (reason == null) {
@@ -96,16 +127,31 @@ public final class SetupAuthenticate implements XStruct {
     this.reason = reason;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetupAuthenticate.SetupAuthenticateBuilder builder() {
     return new SetupAuthenticate.SetupAuthenticateBuilder();
   }
 
+  /**
+   * 获取状态
+   *
+   * @return 获取到的状态
+   */
   @java.lang.SuppressWarnings("all")
   public byte getStatus() {
     return this.status;
   }
 
+  /**
+   * 获取Reason
+   *
+   * @return 获取到的Reason
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getReason() {
     return this.reason;

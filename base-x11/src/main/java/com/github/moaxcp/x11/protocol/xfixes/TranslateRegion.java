@@ -12,10 +12,22 @@ public final class TranslateRegion implements OneWayRequest {
   private final short dx;
   private final short dy;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取TranslateRegion
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static TranslateRegion readTranslateRegion(X11Input in) throws IOException {
     TranslateRegion.TranslateRegionBuilder javaBuilder = TranslateRegion.builder();
     byte majorOpcode = in.readCard8();
@@ -44,6 +56,11 @@ public final class TranslateRegion implements OneWayRequest {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -57,10 +74,18 @@ public final class TranslateRegion implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private short dy;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造TranslateRegionBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     TranslateRegionBuilder() {
     }
@@ -92,6 +117,11 @@ public final class TranslateRegion implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public TranslateRegion build() {
       return new TranslateRegion(this.region, this.dx, this.dy);
@@ -104,6 +134,13 @@ public final class TranslateRegion implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造TranslateRegion实例
+   *
+   * @param region region
+   * @param dx dx
+   * @param dy dy
+   */
   @java.lang.SuppressWarnings("all")
   TranslateRegion(final int region, final short dx, final short dy) {
     this.region = region;
@@ -111,21 +148,41 @@ public final class TranslateRegion implements OneWayRequest {
     this.dy = dy;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static TranslateRegion.TranslateRegionBuilder builder() {
     return new TranslateRegion.TranslateRegionBuilder();
   }
 
+  /**
+   * 获取Region
+   *
+   * @return 获取到的Region
+   */
   @java.lang.SuppressWarnings("all")
   public int getRegion() {
     return this.region;
   }
 
+  /**
+   * 获取Dx
+   *
+   * @return 获取到的Dx
+   */
   @java.lang.SuppressWarnings("all")
   public short getDx() {
     return this.dx;
   }
 
+  /**
+   * 获取Dy
+   *
+   * @return 获取到的Dy
+   */
   @java.lang.SuppressWarnings("all")
   public short getDy() {
     return this.dy;

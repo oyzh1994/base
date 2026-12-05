@@ -19,10 +19,22 @@ public final class Triangles implements OneWayRequest {
   private final short srcY;
   private final List<Triangle> triangles;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Triangles
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Triangles readTriangles(X11Input in) throws IOException {
     Triangles.TrianglesBuilder javaBuilder = Triangles.builder();
     int javaStart = 1;
@@ -84,6 +96,11 @@ public final class Triangles implements OneWayRequest {
     return 24 + XObject.sizeOf(triangles);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -105,20 +122,40 @@ public final class Triangles implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private List<Triangle> triangles;
 
+    /**
+     * 获取操作
+     *
+     * @param op 操作
+     * @return 处理结果
+     */
     public Triangles.TrianglesBuilder op(PictOp op) {
       this.op = (byte) op.getValue();
       return this;
     }
 
+    /**
+     * 获取操作
+     *
+     * @param op 操作
+     * @return 处理结果
+     */
     public Triangles.TrianglesBuilder op(byte op) {
       this.op = op;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 24 + XObject.sizeOf(triangles);
     }
 
+    /**
+     * 构造TrianglesBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     TrianglesBuilder() {
     }
@@ -180,6 +217,11 @@ public final class Triangles implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Triangles build() {
       return new Triangles(this.op, this.src, this.dst, this.maskFormat, this.srcX, this.srcY, this.triangles);
@@ -192,6 +234,17 @@ public final class Triangles implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造Triangles实例
+   *
+   * @param op 操作
+   * @param src src
+   * @param dst dst
+   * @param maskFormat mask格式
+   * @param srcX srcX
+   * @param srcY srcY
+   * @param triangles triangles
+   */
   @java.lang.SuppressWarnings("all")
   Triangles(final byte op, final int src, final int dst, final int maskFormat, final short srcX, final short srcY, final List<Triangle> triangles) {
     if (triangles == null) {
@@ -206,41 +259,81 @@ public final class Triangles implements OneWayRequest {
     this.triangles = triangles;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Triangles.TrianglesBuilder builder() {
     return new Triangles.TrianglesBuilder();
   }
 
+  /**
+   * 获取操作
+   *
+   * @return 获取到的操作
+   */
   @java.lang.SuppressWarnings("all")
   public byte getOp() {
     return this.op;
   }
 
+  /**
+   * 获取Src
+   *
+   * @return 获取到的Src
+   */
   @java.lang.SuppressWarnings("all")
   public int getSrc() {
     return this.src;
   }
 
+  /**
+   * 获取Dst
+   *
+   * @return 获取到的Dst
+   */
   @java.lang.SuppressWarnings("all")
   public int getDst() {
     return this.dst;
   }
 
+  /**
+   * 获取Mask格式
+   *
+   * @return 获取到的Mask格式
+   */
   @java.lang.SuppressWarnings("all")
   public int getMaskFormat() {
     return this.maskFormat;
   }
 
+  /**
+   * 获取SrcX
+   *
+   * @return 获取到的SrcX
+   */
   @java.lang.SuppressWarnings("all")
   public short getSrcX() {
     return this.srcX;
   }
 
+  /**
+   * 获取SrcY
+   *
+   * @return 获取到的SrcY
+   */
   @java.lang.SuppressWarnings("all")
   public short getSrcY() {
     return this.srcY;
   }
 
+  /**
+   * 获取Triangles
+   *
+   * @return 获取到的Triangles
+   */
   @java.lang.SuppressWarnings("all")
   public List<Triangle> getTriangles() {
     return this.triangles;

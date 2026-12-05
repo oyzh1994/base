@@ -13,10 +13,22 @@ public final class CreateRegionFromWindow implements OneWayRequest {
   private final int window;
   private final byte kind;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取创建RegionFrom窗口
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CreateRegionFromWindow readCreateRegionFromWindow(X11Input in) throws IOException {
     CreateRegionFromWindow.CreateRegionFromWindowBuilder javaBuilder = CreateRegionFromWindow.builder();
     byte majorOpcode = in.readCard8();
@@ -47,6 +59,11 @@ public final class CreateRegionFromWindow implements OneWayRequest {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -60,20 +77,40 @@ public final class CreateRegionFromWindow implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte kind;
 
+    /**
+     * 获取kind
+     *
+     * @param kind kind
+     * @return 处理结果
+     */
     public CreateRegionFromWindow.CreateRegionFromWindowBuilder kind(Sk kind) {
       this.kind = (byte) kind.getValue();
       return this;
     }
 
+    /**
+     * 获取kind
+     *
+     * @param kind kind
+     * @return 处理结果
+     */
     public CreateRegionFromWindow.CreateRegionFromWindowBuilder kind(byte kind) {
       this.kind = kind;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造CreateRegionFromWindowBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CreateRegionFromWindowBuilder() {
     }
@@ -96,6 +133,11 @@ public final class CreateRegionFromWindow implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CreateRegionFromWindow build() {
       return new CreateRegionFromWindow(this.region, this.window, this.kind);
@@ -108,6 +150,13 @@ public final class CreateRegionFromWindow implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造CreateRegionFromWindow实例
+   *
+   * @param region region
+   * @param window 窗口
+   * @param kind kind
+   */
   @java.lang.SuppressWarnings("all")
   CreateRegionFromWindow(final int region, final int window, final byte kind) {
     this.region = region;
@@ -115,21 +164,41 @@ public final class CreateRegionFromWindow implements OneWayRequest {
     this.kind = kind;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CreateRegionFromWindow.CreateRegionFromWindowBuilder builder() {
     return new CreateRegionFromWindow.CreateRegionFromWindowBuilder();
   }
 
+  /**
+   * 获取Region
+   *
+   * @return 获取到的Region
+   */
   @java.lang.SuppressWarnings("all")
   public int getRegion() {
     return this.region;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Kind
+   *
+   * @return 获取到的Kind
+   */
   @java.lang.SuppressWarnings("all")
   public byte getKind() {
     return this.kind;

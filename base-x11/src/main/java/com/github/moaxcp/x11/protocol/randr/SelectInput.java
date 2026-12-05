@@ -11,10 +11,22 @@ public final class SelectInput implements OneWayRequest {
   private final int window;
   private final short enable;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取选择输入
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static SelectInput readSelectInput(X11Input in) throws IOException {
     SelectInput.SelectInputBuilder javaBuilder = SelectInput.builder();
     byte majorOpcode = in.readCard8();
@@ -37,6 +49,11 @@ public final class SelectInput implements OneWayRequest {
     out.writePad(2);
   }
 
+  /**
+   * 判断是否为EnableEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isEnableEnabled(NotifyMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -54,6 +71,11 @@ public final class SelectInput implements OneWayRequest {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -65,6 +87,11 @@ public final class SelectInput implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private short enable;
 
+    /**
+     * 判断是否为EnableEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isEnableEnabled(NotifyMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -77,6 +104,11 @@ public final class SelectInput implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 启用Enable
+     *
+     * @return 处理结果
+     */
     public SelectInput.SelectInputBuilder enableEnable(NotifyMask... maskEnums) {
       for (NotifyMask m : maskEnums) {
         enable((short) m.enableFor(enable));
@@ -84,6 +116,11 @@ public final class SelectInput implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 启用Disable
+     *
+     * @return 处理结果
+     */
     public SelectInput.SelectInputBuilder enableDisable(NotifyMask... maskEnums) {
       for (NotifyMask m : maskEnums) {
         enable((short) m.disableFor(enable));
@@ -91,10 +128,18 @@ public final class SelectInput implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造SelectInputBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SelectInputBuilder() {
     }
@@ -117,6 +162,11 @@ public final class SelectInput implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public SelectInput build() {
       return new SelectInput(this.window, this.enable);
@@ -129,22 +179,43 @@ public final class SelectInput implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SelectInput实例
+   *
+   * @param window 窗口
+   * @param enable enable
+   */
   @java.lang.SuppressWarnings("all")
   SelectInput(final int window, final short enable) {
     this.window = window;
     this.enable = enable;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static SelectInput.SelectInputBuilder builder() {
     return new SelectInput.SelectInputBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Enable
+   *
+   * @return 获取到的Enable
+   */
   @java.lang.SuppressWarnings("all")
   public short getEnable() {
     return this.enable;

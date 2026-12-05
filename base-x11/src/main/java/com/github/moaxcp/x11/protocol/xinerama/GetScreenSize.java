@@ -12,14 +12,31 @@ public final class GetScreenSize implements TwoWayRequest<GetScreenSizeReply> {
   private final int window;
   private final int screen;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetScreenSizeReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetScreenSizeReply.readGetScreenSizeReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetScreen大小
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetScreenSize readGetScreenSize(X11Input in) throws IOException {
     GetScreenSize.GetScreenSizeBuilder javaBuilder = GetScreenSize.builder();
     byte majorOpcode = in.readCard8();
@@ -45,6 +62,11 @@ public final class GetScreenSize implements TwoWayRequest<GetScreenSizeReply> {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -56,10 +78,18 @@ public final class GetScreenSize implements TwoWayRequest<GetScreenSizeReply> {
     @java.lang.SuppressWarnings("all")
     private int screen;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造GetScreenSizeBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetScreenSizeBuilder() {
     }
@@ -82,6 +112,11 @@ public final class GetScreenSize implements TwoWayRequest<GetScreenSizeReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetScreenSize build() {
       return new GetScreenSize(this.window, this.screen);
@@ -94,22 +129,43 @@ public final class GetScreenSize implements TwoWayRequest<GetScreenSizeReply> {
     }
   }
 
+  /**
+   * 构造GetScreenSize实例
+   *
+   * @param window 窗口
+   * @param screen screen
+   */
   @java.lang.SuppressWarnings("all")
   GetScreenSize(final int window, final int screen) {
     this.window = window;
     this.screen = screen;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetScreenSize.GetScreenSizeBuilder builder() {
     return new GetScreenSize.GetScreenSizeBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Screen
+   *
+   * @return 获取到的Screen
+   */
   @java.lang.SuppressWarnings("all")
   public int getScreen() {
     return this.screen;

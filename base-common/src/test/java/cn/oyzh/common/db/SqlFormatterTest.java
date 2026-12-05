@@ -14,6 +14,9 @@ import static org.junit.Assert.assertTrue;
  */
 public class SqlFormatterTest {
 
+    /**
+     * 执行formatsClausesPreservesLiteral文本处理
+     */
     @Test
     public void formatsClausesAndPreservesLiteralText() {
         String sql = "select a,b from t where a='x;y' and b='it''s' or c is null";
@@ -28,6 +31,9 @@ public class SqlFormatterTest {
         assertFalse(formatted.contains("select"));
     }
 
+    /**
+     * 执行formatsNestedSubqueries处理
+     */
     @Test
     public void formatsNestedSubqueries() {
         String sql = "select id from t where id in (select user_id from u where enabled=1)";
@@ -40,6 +46,9 @@ public class SqlFormatterTest {
         assertTrue(formatted.contains("    WHERE enabled = 1"));
     }
 
+    /**
+     * 执行formatsMultipleStatements处理
+     */
     @Test
     public void formatsMultipleStatements() {
         String sql = "select 1 from dual; update t set a=1 where id=2;";
@@ -51,6 +60,9 @@ public class SqlFormatterTest {
         assertTrue(formatted.endsWith("WHERE id = 2"));
     }
 
+    /**
+     * 执行preservesDollarQuotedOracleQuotedLiterals处理
+     */
     @Test
     public void preservesDollarQuotedAndOracleQuotedLiterals() {
         String postgres = "select $inner$a;b$inner$ as value";
@@ -60,6 +72,9 @@ public class SqlFormatterTest {
         assertTrue(SqlUtil.format(oracle, SqlDatabase.ORACLE).contains("q'[a;b]'"));
     }
 
+    /**
+     * 执行formats字符串LiteralPrefixesWithoutInsertingSpaces处理
+     */
     @Test
     public void formatsStringLiteralPrefixesWithoutInsertingSpaces() {
         String formatted = SqlUtil.format(
@@ -71,6 +86,9 @@ public class SqlFormatterTest {
         assertTrue(formatted.contains("_utf8'c'"));
     }
 
+    /**
+     * 执行formatsDmProcedureWithoutChanging内容Literals处理
+     */
     @Test
     public void formatsDmProcedureWithoutChangingBodyLiterals() {
         String sql = """
@@ -92,6 +110,9 @@ public class SqlFormatterTest {
         assertFalse(formatted.contains("END;;"));
     }
 
+    /**
+     * 执行formatsDb2StatementsQuotedIdentifiers处理
+     */
     @Test
     public void formatsDb2StatementsWithQuotedIdentifiers() {
         String formatted = SqlUtil.format(

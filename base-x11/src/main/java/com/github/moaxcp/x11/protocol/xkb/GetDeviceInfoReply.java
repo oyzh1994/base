@@ -27,6 +27,15 @@ public final class GetDeviceInfoReply implements XReply {
   private final List<ActionUnion> btnActions;
   private final List<DeviceLedInfo> leds;
 
+  /**
+   * 读取GetDevice信息Reply
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetDeviceInfoReply readGetDeviceInfoReply(byte deviceID, short sequenceNumber, X11Input in) throws IOException {
     GetDeviceInfoReply.GetDeviceInfoReplyBuilder javaBuilder = GetDeviceInfoReply.builder();
     int length = in.readCard32();
@@ -113,6 +122,11 @@ public final class GetDeviceInfoReply implements XReply {
     out.writePadAlign(getSize());
   }
 
+  /**
+   * 判断是否为PresentEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isPresentEnabled(XIFeature... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -125,6 +139,11 @@ public final class GetDeviceInfoReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为SupportedEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isSupportedEnabled(XIFeature... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -137,6 +156,11 @@ public final class GetDeviceInfoReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为UnsupportedEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isUnsupportedEnabled(XIFeature... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -154,6 +178,11 @@ public final class GetDeviceInfoReply implements XReply {
     return 34 + 1 * name.length + XObject.getSizeForPadAlign(4, 1 * name.length) + XObject.sizeOf(btnActions) + XObject.sizeOf(leds);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -193,6 +222,11 @@ public final class GetDeviceInfoReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private List<DeviceLedInfo> leds;
 
+    /**
+     * 判断是否为PresentEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isPresentEnabled(XIFeature... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -205,6 +239,11 @@ public final class GetDeviceInfoReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取presentEnable
+     *
+     * @return 处理结果
+     */
     public GetDeviceInfoReply.GetDeviceInfoReplyBuilder presentEnable(XIFeature... maskEnums) {
       for (XIFeature m : maskEnums) {
         present((short) m.enableFor(present));
@@ -212,6 +251,11 @@ public final class GetDeviceInfoReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取presentDisable
+     *
+     * @return 处理结果
+     */
     public GetDeviceInfoReply.GetDeviceInfoReplyBuilder presentDisable(XIFeature... maskEnums) {
       for (XIFeature m : maskEnums) {
         present((short) m.disableFor(present));
@@ -219,6 +263,11 @@ public final class GetDeviceInfoReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为SupportedEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isSupportedEnabled(XIFeature... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -231,6 +280,11 @@ public final class GetDeviceInfoReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取supportedEnable
+     *
+     * @return 处理结果
+     */
     public GetDeviceInfoReply.GetDeviceInfoReplyBuilder supportedEnable(XIFeature... maskEnums) {
       for (XIFeature m : maskEnums) {
         supported((short) m.enableFor(supported));
@@ -238,6 +292,11 @@ public final class GetDeviceInfoReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取supportedDisable
+     *
+     * @return 处理结果
+     */
     public GetDeviceInfoReply.GetDeviceInfoReplyBuilder supportedDisable(XIFeature... maskEnums) {
       for (XIFeature m : maskEnums) {
         supported((short) m.disableFor(supported));
@@ -245,6 +304,11 @@ public final class GetDeviceInfoReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为UnsupportedEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isUnsupportedEnabled(XIFeature... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -257,6 +321,11 @@ public final class GetDeviceInfoReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取unsupportedEnable
+     *
+     * @return 处理结果
+     */
     public GetDeviceInfoReply.GetDeviceInfoReplyBuilder unsupportedEnable(XIFeature... maskEnums) {
       for (XIFeature m : maskEnums) {
         unsupported((short) m.enableFor(unsupported));
@@ -264,6 +333,11 @@ public final class GetDeviceInfoReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取unsupportedDisable
+     *
+     * @return 处理结果
+     */
     public GetDeviceInfoReply.GetDeviceInfoReplyBuilder unsupportedDisable(XIFeature... maskEnums) {
       for (XIFeature m : maskEnums) {
         unsupported((short) m.disableFor(unsupported));
@@ -271,10 +345,18 @@ public final class GetDeviceInfoReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 34 + 1 * name.length + XObject.getSizeForPadAlign(4, 1 * name.length) + XObject.sizeOf(btnActions) + XObject.sizeOf(leds);
     }
 
+    /**
+     * 构造GetDeviceInfoReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetDeviceInfoReplyBuilder() {
     }
@@ -432,6 +514,11 @@ public final class GetDeviceInfoReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetDeviceInfoReply build() {
       return new GetDeviceInfoReply(this.deviceID, this.sequenceNumber, this.present, this.supported, this.unsupported, this.firstBtnWanted, this.nBtnsWanted, this.firstBtnRtrn, this.totalBtns, this.hasOwnState, this.dfltKbdFB, this.dfltLedFB, this.devType, this.name, this.btnActions, this.leds);
@@ -444,6 +531,26 @@ public final class GetDeviceInfoReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetDeviceInfoReply实例
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param present present
+   * @param supported supported
+   * @param unsupported unsupported
+   * @param firstBtnWanted firstBtnWanted
+   * @param nBtnsWanted nBtnsWanted
+   * @param firstBtnRtrn firstBtnRtrn
+   * @param totalBtns 总数Btns
+   * @param hasOwnState hasOwn状态
+   * @param dfltKbdFB dfltKbdFB
+   * @param dfltLedFB dfltLedFB
+   * @param devType dev类型
+   * @param name 名称
+   * @param btnActions btnActions
+   * @param leds leds
+   */
   @java.lang.SuppressWarnings("all")
   GetDeviceInfoReply(final byte deviceID, final short sequenceNumber, final short present, final short supported, final short unsupported, final byte firstBtnWanted, final byte nBtnsWanted, final byte firstBtnRtrn, final byte totalBtns, final boolean hasOwnState, final short dfltKbdFB, final short dfltLedFB, final int devType, final byte[] name, final List<ActionUnion> btnActions, final List<DeviceLedInfo> leds) {
     if (name == null) {
@@ -473,86 +580,171 @@ public final class GetDeviceInfoReply implements XReply {
     this.leds = leds;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetDeviceInfoReply.GetDeviceInfoReplyBuilder builder() {
     return new GetDeviceInfoReply.GetDeviceInfoReplyBuilder();
   }
 
+  /**
+   * 获取Device标识
+   *
+   * @return 获取到的Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceID() {
     return this.deviceID;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Present
+   *
+   * @return 获取到的Present
+   */
   @java.lang.SuppressWarnings("all")
   public short getPresent() {
     return this.present;
   }
 
+  /**
+   * 获取Supported
+   *
+   * @return 获取到的Supported
+   */
   @java.lang.SuppressWarnings("all")
   public short getSupported() {
     return this.supported;
   }
 
+  /**
+   * 获取Unsupported
+   *
+   * @return 获取到的Unsupported
+   */
   @java.lang.SuppressWarnings("all")
   public short getUnsupported() {
     return this.unsupported;
   }
 
+  /**
+   * 获取FirstBtnWanted
+   *
+   * @return 获取到的FirstBtnWanted
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstBtnWanted() {
     return this.firstBtnWanted;
   }
 
+  /**
+   * 获取NBtnsWanted
+   *
+   * @return 获取到的NBtnsWanted
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNBtnsWanted() {
     return this.nBtnsWanted;
   }
 
+  /**
+   * 获取FirstBtnRtrn
+   *
+   * @return 获取到的FirstBtnRtrn
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstBtnRtrn() {
     return this.firstBtnRtrn;
   }
 
+  /**
+   * 获取总数Btns
+   *
+   * @return 获取到的总数Btns
+   */
   @java.lang.SuppressWarnings("all")
   public byte getTotalBtns() {
     return this.totalBtns;
   }
 
+  /**
+   * 判断是否为HasOwn状态
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isHasOwnState() {
     return this.hasOwnState;
   }
 
+  /**
+   * 获取DfltKbdFB
+   *
+   * @return 获取到的DfltKbdFB
+   */
   @java.lang.SuppressWarnings("all")
   public short getDfltKbdFB() {
     return this.dfltKbdFB;
   }
 
+  /**
+   * 获取DfltLedFB
+   *
+   * @return 获取到的DfltLedFB
+   */
   @java.lang.SuppressWarnings("all")
   public short getDfltLedFB() {
     return this.dfltLedFB;
   }
 
+  /**
+   * 获取Dev类型
+   *
+   * @return 获取到的Dev类型
+   */
   @java.lang.SuppressWarnings("all")
   public int getDevType() {
     return this.devType;
   }
 
+  /**
+   * 获取名称
+   *
+   * @return 获取到的名称
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getName() {
     return this.name;
   }
 
+  /**
+   * 获取BtnActions
+   *
+   * @return 获取到的BtnActions
+   */
   @java.lang.SuppressWarnings("all")
   public List<ActionUnion> getBtnActions() {
     return this.btnActions;
   }
 
+  /**
+   * 获取Leds
+   *
+   * @return 获取到的Leds
+   */
   @java.lang.SuppressWarnings("all")
   public List<DeviceLedInfo> getLeds() {
     return this.leds;

@@ -12,6 +12,13 @@ public final class Segment implements XStruct {
   private final short x2;
   private final short y2;
 
+  /**
+   * 读取片段
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Segment readSegment(X11Input in) throws IOException {
     Segment.SegmentBuilder javaBuilder = Segment.builder();
     short x1 = in.readInt16();
@@ -38,6 +45,11 @@ public final class Segment implements XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -53,10 +65,18 @@ public final class Segment implements XStruct {
     @java.lang.SuppressWarnings("all")
     private short y2;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造SegmentBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SegmentBuilder() {
     }
@@ -97,6 +117,11 @@ public final class Segment implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Segment build() {
       return new Segment(this.x1, this.y1, this.x2, this.y2);
@@ -109,6 +134,14 @@ public final class Segment implements XStruct {
     }
   }
 
+  /**
+   * 构造Segment实例
+   *
+   * @param x1 x1
+   * @param y1 y1
+   * @param x2 x2
+   * @param y2 y2
+   */
   @java.lang.SuppressWarnings("all")
   Segment(final short x1, final short y1, final short x2, final short y2) {
     this.x1 = x1;
@@ -117,26 +150,51 @@ public final class Segment implements XStruct {
     this.y2 = y2;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Segment.SegmentBuilder builder() {
     return new Segment.SegmentBuilder();
   }
 
+  /**
+   * 获取X1
+   *
+   * @return 获取到的X1
+   */
   @java.lang.SuppressWarnings("all")
   public short getX1() {
     return this.x1;
   }
 
+  /**
+   * 获取Y1
+   *
+   * @return 获取到的Y1
+   */
   @java.lang.SuppressWarnings("all")
   public short getY1() {
     return this.y1;
   }
 
+  /**
+   * 获取X2
+   *
+   * @return 获取到的X2
+   */
   @java.lang.SuppressWarnings("all")
   public short getX2() {
     return this.x2;
   }
 
+  /**
+   * 获取Y2
+   *
+   * @return 获取到的Y2
+   */
   @java.lang.SuppressWarnings("all")
   public short getY2() {
     return this.y2;

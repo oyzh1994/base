@@ -30,10 +30,20 @@ public class SendAckRequestProcessor implements RequestProcessor, Flushable {
 
     Learner learner;
 
+    /**
+     * 构造SendAckRequestProcessor实例
+     *
+     * @param peer peer
+     */
     SendAckRequestProcessor(Learner peer) {
         this.learner = peer;
     }
 
+    /**
+     * 处理请求
+     *
+     * @param si si
+     */
     public void processRequest(Request si) {
         if(si.type != OpCode.sync){
             QuorumPacket qp = new QuorumPacket(Leader.ACK, si.getHdr().getZxid(), null,
@@ -54,6 +64,11 @@ public class SendAckRequestProcessor implements RequestProcessor, Flushable {
         }
     }
 
+    /**
+     * 执行flush处理
+     *
+     * @throws IOException 异常
+     */
     public void flush() throws IOException {
         try {
             learner.writePacket(null, true);
@@ -70,6 +85,9 @@ public class SendAckRequestProcessor implements RequestProcessor, Flushable {
         }
     }
 
+    /**
+     * 关闭
+     */
     public void shutdown() {
         // Nothing needed
     }

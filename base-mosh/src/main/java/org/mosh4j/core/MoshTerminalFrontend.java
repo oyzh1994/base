@@ -26,10 +26,22 @@ public final class MoshTerminalFrontend implements Closeable {
 
     private volatile Thread receiveThread;
 
+    /**
+     * 构造MoshTerminalFrontend实例
+     *
+     * @param session 会话
+     */
     public MoshTerminalFrontend(MoshClientSession session) {
         this(session, new StatefulAnsiRenderer(), 256);
     }
 
+    /**
+     * 构造MoshTerminalFrontend实例
+     *
+     * @param session 会话
+     * @param renderer 渲染器
+     * @param queueCapacity 队列容量
+     */
     public MoshTerminalFrontend(MoshClientSession session, StatefulAnsiRenderer renderer, int queueCapacity) {
         this.session = Objects.requireNonNull(session, "session");
         this.renderer = Objects.requireNonNull(renderer, "renderer");
@@ -139,9 +151,6 @@ public final class MoshTerminalFrontend implements Closeable {
         return running.get() && session.isRunning();
     }
 
-    /**
-     * Stop frontend loop and close underlying session.
-     */
     @Override
     public void close() {
         running.set(false);
@@ -153,6 +162,9 @@ public final class MoshTerminalFrontend implements Closeable {
         session.close();
     }
 
+    /**
+     * 接收Loop
+     */
     private void receiveLoop() {
         try {
             while (running.get() && session.isRunning()) {
@@ -180,6 +192,9 @@ public final class MoshTerminalFrontend implements Closeable {
         }
     }
 
+    /**
+     * 执行enqueueRendered帧处理
+     */
     private void enqueueRenderedFrame() {
         String frame = renderer.render(session.getFramebuffer());
         if (frame == null || frame.isEmpty()) {

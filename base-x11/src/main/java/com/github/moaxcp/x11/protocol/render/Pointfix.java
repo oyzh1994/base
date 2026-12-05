@@ -10,6 +10,13 @@ public final class Pointfix implements XStruct {
   private final int x;
   private final int y;
 
+  /**
+   * 读取Pointfix
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Pointfix readPointfix(X11Input in) throws IOException {
     Pointfix.PointfixBuilder javaBuilder = Pointfix.builder();
     int x = in.readInt32();
@@ -30,6 +37,11 @@ public final class Pointfix implements XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -41,10 +53,18 @@ public final class Pointfix implements XStruct {
     @java.lang.SuppressWarnings("all")
     private int y;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造PointfixBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     PointfixBuilder() {
     }
@@ -67,6 +87,11 @@ public final class Pointfix implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Pointfix build() {
       return new Pointfix(this.x, this.y);
@@ -79,22 +104,43 @@ public final class Pointfix implements XStruct {
     }
   }
 
+  /**
+   * 构造Pointfix实例
+   *
+   * @param x 参数
+   * @param y 参数
+   */
   @java.lang.SuppressWarnings("all")
   Pointfix(final int x, final int y) {
     this.x = x;
     this.y = y;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Pointfix.PointfixBuilder builder() {
     return new Pointfix.PointfixBuilder();
   }
 
+  /**
+   * 获取X
+   *
+   * @return 获取到的X
+   */
   @java.lang.SuppressWarnings("all")
   public int getX() {
     return this.x;
   }
 
+  /**
+   * 获取Y
+   *
+   * @return 获取到的Y
+   */
   @java.lang.SuppressWarnings("all")
   public int getY() {
     return this.y;

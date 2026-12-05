@@ -109,6 +109,12 @@ public class PrepRequestProcessor extends ZooKeeperCriticalThread implements
 
     ZooKeeperServer zks;
 
+    /**
+     * 构造PrepRequestProcessor实例
+     *
+     * @param zks zks
+     * @param nextProcessor 下一个Processor
+     */
     public PrepRequestProcessor(ZooKeeperServer zks,
             RequestProcessor nextProcessor) {
         super("ProcessThread(sid:" + zks.getServerId() + " cport:"
@@ -152,6 +158,13 @@ public class PrepRequestProcessor extends ZooKeeperCriticalThread implements
         JulLog.info("PrepRequestProcessor exited loop!");
     }
 
+    /**
+     * 获取记录For路径
+     *
+     * @param path 路径
+     * @return 获取到的记录For路径
+     * @throws KeeperException.NoNodeException 异常
+     */
     private ChangeRecord getRecordForPath(String path) throws KeeperException.NoNodeException {
         ChangeRecord lastChange = null;
         synchronized (zks.outstandingChanges) {
@@ -175,12 +188,23 @@ public class PrepRequestProcessor extends ZooKeeperCriticalThread implements
         return lastChange;
     }
 
+    /**
+     * 获取OutstandingChange
+     *
+     * @param path 路径
+     * @return 获取到的OutstandingChange
+     */
     private ChangeRecord getOutstandingChange(String path) {
         synchronized (zks.outstandingChanges) {
             return zks.outstandingChangesForPath.get(path);
         }
     }
 
+    /**
+     * 添加Change记录
+     *
+     * @param c 参数
+     */
     private void addChangeRecord(ChangeRecord c) {
         synchronized (zks.outstandingChanges) {
             zks.outstandingChanges.add(c);
@@ -663,6 +687,13 @@ public class PrepRequestProcessor extends ZooKeeperCriticalThread implements
         }
     }
 
+    /**
+     * 校验路径
+     *
+     * @param path 路径
+     * @param sessionId 会话标识
+     * @throws BadArgumentsException 异常
+     */
     private void validatePath(String path, long sessionId) throws BadArgumentsException {
         try {
             PathUtils.validatePath(path);
@@ -673,6 +704,13 @@ public class PrepRequestProcessor extends ZooKeeperCriticalThread implements
         }
     }
 
+    /**
+     * 获取父级路径Validate
+     *
+     * @param path 路径
+     * @return 获取到的父级路径Validate
+     * @throws BadArgumentsException 异常
+     */
     private String getParentPathAndValidate(String path)
             throws BadArgumentsException {
         int lastSlash = path.lastIndexOf('/');
@@ -683,6 +721,15 @@ public class PrepRequestProcessor extends ZooKeeperCriticalThread implements
         return path.substring(0, lastSlash);
     }
 
+    /**
+     * 检查Inc版本
+     *
+     * @param currentVersion 当前版本
+     * @param expectedVersion expected版本
+     * @param path 路径
+     * @return 处理结果
+     * @throws KeeperException.BadVersionException 异常
+     */
     private static int checkAndIncVersion(int currentVersion, int expectedVersion, String path)
             throws KeeperException.BadVersionException {
         if (expectedVersion != -1 && expectedVersion != currentVersion) {
@@ -867,6 +914,12 @@ public class PrepRequestProcessor extends ZooKeeperCriticalThread implements
         nextProcessor.processRequest(request);
     }
 
+    /**
+     * 删除Duplicates
+     *
+     * @param acl acl
+     * @return 结果集合
+     */
     private List<ACL> removeDuplicates(List<ACL> acl) {
 
         ArrayList<ACL> retval = new ArrayList<ACL>();
@@ -880,6 +933,13 @@ public class PrepRequestProcessor extends ZooKeeperCriticalThread implements
         return retval;
     }
 
+    /**
+     * 校验创建请求
+     *
+     * @param createMode 创建模式
+     * @param request 请求
+     * @throws KeeperException 异常
+     */
     private void validateCreateRequest(CreateMode createMode, Request request)
             throws KeeperException {
         if (createMode.isEphemeral()) {
@@ -955,10 +1015,18 @@ public class PrepRequestProcessor extends ZooKeeperCriticalThread implements
         return rv;
     }
 
+    /**
+     * 处理请求
+     *
+     * @param request 请求
+     */
     public void processRequest(Request request) {
         submittedRequests.add(request);
     }
 
+    /**
+     * 关闭
+     */
     public void shutdown() {
         JulLog.info("Shutting down");
         submittedRequests.clear();

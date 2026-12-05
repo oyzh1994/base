@@ -10,10 +10,22 @@ public final class Suspend implements OneWayRequest {
   public static final byte OPCODE = 5;
   private final int suspend;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Suspend
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Suspend readSuspend(X11Input in) throws IOException {
     Suspend.SuspendBuilder javaBuilder = Suspend.builder();
     byte majorOpcode = in.readCard8();
@@ -36,6 +48,11 @@ public final class Suspend implements OneWayRequest {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -45,10 +62,18 @@ public final class Suspend implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int suspend;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造SuspendBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SuspendBuilder() {
     }
@@ -62,6 +87,11 @@ public final class Suspend implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Suspend build() {
       return new Suspend(this.suspend);
@@ -74,16 +104,31 @@ public final class Suspend implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造Suspend实例
+   *
+   * @param suspend suspend
+   */
   @java.lang.SuppressWarnings("all")
   Suspend(final int suspend) {
     this.suspend = suspend;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Suspend.SuspendBuilder builder() {
     return new Suspend.SuspendBuilder();
   }
 
+  /**
+   * 获取Suspend
+   *
+   * @return 获取到的Suspend
+   */
   @java.lang.SuppressWarnings("all")
   public int getSuspend() {
     return this.suspend;

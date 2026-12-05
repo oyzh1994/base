@@ -12,6 +12,13 @@ public final class Trigger implements XStruct {
   private final Int64 waitValue;
   private final int testType;
 
+  /**
+   * 读取Trigger
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Trigger readTrigger(X11Input in) throws IOException {
     Trigger.TriggerBuilder javaBuilder = Trigger.builder();
     int counter = in.readCard32();
@@ -38,6 +45,11 @@ public final class Trigger implements XStruct {
     return 20;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -53,30 +65,62 @@ public final class Trigger implements XStruct {
     @java.lang.SuppressWarnings("all")
     private int testType;
 
+    /**
+     * 等待类型
+     *
+     * @param waitType wait类型
+     * @return 处理结果
+     */
     public Trigger.TriggerBuilder waitType(Valuetype waitType) {
       this.waitType = (int) waitType.getValue();
       return this;
     }
 
+    /**
+     * 等待类型
+     *
+     * @param waitType wait类型
+     * @return 处理结果
+     */
     public Trigger.TriggerBuilder waitType(int waitType) {
       this.waitType = waitType;
       return this;
     }
 
+    /**
+     * 测试类型
+     *
+     * @param testType test类型
+     * @return 处理结果
+     */
     public Trigger.TriggerBuilder testType(Testtype testType) {
       this.testType = (int) testType.getValue();
       return this;
     }
 
+    /**
+     * 测试类型
+     *
+     * @param testType test类型
+     * @return 处理结果
+     */
     public Trigger.TriggerBuilder testType(int testType) {
       this.testType = testType;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 20;
     }
 
+    /**
+     * 构造TriggerBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     TriggerBuilder() {
     }
@@ -102,6 +146,11 @@ public final class Trigger implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Trigger build() {
       return new Trigger(this.counter, this.waitType, this.waitValue, this.testType);
@@ -114,6 +163,14 @@ public final class Trigger implements XStruct {
     }
   }
 
+  /**
+   * 构造Trigger实例
+   *
+   * @param counter 计数器
+   * @param waitType wait类型
+   * @param waitValue wait值
+   * @param testType test类型
+   */
   @java.lang.SuppressWarnings("all")
   Trigger(final int counter, final int waitType, final Int64 waitValue, final int testType) {
     if (waitValue == null) {
@@ -125,26 +182,51 @@ public final class Trigger implements XStruct {
     this.testType = testType;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Trigger.TriggerBuilder builder() {
     return new Trigger.TriggerBuilder();
   }
 
+  /**
+   * 获取计数器
+   *
+   * @return 获取到的计数器
+   */
   @java.lang.SuppressWarnings("all")
   public int getCounter() {
     return this.counter;
   }
 
+  /**
+   * 获取Wait类型
+   *
+   * @return 获取到的Wait类型
+   */
   @java.lang.SuppressWarnings("all")
   public int getWaitType() {
     return this.waitType;
   }
 
+  /**
+   * 获取Wait值
+   *
+   * @return 获取到的Wait值
+   */
   @java.lang.SuppressWarnings("all")
   public Int64 getWaitValue() {
     return this.waitValue;
   }
 
+  /**
+   * 获取Test类型
+   *
+   * @return 获取到的Test类型
+   */
   @java.lang.SuppressWarnings("all")
   public int getTestType() {
     return this.testType;

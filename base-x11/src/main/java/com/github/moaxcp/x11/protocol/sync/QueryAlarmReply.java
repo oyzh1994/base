@@ -13,6 +13,15 @@ public final class QueryAlarmReply implements XReply {
   private final boolean events;
   private final byte state;
 
+  /**
+   * 读取查询AlarmReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryAlarmReply readQueryAlarmReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     QueryAlarmReply.QueryAlarmReplyBuilder javaBuilder = QueryAlarmReply.builder();
     int length = in.readCard32();
@@ -47,6 +56,11 @@ public final class QueryAlarmReply implements XReply {
     return 40;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -64,20 +78,40 @@ public final class QueryAlarmReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private byte state;
 
+    /**
+     * 获取状态
+     *
+     * @param state 状态
+     * @return 处理结果
+     */
     public QueryAlarmReply.QueryAlarmReplyBuilder state(Alarmstate state) {
       this.state = (byte) state.getValue();
       return this;
     }
 
+    /**
+     * 获取状态
+     *
+     * @param state 状态
+     * @return 处理结果
+     */
     public QueryAlarmReply.QueryAlarmReplyBuilder state(byte state) {
       this.state = state;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 40;
     }
 
+    /**
+     * 构造QueryAlarmReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryAlarmReplyBuilder() {
     }
@@ -124,6 +158,11 @@ public final class QueryAlarmReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryAlarmReply build() {
       return new QueryAlarmReply(this.sequenceNumber, this.trigger, this.delta, this.events, this.state);
@@ -136,6 +175,15 @@ public final class QueryAlarmReply implements XReply {
     }
   }
 
+  /**
+   * 构造QueryAlarmReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param trigger trigger
+   * @param delta delta
+   * @param events events
+   * @param state 状态
+   */
   @java.lang.SuppressWarnings("all")
   QueryAlarmReply(final short sequenceNumber, final Trigger trigger, final Int64 delta, final boolean events, final byte state) {
     if (trigger == null) {
@@ -151,31 +199,61 @@ public final class QueryAlarmReply implements XReply {
     this.state = state;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryAlarmReply.QueryAlarmReplyBuilder builder() {
     return new QueryAlarmReply.QueryAlarmReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Trigger
+   *
+   * @return 获取到的Trigger
+   */
   @java.lang.SuppressWarnings("all")
   public Trigger getTrigger() {
     return this.trigger;
   }
 
+  /**
+   * 获取Delta
+   *
+   * @return 获取到的Delta
+   */
   @java.lang.SuppressWarnings("all")
   public Int64 getDelta() {
     return this.delta;
   }
 
+  /**
+   * 判断是否为Events
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isEvents() {
     return this.events;
   }
 
+  /**
+   * 获取状态
+   *
+   * @return 获取到的状态
+   */
   @java.lang.SuppressWarnings("all")
   public byte getState() {
     return this.state;

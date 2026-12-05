@@ -45,7 +45,20 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 public class SerializeUtils {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private SerializeUtils() {
+    }
 
+    /**
+     * 反序列化Txn
+     *
+     * @param txnBytes txn字节数组
+     * @param hdr hdr
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     public static Record deserializeTxn(byte txnBytes[], TxnHeader hdr)
             throws IOException {
         final ByteArrayInputStream bais = new ByteArrayInputStream(txnBytes);
@@ -114,6 +127,14 @@ public class SerializeUtils {
         return txn;
     }
 
+    /**
+     * 反序列化快照
+     *
+     * @param dt dt
+     * @param ia ia
+     * @param sessions sessions
+     * @throws IOException 异常
+     */
     public static void deserializeSnapshot(DataTree dt,InputArchive ia,
             Map<Long, Integer> sessions) throws IOException {
         int count = ia.readInt("count");
@@ -131,6 +152,14 @@ public class SerializeUtils {
         dt.deserialize(ia, "tree");
     }
 
+    /**
+     * 序列化快照
+     *
+     * @param dt dt
+     * @param oa oa
+     * @param sessions sessions
+     * @throws IOException 异常
+     */
     public static void serializeSnapshot(DataTree dt,OutputArchive oa,
             Map<Long, Integer> sessions) throws IOException {
         HashMap<Long, Integer> sessSnap = new HashMap<Long, Integer>(sessions);

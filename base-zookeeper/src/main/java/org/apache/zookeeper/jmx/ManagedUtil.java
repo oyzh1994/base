@@ -25,7 +25,17 @@ import cn.oyzh.common.log.JulLog;
  * Shared utilities
  */
 public class ManagedUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private ManagedUtil() {
+    }
 
+    /**
+     * 判断是否为Log4jJmxEnabled
+     *
+     * @return 是否满足条件
+     */
     private static final boolean isLog4jJmxEnabled() {
         boolean enabled = false;
 

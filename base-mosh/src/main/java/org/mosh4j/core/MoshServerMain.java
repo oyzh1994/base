@@ -19,6 +19,12 @@ public final class MoshServerMain {
     private static final int WIDTH = 80;
     private static final int HEIGHT = 24;
 
+    /**
+     * 程序入口
+     *
+     * @param args 参数
+     * @throws Exception 异常
+     */
     public static void main(String[] args) throws Exception {
         int port = DEFAULT_PORT;
         String portEnv = System.getenv("MOSH_PORT");
@@ -73,6 +79,11 @@ public final class MoshServerMain {
         session.close();
     }
 
+    /**
+     * 获取generate键Base64
+     *
+     * @return 结果字符串
+     */
     private static String generateKeyBase64() {
         byte[] key = new byte[16];
         new SecureRandom().nextBytes(key);

@@ -10,6 +10,15 @@ public final class InternAtomReply implements XReply {
   private final short sequenceNumber;
   private final int atom;
 
+  /**
+   * 读取InternAtomReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static InternAtomReply readInternAtomReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     InternAtomReply.InternAtomReplyBuilder javaBuilder = InternAtomReply.builder();
     int length = in.readCard32();
@@ -34,6 +43,11 @@ public final class InternAtomReply implements XReply {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -45,10 +59,18 @@ public final class InternAtomReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int atom;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造InternAtomReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     InternAtomReplyBuilder() {
     }
@@ -71,6 +93,11 @@ public final class InternAtomReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public InternAtomReply build() {
       return new InternAtomReply(this.sequenceNumber, this.atom);
@@ -83,22 +110,43 @@ public final class InternAtomReply implements XReply {
     }
   }
 
+  /**
+   * 构造InternAtomReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param atom atom
+   */
   @java.lang.SuppressWarnings("all")
   InternAtomReply(final short sequenceNumber, final int atom) {
     this.sequenceNumber = sequenceNumber;
     this.atom = atom;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static InternAtomReply.InternAtomReplyBuilder builder() {
     return new InternAtomReply.InternAtomReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Atom
+   *
+   * @return 获取到的Atom
+   */
   @java.lang.SuppressWarnings("all")
   public int getAtom() {
     return this.atom;

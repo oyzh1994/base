@@ -64,6 +64,9 @@ public class NativeArchDetectorTest {
     private static final int FAT_MAGIC = 0xCAFEBABE;
     private static final int FAT_MAGIC_64 = 0xCAFEBABF;
 
+    /**
+     * 测试ElfArch
+     */
     @Test
     public void testElfArch() {
         Assert.assertEquals(List.of(NativeArch.X86), NativeArchDetector.detectArches(elf(EM_386, false, true)));
@@ -121,6 +124,9 @@ public class NativeArchDetectorTest {
         Assert.assertTrue(NativeArchDetector.detectArches(new byte[0]).isEmpty());
     }
 
+    /**
+     * 测试PeArch
+     */
     @Test
     public void testPeArch() {
         Assert.assertEquals(List.of(NativeArch.X86), NativeArchDetector.detectArches(pe(PE_I386)));
@@ -145,6 +151,9 @@ public class NativeArchDetectorTest {
         Assert.assertTrue(NativeArchDetector.detectArches(broken).isEmpty());
     }
 
+    /**
+     * 测试MachOArch
+     */
     @Test
     public void testMachOArch() {
         Assert.assertEquals(List.of(NativeArch.X86), NativeArchDetector.detectArches(macho(CPU_TYPE_X86, true)));
@@ -213,6 +222,9 @@ public class NativeArchDetectorTest {
         Assert.assertEquals(NativeArch.UNKNOWN, NativeArch.ofOsArch("unknown-arch"));
     }
 
+    /**
+     * 测试ArchMeta
+     */
     @Test
     public void testArchMeta() {
         Assert.assertTrue(NativeArch.X86_64.is64Bit());
@@ -265,6 +277,9 @@ public class NativeArchDetectorTest {
         }
     }
 
+    /**
+     * 测试NativeLib名称
+     */
     @Test
     public void testNativeLibName() {
         Assert.assertTrue(NativeLibUtil.isNativeLibName("libfoo.so"));
@@ -348,16 +363,34 @@ public class NativeArchDetectorTest {
         return d;
     }
 
+    /**
+     * 获取elf头信息
+     *
+     * @param arch arch
+     * @return 结果集合
+     */
     private static byte[] elfHeader(NativeArch arch) {
         int[] conf = elfOf(arch);
         return conf == null ? null : elf(conf[0], conf[1] == 1, conf[2] == 1);
     }
 
+    /**
+     * 获取pe头信息
+     *
+     * @param arch arch
+     * @return 结果集合
+     */
     private static byte[] peHeader(NativeArch arch) {
         int machine = peOf(arch);
         return machine < 0 ? null : pe(machine);
     }
 
+    /**
+     * 获取macho头信息
+     *
+     * @param arch arch
+     * @return 结果集合
+     */
     private static byte[] machoHeader(NativeArch arch) {
         int cpuType = machoOf(arch);
         return cpuType < 0 ? null : macho(cpuType, true);
@@ -440,6 +473,14 @@ public class NativeArchDetectorTest {
         };
     }
 
+    /**
+     * 放入Short
+     *
+     * @param d d
+     * @param offset 偏移量
+     * @param value 值
+     * @param little little
+     */
     private static void putShort(byte[] d, int offset, int value, boolean little) {
         if (little) {
             d[offset] = (byte) (value & 0xFF);
@@ -450,6 +491,14 @@ public class NativeArchDetectorTest {
         }
     }
 
+    /**
+     * 放入Int
+     *
+     * @param d d
+     * @param offset 偏移量
+     * @param value 值
+     * @param little little
+     */
     private static void putInt(byte[] d, int offset, int value, boolean little) {
         if (little) {
             d[offset] = (byte) (value & 0xFF);

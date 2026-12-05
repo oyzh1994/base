@@ -19,6 +19,11 @@ public enum Cursor implements IntValue {
 
   private int value;
 
+  /**
+   * 构造Cursor实例
+   *
+   * @param value 值
+   */
   Cursor(int value) {
     this.value = value;
   }
@@ -28,6 +33,12 @@ public enum Cursor implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static Cursor getByCode(int code) {
     return byCode.get(code);
   }

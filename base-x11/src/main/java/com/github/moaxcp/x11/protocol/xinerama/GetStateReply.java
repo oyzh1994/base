@@ -11,6 +11,15 @@ public final class GetStateReply implements XReply {
   private final short sequenceNumber;
   private final int window;
 
+  /**
+   * 读取Get状态Reply
+   *
+   * @param state 状态
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetStateReply readGetStateReply(byte state, short sequenceNumber, X11Input in) throws IOException {
     GetStateReply.GetStateReplyBuilder javaBuilder = GetStateReply.builder();
     int length = in.readCard32();
@@ -36,6 +45,11 @@ public final class GetStateReply implements XReply {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -49,10 +63,18 @@ public final class GetStateReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int window;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造GetStateReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetStateReplyBuilder() {
     }
@@ -84,6 +106,11 @@ public final class GetStateReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetStateReply build() {
       return new GetStateReply(this.state, this.sequenceNumber, this.window);
@@ -96,6 +123,13 @@ public final class GetStateReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetStateReply实例
+   *
+   * @param state 状态
+   * @param sequenceNumber sequence数值
+   * @param window 窗口
+   */
   @java.lang.SuppressWarnings("all")
   GetStateReply(final byte state, final short sequenceNumber, final int window) {
     this.state = state;
@@ -103,21 +137,41 @@ public final class GetStateReply implements XReply {
     this.window = window;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetStateReply.GetStateReplyBuilder builder() {
     return new GetStateReply.GetStateReplyBuilder();
   }
 
+  /**
+   * 获取状态
+   *
+   * @return 获取到的状态
+   */
   @java.lang.SuppressWarnings("all")
   public byte getState() {
     return this.state;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;

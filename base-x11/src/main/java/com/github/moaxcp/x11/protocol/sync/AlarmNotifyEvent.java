@@ -28,6 +28,15 @@ public final class AlarmNotifyEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取AlarmNotify事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static AlarmNotifyEvent readAlarmNotifyEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     AlarmNotifyEvent.AlarmNotifyEventBuilder javaBuilder = AlarmNotifyEvent.builder();
     byte kind = in.readCard8();
@@ -68,6 +77,11 @@ public final class AlarmNotifyEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -93,20 +107,40 @@ public final class AlarmNotifyEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private byte state;
 
+    /**
+     * 获取状态
+     *
+     * @param state 状态
+     * @return 处理结果
+     */
     public AlarmNotifyEvent.AlarmNotifyEventBuilder state(Alarmstate state) {
       this.state = (byte) state.getValue();
       return this;
     }
 
+    /**
+     * 获取状态
+     *
+     * @param state 状态
+     * @return 处理结果
+     */
     public AlarmNotifyEvent.AlarmNotifyEventBuilder state(byte state) {
       this.state = state;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造AlarmNotifyEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     AlarmNotifyEventBuilder() {
     }
@@ -189,6 +223,11 @@ public final class AlarmNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public AlarmNotifyEvent build() {
       return new AlarmNotifyEvent(this.firstEventOffset, this.sentEvent, this.kind, this.sequenceNumber, this.alarm, this.counterValue, this.alarmValue, this.timestamp, this.state);
@@ -201,6 +240,19 @@ public final class AlarmNotifyEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造AlarmNotifyEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param kind kind
+   * @param sequenceNumber sequence数值
+   * @param alarm alarm
+   * @param counterValue 计数器值
+   * @param alarmValue alarm值
+   * @param timestamp timestamp
+   * @param state 状态
+   */
   @java.lang.SuppressWarnings("all")
   AlarmNotifyEvent(final byte firstEventOffset, final boolean sentEvent, final byte kind, final short sequenceNumber, final int alarm, final Int64 counterValue, final Int64 alarmValue, final int timestamp, final byte state) {
     if (counterValue == null) {
@@ -220,51 +272,101 @@ public final class AlarmNotifyEvent implements XEvent {
     this.state = state;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static AlarmNotifyEvent.AlarmNotifyEventBuilder builder() {
     return new AlarmNotifyEvent.AlarmNotifyEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Kind
+   *
+   * @return 获取到的Kind
+   */
   @java.lang.SuppressWarnings("all")
   public byte getKind() {
     return this.kind;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Alarm
+   *
+   * @return 获取到的Alarm
+   */
   @java.lang.SuppressWarnings("all")
   public int getAlarm() {
     return this.alarm;
   }
 
+  /**
+   * 获取计数器值
+   *
+   * @return 获取到的计数器值
+   */
   @java.lang.SuppressWarnings("all")
   public Int64 getCounterValue() {
     return this.counterValue;
   }
 
+  /**
+   * 获取Alarm值
+   *
+   * @return 获取到的Alarm值
+   */
   @java.lang.SuppressWarnings("all")
   public Int64 getAlarmValue() {
     return this.alarmValue;
   }
 
+  /**
+   * 获取Timestamp
+   *
+   * @return 获取到的Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getTimestamp() {
     return this.timestamp;
   }
 
+  /**
+   * 获取状态
+   *
+   * @return 获取到的状态
+   */
   @java.lang.SuppressWarnings("all")
   public byte getState() {
     return this.state;

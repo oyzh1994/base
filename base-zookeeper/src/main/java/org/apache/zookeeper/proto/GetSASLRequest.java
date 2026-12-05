@@ -29,28 +29,65 @@ import org.apache.jute.Utils;
 
 public class GetSASLRequest implements Record {
   private byte[] token;
+  /**
+   * 构造GetSASLRequest实例
+   */
   public GetSASLRequest() {
   }
+  /**
+   * 构造GetSASLRequest实例
+   *
+   * @param token 令牌
+   */
   public GetSASLRequest(
         byte[] token) {
     this.token=token;
   }
+  /**
+   * 获取令牌
+   *
+   * @return 获取到的令牌
+   */
   public byte[] getToken() {
     return token;
   }
+  /**
+   * 设置令牌
+   *
+   * @param m_ m
+   */
   public void setToken(byte[] m_) {
     token=m_;
   }
+  /**
+   * 序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void serialize(OutputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(this,tag);
     a_.writeBuffer(token,"token");
     a_.endRecord(this,tag);
   }
+  /**
+   * 反序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void deserialize(InputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(tag);
     token=a_.readBuffer("token");
     a_.endRecord(tag);
 }
+  /**
+   * 转换为字符串
+   *
+   * @return 结果字符串
+   */
   public String toString() {
     try {
       java.io.ByteArrayOutputStream s =
@@ -66,14 +103,33 @@ public class GetSASLRequest implements Record {
     }
     return "ERROR";
   }
+  /**
+   * 写入
+   *
+   * @param out out
+   * @throws java.io.IOException 异常
+   */
   public void write(java.io.DataOutput out) throws java.io.IOException {
     BinaryOutputArchive archive = new BinaryOutputArchive(out);
     serialize(archive, "");
   }
+  /**
+   * 读取Fields
+   *
+   * @param in in
+   * @throws java.io.IOException 异常
+   */
   public void readFields(java.io.DataInput in) throws java.io.IOException {
     BinaryInputArchive archive = new BinaryInputArchive(in);
     deserialize(archive, "");
   }
+  /**
+   * 比较大小
+   *
+   * @param peer_ peer
+   * @return 处理结果
+   * @throws ClassCastException 异常
+   */
   public int compareTo (Object peer_) throws ClassCastException {
     if (!(peer_ instanceof GetSASLRequest)) {
       throw new ClassCastException("Comparing different types of records.");
@@ -88,6 +144,12 @@ public class GetSASLRequest implements Record {
     if (ret != 0) return ret;
      return ret;
   }
+  /**
+   * 比较对象是否相等
+   *
+   * @param peer_ peer
+   * @return 是否满足条件
+   */
   public boolean equals(Object peer_) {
     if (!(peer_ instanceof GetSASLRequest)) {
       return false;
@@ -101,6 +163,11 @@ public class GetSASLRequest implements Record {
     if (!ret) return ret;
      return ret;
   }
+  /**
+   * 获取哈希码
+   *
+   * @return 判断是否成立
+   */
   public int hashCode() {
     int result = 17;
     int ret;
@@ -108,6 +175,11 @@ public class GetSASLRequest implements Record {
     result = 37*result + ret;
     return result;
   }
+  /**
+   * 获取signature
+   *
+   * @return 结果字符串
+   */
   public static String signature() {
     return "LGetSASLRequest(B)";
   }

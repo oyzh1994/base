@@ -28,10 +28,21 @@ public class JLong extends JType {
         super("int64_t", "int64_t", "long", "long", "Long", "Long", "long", "toLong");
     }
     
+    /**
+     * 获取Signature
+     *
+     * @return 获取到的Signature
+     */
     public String getSignature() {
         return "l";
     }
     
+    /**
+     * 获取genJavaHash代码
+     *
+     * @param fname fname
+     * @return 结果字符串
+     */
     public String genJavaHashCode(String fname) {
         return "    ret = (int) ("+fname+"^("+fname+">>>32));\n";
     }

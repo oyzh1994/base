@@ -18,10 +18,22 @@ public final class GrabButton implements OneWayRequest {
   private final byte button;
   private final short modifiers;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GrabButton
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GrabButton readGrabButton(X11Input in) throws IOException {
     GrabButton.GrabButtonBuilder javaBuilder = GrabButton.builder();
     boolean ownerEvents = in.readBool();
@@ -63,6 +75,11 @@ public final class GrabButton implements OneWayRequest {
     out.writeCard16(modifiers);
   }
 
+  /**
+   * 判断是否为事件MaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isEventMaskEnabled(EventMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -75,6 +92,11 @@ public final class GrabButton implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为ModifiersEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isModifiersEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -92,6 +114,11 @@ public final class GrabButton implements OneWayRequest {
     return 24;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -117,6 +144,11 @@ public final class GrabButton implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private short modifiers;
 
+    /**
+     * 判断是否为事件MaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isEventMaskEnabled(EventMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -129,6 +161,11 @@ public final class GrabButton implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取事件MaskEnable
+     *
+     * @return 处理结果
+     */
     public GrabButton.GrabButtonBuilder eventMaskEnable(EventMask... maskEnums) {
       for (EventMask m : maskEnums) {
         eventMask((short) m.enableFor(eventMask));
@@ -136,6 +173,11 @@ public final class GrabButton implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取事件MaskDisable
+     *
+     * @return 处理结果
+     */
     public GrabButton.GrabButtonBuilder eventMaskDisable(EventMask... maskEnums) {
       for (EventMask m : maskEnums) {
         eventMask((short) m.disableFor(eventMask));
@@ -143,36 +185,77 @@ public final class GrabButton implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取pointer模式
+     *
+     * @param pointerMode pointer模式
+     * @return 处理结果
+     */
     public GrabButton.GrabButtonBuilder pointerMode(GrabMode pointerMode) {
       this.pointerMode = (byte) pointerMode.getValue();
       return this;
     }
 
+    /**
+     * 获取pointer模式
+     *
+     * @param pointerMode pointer模式
+     * @return 处理结果
+     */
     public GrabButton.GrabButtonBuilder pointerMode(byte pointerMode) {
       this.pointerMode = pointerMode;
       return this;
     }
 
+    /**
+     * 获取keyboard模式
+     *
+     * @param keyboardMode keyboard模式
+     * @return 处理结果
+     */
     public GrabButton.GrabButtonBuilder keyboardMode(GrabMode keyboardMode) {
       this.keyboardMode = (byte) keyboardMode.getValue();
       return this;
     }
 
+    /**
+     * 获取keyboard模式
+     *
+     * @param keyboardMode keyboard模式
+     * @return 处理结果
+     */
     public GrabButton.GrabButtonBuilder keyboardMode(byte keyboardMode) {
       this.keyboardMode = keyboardMode;
       return this;
     }
 
+    /**
+     * 获取button
+     *
+     * @param button button
+     * @return 处理结果
+     */
     public GrabButton.GrabButtonBuilder button(ButtonIndex button) {
       this.button = (byte) button.getValue();
       return this;
     }
 
+    /**
+     * 获取button
+     *
+     * @param button button
+     * @return 处理结果
+     */
     public GrabButton.GrabButtonBuilder button(byte button) {
       this.button = button;
       return this;
     }
 
+    /**
+     * 判断是否为ModifiersEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isModifiersEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -185,6 +268,11 @@ public final class GrabButton implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取modifiersEnable
+     *
+     * @return 处理结果
+     */
     public GrabButton.GrabButtonBuilder modifiersEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         modifiers((short) m.enableFor(modifiers));
@@ -192,6 +280,11 @@ public final class GrabButton implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取modifiersDisable
+     *
+     * @return 处理结果
+     */
     public GrabButton.GrabButtonBuilder modifiersDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         modifiers((short) m.disableFor(modifiers));
@@ -199,10 +292,18 @@ public final class GrabButton implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 24;
     }
 
+    /**
+     * 构造GrabButtonBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GrabButtonBuilder() {
     }
@@ -261,6 +362,11 @@ public final class GrabButton implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GrabButton build() {
       return new GrabButton(this.ownerEvents, this.grabWindow, this.eventMask, this.pointerMode, this.keyboardMode, this.confineTo, this.cursor, this.button, this.modifiers);
@@ -273,6 +379,19 @@ public final class GrabButton implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造GrabButton实例
+   *
+   * @param ownerEvents ownerEvents
+   * @param grabWindow grab窗口
+   * @param eventMask 事件Mask
+   * @param pointerMode pointer模式
+   * @param keyboardMode keyboard模式
+   * @param confineTo confineTo
+   * @param cursor cursor
+   * @param button button
+   * @param modifiers modifiers
+   */
   @java.lang.SuppressWarnings("all")
   GrabButton(final boolean ownerEvents, final int grabWindow, final short eventMask, final byte pointerMode, final byte keyboardMode, final int confineTo, final int cursor, final byte button, final short modifiers) {
     this.ownerEvents = ownerEvents;
@@ -286,51 +405,101 @@ public final class GrabButton implements OneWayRequest {
     this.modifiers = modifiers;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GrabButton.GrabButtonBuilder builder() {
     return new GrabButton.GrabButtonBuilder();
   }
 
+  /**
+   * 判断是否为OwnerEvents
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isOwnerEvents() {
     return this.ownerEvents;
   }
 
+  /**
+   * 获取Grab窗口
+   *
+   * @return 获取到的Grab窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getGrabWindow() {
     return this.grabWindow;
   }
 
+  /**
+   * 获取事件Mask
+   *
+   * @return 获取到的事件Mask
+   */
   @java.lang.SuppressWarnings("all")
   public short getEventMask() {
     return this.eventMask;
   }
 
+  /**
+   * 获取Pointer模式
+   *
+   * @return 获取到的Pointer模式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getPointerMode() {
     return this.pointerMode;
   }
 
+  /**
+   * 获取Keyboard模式
+   *
+   * @return 获取到的Keyboard模式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getKeyboardMode() {
     return this.keyboardMode;
   }
 
+  /**
+   * 获取ConfineTo
+   *
+   * @return 获取到的ConfineTo
+   */
   @java.lang.SuppressWarnings("all")
   public int getConfineTo() {
     return this.confineTo;
   }
 
+  /**
+   * 获取Cursor
+   *
+   * @return 获取到的Cursor
+   */
   @java.lang.SuppressWarnings("all")
   public int getCursor() {
     return this.cursor;
   }
 
+  /**
+   * 获取Button
+   *
+   * @return 获取到的Button
+   */
   @java.lang.SuppressWarnings("all")
   public byte getButton() {
     return this.button;
   }
 
+  /**
+   * 获取Modifiers
+   *
+   * @return 获取到的Modifiers
+   */
   @java.lang.SuppressWarnings("all")
   public short getModifiers() {
     return this.modifiers;

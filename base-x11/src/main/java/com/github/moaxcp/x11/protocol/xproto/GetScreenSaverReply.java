@@ -13,6 +13,15 @@ public final class GetScreenSaverReply implements XReply {
   private final byte preferBlanking;
   private final byte allowExposures;
 
+  /**
+   * 读取GetScreenSaverReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetScreenSaverReply readGetScreenSaverReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     GetScreenSaverReply.GetScreenSaverReplyBuilder javaBuilder = GetScreenSaverReply.builder();
     int length = in.readCard32();
@@ -47,6 +56,11 @@ public final class GetScreenSaverReply implements XReply {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -64,30 +78,62 @@ public final class GetScreenSaverReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private byte allowExposures;
 
+    /**
+     * 获取preferBlanking
+     *
+     * @param preferBlanking preferBlanking
+     * @return 处理结果
+     */
     public GetScreenSaverReply.GetScreenSaverReplyBuilder preferBlanking(Blanking preferBlanking) {
       this.preferBlanking = (byte) preferBlanking.getValue();
       return this;
     }
 
+    /**
+     * 获取preferBlanking
+     *
+     * @param preferBlanking preferBlanking
+     * @return 处理结果
+     */
     public GetScreenSaverReply.GetScreenSaverReplyBuilder preferBlanking(byte preferBlanking) {
       this.preferBlanking = preferBlanking;
       return this;
     }
 
+    /**
+     * 获取allowExposures
+     *
+     * @param allowExposures allowExposures
+     * @return 处理结果
+     */
     public GetScreenSaverReply.GetScreenSaverReplyBuilder allowExposures(Exposures allowExposures) {
       this.allowExposures = (byte) allowExposures.getValue();
       return this;
     }
 
+    /**
+     * 获取allowExposures
+     *
+     * @param allowExposures allowExposures
+     * @return 处理结果
+     */
     public GetScreenSaverReply.GetScreenSaverReplyBuilder allowExposures(byte allowExposures) {
       this.allowExposures = allowExposures;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造GetScreenSaverReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetScreenSaverReplyBuilder() {
     }
@@ -119,6 +165,11 @@ public final class GetScreenSaverReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetScreenSaverReply build() {
       return new GetScreenSaverReply(this.sequenceNumber, this.timeout, this.interval, this.preferBlanking, this.allowExposures);
@@ -131,6 +182,15 @@ public final class GetScreenSaverReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetScreenSaverReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param timeout 超时时间
+   * @param interval 间隔
+   * @param preferBlanking preferBlanking
+   * @param allowExposures allowExposures
+   */
   @java.lang.SuppressWarnings("all")
   GetScreenSaverReply(final short sequenceNumber, final short timeout, final short interval, final byte preferBlanking, final byte allowExposures) {
     this.sequenceNumber = sequenceNumber;
@@ -140,31 +200,61 @@ public final class GetScreenSaverReply implements XReply {
     this.allowExposures = allowExposures;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetScreenSaverReply.GetScreenSaverReplyBuilder builder() {
     return new GetScreenSaverReply.GetScreenSaverReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取超时时间
+   *
+   * @return 获取到的超时时间
+   */
   @java.lang.SuppressWarnings("all")
   public short getTimeout() {
     return this.timeout;
   }
 
+  /**
+   * 获取间隔
+   *
+   * @return 获取到的间隔
+   */
   @java.lang.SuppressWarnings("all")
   public short getInterval() {
     return this.interval;
   }
 
+  /**
+   * 获取PreferBlanking
+   *
+   * @return 获取到的PreferBlanking
+   */
   @java.lang.SuppressWarnings("all")
   public byte getPreferBlanking() {
     return this.preferBlanking;
   }
 
+  /**
+   * 获取AllowExposures
+   *
+   * @return 获取到的AllowExposures
+   */
   @java.lang.SuppressWarnings("all")
   public byte getAllowExposures() {
     return this.allowExposures;

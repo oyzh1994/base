@@ -15,10 +15,22 @@ public final class SetCrtcTransform implements OneWayRequest {
   private final byte[] filterName;
   private final int[] filterParams;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetCrtcTransform
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetCrtcTransform readSetCrtcTransform(X11Input in) throws IOException {
     SetCrtcTransform.SetCrtcTransformBuilder javaBuilder = SetCrtcTransform.builder();
     int javaStart = 1;
@@ -68,6 +80,11 @@ public final class SetCrtcTransform implements OneWayRequest {
     return 48 + 1 * filterName.length + XObject.getSizeForPadAlign(4, 1 * filterName.length) + 4 * filterParams.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -83,10 +100,18 @@ public final class SetCrtcTransform implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int[] filterParams;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 48 + 1 * filterName.length + XObject.getSizeForPadAlign(4, 1 * filterName.length) + 4 * filterParams.length;
     }
 
+    /**
+     * 构造SetCrtcTransformBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetCrtcTransformBuilder() {
     }
@@ -136,6 +161,11 @@ public final class SetCrtcTransform implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetCrtcTransform build() {
       return new SetCrtcTransform(this.crtc, this.transform, this.filterName, this.filterParams);
@@ -148,6 +178,14 @@ public final class SetCrtcTransform implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetCrtcTransform实例
+   *
+   * @param crtc crtc
+   * @param transform transform
+   * @param filterName filter名称
+   * @param filterParams filter参数
+   */
   @java.lang.SuppressWarnings("all")
   SetCrtcTransform(final int crtc, final Transform transform, final byte[] filterName, final int[] filterParams) {
     if (transform == null) {
@@ -165,26 +203,51 @@ public final class SetCrtcTransform implements OneWayRequest {
     this.filterParams = filterParams;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetCrtcTransform.SetCrtcTransformBuilder builder() {
     return new SetCrtcTransform.SetCrtcTransformBuilder();
   }
 
+  /**
+   * 获取Crtc
+   *
+   * @return 获取到的Crtc
+   */
   @java.lang.SuppressWarnings("all")
   public int getCrtc() {
     return this.crtc;
   }
 
+  /**
+   * 获取Transform
+   *
+   * @return 获取到的Transform
+   */
   @java.lang.SuppressWarnings("all")
   public Transform getTransform() {
     return this.transform;
   }
 
+  /**
+   * 获取Filter名称
+   *
+   * @return 获取到的Filter名称
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getFilterName() {
     return this.filterName;
   }
 
+  /**
+   * 获取Filter参数
+   *
+   * @return 获取到的Filter参数
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getFilterParams() {
     return this.filterParams;

@@ -14,6 +14,13 @@ public final class KTMapEntry implements XStruct {
   private final byte modsMods;
   private final short modsVmods;
 
+  /**
+   * 读取KT映射条目
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static KTMapEntry readKTMapEntry(X11Input in) throws IOException {
     KTMapEntry.KTMapEntryBuilder javaBuilder = KTMapEntry.builder();
     boolean active = in.readBool();
@@ -40,6 +47,11 @@ public final class KTMapEntry implements XStruct {
     out.writePad(2);
   }
 
+  /**
+   * 判断是否为ModsMaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isModsMaskEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -52,6 +64,11 @@ public final class KTMapEntry implements XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为ModsModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isModsModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -64,6 +81,11 @@ public final class KTMapEntry implements XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为ModsVmodsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isModsVmodsEnabled(VMod... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -81,6 +103,11 @@ public final class KTMapEntry implements XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -98,6 +125,11 @@ public final class KTMapEntry implements XStruct {
     @java.lang.SuppressWarnings("all")
     private short modsVmods;
 
+    /**
+     * 判断是否为ModsMaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isModsMaskEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -110,6 +142,11 @@ public final class KTMapEntry implements XStruct {
       return true;
     }
 
+    /**
+     * 获取modsMaskEnable
+     *
+     * @return 结果集合
+     */
     public KTMapEntry.KTMapEntryBuilder modsMaskEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         modsMask((byte) m.enableFor(modsMask));
@@ -117,6 +154,11 @@ public final class KTMapEntry implements XStruct {
       return this;
     }
 
+    /**
+     * 获取modsMaskDisable
+     *
+     * @return 结果集合
+     */
     public KTMapEntry.KTMapEntryBuilder modsMaskDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         modsMask((byte) m.disableFor(modsMask));
@@ -124,6 +166,11 @@ public final class KTMapEntry implements XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为ModsModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isModsModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -136,6 +183,11 @@ public final class KTMapEntry implements XStruct {
       return true;
     }
 
+    /**
+     * 获取modsModsEnable
+     *
+     * @return 结果集合
+     */
     public KTMapEntry.KTMapEntryBuilder modsModsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         modsMods((byte) m.enableFor(modsMods));
@@ -143,6 +195,11 @@ public final class KTMapEntry implements XStruct {
       return this;
     }
 
+    /**
+     * 获取modsModsDisable
+     *
+     * @return 结果集合
+     */
     public KTMapEntry.KTMapEntryBuilder modsModsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         modsMods((byte) m.disableFor(modsMods));
@@ -150,6 +207,11 @@ public final class KTMapEntry implements XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为ModsVmodsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isModsVmodsEnabled(VMod... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -162,6 +224,11 @@ public final class KTMapEntry implements XStruct {
       return true;
     }
 
+    /**
+     * 获取modsVmodsEnable
+     *
+     * @return 结果集合
+     */
     public KTMapEntry.KTMapEntryBuilder modsVmodsEnable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         modsVmods((short) m.enableFor(modsVmods));
@@ -169,6 +236,11 @@ public final class KTMapEntry implements XStruct {
       return this;
     }
 
+    /**
+     * 获取modsVmodsDisable
+     *
+     * @return 结果集合
+     */
     public KTMapEntry.KTMapEntryBuilder modsVmodsDisable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         modsVmods((short) m.disableFor(modsVmods));
@@ -176,10 +248,18 @@ public final class KTMapEntry implements XStruct {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造KTMapEntryBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     KTMapEntryBuilder() {
     }
@@ -229,6 +309,11 @@ public final class KTMapEntry implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public KTMapEntry build() {
       return new KTMapEntry(this.active, this.modsMask, this.level, this.modsMods, this.modsVmods);
@@ -241,6 +326,15 @@ public final class KTMapEntry implements XStruct {
     }
   }
 
+  /**
+   * 构造KTMapEntry实例
+   *
+   * @param active active
+   * @param modsMask modsMask
+   * @param level 级别
+   * @param modsMods modsMods
+   * @param modsVmods modsVmods
+   */
   @java.lang.SuppressWarnings("all")
   KTMapEntry(final boolean active, final byte modsMask, final byte level, final byte modsMods, final short modsVmods) {
     this.active = active;
@@ -250,31 +344,61 @@ public final class KTMapEntry implements XStruct {
     this.modsVmods = modsVmods;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static KTMapEntry.KTMapEntryBuilder builder() {
     return new KTMapEntry.KTMapEntryBuilder();
   }
 
+  /**
+   * 判断是否为Active
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isActive() {
     return this.active;
   }
 
+  /**
+   * 获取ModsMask
+   *
+   * @return 获取到的ModsMask
+   */
   @java.lang.SuppressWarnings("all")
   public byte getModsMask() {
     return this.modsMask;
   }
 
+  /**
+   * 获取级别
+   *
+   * @return 获取到的级别
+   */
   @java.lang.SuppressWarnings("all")
   public byte getLevel() {
     return this.level;
   }
 
+  /**
+   * 获取ModsMods
+   *
+   * @return 获取到的ModsMods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getModsMods() {
     return this.modsMods;
   }
 
+  /**
+   * 获取ModsVmods
+   *
+   * @return 获取到的ModsVmods
+   */
   @java.lang.SuppressWarnings("all")
   public short getModsVmods() {
     return this.modsVmods;

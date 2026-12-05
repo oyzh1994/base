@@ -28,6 +28,18 @@ import java.util.Properties;
 
 
 public class ConfigUtils {
+	/**
+	 * 私有构造，禁止实例化
+	 */
+	private ConfigUtils() {
+	}
+
+	/**
+	 * 获取客户端配置字符串
+	 *
+	 * @param configData 配置数据
+	 * @return 获取到的客户端配置字符串
+	 */
 	static public String getClientConfigStr(String configData) {
         Properties props = new Properties();
         try {

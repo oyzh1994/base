@@ -6,6 +6,14 @@ import com.github.moaxcp.x11.protocol.XObject;
 import java.io.IOException;
 
 public interface NotifyDataUnion extends XObject {
+  /**
+   * 读取Notify数据Union
+   *
+   * @param in in
+   * @param subCode sub代码
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   static NotifyDataUnion readNotifyDataUnion(X11Input in, byte subCode) throws IOException {
     switch(subCode) {
       case 0:
@@ -27,5 +35,11 @@ public interface NotifyDataUnion extends XObject {
     }
   }
 
+  /**
+   * 写入
+   *
+   * @param in in
+   * @throws IOException 异常
+   */
   void write(X11Output in) throws IOException;
 }

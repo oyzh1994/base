@@ -13,6 +13,13 @@ public final class ProviderProperty implements NotifyDataUnion, XStruct {
   private final int timestamp;
   private final byte state;
 
+  /**
+   * 读取Provider属性
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ProviderProperty readProviderProperty(X11Input in) throws IOException {
     ProviderProperty.ProviderPropertyBuilder javaBuilder = ProviderProperty.builder();
     int window = in.readCard32();
@@ -44,6 +51,11 @@ public final class ProviderProperty implements NotifyDataUnion, XStruct {
     return 28;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -61,10 +73,18 @@ public final class ProviderProperty implements NotifyDataUnion, XStruct {
     @java.lang.SuppressWarnings("all")
     private byte state;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 28;
     }
 
+    /**
+     * 构造ProviderPropertyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ProviderPropertyBuilder() {
     }
@@ -114,6 +134,11 @@ public final class ProviderProperty implements NotifyDataUnion, XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ProviderProperty build() {
       return new ProviderProperty(this.window, this.provider, this.atom, this.timestamp, this.state);
@@ -126,6 +151,15 @@ public final class ProviderProperty implements NotifyDataUnion, XStruct {
     }
   }
 
+  /**
+   * 构造ProviderProperty实例
+   *
+   * @param window 窗口
+   * @param provider provider
+   * @param atom atom
+   * @param timestamp timestamp
+   * @param state 状态
+   */
   @java.lang.SuppressWarnings("all")
   ProviderProperty(final int window, final int provider, final int atom, final int timestamp, final byte state) {
     this.window = window;
@@ -135,31 +169,61 @@ public final class ProviderProperty implements NotifyDataUnion, XStruct {
     this.state = state;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ProviderProperty.ProviderPropertyBuilder builder() {
     return new ProviderProperty.ProviderPropertyBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Provider
+   *
+   * @return 获取到的Provider
+   */
   @java.lang.SuppressWarnings("all")
   public int getProvider() {
     return this.provider;
   }
 
+  /**
+   * 获取Atom
+   *
+   * @return 获取到的Atom
+   */
   @java.lang.SuppressWarnings("all")
   public int getAtom() {
     return this.atom;
   }
 
+  /**
+   * 获取Timestamp
+   *
+   * @return 获取到的Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getTimestamp() {
     return this.timestamp;
   }
 
+  /**
+   * 获取状态
+   *
+   * @return 获取到的状态
+   */
   @java.lang.SuppressWarnings("all")
   public byte getState() {
     return this.state;

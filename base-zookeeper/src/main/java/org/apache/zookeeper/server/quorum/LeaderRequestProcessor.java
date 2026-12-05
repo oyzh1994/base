@@ -37,6 +37,12 @@ public class LeaderRequestProcessor implements RequestProcessor {
 
     private final RequestProcessor nextProcessor;
 
+    /**
+     * 构造LeaderRequestProcessor实例
+     *
+     * @param zks zks
+     * @param nextProcessor 下一个Processor
+     */
     public LeaderRequestProcessor(LeaderZooKeeperServer zks,
             RequestProcessor nextProcessor) {
         this.lzks = zks;

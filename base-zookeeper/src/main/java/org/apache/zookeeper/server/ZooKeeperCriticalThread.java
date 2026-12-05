@@ -26,20 +26,17 @@ import cn.oyzh.common.log.JulLog;
 public class ZooKeeperCriticalThread extends ZooKeeperThread {
     private final ZooKeeperServerListener listener;
 
+    /**
+     * 构造ZooKeeperCriticalThread实例
+     *
+     * @param threadName 线程名称
+     * @param listener 监听器
+     */
     public ZooKeeperCriticalThread(String threadName, ZooKeeperServerListener listener) {
         super(threadName);
         this.listener = listener;
     }
 
-    /**
-     * This will be used by the uncaught exception handler and make the system
-     * exit.
-     *
-     * @param threadName
-     *            - thread name
-     * @param e
-     *            - exception object
-     */
     @Override
     protected void handleException(String threadName, Throwable e) {
         JulLog.error("Severe unrecoverable error, from thread : {}", threadName, e);

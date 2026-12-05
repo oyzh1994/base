@@ -31,6 +31,11 @@ import java.util.Date;
  * @since 2024-10-18
  */
 public class JdbcUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private JdbcUtil() {
+    }
 
     /**
      * 转为布尔对象
@@ -442,6 +447,12 @@ public class JdbcUtil {
         return null;
     }
 
+    /**
+     * 解析Instant
+     *
+     * @param value 值
+     * @return 处理结果
+     */
     private static Instant parseInstant(String value) {
         try {
             return Instant.parse(value);

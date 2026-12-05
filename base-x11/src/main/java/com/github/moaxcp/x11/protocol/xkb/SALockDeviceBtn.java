@@ -12,6 +12,13 @@ public final class SALockDeviceBtn implements ActionUnion, XStruct {
   private final byte button;
   private final byte device;
 
+  /**
+   * 读取SA锁DeviceBtn
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static SALockDeviceBtn readSALockDeviceBtn(X11Input in) throws IOException {
     SALockDeviceBtn.SALockDeviceBtnBuilder javaBuilder = SALockDeviceBtn.builder();
     byte type = in.readCard8();
@@ -37,6 +44,11 @@ public final class SALockDeviceBtn implements ActionUnion, XStruct {
     out.writePad(3);
   }
 
+  /**
+   * 判断是否为FlagsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isFlagsEnabled(LockDeviceFlags... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -54,6 +66,11 @@ public final class SALockDeviceBtn implements ActionUnion, XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -69,16 +86,33 @@ public final class SALockDeviceBtn implements ActionUnion, XStruct {
     @java.lang.SuppressWarnings("all")
     private byte device;
 
+    /**
+     * 获取类型
+     *
+     * @param type 类型
+     * @return 处理结果
+     */
     public SALockDeviceBtn.SALockDeviceBtnBuilder type(SAType type) {
       this.type = (byte) type.getValue();
       return this;
     }
 
+    /**
+     * 获取类型
+     *
+     * @param type 类型
+     * @return 处理结果
+     */
     public SALockDeviceBtn.SALockDeviceBtnBuilder type(byte type) {
       this.type = type;
       return this;
     }
 
+    /**
+     * 判断是否为FlagsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isFlagsEnabled(LockDeviceFlags... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -91,6 +125,11 @@ public final class SALockDeviceBtn implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取flagsEnable
+     *
+     * @return 处理结果
+     */
     public SALockDeviceBtn.SALockDeviceBtnBuilder flagsEnable(LockDeviceFlags... maskEnums) {
       for (LockDeviceFlags m : maskEnums) {
         flags((byte) m.enableFor(flags));
@@ -98,6 +137,11 @@ public final class SALockDeviceBtn implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取flagsDisable
+     *
+     * @return 处理结果
+     */
     public SALockDeviceBtn.SALockDeviceBtnBuilder flagsDisable(LockDeviceFlags... maskEnums) {
       for (LockDeviceFlags m : maskEnums) {
         flags((byte) m.disableFor(flags));
@@ -105,10 +149,18 @@ public final class SALockDeviceBtn implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造SALockDeviceBtnBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SALockDeviceBtnBuilder() {
     }
@@ -140,6 +192,11 @@ public final class SALockDeviceBtn implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public SALockDeviceBtn build() {
       return new SALockDeviceBtn(this.type, this.flags, this.button, this.device);
@@ -152,6 +209,14 @@ public final class SALockDeviceBtn implements ActionUnion, XStruct {
     }
   }
 
+  /**
+   * 构造SALockDeviceBtn实例
+   *
+   * @param type 类型
+   * @param flags flags
+   * @param button button
+   * @param device device
+   */
   @java.lang.SuppressWarnings("all")
   SALockDeviceBtn(final byte type, final byte flags, final byte button, final byte device) {
     this.type = type;
@@ -160,26 +225,51 @@ public final class SALockDeviceBtn implements ActionUnion, XStruct {
     this.device = device;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static SALockDeviceBtn.SALockDeviceBtnBuilder builder() {
     return new SALockDeviceBtn.SALockDeviceBtnBuilder();
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getType() {
     return this.type;
   }
 
+  /**
+   * 获取Flags
+   *
+   * @return 获取到的Flags
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFlags() {
     return this.flags;
   }
 
+  /**
+   * 获取Button
+   *
+   * @return 获取到的Button
+   */
   @java.lang.SuppressWarnings("all")
   public byte getButton() {
     return this.button;
   }
 
+  /**
+   * 获取Device
+   *
+   * @return 获取到的Device
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDevice() {
     return this.device;

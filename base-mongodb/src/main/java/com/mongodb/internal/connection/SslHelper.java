@@ -58,6 +58,14 @@ public final class SslHelper {
         }
     }
 
+    /**
+     * 执行configureSslSocket处理
+     *
+     * @param socket socket
+     * @param sslSettings sslSettings
+     * @param inetSocketAddress inetSocket地址
+     * @throws MongoInternalException 异常
+     */
     public static void configureSslSocket(final Socket socket, final SslSettings sslSettings, final InetSocketAddress inetSocketAddress) throws
             MongoInternalException {
         if (sslSettings.isEnabled() || socket instanceof SSLSocket) {
@@ -79,6 +87,9 @@ public final class SslHelper {
         }
     }
 
+    /**
+     * 构造SslHelper实例
+     */
     private SslHelper() {
     }
 }

@@ -17,6 +17,15 @@ public final class GetCursorImageReply implements XReply {
   private final int cursorSerial;
   private final int[] cursorImage;
 
+  /**
+   * 读取GetCursor图片Reply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetCursorImageReply readGetCursorImageReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     GetCursorImageReply.GetCursorImageReplyBuilder javaBuilder = GetCursorImageReply.builder();
     int length = in.readCard32();
@@ -68,6 +77,11 @@ public final class GetCursorImageReply implements XReply {
     return 32 + 4 * cursorImage.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -93,10 +107,18 @@ public final class GetCursorImageReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int[] cursorImage;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + 4 * cursorImage.length;
     }
 
+    /**
+     * 构造GetCursorImageReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetCursorImageReplyBuilder() {
     }
@@ -185,6 +207,11 @@ public final class GetCursorImageReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetCursorImageReply build() {
       return new GetCursorImageReply(this.sequenceNumber, this.x, this.y, this.width, this.height, this.xhot, this.yhot, this.cursorSerial, this.cursorImage);
@@ -197,6 +224,19 @@ public final class GetCursorImageReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetCursorImageReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param x 参数
+   * @param y 参数
+   * @param width 宽度
+   * @param height 高度
+   * @param xhot xhot
+   * @param yhot yhot
+   * @param cursorSerial cursorSerial
+   * @param cursorImage cursor图片
+   */
   @java.lang.SuppressWarnings("all")
   GetCursorImageReply(final short sequenceNumber, final short x, final short y, final short width, final short height, final short xhot, final short yhot, final int cursorSerial, final int[] cursorImage) {
     if (cursorImage == null) {
@@ -213,51 +253,101 @@ public final class GetCursorImageReply implements XReply {
     this.cursorImage = cursorImage;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetCursorImageReply.GetCursorImageReplyBuilder builder() {
     return new GetCursorImageReply.GetCursorImageReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取X
+   *
+   * @return 获取到的X
+   */
   @java.lang.SuppressWarnings("all")
   public short getX() {
     return this.x;
   }
 
+  /**
+   * 获取Y
+   *
+   * @return 获取到的Y
+   */
   @java.lang.SuppressWarnings("all")
   public short getY() {
     return this.y;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;
   }
 
+  /**
+   * 获取Xhot
+   *
+   * @return 获取到的Xhot
+   */
   @java.lang.SuppressWarnings("all")
   public short getXhot() {
     return this.xhot;
   }
 
+  /**
+   * 获取Yhot
+   *
+   * @return 获取到的Yhot
+   */
   @java.lang.SuppressWarnings("all")
   public short getYhot() {
     return this.yhot;
   }
 
+  /**
+   * 获取CursorSerial
+   *
+   * @return 获取到的CursorSerial
+   */
   @java.lang.SuppressWarnings("all")
   public int getCursorSerial() {
     return this.cursorSerial;
   }
 
+  /**
+   * 获取Cursor图片
+   *
+   * @return 获取到的Cursor图片
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getCursorImage() {
     return this.cursorImage;

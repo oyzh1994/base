@@ -47,6 +47,12 @@ public final class Timeout {
     @Nullable
     private final TimePoint start;
 
+    /**
+     * 构造Timeout实例
+     *
+     * @param durationNanos 时长Nanos
+     * @param start start
+     */
     private Timeout(final long durationNanos, @Nullable final TimePoint start) {
         this.durationNanos = durationNanos;
         this.start = start;
@@ -207,11 +213,6 @@ public final class Timeout {
         return Objects.hash(durationNanos, start);
     }
 
-    /**
-     * This method is useful for debugging.
-     *
-     * @see #toUserString()
-     */
     @Override
     public String toString() {
         return "Timeout{"
@@ -235,17 +236,34 @@ public final class Timeout {
         }
     }
 
+    /**
+     * 获取时长Nanos
+     *
+     * @return 处理结果
+     */
     @VisibleForTesting(otherwise = PRIVATE)
     long durationNanos() {
         return durationNanos;
     }
 
+    /**
+     * 启动
+     *
+     * @return 处理结果
+     */
     @VisibleForTesting(otherwise = PRIVATE)
     @Nullable
     TimePoint start() {
         return start;
     }
 
+    /**
+     * 转换RoundUp
+     *
+     * @param nonNegativeNanos nonNegativeNanos
+     * @param unit unit
+     * @return 处理结果
+     */
     @VisibleForTesting(otherwise = PRIVATE)
     static long convertRoundUp(final long nonNegativeNanos, final TimeUnit unit) {
         assertTrue(nonNegativeNanos >= 0);

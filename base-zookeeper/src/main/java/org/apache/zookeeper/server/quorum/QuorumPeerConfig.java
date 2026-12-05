@@ -97,9 +97,20 @@ public class QuorumPeerConfig {
 
     @SuppressWarnings("serial")
     public static class ConfigException extends Exception {
+        /**
+         * 构造ConfigException实例
+         *
+         * @param msg 消息
+         */
         public ConfigException(String msg) {
             super(msg);
         }
+        /**
+         * 构造ConfigException实例
+         *
+         * @param msg 消息
+         * @param e 异常
+         */
         public ConfigException(String msg, Exception e) {
             super(msg, e);
         }
@@ -499,6 +510,11 @@ public class QuorumPeerConfig {
     }
 
 
+    /**
+     * 删除文件
+     *
+     * @param filename 文件名
+     */
     public static void deleteFile(String filename){
        File f = new File(filename);
        if (f.exists()) {
@@ -511,6 +527,14 @@ public class QuorumPeerConfig {
     }
 
 
+    /**
+     * 创建QuorumVerifier
+     *
+     * @param dynamicConfigProp dynamic配置Prop
+     * @param isHierarchical isHierarchical
+     * @return 处理结果
+     * @throws ConfigException 异常
+     */
     private static QuorumVerifier createQuorumVerifier(Properties dynamicConfigProp, boolean isHierarchical) throws ConfigException{
        if(isHierarchical){
             return new QuorumHierarchical(dynamicConfigProp);
@@ -523,6 +547,14 @@ public class QuorumPeerConfig {
         }
     }
 
+    /**
+     * 初始化QuorumPeer配置
+     *
+     * @param prop prop
+     * @param configBackwardCompatibilityMode 配置BackwardCompatibility模式
+     * @throws IOException 异常
+     * @throws ConfigException 异常
+     */
     void setupQuorumPeerConfig(Properties prop, boolean configBackwardCompatibilityMode)
             throws IOException, ConfigException {
         quorumVerifier = parseDynamicConfig(prop, electionAlg, true, configBackwardCompatibilityMode);
@@ -597,6 +629,11 @@ public class QuorumPeerConfig {
         return qv;
     }
 
+    /**
+     * 初始化My标识
+     *
+     * @throws IOException 异常
+     */
     private void setupMyId() throws IOException {
         File myIdFile = new File(dataDir, "myid");
         // standalone server doesn't need myid file.
@@ -619,6 +656,11 @@ public class QuorumPeerConfig {
         }
     }
 
+    /**
+     * 初始化客户端端口
+     *
+     * @throws ConfigException 异常
+     */
     private void setupClientPort() throws ConfigException {
         if (serverId == UNSET_SERVERID) {
             return;
@@ -636,6 +678,9 @@ public class QuorumPeerConfig {
         if (qs != null && qs.clientAddr != null) clientPortAddress = qs.clientAddr;
     }
 
+    /**
+     * 初始化Peer类型
+     */
     private void setupPeerType() {
         // Warn about inconsistent peer type
         LearnerType roleByServersList = quorumVerifier.getObservingMembers().containsKey(serverId) ? LearnerType.OBSERVER
@@ -649,6 +694,12 @@ public class QuorumPeerConfig {
         }
     }
 
+    /**
+     * 检查Validity
+     *
+     * @throws IOException 异常
+     * @throws ConfigException 异常
+     */
     public void checkValidity() throws IOException, ConfigException{
         if (isDistributed()) {
             if (initLimit == 0) {
@@ -663,71 +714,206 @@ public class QuorumPeerConfig {
        }
     }
 
+    /**
+     * 获取客户端端口地址
+     *
+     * @return 获取到的客户端端口地址
+     */
     public InetSocketAddress getClientPortAddress() { return clientPortAddress; }
+    /**
+     * 获取Secure客户端端口地址
+     *
+     * @return 获取到的Secure客户端端口地址
+     */
     public InetSocketAddress getSecureClientPortAddress() { return secureClientPortAddress; }
+    /**
+     * 获取数据目录
+     *
+     * @return 获取到的数据目录
+     */
     public File getDataDir() { return dataDir; }
+    /**
+     * 获取数据日志目录
+     *
+     * @return 获取到的数据日志目录
+     */
     public File getDataLogDir() { return dataLogDir; }
+    /**
+     * 获取Tick时间
+     *
+     * @return 获取到的Tick时间
+     */
     public int getTickTime() { return tickTime; }
+    /**
+     * 获取最大值客户端Cnxns
+     *
+     * @return 获取到的最大值客户端Cnxns
+     */
     public int getMaxClientCnxns() { return maxClientCnxns; }
+    /**
+     * 获取最小值会话超时时间
+     *
+     * @return 获取到的最小值会话超时时间
+     */
     public int getMinSessionTimeout() { return minSessionTimeout; }
+    /**
+     * 获取最大值会话超时时间
+     *
+     * @return 获取到的最大值会话超时时间
+     */
     public int getMaxSessionTimeout() { return maxSessionTimeout; }
+    /**
+     * 判断是否areLocalSessionsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean areLocalSessionsEnabled() { return localSessionsEnabled; }
+    /**
+     * 判断是否为LocalSessionsUpgradingEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isLocalSessionsUpgradingEnabled() {
         return localSessionsUpgradingEnabled;
     }
 
+    /**
+     * 获取Init限制
+     *
+     * @return 获取到的Init限制
+     */
     public int getInitLimit() { return initLimit; }
+    /**
+     * 获取Sync限制
+     *
+     * @return 获取到的Sync限制
+     */
     public int getSyncLimit() { return syncLimit; }
+    /**
+     * 获取ElectionAlg
+     *
+     * @return 获取到的ElectionAlg
+     */
     public int getElectionAlg() { return electionAlg; }
+    /**
+     * 获取Election端口
+     *
+     * @return 获取到的Election端口
+     */
     public int getElectionPort() { return electionPort; }
 
+    /**
+     * 获取SnapRetain数量
+     *
+     * @return 获取到的SnapRetain数量
+     */
     public int getSnapRetainCount() {
         return snapRetainCount;
     }
 
+    /**
+     * 获取Purge间隔
+     *
+     * @return 获取到的Purge间隔
+     */
     public int getPurgeInterval() {
         return purgeInterval;
     }
 
+    /**
+     * 获取SyncEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean getSyncEnabled() {
         return syncEnabled;
     }
 
+    /**
+     * 获取QuorumVerifier
+     *
+     * @return 获取到的QuorumVerifier
+     */
     public QuorumVerifier getQuorumVerifier() {
         return quorumVerifier;
     }
 
+    /**
+     * 获取LastSeenQuorumVerifier
+     *
+     * @return 获取到的LastSeenQuorumVerifier
+     */
     public QuorumVerifier getLastSeenQuorumVerifier() {
         return lastSeenQuorumVerifier;
     }
 
+    /**
+     * 获取Servers
+     *
+     * @return 获取到的Servers
+     */
     public Map<Long,QuorumServer> getServers() {
         // returns all configuration servers -- participants and observers
         return Collections.unmodifiableMap(quorumVerifier.getAllMembers());
     }
 
+    /**
+     * 获取服务端标识
+     *
+     * @return 获取到的服务端标识
+     */
     public long getServerId() { return serverId; }
 
+    /**
+     * 判断是否为Distributed
+     *
+     * @return 是否满足条件
+     */
     public boolean isDistributed() {
         return quorumVerifier!=null && (!standaloneEnabled || quorumVerifier.getVotingMembers().size() > 1);
     }
 
+    /**
+     * 获取Peer类型
+     *
+     * @return 获取到的Peer类型
+     */
     public LearnerType getPeerType() {
         return peerType;
     }
 
+    /**
+     * 获取配置文件名
+     *
+     * @return 获取到的配置文件名
+     */
     public String getConfigFilename(){
         return configFileStr;
     }
 
+    /**
+     * 获取QuorumListenOnAllIPs
+     *
+     * @return 是否满足条件
+     */
     public Boolean getQuorumListenOnAllIPs() {
         return quorumListenOnAllIPs;
     }
 
+    /**
+     * 判断是否为StandaloneEnabled
+     *
+     * @return 是否满足条件
+     */
     public static boolean isStandaloneEnabled() {
 	return standaloneEnabled;
     }
 
+    /**
+     * 设置StandaloneEnabled
+     *
+     * @param enabled enabled
+     */
     public static void setStandaloneEnabled(boolean enabled) {
 	standaloneEnabled = enabled;
     }

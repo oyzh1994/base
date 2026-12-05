@@ -10,6 +10,13 @@ public final class ResourceChange implements NotifyDataUnion, XStruct {
   private final int timestamp;
   private final int window;
 
+  /**
+   * 读取ResourceChange
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ResourceChange readResourceChange(X11Input in) throws IOException {
     ResourceChange.ResourceChangeBuilder javaBuilder = ResourceChange.builder();
     int timestamp = in.readCard32();
@@ -32,6 +39,11 @@ public final class ResourceChange implements NotifyDataUnion, XStruct {
     return 28;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -43,10 +55,18 @@ public final class ResourceChange implements NotifyDataUnion, XStruct {
     @java.lang.SuppressWarnings("all")
     private int window;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 28;
     }
 
+    /**
+     * 构造ResourceChangeBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ResourceChangeBuilder() {
     }
@@ -69,6 +89,11 @@ public final class ResourceChange implements NotifyDataUnion, XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ResourceChange build() {
       return new ResourceChange(this.timestamp, this.window);
@@ -81,22 +106,43 @@ public final class ResourceChange implements NotifyDataUnion, XStruct {
     }
   }
 
+  /**
+   * 构造ResourceChange实例
+   *
+   * @param timestamp timestamp
+   * @param window 窗口
+   */
   @java.lang.SuppressWarnings("all")
   ResourceChange(final int timestamp, final int window) {
     this.timestamp = timestamp;
     this.window = window;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ResourceChange.ResourceChangeBuilder builder() {
     return new ResourceChange.ResourceChangeBuilder();
   }
 
+  /**
+   * 获取Timestamp
+   *
+   * @return 获取到的Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getTimestamp() {
     return this.timestamp;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;

@@ -37,6 +37,15 @@ public final class GetControlsReply implements XReply {
   private final int enabledControls;
   private final byte[] perKeyRepeat;
 
+  /**
+   * 读取GetControlsReply
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetControlsReply readGetControlsReply(byte deviceID, short sequenceNumber, X11Input in) throws IOException {
     GetControlsReply.GetControlsReplyBuilder javaBuilder = GetControlsReply.builder();
     int length = in.readCard32();
@@ -140,6 +149,11 @@ public final class GetControlsReply implements XReply {
     out.writePadAlign(getSize());
   }
 
+  /**
+   * 判断是否为InternalModsMaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isInternalModsMaskEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -152,6 +166,11 @@ public final class GetControlsReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为Ignore锁ModsMaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isIgnoreLockModsMaskEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -164,6 +183,11 @@ public final class GetControlsReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为InternalModsRealModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isInternalModsRealModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -176,6 +200,11 @@ public final class GetControlsReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为Ignore锁ModsRealModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isIgnoreLockModsRealModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -188,6 +217,11 @@ public final class GetControlsReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为InternalModsVmodsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isInternalModsVmodsEnabled(VMod... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -200,6 +234,11 @@ public final class GetControlsReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为Ignore锁ModsVmodsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isIgnoreLockModsVmodsEnabled(VMod... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -212,6 +251,11 @@ public final class GetControlsReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为AccessX选项Enabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAccessXOptionEnabled(AXOption... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -224,6 +268,11 @@ public final class GetControlsReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为AccessX超时时间OptionsMaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAccessXTimeoutOptionsMaskEnabled(AXOption... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -236,6 +285,11 @@ public final class GetControlsReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为AccessX超时时间Options值列表Enabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAccessXTimeoutOptionsValuesEnabled(AXOption... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -248,6 +302,11 @@ public final class GetControlsReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为AccessX超时时间MaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAccessXTimeoutMaskEnabled(BoolCtrl... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -260,6 +319,11 @@ public final class GetControlsReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为AccessX超时时间值列表Enabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isAccessXTimeoutValuesEnabled(BoolCtrl... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -272,6 +336,11 @@ public final class GetControlsReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为EnabledControlsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isEnabledControlsEnabled(BoolCtrl... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -289,6 +358,11 @@ public final class GetControlsReply implements XReply {
     return 60 + 1 * perKeyRepeat.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -352,6 +426,11 @@ public final class GetControlsReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private byte[] perKeyRepeat;
 
+    /**
+     * 判断是否为InternalModsMaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isInternalModsMaskEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -364,6 +443,11 @@ public final class GetControlsReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取internalModsMaskEnable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder internalModsMaskEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         internalModsMask((byte) m.enableFor(internalModsMask));
@@ -371,6 +455,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取internalModsMaskDisable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder internalModsMaskDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         internalModsMask((byte) m.disableFor(internalModsMask));
@@ -378,6 +467,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为Ignore锁ModsMaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isIgnoreLockModsMaskEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -390,6 +484,11 @@ public final class GetControlsReply implements XReply {
       return true;
     }
 
+    /**
+     * 忽略锁ModsMaskEnable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder ignoreLockModsMaskEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         ignoreLockModsMask((byte) m.enableFor(ignoreLockModsMask));
@@ -397,6 +496,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 忽略锁ModsMaskDisable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder ignoreLockModsMaskDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         ignoreLockModsMask((byte) m.disableFor(ignoreLockModsMask));
@@ -404,6 +508,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为InternalModsRealModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isInternalModsRealModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -416,6 +525,11 @@ public final class GetControlsReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取internalModsRealModsEnable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder internalModsRealModsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         internalModsRealMods((byte) m.enableFor(internalModsRealMods));
@@ -423,6 +537,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取internalModsRealModsDisable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder internalModsRealModsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         internalModsRealMods((byte) m.disableFor(internalModsRealMods));
@@ -430,6 +549,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为Ignore锁ModsRealModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isIgnoreLockModsRealModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -442,6 +566,11 @@ public final class GetControlsReply implements XReply {
       return true;
     }
 
+    /**
+     * 忽略锁ModsRealModsEnable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder ignoreLockModsRealModsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         ignoreLockModsRealMods((byte) m.enableFor(ignoreLockModsRealMods));
@@ -449,6 +578,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 忽略锁ModsRealModsDisable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder ignoreLockModsRealModsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         ignoreLockModsRealMods((byte) m.disableFor(ignoreLockModsRealMods));
@@ -456,6 +590,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为InternalModsVmodsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isInternalModsVmodsEnabled(VMod... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -468,6 +607,11 @@ public final class GetControlsReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取internalModsVmodsEnable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder internalModsVmodsEnable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         internalModsVmods((short) m.enableFor(internalModsVmods));
@@ -475,6 +619,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取internalModsVmodsDisable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder internalModsVmodsDisable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         internalModsVmods((short) m.disableFor(internalModsVmods));
@@ -482,6 +631,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为Ignore锁ModsVmodsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isIgnoreLockModsVmodsEnabled(VMod... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -494,6 +648,11 @@ public final class GetControlsReply implements XReply {
       return true;
     }
 
+    /**
+     * 忽略锁ModsVmodsEnable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder ignoreLockModsVmodsEnable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         ignoreLockModsVmods((short) m.enableFor(ignoreLockModsVmods));
@@ -501,6 +660,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 忽略锁ModsVmodsDisable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder ignoreLockModsVmodsDisable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         ignoreLockModsVmods((short) m.disableFor(ignoreLockModsVmods));
@@ -508,6 +672,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为AccessX选项Enabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAccessXOptionEnabled(AXOption... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -520,6 +689,11 @@ public final class GetControlsReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取accessX选项Enable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder accessXOptionEnable(AXOption... maskEnums) {
       for (AXOption m : maskEnums) {
         accessXOption((short) m.enableFor(accessXOption));
@@ -527,6 +701,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取accessX选项Disable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder accessXOptionDisable(AXOption... maskEnums) {
       for (AXOption m : maskEnums) {
         accessXOption((short) m.disableFor(accessXOption));
@@ -534,6 +713,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为AccessX超时时间OptionsMaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAccessXTimeoutOptionsMaskEnabled(AXOption... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -546,6 +730,11 @@ public final class GetControlsReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取accessX超时时间OptionsMaskEnable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder accessXTimeoutOptionsMaskEnable(AXOption... maskEnums) {
       for (AXOption m : maskEnums) {
         accessXTimeoutOptionsMask((short) m.enableFor(accessXTimeoutOptionsMask));
@@ -553,6 +742,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取accessX超时时间OptionsMaskDisable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder accessXTimeoutOptionsMaskDisable(AXOption... maskEnums) {
       for (AXOption m : maskEnums) {
         accessXTimeoutOptionsMask((short) m.disableFor(accessXTimeoutOptionsMask));
@@ -560,6 +754,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为AccessX超时时间Options值列表Enabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAccessXTimeoutOptionsValuesEnabled(AXOption... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -572,6 +771,11 @@ public final class GetControlsReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取accessX超时时间Options值列表Enable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder accessXTimeoutOptionsValuesEnable(AXOption... maskEnums) {
       for (AXOption m : maskEnums) {
         accessXTimeoutOptionsValues((short) m.enableFor(accessXTimeoutOptionsValues));
@@ -579,6 +783,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取accessX超时时间Options值列表Disable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder accessXTimeoutOptionsValuesDisable(AXOption... maskEnums) {
       for (AXOption m : maskEnums) {
         accessXTimeoutOptionsValues((short) m.disableFor(accessXTimeoutOptionsValues));
@@ -586,6 +795,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为AccessX超时时间MaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAccessXTimeoutMaskEnabled(BoolCtrl... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -598,6 +812,11 @@ public final class GetControlsReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取accessX超时时间MaskEnable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder accessXTimeoutMaskEnable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         accessXTimeoutMask((int) m.enableFor(accessXTimeoutMask));
@@ -605,6 +824,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取accessX超时时间MaskDisable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder accessXTimeoutMaskDisable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         accessXTimeoutMask((int) m.disableFor(accessXTimeoutMask));
@@ -612,6 +836,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为AccessX超时时间值列表Enabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isAccessXTimeoutValuesEnabled(BoolCtrl... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -624,6 +853,11 @@ public final class GetControlsReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取accessX超时时间值列表Enable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder accessXTimeoutValuesEnable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         accessXTimeoutValues((int) m.enableFor(accessXTimeoutValues));
@@ -631,6 +865,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取accessX超时时间值列表Disable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder accessXTimeoutValuesDisable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         accessXTimeoutValues((int) m.disableFor(accessXTimeoutValues));
@@ -638,6 +877,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为EnabledControlsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isEnabledControlsEnabled(BoolCtrl... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -650,6 +894,11 @@ public final class GetControlsReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取enabledControlsEnable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder enabledControlsEnable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         enabledControls((int) m.enableFor(enabledControls));
@@ -657,6 +906,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取enabledControlsDisable
+     *
+     * @return 处理结果
+     */
     public GetControlsReply.GetControlsReplyBuilder enabledControlsDisable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         enabledControls((int) m.disableFor(enabledControls));
@@ -664,10 +918,18 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 60 + 1 * perKeyRepeat.length;
     }
 
+    /**
+     * 构造GetControlsReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetControlsReplyBuilder() {
     }
@@ -927,6 +1189,11 @@ public final class GetControlsReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetControlsReply build() {
       return new GetControlsReply(this.deviceID, this.sequenceNumber, this.mouseKeysDfltBtn, this.numGroups, this.groupsWrap, this.internalModsMask, this.ignoreLockModsMask, this.internalModsRealMods, this.ignoreLockModsRealMods, this.internalModsVmods, this.ignoreLockModsVmods, this.repeatDelay, this.repeatInterval, this.slowKeysDelay, this.debounceDelay, this.mouseKeysDelay, this.mouseKeysInterval, this.mouseKeysTimeToMax, this.mouseKeysMaxSpeed, this.mouseKeysCurve, this.accessXOption, this.accessXTimeout, this.accessXTimeoutOptionsMask, this.accessXTimeoutOptionsValues, this.accessXTimeoutMask, this.accessXTimeoutValues, this.enabledControls, this.perKeyRepeat);
@@ -939,6 +1206,38 @@ public final class GetControlsReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetControlsReply实例
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param mouseKeysDfltBtn 鼠标KeysDfltBtn
+   * @param numGroups 数值Groups
+   * @param groupsWrap groupsWrap
+   * @param internalModsMask internalModsMask
+   * @param ignoreLockModsMask ignore锁ModsMask
+   * @param internalModsRealMods internalModsRealMods
+   * @param ignoreLockModsRealMods ignore锁ModsRealMods
+   * @param internalModsVmods internalModsVmods
+   * @param ignoreLockModsVmods ignore锁ModsVmods
+   * @param repeatDelay repeat延迟
+   * @param repeatInterval repeat间隔
+   * @param slowKeysDelay slowKeys延迟
+   * @param debounceDelay debounce延迟
+   * @param mouseKeysDelay 鼠标Keys延迟
+   * @param mouseKeysInterval 鼠标Keys间隔
+   * @param mouseKeysTimeToMax 鼠标Keys时间To最大值
+   * @param mouseKeysMaxSpeed 鼠标Keys最大值速度
+   * @param mouseKeysCurve 鼠标KeysCurve
+   * @param accessXOption accessX选项
+   * @param accessXTimeout accessX超时时间
+   * @param accessXTimeoutOptionsMask accessX超时时间OptionsMask
+   * @param accessXTimeoutOptionsValues accessX超时时间Options值列表
+   * @param accessXTimeoutMask accessX超时时间Mask
+   * @param accessXTimeoutValues accessX超时时间值列表
+   * @param enabledControls enabledControls
+   * @param perKeyRepeat per键Repeat
+   */
   @java.lang.SuppressWarnings("all")
   GetControlsReply(final byte deviceID, final short sequenceNumber, final byte mouseKeysDfltBtn, final byte numGroups, final byte groupsWrap, final byte internalModsMask, final byte ignoreLockModsMask, final byte internalModsRealMods, final byte ignoreLockModsRealMods, final short internalModsVmods, final short ignoreLockModsVmods, final short repeatDelay, final short repeatInterval, final short slowKeysDelay, final short debounceDelay, final short mouseKeysDelay, final short mouseKeysInterval, final short mouseKeysTimeToMax, final short mouseKeysMaxSpeed, final short mouseKeysCurve, final short accessXOption, final short accessXTimeout, final short accessXTimeoutOptionsMask, final short accessXTimeoutOptionsValues, final int accessXTimeoutMask, final int accessXTimeoutValues, final int enabledControls, final byte[] perKeyRepeat) {
     if (perKeyRepeat == null) {
@@ -974,146 +1273,291 @@ public final class GetControlsReply implements XReply {
     this.perKeyRepeat = perKeyRepeat;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetControlsReply.GetControlsReplyBuilder builder() {
     return new GetControlsReply.GetControlsReplyBuilder();
   }
 
+  /**
+   * 获取Device标识
+   *
+   * @return 获取到的Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceID() {
     return this.deviceID;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取鼠标KeysDfltBtn
+   *
+   * @return 获取到的鼠标KeysDfltBtn
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMouseKeysDfltBtn() {
     return this.mouseKeysDfltBtn;
   }
 
+  /**
+   * 获取数值Groups
+   *
+   * @return 获取到的数值Groups
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNumGroups() {
     return this.numGroups;
   }
 
+  /**
+   * 获取GroupsWrap
+   *
+   * @return 获取到的GroupsWrap
+   */
   @java.lang.SuppressWarnings("all")
   public byte getGroupsWrap() {
     return this.groupsWrap;
   }
 
+  /**
+   * 获取InternalModsMask
+   *
+   * @return 获取到的InternalModsMask
+   */
   @java.lang.SuppressWarnings("all")
   public byte getInternalModsMask() {
     return this.internalModsMask;
   }
 
+  /**
+   * 获取Ignore锁ModsMask
+   *
+   * @return 获取到的Ignore锁ModsMask
+   */
   @java.lang.SuppressWarnings("all")
   public byte getIgnoreLockModsMask() {
     return this.ignoreLockModsMask;
   }
 
+  /**
+   * 获取InternalModsRealMods
+   *
+   * @return 获取到的InternalModsRealMods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getInternalModsRealMods() {
     return this.internalModsRealMods;
   }
 
+  /**
+   * 获取Ignore锁ModsRealMods
+   *
+   * @return 获取到的Ignore锁ModsRealMods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getIgnoreLockModsRealMods() {
     return this.ignoreLockModsRealMods;
   }
 
+  /**
+   * 获取InternalModsVmods
+   *
+   * @return 获取到的InternalModsVmods
+   */
   @java.lang.SuppressWarnings("all")
   public short getInternalModsVmods() {
     return this.internalModsVmods;
   }
 
+  /**
+   * 获取Ignore锁ModsVmods
+   *
+   * @return 获取到的Ignore锁ModsVmods
+   */
   @java.lang.SuppressWarnings("all")
   public short getIgnoreLockModsVmods() {
     return this.ignoreLockModsVmods;
   }
 
+  /**
+   * 获取Repeat延迟
+   *
+   * @return 获取到的Repeat延迟
+   */
   @java.lang.SuppressWarnings("all")
   public short getRepeatDelay() {
     return this.repeatDelay;
   }
 
+  /**
+   * 获取Repeat间隔
+   *
+   * @return 获取到的Repeat间隔
+   */
   @java.lang.SuppressWarnings("all")
   public short getRepeatInterval() {
     return this.repeatInterval;
   }
 
+  /**
+   * 获取SlowKeys延迟
+   *
+   * @return 获取到的SlowKeys延迟
+   */
   @java.lang.SuppressWarnings("all")
   public short getSlowKeysDelay() {
     return this.slowKeysDelay;
   }
 
+  /**
+   * 获取Debounce延迟
+   *
+   * @return 获取到的Debounce延迟
+   */
   @java.lang.SuppressWarnings("all")
   public short getDebounceDelay() {
     return this.debounceDelay;
   }
 
+  /**
+   * 获取鼠标Keys延迟
+   *
+   * @return 获取到的鼠标Keys延迟
+   */
   @java.lang.SuppressWarnings("all")
   public short getMouseKeysDelay() {
     return this.mouseKeysDelay;
   }
 
+  /**
+   * 获取鼠标Keys间隔
+   *
+   * @return 获取到的鼠标Keys间隔
+   */
   @java.lang.SuppressWarnings("all")
   public short getMouseKeysInterval() {
     return this.mouseKeysInterval;
   }
 
+  /**
+   * 获取鼠标Keys时间To最大值
+   *
+   * @return 获取到的鼠标Keys时间To最大值
+   */
   @java.lang.SuppressWarnings("all")
   public short getMouseKeysTimeToMax() {
     return this.mouseKeysTimeToMax;
   }
 
+  /**
+   * 获取鼠标Keys最大值速度
+   *
+   * @return 获取到的鼠标Keys最大值速度
+   */
   @java.lang.SuppressWarnings("all")
   public short getMouseKeysMaxSpeed() {
     return this.mouseKeysMaxSpeed;
   }
 
+  /**
+   * 获取鼠标KeysCurve
+   *
+   * @return 获取到的鼠标KeysCurve
+   */
   @java.lang.SuppressWarnings("all")
   public short getMouseKeysCurve() {
     return this.mouseKeysCurve;
   }
 
+  /**
+   * 获取AccessX选项
+   *
+   * @return 获取到的AccessX选项
+   */
   @java.lang.SuppressWarnings("all")
   public short getAccessXOption() {
     return this.accessXOption;
   }
 
+  /**
+   * 获取AccessX超时时间
+   *
+   * @return 获取到的AccessX超时时间
+   */
   @java.lang.SuppressWarnings("all")
   public short getAccessXTimeout() {
     return this.accessXTimeout;
   }
 
+  /**
+   * 获取AccessX超时时间OptionsMask
+   *
+   * @return 获取到的AccessX超时时间OptionsMask
+   */
   @java.lang.SuppressWarnings("all")
   public short getAccessXTimeoutOptionsMask() {
     return this.accessXTimeoutOptionsMask;
   }
 
+  /**
+   * 获取AccessX超时时间Options值列表
+   *
+   * @return 获取到的AccessX超时时间Options值列表
+   */
   @java.lang.SuppressWarnings("all")
   public short getAccessXTimeoutOptionsValues() {
     return this.accessXTimeoutOptionsValues;
   }
 
+  /**
+   * 获取AccessX超时时间Mask
+   *
+   * @return 获取到的AccessX超时时间Mask
+   */
   @java.lang.SuppressWarnings("all")
   public int getAccessXTimeoutMask() {
     return this.accessXTimeoutMask;
   }
 
+  /**
+   * 获取AccessX超时时间值列表
+   *
+   * @return 获取到的AccessX超时时间值列表
+   */
   @java.lang.SuppressWarnings("all")
   public int getAccessXTimeoutValues() {
     return this.accessXTimeoutValues;
   }
 
+  /**
+   * 获取EnabledControls
+   *
+   * @return 获取到的EnabledControls
+   */
   @java.lang.SuppressWarnings("all")
   public int getEnabledControls() {
     return this.enabledControls;
   }
 
+  /**
+   * 获取Per键Repeat
+   *
+   * @return 获取到的Per键Repeat
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getPerKeyRepeat() {
     return this.perKeyRepeat;

@@ -9,6 +9,11 @@ import cn.oyzh.common.file.FileNameUtil;
  * @since 2024-11-28
  */
 public class FileHelper {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private FileHelper() {
+    }
 
     /**
      * 初始化写入器

@@ -11,14 +11,31 @@ public final class QueryAlarm implements TwoWayRequest<QueryAlarmReply> {
   public static final byte OPCODE = 10;
   private final int alarm;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<QueryAlarmReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> QueryAlarmReply.readQueryAlarmReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取查询Alarm
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryAlarm readQueryAlarm(X11Input in) throws IOException {
     QueryAlarm.QueryAlarmBuilder javaBuilder = QueryAlarm.builder();
     byte majorOpcode = in.readCard8();
@@ -41,6 +58,11 @@ public final class QueryAlarm implements TwoWayRequest<QueryAlarmReply> {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +72,18 @@ public final class QueryAlarm implements TwoWayRequest<QueryAlarmReply> {
     @java.lang.SuppressWarnings("all")
     private int alarm;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造QueryAlarmBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryAlarmBuilder() {
     }
@@ -67,6 +97,11 @@ public final class QueryAlarm implements TwoWayRequest<QueryAlarmReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryAlarm build() {
       return new QueryAlarm(this.alarm);
@@ -79,16 +114,31 @@ public final class QueryAlarm implements TwoWayRequest<QueryAlarmReply> {
     }
   }
 
+  /**
+   * 构造QueryAlarm实例
+   *
+   * @param alarm alarm
+   */
   @java.lang.SuppressWarnings("all")
   QueryAlarm(final int alarm) {
     this.alarm = alarm;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryAlarm.QueryAlarmBuilder builder() {
     return new QueryAlarm.QueryAlarmBuilder();
   }
 
+  /**
+   * 获取Alarm
+   *
+   * @return 获取到的Alarm
+   */
   @java.lang.SuppressWarnings("all")
   public int getAlarm() {
     return this.alarm;

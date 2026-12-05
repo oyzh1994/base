@@ -30,24 +30,36 @@ public class CdsCacheManagerTest {
     @Rule
     public final TemporaryFolder temporaryFolder = new TemporaryFolder();
 
+    /**
+     * 初始化测试环境
+     */
     @Before
     public void setUp() {
         System.setProperty("compact.jar.cds", "true");
         System.setProperty("compact.jar.cds.assembly", "async");
     }
 
+    /**
+     * 清理测试环境
+     */
     @After
     public void tearDown() {
         System.clearProperty("compact.jar.cds");
         System.clearProperty("compact.jar.cds.assembly");
     }
 
+    /**
+     * 执行assumeSupported处理
+     */
     private void assumeSupported() {
         assumeTrue(Runtime.version().feature() >= 10);
         assumeTrue(CdsCacheManager.isSupportedVm(System.getProperty("java.vm.name", "")));
         assumeFalse(CdsCacheManager.hasConflictingEnvironment(System.getenv()));
     }
 
+    /**
+     * 执行enabledOnlyWhen属性IsSet处理
+     */
     @Test
     public void enabledOnlyWhenPropertyIsSet() {
         String property = "compact.jar.cds";
@@ -68,6 +80,11 @@ public class CdsCacheManagerTest {
         }
     }
 
+    /**
+     * 打开SkipsCdsWhen属性IsAbsent
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void openSkipsCdsWhenPropertyIsAbsent() throws Exception {
         assumeSupported();
@@ -82,6 +99,9 @@ public class CdsCacheManagerTest {
         assertFalse(Files.exists(runtimeCache.resolve("cds")));
     }
 
+    /**
+     * 执行disabled会话RemovesInheritedCdsArguments处理
+     */
     @Test
     public void disabledSessionRemovesInheritedCdsArguments() {
         try (CdsCacheManager.Session session = CdsCacheManager.Session.disabled(List.of(
@@ -92,6 +112,9 @@ public class CdsCacheManagerTest {
         }
     }
 
+    /**
+     * 执行detectsClassicCdsArgumentsIgnoringCase处理
+     */
     @Test
     public void detectsClassicCdsArgumentsIgnoringCase() {
         // -Xshare 参数在托管开启时被忽略并告警，不再放弃管理。
@@ -108,6 +131,9 @@ public class CdsCacheManagerTest {
         assertFalse(CdsCacheManager.isDisabledByArguments(List.of("-Dapp.env=prod")));
     }
 
+    /**
+     * 执行xShareArgumentsAreIgnored警告WhenManaged处理
+     */
     @Test
     public void xShareArgumentsAreIgnoredWithWarningWhenManaged() {
         List<String> filtered = CdsCacheManager.ignoreXShareArguments(List.of(
@@ -119,6 +145,9 @@ public class CdsCacheManagerTest {
         assertEquals(unchanged, CdsCacheManager.ignoreXShareArguments(unchanged));
     }
 
+    /**
+     * 执行detectsConflictsInJvm选项EnvironmentVariables处理
+     */
     @Test
     public void detectsConflictsInJvmOptionEnvironmentVariables() {
         assertTrue(CdsCacheManager.hasConflictingEnvironment(Map.of("JAVA_TOOL_OPTIONS", "-Xshare:off")));
@@ -133,6 +162,11 @@ public class CdsCacheManagerTest {
         assertFalse(CdsCacheManager.hasConflictingEnvironment(Map.of("OTHER_OPTIONS", "-Xshare:off")));
     }
 
+    /**
+     * 执行training会话Injects类列表ArgumentsCleansUpOnClose处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void trainingSessionInjectsClassListArgumentsAndCleansUpOnClose() throws Exception {
         assumeSupported();
@@ -161,6 +195,11 @@ public class CdsCacheManagerTest {
         }
     }
 
+    /**
+     * 执行concurrentTraining会话FallsBackWithoutBlocking处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void concurrentTrainingSessionFallsBackWithoutBlocking() throws Exception {
         assumeSupported();
@@ -177,6 +216,11 @@ public class CdsCacheManagerTest {
         }
     }
 
+    /**
+     * 执行use会话RequiresValidArchiveMarker处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void useSessionRequiresValidArchiveAndMarker() throws Exception {
         assumeSupported();
@@ -264,6 +308,9 @@ public class CdsCacheManagerTest {
         assertEquals(0, CdsCacheManager.assembleDetachedArchive(cds, SIGNATURE));
     }
 
+    /**
+     * 执行recognizesOnlySupportedVirtualMachines处理
+     */
     @Test
     public void recognizesOnlySupportedVirtualMachines() {
         assertTrue(CdsCacheManager.isSupportedVm("OpenJDK 64-Bit Server VM"));

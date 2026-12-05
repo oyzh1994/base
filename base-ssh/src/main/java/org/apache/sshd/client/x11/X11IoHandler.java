@@ -31,6 +31,12 @@ public class X11IoHandler implements IoHandler {
     private final ChannelX11 channel;
     private final Logger log;
 
+    /**
+     * 构造X11IoHandler实例
+     *
+     * @param channel 通道
+     * @param log 日志
+     */
     public X11IoHandler(ChannelX11 channel, Logger log) {
         this.channel = channel;
         this.log = log;

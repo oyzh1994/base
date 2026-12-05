@@ -27,6 +27,11 @@ import java.util.stream.Stream;
  * @since 2026-09-18
  */
 public class ArchiveUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private ArchiveUtil() {
+    }
 
     // ==================== ZIP ====================
 

@@ -10,6 +10,13 @@ public final class ClientIdValue implements XStruct {
   private final ClientIdSpec spec;
   private final int[] value;
 
+  /**
+   * 读取客户端标识值
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ClientIdValue readClientIdValue(X11Input in) throws IOException {
     ClientIdValue.ClientIdValueBuilder javaBuilder = ClientIdValue.builder();
     ClientIdSpec spec = ClientIdSpec.readClientIdSpec(in);
@@ -33,6 +40,11 @@ public final class ClientIdValue implements XStruct {
     return 12 + 4 * value.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -44,10 +56,18 @@ public final class ClientIdValue implements XStruct {
     @java.lang.SuppressWarnings("all")
     private int[] value;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12 + 4 * value.length;
     }
 
+    /**
+     * 构造ClientIdValueBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ClientIdValueBuilder() {
     }
@@ -76,6 +96,11 @@ public final class ClientIdValue implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ClientIdValue build() {
       return new ClientIdValue(this.spec, this.value);
@@ -88,6 +113,12 @@ public final class ClientIdValue implements XStruct {
     }
   }
 
+  /**
+   * 构造ClientIdValue实例
+   *
+   * @param spec spec
+   * @param value 值
+   */
   @java.lang.SuppressWarnings("all")
   ClientIdValue(final ClientIdSpec spec, final int[] value) {
     if (spec == null) {
@@ -100,16 +131,31 @@ public final class ClientIdValue implements XStruct {
     this.value = value;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ClientIdValue.ClientIdValueBuilder builder() {
     return new ClientIdValue.ClientIdValueBuilder();
   }
 
+  /**
+   * 获取Spec
+   *
+   * @return 获取到的Spec
+   */
   @java.lang.SuppressWarnings("all")
   public ClientIdSpec getSpec() {
     return this.spec;
   }
 
+  /**
+   * 获取值
+   *
+   * @return 获取到的值
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getValue() {
     return this.value;

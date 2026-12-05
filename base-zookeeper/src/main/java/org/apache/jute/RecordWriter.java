@@ -32,6 +32,11 @@ public class RecordWriter {
     
     private OutputArchive archive;
     
+    /**
+     * 获取construct工厂
+     *
+     * @return 结果字符串
+     */
     static HashMap<String, Method> constructFactory() {
         HashMap<String, Method> factory = new HashMap<String, Method>();
 
@@ -55,6 +60,14 @@ public class RecordWriter {
     
     static private HashMap<String, Method> archiveFactory = constructFactory();
     
+    /**
+     * 创建Archive
+     *
+     * @param out out
+     * @param format 格式
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     static private OutputArchive createArchive(OutputStream out,
             String format)
             throws IOException {

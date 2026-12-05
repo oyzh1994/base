@@ -78,6 +78,11 @@ public final class CompressedJarLauncher {
 
         private final String value;
 
+        /**
+         * 构造CacheMode实例
+         *
+         * @param value 值
+         */
         CacheMode(String value) {
             this.value = value;
         }
@@ -88,6 +93,11 @@ public final class CompressedJarLauncher {
      */
     private static Set<String> hybridStoredExtensions;
 
+    /**
+     * 获取hybridStoredExtensions
+     *
+     * @return 结果字符串
+     */
     private static synchronized Set<String> hybridStoredExtensions() {
         if (hybridStoredExtensions == null) {
             hybridStoredExtensions = Set.of(
@@ -101,6 +111,9 @@ public final class CompressedJarLauncher {
         return hybridStoredExtensions;
     }
 
+    /**
+     * 构造CompressedJarLauncher实例
+     */
     private CompressedJarLauncher() {
     }
 
@@ -136,6 +149,12 @@ public final class CompressedJarLauncher {
         System.exit(status);
     }
 
+    /**
+     * 获取LauncherJar
+     *
+     * @return 获取到的LauncherJar
+     * @throws URISyntaxException 异常
+     */
     private static Path getLauncherJar() throws URISyntaxException {
         Path path = Paths.get(CompressedJarLauncher.class.getProtectionDomain().getCodeSource().getLocation().toURI());
         if (!Files.isRegularFile(path)) {
@@ -144,6 +163,13 @@ public final class CompressedJarLauncher {
         return path.toAbsolutePath();
     }
 
+    /**
+     * 读取Manifest
+     *
+     * @param launcherJar launcherJar
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     private static Manifest readManifest(Path launcherJar) throws IOException {
         try (JarFile jarFile = new JarFile(launcherJar.toFile())) {
             Manifest manifest = jarFile.getManifest();
@@ -178,6 +204,13 @@ public final class CompressedJarLauncher {
         }
     }
 
+    /**
+     * 获取required
+     *
+     * @param manifest manifest
+     * @param name 名称
+     * @return 结果字符串
+     */
     private static String required(Manifest manifest, String name) {
         String value = manifest.getMainAttributes().getValue(name);
         if (value == null || value.isBlank()) {
@@ -359,6 +392,12 @@ public final class CompressedJarLauncher {
         return true;
     }
 
+    /**
+     * 判断是否为SafeDependency名称
+     *
+     * @param name 名称
+     * @return 是否满足条件
+     */
     private static boolean isSafeDependencyName(String name) {
         return name != null && !name.isBlank() && !name.equals(".") && !name.equals("..")
                 && name.endsWith(".jar")
@@ -366,6 +405,13 @@ public final class CompressedJarLauncher {
                 && name.indexOf('\t') < 0 && name.indexOf('\r') < 0 && name.indexOf('\n') < 0;
     }
 
+    /**
+     * 清空缓存
+     *
+     * @param cache 缓存
+     * @param lockPath 锁路径
+     * @throws IOException 异常
+     */
     private static void clearCache(Path cache, Path lockPath) throws IOException {
         try (DirectoryStream<Path> entries = Files.newDirectoryStream(cache)) {
             for (Path entry : entries) {
@@ -376,6 +422,12 @@ public final class CompressedJarLauncher {
         }
     }
 
+    /**
+     * 删除树
+     *
+     * @param path 路径
+     * @throws IOException 异常
+     */
     private static void deleteTree(Path path) throws IOException {
         if (!Files.exists(path)) {
             return;
@@ -387,6 +439,13 @@ public final class CompressedJarLauncher {
         }
     }
 
+    /**
+     * 移动Atomically
+     *
+     * @param source 来源
+     * @param target 目标
+     * @throws IOException 异常
+     */
     private static void moveAtomically(Path source, Path target) throws IOException {
         try {
             Files.move(source, target, StandardCopyOption.ATOMIC_MOVE);
@@ -586,6 +645,11 @@ public final class CompressedJarLauncher {
         }
     }
 
+    /**
+     * 关闭Quietly
+     *
+     * @param target 目标
+     */
     private static void closeQuietly(JarTarget target) {
         if (target != null) {
             try {
@@ -616,6 +680,13 @@ public final class CompressedJarLauncher {
         private final CacheMode cacheMode;
         private boolean committed;
 
+        /**
+         * 构造JarTarget实例
+         *
+         * @param target 目标
+         * @param cacheMode 缓存模式
+         * @throws IOException 异常
+         */
         private JarTarget(Path target, CacheMode cacheMode) throws IOException {
             this.target = target;
             this.temporary = target.resolveSibling(target.getFileName() + ".tmp");
@@ -627,6 +698,14 @@ public final class CompressedJarLauncher {
             }
         }
 
+        /**
+         * 添加
+         *
+         * @param name 名称
+         * @param sourceEntry 来源条目
+         * @param input 输入
+         * @throws IOException 异常
+         */
         private void add(String name, ZipEntry sourceEntry, InputStream input) throws IOException {
             if (cacheMode == CacheMode.STORED
                     || (cacheMode == CacheMode.HYBRID && isHybridStoredEntry(name))) {
@@ -674,6 +753,16 @@ public final class CompressedJarLauncher {
             }
         }
 
+        /**
+         * 写入Stored条目
+         *
+         * @param name 名称
+         * @param input 输入
+         * @param size 大小
+         * @param crc crc
+         * @param time 时间
+         * @throws IOException 异常
+         */
         private void writeStoredEntry(String name, InputStream input, long size, long crc, long time) throws IOException {
             ZipEntry outputEntry = new ZipEntry(name);
             outputEntry.setMethod(ZipEntry.STORED);
@@ -688,6 +777,11 @@ public final class CompressedJarLauncher {
             output.closeEntry();
         }
 
+        /**
+         * 执行commit处理
+         *
+         * @throws IOException 异常
+         */
         private void commit() throws IOException {
             output.close();
             moveAtomically(temporary, target);
@@ -725,6 +819,12 @@ public final class CompressedJarLauncher {
         }
     }
 
+    /**
+     * 解析索引
+     *
+     * @param data 数据
+     * @param dependencies dependencies
+     */
     private static void parseIndex(byte[] data, Map<Integer, String> dependencies) {
         String value = new String(data, StandardCharsets.UTF_8);
         boolean formatSeen = false;
@@ -836,6 +936,11 @@ public final class CompressedJarLauncher {
         }
     }
 
+    /**
+     * 等待NonDaemonThreads
+     *
+     * @throws InterruptedException 异常
+     */
     private static void awaitNonDaemonThreads() throws InterruptedException {
         Thread current = Thread.currentThread();
         while (true) {
@@ -849,6 +954,13 @@ public final class CompressedJarLauncher {
         }
     }
 
+    /**
+     * 等待For
+     *
+     * @param process process
+     * @return 处理结果
+     * @throws InterruptedException 异常
+     */
     private static int waitFor(Process process) throws InterruptedException {
         try {
             return process.waitFor();
@@ -866,19 +978,44 @@ public final class CompressedJarLauncher {
         }
     }
 
+    /**
+     * 获取javaExecutable
+     *
+     * @return 结果字符串
+     */
     private static String javaExecutable() {
         String executable = javaExecutableName(System.getProperty("os.name", ""));
         return Paths.get(System.getProperty("java.home"), "bin", executable).toString();
     }
 
+    /**
+     * 获取javaExecutable名称
+     *
+     * @param osName os名称
+     * @return 结果字符串
+     */
     static String javaExecutableName(String osName) {
         return osName.toLowerCase(Locale.ROOT).startsWith("windows") ? "java.exe" : "java";
     }
 
+    /**
+     * 获取类路径
+     *
+     * @param cache 缓存
+     * @return 结果字符串
+     * @throws IOException 异常
+     */
     private static String classPath(Path cache) throws IOException {
         return cache.resolve("classpath.jar").toString();
     }
 
+    /**
+     * 获取sha256
+     *
+     * @param file 文件
+     * @return 结果字符串
+     * @throws Exception 异常
+     */
     private static String sha256(Path file) throws Exception {
         MessageDigest digest = MessageDigest.getInstance("SHA-256");
         try (InputStream input = Files.newInputStream(file)) {
@@ -891,6 +1028,12 @@ public final class CompressedJarLauncher {
         return toHex(digest.digest());
     }
 
+    /**
+     * 转换为Hex
+     *
+     * @param value 值
+     * @return 结果字符串
+     */
     private static String toHex(byte[] value) {
         StringBuilder text = new StringBuilder(value.length * 2);
         for (byte item : value) {

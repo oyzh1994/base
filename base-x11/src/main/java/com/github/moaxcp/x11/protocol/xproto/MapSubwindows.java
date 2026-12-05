@@ -10,10 +10,22 @@ public final class MapSubwindows implements OneWayRequest {
   public static final byte OPCODE = 9;
   private final int window;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取映射Subwindows
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static MapSubwindows readMapSubwindows(X11Input in) throws IOException {
     MapSubwindows.MapSubwindowsBuilder javaBuilder = MapSubwindows.builder();
     byte[] pad1 = in.readPad(1);
@@ -36,6 +48,11 @@ public final class MapSubwindows implements OneWayRequest {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -45,10 +62,18 @@ public final class MapSubwindows implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int window;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造MapSubwindowsBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     MapSubwindowsBuilder() {
     }
@@ -62,6 +87,11 @@ public final class MapSubwindows implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public MapSubwindows build() {
       return new MapSubwindows(this.window);
@@ -74,16 +104,31 @@ public final class MapSubwindows implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造MapSubwindows实例
+   *
+   * @param window 窗口
+   */
   @java.lang.SuppressWarnings("all")
   MapSubwindows(final int window) {
     this.window = window;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static MapSubwindows.MapSubwindowsBuilder builder() {
     return new MapSubwindows.MapSubwindowsBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;

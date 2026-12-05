@@ -12,10 +12,22 @@ public final class SetProviderOffloadSink implements OneWayRequest {
   private final int sinkProvider;
   private final int configTimestamp;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetProviderOffloadSink
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetProviderOffloadSink readSetProviderOffloadSink(X11Input in) throws IOException {
     SetProviderOffloadSink.SetProviderOffloadSinkBuilder javaBuilder = SetProviderOffloadSink.builder();
     byte majorOpcode = in.readCard8();
@@ -44,6 +56,11 @@ public final class SetProviderOffloadSink implements OneWayRequest {
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -57,10 +74,18 @@ public final class SetProviderOffloadSink implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int configTimestamp;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造SetProviderOffloadSinkBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetProviderOffloadSinkBuilder() {
     }
@@ -92,6 +117,11 @@ public final class SetProviderOffloadSink implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetProviderOffloadSink build() {
       return new SetProviderOffloadSink(this.provider, this.sinkProvider, this.configTimestamp);
@@ -104,6 +134,13 @@ public final class SetProviderOffloadSink implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetProviderOffloadSink实例
+   *
+   * @param provider provider
+   * @param sinkProvider sinkProvider
+   * @param configTimestamp 配置Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   SetProviderOffloadSink(final int provider, final int sinkProvider, final int configTimestamp) {
     this.provider = provider;
@@ -111,21 +148,41 @@ public final class SetProviderOffloadSink implements OneWayRequest {
     this.configTimestamp = configTimestamp;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetProviderOffloadSink.SetProviderOffloadSinkBuilder builder() {
     return new SetProviderOffloadSink.SetProviderOffloadSinkBuilder();
   }
 
+  /**
+   * 获取Provider
+   *
+   * @return 获取到的Provider
+   */
   @java.lang.SuppressWarnings("all")
   public int getProvider() {
     return this.provider;
   }
 
+  /**
+   * 获取SinkProvider
+   *
+   * @return 获取到的SinkProvider
+   */
   @java.lang.SuppressWarnings("all")
   public int getSinkProvider() {
     return this.sinkProvider;
   }
 
+  /**
+   * 获取配置Timestamp
+   *
+   * @return 获取到的配置Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getConfigTimestamp() {
     return this.configTimestamp;

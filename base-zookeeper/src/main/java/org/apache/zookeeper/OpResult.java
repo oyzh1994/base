@@ -26,6 +26,11 @@ import org.apache.zookeeper.data.Stat;
 public abstract class OpResult {
     private int type;
 
+    /**
+     * 构造OpResult实例
+     *
+     * @param type 类型
+     */
     private OpResult(int type) {
         this.type = type;
     }
@@ -50,24 +55,52 @@ public abstract class OpResult {
         private String path;
         private Stat stat;
 
+        /**
+         * 构造CreateResult实例
+         *
+         * @param path 路径
+         */
         public CreateResult(String path) {
         	this(ZooDefs.OpCode.create, path, null);
         }
 
+        /**
+         * 构造CreateResult实例
+         *
+         * @param path 路径
+         * @param stat stat
+         */
         public CreateResult(String path, Stat stat) {
             this(ZooDefs.OpCode.create2, path, stat);
         }
 
+        /**
+         * 构造CreateResult实例
+         *
+         * @param opcode opcode
+         * @param path 路径
+         * @param stat stat
+         */
         private CreateResult(int opcode, String path, Stat stat) {
         	super(opcode);
             this.path = path;
             this.stat = stat;
         }
 
+        /**
+         * 获取路径
+         *
+         * @return 获取到的路径
+         */
         public String getPath() {
             return path;
         }
 
+        /**
+         * 获取Stat
+         *
+         * @return 获取到的Stat
+         */
         public Stat getStat() {
             return stat;
         }
@@ -97,6 +130,9 @@ public abstract class OpResult {
      * A result from a delete operation.  No special values are available.
      */
     public static class DeleteResult extends OpResult {
+        /**
+         * 构造DeleteResult实例
+         */
         public DeleteResult() {
             super(ZooDefs.OpCode.delete);
         }
@@ -123,11 +159,21 @@ public abstract class OpResult {
     public static class SetDataResult extends OpResult {
         private Stat stat;
 
+        /**
+         * 构造SetDataResult实例
+         *
+         * @param stat stat
+         */
         public SetDataResult(Stat stat) {
             super(ZooDefs.OpCode.setData);
             this.stat = stat;
         }
 
+        /**
+         * 获取Stat
+         *
+         * @return 获取到的Stat
+         */
         public Stat getStat() {
             return stat;
         }
@@ -151,6 +197,9 @@ public abstract class OpResult {
      * A result from a version check operation.  No special values are available.
      */
     public static class CheckResult extends OpResult {
+        /**
+         * 构造CheckResult实例
+         */
         public CheckResult() {
             super(ZooDefs.OpCode.check);
         }
@@ -179,11 +228,21 @@ public abstract class OpResult {
     public static class ErrorResult extends OpResult {
         private int err;
 
+        /**
+         * 构造ErrorResult实例
+         *
+         * @param err 错误
+         */
         public ErrorResult(int err) {
             super(ZooDefs.OpCode.error);
             this.err = err;
         }
 
+        /**
+         * 获取错误
+         *
+         * @return 获取到的错误
+         */
         public int getErr() {
             return err;
         }

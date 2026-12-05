@@ -25,6 +25,15 @@ public final class GetNamedIndicatorReply implements XReply {
   private final int mapCtrls;
   private final boolean supported;
 
+  /**
+   * 读取GetNamedIndicatorReply
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetNamedIndicatorReply readGetNamedIndicatorReply(byte deviceID, short sequenceNumber, X11Input in) throws IOException {
     GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder javaBuilder = GetNamedIndicatorReply.builder();
     int length = in.readCard32();
@@ -85,6 +94,11 @@ public final class GetNamedIndicatorReply implements XReply {
     out.writePad(3);
   }
 
+  /**
+   * 判断是否为映射FlagsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isMapFlagsEnabled(IMFlag... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -97,6 +111,11 @@ public final class GetNamedIndicatorReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为映射WhichgroupsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isMapWhichgroupsEnabled(IMGroupsWhich... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -109,6 +128,11 @@ public final class GetNamedIndicatorReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为映射GroupsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isMapGroupsEnabled(SetOfGroups... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -121,6 +145,11 @@ public final class GetNamedIndicatorReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为映射WhichmodsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isMapWhichmodsEnabled(IMModsWhich... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -133,6 +162,11 @@ public final class GetNamedIndicatorReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为映射ModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isMapModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -145,6 +179,11 @@ public final class GetNamedIndicatorReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为映射RealmodsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isMapRealmodsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -157,6 +196,11 @@ public final class GetNamedIndicatorReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为映射VmodEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isMapVmodEnabled(VMod... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -169,6 +213,11 @@ public final class GetNamedIndicatorReply implements XReply {
     return true;
   }
 
+  /**
+   * 判断是否为映射CtrlsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isMapCtrlsEnabled(BoolCtrl... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -186,6 +235,11 @@ public final class GetNamedIndicatorReply implements XReply {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -225,6 +279,11 @@ public final class GetNamedIndicatorReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private boolean supported;
 
+    /**
+     * 判断是否为映射FlagsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isMapFlagsEnabled(IMFlag... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -237,6 +296,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取映射FlagsEnable
+     *
+     * @return 处理结果
+     */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapFlagsEnable(IMFlag... maskEnums) {
       for (IMFlag m : maskEnums) {
         mapFlags((byte) m.enableFor(mapFlags));
@@ -244,6 +308,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取映射FlagsDisable
+     *
+     * @return 处理结果
+     */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapFlagsDisable(IMFlag... maskEnums) {
       for (IMFlag m : maskEnums) {
         mapFlags((byte) m.disableFor(mapFlags));
@@ -251,6 +320,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为映射WhichgroupsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isMapWhichgroupsEnabled(IMGroupsWhich... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -263,6 +337,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取映射WhichgroupsEnable
+     *
+     * @return 处理结果
+     */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapWhichgroupsEnable(IMGroupsWhich... maskEnums) {
       for (IMGroupsWhich m : maskEnums) {
         mapWhichgroups((byte) m.enableFor(mapWhichgroups));
@@ -270,6 +349,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取映射WhichgroupsDisable
+     *
+     * @return 处理结果
+     */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapWhichgroupsDisable(IMGroupsWhich... maskEnums) {
       for (IMGroupsWhich m : maskEnums) {
         mapWhichgroups((byte) m.disableFor(mapWhichgroups));
@@ -277,6 +361,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为映射GroupsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isMapGroupsEnabled(SetOfGroups... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -289,6 +378,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取映射GroupsEnable
+     *
+     * @return 处理结果
+     */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapGroupsEnable(SetOfGroups... maskEnums) {
       for (SetOfGroups m : maskEnums) {
         mapGroups((byte) m.enableFor(mapGroups));
@@ -296,6 +390,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取映射GroupsDisable
+     *
+     * @return 处理结果
+     */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapGroupsDisable(SetOfGroups... maskEnums) {
       for (SetOfGroups m : maskEnums) {
         mapGroups((byte) m.disableFor(mapGroups));
@@ -303,6 +402,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为映射WhichmodsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isMapWhichmodsEnabled(IMModsWhich... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -315,6 +419,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取映射WhichmodsEnable
+     *
+     * @return 处理结果
+     */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapWhichmodsEnable(IMModsWhich... maskEnums) {
       for (IMModsWhich m : maskEnums) {
         mapWhichmods((byte) m.enableFor(mapWhichmods));
@@ -322,6 +431,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取映射WhichmodsDisable
+     *
+     * @return 处理结果
+     */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapWhichmodsDisable(IMModsWhich... maskEnums) {
       for (IMModsWhich m : maskEnums) {
         mapWhichmods((byte) m.disableFor(mapWhichmods));
@@ -329,6 +443,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为映射ModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isMapModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -341,6 +460,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取映射ModsEnable
+     *
+     * @return 处理结果
+     */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapModsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         mapMods((byte) m.enableFor(mapMods));
@@ -348,6 +472,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取映射ModsDisable
+     *
+     * @return 处理结果
+     */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapModsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         mapMods((byte) m.disableFor(mapMods));
@@ -355,6 +484,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为映射RealmodsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isMapRealmodsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -367,6 +501,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取映射RealmodsEnable
+     *
+     * @return 处理结果
+     */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapRealmodsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         mapRealmods((byte) m.enableFor(mapRealmods));
@@ -374,6 +513,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取映射RealmodsDisable
+     *
+     * @return 处理结果
+     */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapRealmodsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         mapRealmods((byte) m.disableFor(mapRealmods));
@@ -381,6 +525,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为映射VmodEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isMapVmodEnabled(VMod... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -393,6 +542,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取映射VmodEnable
+     *
+     * @return 处理结果
+     */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapVmodEnable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         mapVmod((short) m.enableFor(mapVmod));
@@ -400,6 +554,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取映射VmodDisable
+     *
+     * @return 处理结果
+     */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapVmodDisable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         mapVmod((short) m.disableFor(mapVmod));
@@ -407,6 +566,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return this;
     }
 
+    /**
+     * 判断是否为映射CtrlsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isMapCtrlsEnabled(BoolCtrl... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -419,6 +583,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取映射CtrlsEnable
+     *
+     * @return 处理结果
+     */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapCtrlsEnable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         mapCtrls((int) m.enableFor(mapCtrls));
@@ -426,6 +595,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取映射CtrlsDisable
+     *
+     * @return 处理结果
+     */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapCtrlsDisable(BoolCtrl... maskEnums) {
       for (BoolCtrl m : maskEnums) {
         mapCtrls((int) m.disableFor(mapCtrls));
@@ -433,10 +607,18 @@ public final class GetNamedIndicatorReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造GetNamedIndicatorReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetNamedIndicatorReplyBuilder() {
     }
@@ -585,6 +767,11 @@ public final class GetNamedIndicatorReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetNamedIndicatorReply build() {
       return new GetNamedIndicatorReply(this.deviceID, this.sequenceNumber, this.indicator, this.found, this.on, this.realIndicator, this.ndx, this.mapFlags, this.mapWhichgroups, this.mapGroups, this.mapWhichmods, this.mapMods, this.mapRealmods, this.mapVmod, this.mapCtrls, this.supported);
@@ -597,6 +784,26 @@ public final class GetNamedIndicatorReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetNamedIndicatorReply实例
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param indicator indicator
+   * @param found found
+   * @param on on
+   * @param realIndicator realIndicator
+   * @param ndx ndx
+   * @param mapFlags 映射Flags
+   * @param mapWhichgroups 映射Whichgroups
+   * @param mapGroups 映射Groups
+   * @param mapWhichmods 映射Whichmods
+   * @param mapMods 映射Mods
+   * @param mapRealmods 映射Realmods
+   * @param mapVmod 映射Vmod
+   * @param mapCtrls 映射Ctrls
+   * @param supported supported
+   */
   @java.lang.SuppressWarnings("all")
   GetNamedIndicatorReply(final byte deviceID, final short sequenceNumber, final int indicator, final boolean found, final boolean on, final boolean realIndicator, final byte ndx, final byte mapFlags, final byte mapWhichgroups, final byte mapGroups, final byte mapWhichmods, final byte mapMods, final byte mapRealmods, final short mapVmod, final int mapCtrls, final boolean supported) {
     this.deviceID = deviceID;
@@ -617,86 +824,171 @@ public final class GetNamedIndicatorReply implements XReply {
     this.supported = supported;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder builder() {
     return new GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder();
   }
 
+  /**
+   * 获取Device标识
+   *
+   * @return 获取到的Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceID() {
     return this.deviceID;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Indicator
+   *
+   * @return 获取到的Indicator
+   */
   @java.lang.SuppressWarnings("all")
   public int getIndicator() {
     return this.indicator;
   }
 
+  /**
+   * 判断是否为Found
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isFound() {
     return this.found;
   }
 
+  /**
+   * 判断是否为On
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isOn() {
     return this.on;
   }
 
+  /**
+   * 判断是否为RealIndicator
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isRealIndicator() {
     return this.realIndicator;
   }
 
+  /**
+   * 获取Ndx
+   *
+   * @return 获取到的Ndx
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNdx() {
     return this.ndx;
   }
 
+  /**
+   * 获取映射Flags
+   *
+   * @return 获取到的映射Flags
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMapFlags() {
     return this.mapFlags;
   }
 
+  /**
+   * 获取映射Whichgroups
+   *
+   * @return 获取到的映射Whichgroups
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMapWhichgroups() {
     return this.mapWhichgroups;
   }
 
+  /**
+   * 获取映射Groups
+   *
+   * @return 获取到的映射Groups
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMapGroups() {
     return this.mapGroups;
   }
 
+  /**
+   * 获取映射Whichmods
+   *
+   * @return 获取到的映射Whichmods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMapWhichmods() {
     return this.mapWhichmods;
   }
 
+  /**
+   * 获取映射Mods
+   *
+   * @return 获取到的映射Mods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMapMods() {
     return this.mapMods;
   }
 
+  /**
+   * 获取映射Realmods
+   *
+   * @return 获取到的映射Realmods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMapRealmods() {
     return this.mapRealmods;
   }
 
+  /**
+   * 获取映射Vmod
+   *
+   * @return 获取到的映射Vmod
+   */
   @java.lang.SuppressWarnings("all")
   public short getMapVmod() {
     return this.mapVmod;
   }
 
+  /**
+   * 获取映射Ctrls
+   *
+   * @return 获取到的映射Ctrls
+   */
   @java.lang.SuppressWarnings("all")
   public int getMapCtrls() {
     return this.mapCtrls;
   }
 
+  /**
+   * 判断是否为Supported
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSupported() {
     return this.supported;

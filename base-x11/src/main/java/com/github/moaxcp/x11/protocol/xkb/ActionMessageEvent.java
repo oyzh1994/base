@@ -32,6 +32,15 @@ public final class ActionMessageEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取Action消息事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ActionMessageEvent readActionMessageEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     ActionMessageEvent.ActionMessageEventBuilder javaBuilder = ActionMessageEvent.builder();
     byte xkbType = in.readCard8();
@@ -80,6 +89,11 @@ public final class ActionMessageEvent implements XEvent {
     out.writePadAlign(getSize());
   }
 
+  /**
+   * 判断是否为ModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -97,6 +111,11 @@ public final class ActionMessageEvent implements XEvent {
     return 24 + 1 * message.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -128,6 +147,11 @@ public final class ActionMessageEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private byte[] message;
 
+    /**
+     * 判断是否为ModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -140,6 +164,11 @@ public final class ActionMessageEvent implements XEvent {
       return true;
     }
 
+    /**
+     * 获取modsEnable
+     *
+     * @return 处理结果
+     */
     public ActionMessageEvent.ActionMessageEventBuilder modsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         mods((byte) m.enableFor(mods));
@@ -147,6 +176,11 @@ public final class ActionMessageEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取modsDisable
+     *
+     * @return 处理结果
+     */
     public ActionMessageEvent.ActionMessageEventBuilder modsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         mods((byte) m.disableFor(mods));
@@ -154,20 +188,40 @@ public final class ActionMessageEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取组
+     *
+     * @param group 组
+     * @return 处理结果
+     */
     public ActionMessageEvent.ActionMessageEventBuilder group(Group group) {
       this.group = (byte) group.getValue();
       return this;
     }
 
+    /**
+     * 获取组
+     *
+     * @param group 组
+     * @return 处理结果
+     */
     public ActionMessageEvent.ActionMessageEventBuilder group(byte group) {
       this.group = group;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 24 + 1 * message.length;
     }
 
+    /**
+     * 构造ActionMessageEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ActionMessageEventBuilder() {
     }
@@ -274,6 +328,11 @@ public final class ActionMessageEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ActionMessageEvent build() {
       return new ActionMessageEvent(this.firstEventOffset, this.sentEvent, this.xkbType, this.sequenceNumber, this.time, this.deviceID, this.keycode, this.press, this.keyEventFollows, this.mods, this.group, this.message);
@@ -286,6 +345,22 @@ public final class ActionMessageEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造ActionMessageEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param xkbType xkb类型
+   * @param sequenceNumber sequence数值
+   * @param time 时间
+   * @param deviceID device标识
+   * @param keycode keycode
+   * @param press press
+   * @param keyEventFollows 键事件Follows
+   * @param mods mods
+   * @param group 组
+   * @param message 消息
+   */
   @java.lang.SuppressWarnings("all")
   ActionMessageEvent(final byte firstEventOffset, final boolean sentEvent, final byte xkbType, final short sequenceNumber, final int time, final byte deviceID, final byte keycode, final boolean press, final boolean keyEventFollows, final byte mods, final byte group, final byte[] message) {
     if (message == null) {
@@ -305,66 +380,131 @@ public final class ActionMessageEvent implements XEvent {
     this.message = message;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ActionMessageEvent.ActionMessageEventBuilder builder() {
     return new ActionMessageEvent.ActionMessageEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Xkb类型
+   *
+   * @return 获取到的Xkb类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getXkbType() {
     return this.xkbType;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取时间
+   *
+   * @return 获取到的时间
+   */
   @java.lang.SuppressWarnings("all")
   public int getTime() {
     return this.time;
   }
 
+  /**
+   * 获取Device标识
+   *
+   * @return 获取到的Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceID() {
     return this.deviceID;
   }
 
+  /**
+   * 获取Keycode
+   *
+   * @return 获取到的Keycode
+   */
   @java.lang.SuppressWarnings("all")
   public byte getKeycode() {
     return this.keycode;
   }
 
+  /**
+   * 判断是否为Press
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isPress() {
     return this.press;
   }
 
+  /**
+   * 判断是否为键事件Follows
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isKeyEventFollows() {
     return this.keyEventFollows;
   }
 
+  /**
+   * 获取Mods
+   *
+   * @return 获取到的Mods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMods() {
     return this.mods;
   }
 
+  /**
+   * 获取组
+   *
+   * @return 获取到的组
+   */
   @java.lang.SuppressWarnings("all")
   public byte getGroup() {
     return this.group;
   }
 
+  /**
+   * 获取消息
+   *
+   * @return 获取到的消息
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getMessage() {
     return this.message;

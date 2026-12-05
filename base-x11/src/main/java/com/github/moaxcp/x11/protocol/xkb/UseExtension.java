@@ -12,14 +12,31 @@ public final class UseExtension implements TwoWayRequest<UseExtensionReply> {
   private final short wantedMajor;
   private final short wantedMinor;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<UseExtensionReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> UseExtensionReply.readUseExtensionReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取UseExtension
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static UseExtension readUseExtension(X11Input in) throws IOException {
     UseExtension.UseExtensionBuilder javaBuilder = UseExtension.builder();
     byte majorOpcode = in.readCard8();
@@ -45,6 +62,11 @@ public final class UseExtension implements TwoWayRequest<UseExtensionReply> {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -56,10 +78,18 @@ public final class UseExtension implements TwoWayRequest<UseExtensionReply> {
     @java.lang.SuppressWarnings("all")
     private short wantedMinor;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造UseExtensionBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     UseExtensionBuilder() {
     }
@@ -82,6 +112,11 @@ public final class UseExtension implements TwoWayRequest<UseExtensionReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public UseExtension build() {
       return new UseExtension(this.wantedMajor, this.wantedMinor);
@@ -94,22 +129,43 @@ public final class UseExtension implements TwoWayRequest<UseExtensionReply> {
     }
   }
 
+  /**
+   * 构造UseExtension实例
+   *
+   * @param wantedMajor wantedMajor
+   * @param wantedMinor wantedMinor
+   */
   @java.lang.SuppressWarnings("all")
   UseExtension(final short wantedMajor, final short wantedMinor) {
     this.wantedMajor = wantedMajor;
     this.wantedMinor = wantedMinor;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static UseExtension.UseExtensionBuilder builder() {
     return new UseExtension.UseExtensionBuilder();
   }
 
+  /**
+   * 获取WantedMajor
+   *
+   * @return 获取到的WantedMajor
+   */
   @java.lang.SuppressWarnings("all")
   public short getWantedMajor() {
     return this.wantedMajor;
   }
 
+  /**
+   * 获取WantedMinor
+   *
+   * @return 获取到的WantedMinor
+   */
   @java.lang.SuppressWarnings("all")
   public short getWantedMinor() {
     return this.wantedMinor;

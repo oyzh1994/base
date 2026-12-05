@@ -13,6 +13,15 @@ public final class ListExtensionsReply implements XReply {
   private final short sequenceNumber;
   private final List<Str> names;
 
+  /**
+   * 读取列表ExtensionsReply
+   *
+   * @param namesLen namesLen
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static ListExtensionsReply readListExtensionsReply(byte namesLen, short sequenceNumber, X11Input in) throws IOException {
     ListExtensionsReply.ListExtensionsReplyBuilder javaBuilder = ListExtensionsReply.builder();
     int length = in.readCard32();
@@ -49,6 +58,11 @@ public final class ListExtensionsReply implements XReply {
     return 32 + XObject.sizeOf(names);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -60,10 +74,18 @@ public final class ListExtensionsReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private List<Str> names;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + XObject.sizeOf(names);
     }
 
+    /**
+     * 构造ListExtensionsReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ListExtensionsReplyBuilder() {
     }
@@ -89,6 +111,11 @@ public final class ListExtensionsReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public ListExtensionsReply build() {
       return new ListExtensionsReply(this.sequenceNumber, this.names);
@@ -101,6 +128,12 @@ public final class ListExtensionsReply implements XReply {
     }
   }
 
+  /**
+   * 构造ListExtensionsReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param names names
+   */
   @java.lang.SuppressWarnings("all")
   ListExtensionsReply(final short sequenceNumber, final List<Str> names) {
     if (names == null) {
@@ -110,16 +143,31 @@ public final class ListExtensionsReply implements XReply {
     this.names = names;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static ListExtensionsReply.ListExtensionsReplyBuilder builder() {
     return new ListExtensionsReply.ListExtensionsReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Names
+   *
+   * @return 获取到的Names
+   */
   @java.lang.SuppressWarnings("all")
   public List<Str> getNames() {
     return this.names;

@@ -41,6 +41,16 @@ public abstract class QuorumZooKeeperServer extends ZooKeeperServer {
     public final QuorumPeer self;
     protected UpgradeableSessionTracker upgradeableSessionTracker;
 
+    /**
+     * 构造QuorumZooKeeperServer实例
+     *
+     * @param logFactory 日志工厂
+     * @param tickTime tick时间
+     * @param minSessionTimeout 最小值会话超时时间
+     * @param maxSessionTimeout 最大值会话超时时间
+     * @param zkDb zk数据库
+     * @param self self
+     */
     protected QuorumZooKeeperServer(FileTxnSnapLog logFactory, int tickTime,
             int minSessionTimeout, int maxSessionTimeout,
             ZKDatabase zkDb, QuorumPeer self)
@@ -55,6 +65,14 @@ public abstract class QuorumZooKeeperServer extends ZooKeeperServer {
         upgradeableSessionTracker.start();
     }
 
+    /**
+     * 检查Upgrade会话
+     *
+     * @param request 请求
+     * @return 处理结果
+     * @throws IOException 异常
+     * @throws KeeperException 异常
+     */
     public Request checkUpgradeSession(Request request)
             throws IOException, KeeperException {
         // If this is a request for a local session and it is to
@@ -83,6 +101,12 @@ public abstract class QuorumZooKeeperServer extends ZooKeeperServer {
         return makeUpgradeRequest(request.sessionId);
     }
 
+    /**
+     * 构造Upgrade请求
+     *
+     * @param sessionId 会话标识
+     * @return 处理结果
+     */
     private Request makeUpgradeRequest(long sessionId) {
         // Make sure to atomically check local session status, upgrade
         // session, and make the session creation request.  This is to

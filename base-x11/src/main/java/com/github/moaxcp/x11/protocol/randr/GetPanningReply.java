@@ -23,6 +23,15 @@ public final class GetPanningReply implements XReply {
   private final short borderRight;
   private final short borderBottom;
 
+  /**
+   * 读取GetPanningReply
+   *
+   * @param status 状态
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetPanningReply readGetPanningReply(byte status, short sequenceNumber, X11Input in) throws IOException {
     GetPanningReply.GetPanningReplyBuilder javaBuilder = GetPanningReply.builder();
     int length = in.readCard32();
@@ -83,6 +92,11 @@ public final class GetPanningReply implements XReply {
     return 36;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -120,20 +134,40 @@ public final class GetPanningReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private short borderBottom;
 
+    /**
+     * 获取状态
+     *
+     * @param status 状态
+     * @return 处理结果
+     */
     public GetPanningReply.GetPanningReplyBuilder status(SetConfig status) {
       this.status = (byte) status.getValue();
       return this;
     }
 
+    /**
+     * 获取状态
+     *
+     * @param status 状态
+     * @return 处理结果
+     */
     public GetPanningReply.GetPanningReplyBuilder status(byte status) {
       this.status = status;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 36;
     }
 
+    /**
+     * 构造GetPanningReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetPanningReplyBuilder() {
     }
@@ -264,6 +298,11 @@ public final class GetPanningReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetPanningReply build() {
       return new GetPanningReply(this.status, this.sequenceNumber, this.timestamp, this.left, this.top, this.width, this.height, this.trackLeft, this.trackTop, this.trackWidth, this.trackHeight, this.borderLeft, this.borderTop, this.borderRight, this.borderBottom);
@@ -276,6 +315,25 @@ public final class GetPanningReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetPanningReply实例
+   *
+   * @param status 状态
+   * @param sequenceNumber sequence数值
+   * @param timestamp timestamp
+   * @param left left
+   * @param top top
+   * @param width 宽度
+   * @param height 高度
+   * @param trackLeft trackLeft
+   * @param trackTop trackTop
+   * @param trackWidth track宽度
+   * @param trackHeight track高度
+   * @param borderLeft borderLeft
+   * @param borderTop borderTop
+   * @param borderRight borderRight
+   * @param borderBottom borderBottom
+   */
   @java.lang.SuppressWarnings("all")
   GetPanningReply(final byte status, final short sequenceNumber, final int timestamp, final short left, final short top, final short width, final short height, final short trackLeft, final short trackTop, final short trackWidth, final short trackHeight, final short borderLeft, final short borderTop, final short borderRight, final short borderBottom) {
     this.status = status;
@@ -295,81 +353,161 @@ public final class GetPanningReply implements XReply {
     this.borderBottom = borderBottom;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetPanningReply.GetPanningReplyBuilder builder() {
     return new GetPanningReply.GetPanningReplyBuilder();
   }
 
+  /**
+   * 获取状态
+   *
+   * @return 获取到的状态
+   */
   @java.lang.SuppressWarnings("all")
   public byte getStatus() {
     return this.status;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Timestamp
+   *
+   * @return 获取到的Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getTimestamp() {
     return this.timestamp;
   }
 
+  /**
+   * 获取Left
+   *
+   * @return 获取到的Left
+   */
   @java.lang.SuppressWarnings("all")
   public short getLeft() {
     return this.left;
   }
 
+  /**
+   * 获取Top
+   *
+   * @return 获取到的Top
+   */
   @java.lang.SuppressWarnings("all")
   public short getTop() {
     return this.top;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;
   }
 
+  /**
+   * 获取TrackLeft
+   *
+   * @return 获取到的TrackLeft
+   */
   @java.lang.SuppressWarnings("all")
   public short getTrackLeft() {
     return this.trackLeft;
   }
 
+  /**
+   * 获取TrackTop
+   *
+   * @return 获取到的TrackTop
+   */
   @java.lang.SuppressWarnings("all")
   public short getTrackTop() {
     return this.trackTop;
   }
 
+  /**
+   * 获取Track宽度
+   *
+   * @return 获取到的Track宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getTrackWidth() {
     return this.trackWidth;
   }
 
+  /**
+   * 获取Track高度
+   *
+   * @return 获取到的Track高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getTrackHeight() {
     return this.trackHeight;
   }
 
+  /**
+   * 获取BorderLeft
+   *
+   * @return 获取到的BorderLeft
+   */
   @java.lang.SuppressWarnings("all")
   public short getBorderLeft() {
     return this.borderLeft;
   }
 
+  /**
+   * 获取BorderTop
+   *
+   * @return 获取到的BorderTop
+   */
   @java.lang.SuppressWarnings("all")
   public short getBorderTop() {
     return this.borderTop;
   }
 
+  /**
+   * 获取BorderRight
+   *
+   * @return 获取到的BorderRight
+   */
   @java.lang.SuppressWarnings("all")
   public short getBorderRight() {
     return this.borderRight;
   }
 
+  /**
+   * 获取BorderBottom
+   *
+   * @return 获取到的BorderBottom
+   */
   @java.lang.SuppressWarnings("all")
   public short getBorderBottom() {
     return this.borderBottom;

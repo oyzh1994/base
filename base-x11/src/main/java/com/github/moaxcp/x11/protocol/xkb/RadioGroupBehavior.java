@@ -10,6 +10,13 @@ public final class RadioGroupBehavior implements BehaviorUnion, XStruct {
   private final byte type;
   private final byte group;
 
+  /**
+   * 读取Radio组Behavior
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static RadioGroupBehavior readRadioGroupBehavior(X11Input in) throws IOException {
     RadioGroupBehavior.RadioGroupBehaviorBuilder javaBuilder = RadioGroupBehavior.builder();
     byte type = in.readCard8();
@@ -30,6 +37,11 @@ public final class RadioGroupBehavior implements BehaviorUnion, XStruct {
     return 2;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -41,10 +53,18 @@ public final class RadioGroupBehavior implements BehaviorUnion, XStruct {
     @java.lang.SuppressWarnings("all")
     private byte group;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 2;
     }
 
+    /**
+     * 构造RadioGroupBehaviorBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     RadioGroupBehaviorBuilder() {
     }
@@ -67,6 +87,11 @@ public final class RadioGroupBehavior implements BehaviorUnion, XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public RadioGroupBehavior build() {
       return new RadioGroupBehavior(this.type, this.group);
@@ -79,22 +104,43 @@ public final class RadioGroupBehavior implements BehaviorUnion, XStruct {
     }
   }
 
+  /**
+   * 构造RadioGroupBehavior实例
+   *
+   * @param type 类型
+   * @param group 组
+   */
   @java.lang.SuppressWarnings("all")
   RadioGroupBehavior(final byte type, final byte group) {
     this.type = type;
     this.group = group;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static RadioGroupBehavior.RadioGroupBehaviorBuilder builder() {
     return new RadioGroupBehavior.RadioGroupBehaviorBuilder();
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getType() {
     return this.type;
   }
 
+  /**
+   * 获取组
+   *
+   * @return 获取到的组
+   */
   @java.lang.SuppressWarnings("all")
   public byte getGroup() {
     return this.group;

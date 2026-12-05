@@ -11,6 +11,13 @@ public final class SASetGroup implements ActionUnion, XStruct {
   private final byte flags;
   private final byte group;
 
+  /**
+   * 读取SASet组
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SASetGroup readSASetGroup(X11Input in) throws IOException {
     SASetGroup.SASetGroupBuilder javaBuilder = SASetGroup.builder();
     byte type = in.readCard8();
@@ -31,6 +38,11 @@ public final class SASetGroup implements ActionUnion, XStruct {
     out.writePad(5);
   }
 
+  /**
+   * 判断是否为FlagsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isFlagsEnabled(Sa... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -48,6 +60,11 @@ public final class SASetGroup implements ActionUnion, XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -61,16 +78,33 @@ public final class SASetGroup implements ActionUnion, XStruct {
     @java.lang.SuppressWarnings("all")
     private byte group;
 
+    /**
+     * 获取类型
+     *
+     * @param type 类型
+     * @return 结果集合
+     */
     public SASetGroup.SASetGroupBuilder type(SAType type) {
       this.type = (byte) type.getValue();
       return this;
     }
 
+    /**
+     * 获取类型
+     *
+     * @param type 类型
+     * @return 结果集合
+     */
     public SASetGroup.SASetGroupBuilder type(byte type) {
       this.type = type;
       return this;
     }
 
+    /**
+     * 判断是否为FlagsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isFlagsEnabled(Sa... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -83,6 +117,11 @@ public final class SASetGroup implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取flagsEnable
+     *
+     * @return 结果集合
+     */
     public SASetGroup.SASetGroupBuilder flagsEnable(Sa... maskEnums) {
       for (Sa m : maskEnums) {
         flags((byte) m.enableFor(flags));
@@ -90,6 +129,11 @@ public final class SASetGroup implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取flagsDisable
+     *
+     * @return 结果集合
+     */
     public SASetGroup.SASetGroupBuilder flagsDisable(Sa... maskEnums) {
       for (Sa m : maskEnums) {
         flags((byte) m.disableFor(flags));
@@ -97,10 +141,18 @@ public final class SASetGroup implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造SASetGroupBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SASetGroupBuilder() {
     }
@@ -123,6 +175,11 @@ public final class SASetGroup implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SASetGroup build() {
       return new SASetGroup(this.type, this.flags, this.group);
@@ -135,6 +192,13 @@ public final class SASetGroup implements ActionUnion, XStruct {
     }
   }
 
+  /**
+   * 构造SASetGroup实例
+   *
+   * @param type 类型
+   * @param flags flags
+   * @param group 组
+   */
   @java.lang.SuppressWarnings("all")
   SASetGroup(final byte type, final byte flags, final byte group) {
     this.type = type;
@@ -142,21 +206,41 @@ public final class SASetGroup implements ActionUnion, XStruct {
     this.group = group;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SASetGroup.SASetGroupBuilder builder() {
     return new SASetGroup.SASetGroupBuilder();
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getType() {
     return this.type;
   }
 
+  /**
+   * 获取Flags
+   *
+   * @return 获取到的Flags
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFlags() {
     return this.flags;
   }
 
+  /**
+   * 获取组
+   *
+   * @return 获取到的组
+   */
   @java.lang.SuppressWarnings("all")
   public byte getGroup() {
     return this.group;

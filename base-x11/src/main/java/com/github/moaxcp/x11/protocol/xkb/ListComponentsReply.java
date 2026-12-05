@@ -20,6 +20,15 @@ public final class ListComponentsReply implements XReply {
   private final List<Listing> symbols;
   private final List<Listing> geometries;
 
+  /**
+   * 读取列表ComponentsReply
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static ListComponentsReply readListComponentsReply(byte deviceID, short sequenceNumber, X11Input in) throws IOException {
     ListComponentsReply.ListComponentsReplyBuilder javaBuilder = ListComponentsReply.builder();
     int length = in.readCard32();
@@ -117,6 +126,11 @@ public final class ListComponentsReply implements XReply {
     return 32 + XObject.sizeOf(keymaps) + XObject.sizeOf(keycodes) + XObject.sizeOf(types) + XObject.sizeOf(compatMaps) + XObject.sizeOf(symbols) + XObject.sizeOf(geometries);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -142,10 +156,18 @@ public final class ListComponentsReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private List<Listing> geometries;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + XObject.sizeOf(keymaps) + XObject.sizeOf(keycodes) + XObject.sizeOf(types) + XObject.sizeOf(compatMaps) + XObject.sizeOf(symbols) + XObject.sizeOf(geometries);
     }
 
+    /**
+     * 构造ListComponentsReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ListComponentsReplyBuilder() {
     }
@@ -249,6 +271,11 @@ public final class ListComponentsReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public ListComponentsReply build() {
       return new ListComponentsReply(this.deviceID, this.sequenceNumber, this.extra, this.keymaps, this.keycodes, this.types, this.compatMaps, this.symbols, this.geometries);
@@ -261,6 +288,19 @@ public final class ListComponentsReply implements XReply {
     }
   }
 
+  /**
+   * 构造ListComponentsReply实例
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param extra extra
+   * @param keymaps keymaps
+   * @param keycodes keycodes
+   * @param types types
+   * @param compatMaps compatMaps
+   * @param symbols symbols
+   * @param geometries geometries
+   */
   @java.lang.SuppressWarnings("all")
   ListComponentsReply(final byte deviceID, final short sequenceNumber, final short extra, final List<Listing> keymaps, final List<Listing> keycodes, final List<Listing> types, final List<Listing> compatMaps, final List<Listing> symbols, final List<Listing> geometries) {
     if (keymaps == null) {
@@ -292,51 +332,101 @@ public final class ListComponentsReply implements XReply {
     this.geometries = geometries;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static ListComponentsReply.ListComponentsReplyBuilder builder() {
     return new ListComponentsReply.ListComponentsReplyBuilder();
   }
 
+  /**
+   * 获取Device标识
+   *
+   * @return 获取到的Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceID() {
     return this.deviceID;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Extra
+   *
+   * @return 获取到的Extra
+   */
   @java.lang.SuppressWarnings("all")
   public short getExtra() {
     return this.extra;
   }
 
+  /**
+   * 获取Keymaps
+   *
+   * @return 获取到的Keymaps
+   */
   @java.lang.SuppressWarnings("all")
   public List<Listing> getKeymaps() {
     return this.keymaps;
   }
 
+  /**
+   * 获取Keycodes
+   *
+   * @return 获取到的Keycodes
+   */
   @java.lang.SuppressWarnings("all")
   public List<Listing> getKeycodes() {
     return this.keycodes;
   }
 
+  /**
+   * 获取Types
+   *
+   * @return 获取到的Types
+   */
   @java.lang.SuppressWarnings("all")
   public List<Listing> getTypes() {
     return this.types;
   }
 
+  /**
+   * 获取CompatMaps
+   *
+   * @return 获取到的CompatMaps
+   */
   @java.lang.SuppressWarnings("all")
   public List<Listing> getCompatMaps() {
     return this.compatMaps;
   }
 
+  /**
+   * 获取Symbols
+   *
+   * @return 获取到的Symbols
+   */
   @java.lang.SuppressWarnings("all")
   public List<Listing> getSymbols() {
     return this.symbols;
   }
 
+  /**
+   * 获取Geometries
+   *
+   * @return 获取到的Geometries
+   */
   @java.lang.SuppressWarnings("all")
   public List<Listing> getGeometries() {
     return this.geometries;

@@ -25,6 +25,15 @@ public final class SelectionClearEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取Selection清空事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static SelectionClearEvent readSelectionClearEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     SelectionClearEvent.SelectionClearEventBuilder javaBuilder = SelectionClearEvent.builder();
     byte[] pad1 = in.readPad(1);
@@ -58,6 +67,11 @@ public final class SelectionClearEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -77,10 +91,18 @@ public final class SelectionClearEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private int selection;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造SelectionClearEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SelectionClearEventBuilder() {
     }
@@ -139,6 +161,11 @@ public final class SelectionClearEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public SelectionClearEvent build() {
       return new SelectionClearEvent(this.firstEventOffset, this.sentEvent, this.sequenceNumber, this.time, this.owner, this.selection);
@@ -151,6 +178,16 @@ public final class SelectionClearEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造SelectionClearEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param sequenceNumber sequence数值
+   * @param time 时间
+   * @param owner owner
+   * @param selection selection
+   */
   @java.lang.SuppressWarnings("all")
   SelectionClearEvent(final byte firstEventOffset, final boolean sentEvent, final short sequenceNumber, final int time, final int owner, final int selection) {
     this.firstEventOffset = firstEventOffset;
@@ -161,36 +198,71 @@ public final class SelectionClearEvent implements XEvent {
     this.selection = selection;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static SelectionClearEvent.SelectionClearEventBuilder builder() {
     return new SelectionClearEvent.SelectionClearEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取时间
+   *
+   * @return 获取到的时间
+   */
   @java.lang.SuppressWarnings("all")
   public int getTime() {
     return this.time;
   }
 
+  /**
+   * 获取Owner
+   *
+   * @return 获取到的Owner
+   */
   @java.lang.SuppressWarnings("all")
   public int getOwner() {
     return this.owner;
   }
 
+  /**
+   * 获取Selection
+   *
+   * @return 获取到的Selection
+   */
   @java.lang.SuppressWarnings("all")
   public int getSelection() {
     return this.selection;

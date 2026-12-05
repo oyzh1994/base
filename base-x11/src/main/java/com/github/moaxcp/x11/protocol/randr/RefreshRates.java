@@ -9,6 +9,13 @@ public final class RefreshRates implements XStruct {
   public static final String PLUGIN_NAME = "randr";
   private final short[] rates;
 
+  /**
+   * 读取RefreshRates
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static RefreshRates readRefreshRates(X11Input in) throws IOException {
     RefreshRates.RefreshRatesBuilder javaBuilder = RefreshRates.builder();
     short nRates = in.readCard16();
@@ -29,6 +36,11 @@ public final class RefreshRates implements XStruct {
     return 2 + 2 * rates.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -38,10 +50,18 @@ public final class RefreshRates implements XStruct {
     @java.lang.SuppressWarnings("all")
     private short[] rates;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 2 + 2 * rates.length;
     }
 
+    /**
+     * 构造RefreshRatesBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     RefreshRatesBuilder() {
     }
@@ -58,6 +78,11 @@ public final class RefreshRates implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public RefreshRates build() {
       return new RefreshRates(this.rates);
@@ -70,6 +95,11 @@ public final class RefreshRates implements XStruct {
     }
   }
 
+  /**
+   * 构造RefreshRates实例
+   *
+   * @param rates rates
+   */
   @java.lang.SuppressWarnings("all")
   RefreshRates(final short[] rates) {
     if (rates == null) {
@@ -78,11 +108,21 @@ public final class RefreshRates implements XStruct {
     this.rates = rates;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static RefreshRates.RefreshRatesBuilder builder() {
     return new RefreshRates.RefreshRatesBuilder();
   }
 
+  /**
+   * 获取Rates
+   *
+   * @return 获取到的Rates
+   */
   @java.lang.SuppressWarnings("all")
   public short[] getRates() {
     return this.rates;

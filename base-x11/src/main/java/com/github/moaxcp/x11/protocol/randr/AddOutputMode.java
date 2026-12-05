@@ -11,10 +11,22 @@ public final class AddOutputMode implements OneWayRequest {
   private final int output;
   private final int mode;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取添加输出模式
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static AddOutputMode readAddOutputMode(X11Input in) throws IOException {
     AddOutputMode.AddOutputModeBuilder javaBuilder = AddOutputMode.builder();
     byte majorOpcode = in.readCard8();
@@ -40,6 +52,11 @@ public final class AddOutputMode implements OneWayRequest {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -51,10 +68,18 @@ public final class AddOutputMode implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int mode;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造AddOutputModeBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     AddOutputModeBuilder() {
     }
@@ -77,6 +102,11 @@ public final class AddOutputMode implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public AddOutputMode build() {
       return new AddOutputMode(this.output, this.mode);
@@ -89,22 +119,43 @@ public final class AddOutputMode implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造AddOutputMode实例
+   *
+   * @param output 输出
+   * @param mode 模式
+   */
   @java.lang.SuppressWarnings("all")
   AddOutputMode(final int output, final int mode) {
     this.output = output;
     this.mode = mode;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static AddOutputMode.AddOutputModeBuilder builder() {
     return new AddOutputMode.AddOutputModeBuilder();
   }
 
+  /**
+   * 获取输出
+   *
+   * @return 获取到的输出
+   */
   @java.lang.SuppressWarnings("all")
   public int getOutput() {
     return this.output;
   }
 
+  /**
+   * 获取模式
+   *
+   * @return 获取到的模式
+   */
   @java.lang.SuppressWarnings("all")
   public int getMode() {
     return this.mode;

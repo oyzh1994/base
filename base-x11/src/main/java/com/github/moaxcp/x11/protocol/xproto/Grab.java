@@ -17,6 +17,11 @@ public enum Grab implements IntValue {
 
   private int value;
 
+  /**
+   * 构造Grab实例
+   *
+   * @param value 值
+   */
   Grab(int value) {
     this.value = value;
   }
@@ -26,6 +31,12 @@ public enum Grab implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static Grab getByCode(int code) {
     return byCode.get(code);
   }

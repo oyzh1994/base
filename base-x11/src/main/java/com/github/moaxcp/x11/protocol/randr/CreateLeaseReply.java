@@ -11,6 +11,15 @@ public final class CreateLeaseReply implements XReply {
   private final short sequenceNumber;
   private final int masterFd;
 
+  /**
+   * 读取创建LeaseReply
+   *
+   * @param nfd nfd
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CreateLeaseReply readCreateLeaseReply(byte nfd, short sequenceNumber, X11Input in) throws IOException {
     CreateLeaseReply.CreateLeaseReplyBuilder javaBuilder = CreateLeaseReply.builder();
     int length = in.readCard32();
@@ -37,6 +46,11 @@ public final class CreateLeaseReply implements XReply {
     return 36;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +64,18 @@ public final class CreateLeaseReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int masterFd;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 36;
     }
 
+    /**
+     * 构造CreateLeaseReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CreateLeaseReplyBuilder() {
     }
@@ -85,6 +107,11 @@ public final class CreateLeaseReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CreateLeaseReply build() {
       return new CreateLeaseReply(this.nfd, this.sequenceNumber, this.masterFd);
@@ -97,6 +124,13 @@ public final class CreateLeaseReply implements XReply {
     }
   }
 
+  /**
+   * 构造CreateLeaseReply实例
+   *
+   * @param nfd nfd
+   * @param sequenceNumber sequence数值
+   * @param masterFd masterFd
+   */
   @java.lang.SuppressWarnings("all")
   CreateLeaseReply(final byte nfd, final short sequenceNumber, final int masterFd) {
     this.nfd = nfd;
@@ -104,21 +138,41 @@ public final class CreateLeaseReply implements XReply {
     this.masterFd = masterFd;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CreateLeaseReply.CreateLeaseReplyBuilder builder() {
     return new CreateLeaseReply.CreateLeaseReplyBuilder();
   }
 
+  /**
+   * 获取Nfd
+   *
+   * @return 获取到的Nfd
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNfd() {
     return this.nfd;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取MasterFd
+   *
+   * @return 获取到的MasterFd
+   */
   @java.lang.SuppressWarnings("all")
   public int getMasterFd() {
     return this.masterFd;

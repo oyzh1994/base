@@ -29,6 +29,15 @@ public final class CompatMapNotifyEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取Compat映射Notify事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static CompatMapNotifyEvent readCompatMapNotifyEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     CompatMapNotifyEvent.CompatMapNotifyEventBuilder javaBuilder = CompatMapNotifyEvent.builder();
     byte xkbType = in.readCard8();
@@ -67,6 +76,11 @@ public final class CompatMapNotifyEvent implements XEvent {
     out.writePad(16);
   }
 
+  /**
+   * 判断是否为ChangedGroupsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isChangedGroupsEnabled(SetOfGroup... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -84,6 +98,11 @@ public final class CompatMapNotifyEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -111,6 +130,11 @@ public final class CompatMapNotifyEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private short nTotalSI;
 
+    /**
+     * 判断是否为ChangedGroupsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isChangedGroupsEnabled(SetOfGroup... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -123,6 +147,11 @@ public final class CompatMapNotifyEvent implements XEvent {
       return true;
     }
 
+    /**
+     * 获取changedGroupsEnable
+     *
+     * @return 结果集合
+     */
     public CompatMapNotifyEvent.CompatMapNotifyEventBuilder changedGroupsEnable(SetOfGroup... maskEnums) {
       for (SetOfGroup m : maskEnums) {
         changedGroups((byte) m.enableFor(changedGroups));
@@ -130,6 +159,11 @@ public final class CompatMapNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取changedGroupsDisable
+     *
+     * @return 结果集合
+     */
     public CompatMapNotifyEvent.CompatMapNotifyEventBuilder changedGroupsDisable(SetOfGroup... maskEnums) {
       for (SetOfGroup m : maskEnums) {
         changedGroups((byte) m.disableFor(changedGroups));
@@ -137,10 +171,18 @@ public final class CompatMapNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造CompatMapNotifyEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CompatMapNotifyEventBuilder() {
     }
@@ -235,6 +277,11 @@ public final class CompatMapNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public CompatMapNotifyEvent build() {
       return new CompatMapNotifyEvent(this.firstEventOffset, this.sentEvent, this.xkbType, this.sequenceNumber, this.time, this.deviceID, this.changedGroups, this.firstSI, this.nSI, this.nTotalSI);
@@ -247,6 +294,20 @@ public final class CompatMapNotifyEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造CompatMapNotifyEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param xkbType xkb类型
+   * @param sequenceNumber sequence数值
+   * @param time 时间
+   * @param deviceID device标识
+   * @param changedGroups changedGroups
+   * @param firstSI firstSI
+   * @param nSI nSI
+   * @param nTotalSI n总数SI
+   */
   @java.lang.SuppressWarnings("all")
   CompatMapNotifyEvent(final byte firstEventOffset, final boolean sentEvent, final byte xkbType, final short sequenceNumber, final int time, final byte deviceID, final byte changedGroups, final short firstSI, final short nSI, final short nTotalSI) {
     this.firstEventOffset = firstEventOffset;
@@ -261,56 +322,111 @@ public final class CompatMapNotifyEvent implements XEvent {
     this.nTotalSI = nTotalSI;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static CompatMapNotifyEvent.CompatMapNotifyEventBuilder builder() {
     return new CompatMapNotifyEvent.CompatMapNotifyEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Xkb类型
+   *
+   * @return 获取到的Xkb类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getXkbType() {
     return this.xkbType;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取时间
+   *
+   * @return 获取到的时间
+   */
   @java.lang.SuppressWarnings("all")
   public int getTime() {
     return this.time;
   }
 
+  /**
+   * 获取Device标识
+   *
+   * @return 获取到的Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceID() {
     return this.deviceID;
   }
 
+  /**
+   * 获取ChangedGroups
+   *
+   * @return 获取到的ChangedGroups
+   */
   @java.lang.SuppressWarnings("all")
   public byte getChangedGroups() {
     return this.changedGroups;
   }
 
+  /**
+   * 获取FirstSI
+   *
+   * @return 获取到的FirstSI
+   */
   @java.lang.SuppressWarnings("all")
   public short getFirstSI() {
     return this.firstSI;
   }
 
+  /**
+   * 获取NSI
+   *
+   * @return 获取到的NSI
+   */
   @java.lang.SuppressWarnings("all")
   public short getNSI() {
     return this.nSI;
   }
 
+  /**
+   * 获取N总数SI
+   *
+   * @return 获取到的N总数SI
+   */
   @java.lang.SuppressWarnings("all")
   public short getNTotalSI() {
     return this.nTotalSI;

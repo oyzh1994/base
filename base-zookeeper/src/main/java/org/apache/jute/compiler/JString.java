@@ -28,10 +28,23 @@ public class JString extends JCompType {
         super("char *", " ::std::string", "string", "String", "String", "String", "string");
     }
     
+    /**
+     * 获取Signature
+     *
+     * @return 获取到的Signature
+     */
     public String getSignature() {
         return "s";
     }
     
+    /**
+     * 获取genJava读取包装器
+     *
+     * @param fname fname
+     * @param tag tag
+     * @param decl decl
+     * @return 结果字符串
+     */
     public String genJavaReadWrapper(String fname, String tag, boolean decl) {
         String ret = "";
         if (decl) {
@@ -40,6 +53,13 @@ public class JString extends JCompType {
         return ret + "        "+fname+"=a_.readString(\""+tag+"\");\n";
     }
     
+    /**
+     * 获取genJava写入包装器
+     *
+     * @param fname fname
+     * @param tag tag
+     * @return 结果字符串
+     */
     public String genJavaWriteWrapper(String fname, String tag) {
         return "        a_.writeString("+fname+",\""+tag+"\");\n";
     }

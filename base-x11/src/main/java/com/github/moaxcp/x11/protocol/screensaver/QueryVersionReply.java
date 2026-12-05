@@ -11,6 +11,15 @@ public final class QueryVersionReply implements XReply {
   private final short serverMajorVersion;
   private final short serverMinorVersion;
 
+  /**
+   * 读取查询版本Reply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryVersionReply readQueryVersionReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     QueryVersionReply.QueryVersionReplyBuilder javaBuilder = QueryVersionReply.builder();
     int length = in.readCard32();
@@ -39,6 +48,11 @@ public final class QueryVersionReply implements XReply {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -52,10 +66,18 @@ public final class QueryVersionReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private short serverMinorVersion;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造QueryVersionReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryVersionReplyBuilder() {
     }
@@ -87,6 +109,11 @@ public final class QueryVersionReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryVersionReply build() {
       return new QueryVersionReply(this.sequenceNumber, this.serverMajorVersion, this.serverMinorVersion);
@@ -99,6 +126,13 @@ public final class QueryVersionReply implements XReply {
     }
   }
 
+  /**
+   * 构造QueryVersionReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param serverMajorVersion 服务端Major版本
+   * @param serverMinorVersion 服务端Minor版本
+   */
   @java.lang.SuppressWarnings("all")
   QueryVersionReply(final short sequenceNumber, final short serverMajorVersion, final short serverMinorVersion) {
     this.sequenceNumber = sequenceNumber;
@@ -106,21 +140,41 @@ public final class QueryVersionReply implements XReply {
     this.serverMinorVersion = serverMinorVersion;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryVersionReply.QueryVersionReplyBuilder builder() {
     return new QueryVersionReply.QueryVersionReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取服务端Major版本
+   *
+   * @return 获取到的服务端Major版本
+   */
   @java.lang.SuppressWarnings("all")
   public short getServerMajorVersion() {
     return this.serverMajorVersion;
   }
 
+  /**
+   * 获取服务端Minor版本
+   *
+   * @return 获取到的服务端Minor版本
+   */
   @java.lang.SuppressWarnings("all")
   public short getServerMinorVersion() {
     return this.serverMinorVersion;

@@ -19,6 +19,11 @@ public enum Property implements IntValue {
 
   private int value;
 
+  /**
+   * 构造Property实例
+   *
+   * @param value 值
+   */
   Property(int value) {
     this.value = value;
   }
@@ -28,6 +33,12 @@ public enum Property implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static Property getByCode(int code) {
     return byCode.get(code);
   }

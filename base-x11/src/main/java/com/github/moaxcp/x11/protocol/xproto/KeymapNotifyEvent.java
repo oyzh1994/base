@@ -27,6 +27,15 @@ public final class KeymapNotifyEvent implements XEvent {
     throw new UnsupportedOperationException("noSequenceNumber");
   }
 
+  /**
+   * 读取KeymapNotify事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static KeymapNotifyEvent readKeymapNotifyEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     KeymapNotifyEvent.KeymapNotifyEventBuilder javaBuilder = KeymapNotifyEvent.builder();
     byte[] keys = in.readCard8(31);
@@ -51,6 +60,11 @@ public final class KeymapNotifyEvent implements XEvent {
     return 1 + 1 * keys.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -64,10 +78,18 @@ public final class KeymapNotifyEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private byte[] keys;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 1 + 1 * keys.length;
     }
 
+    /**
+     * 构造KeymapNotifyEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     KeymapNotifyEventBuilder() {
     }
@@ -102,6 +124,11 @@ public final class KeymapNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public KeymapNotifyEvent build() {
       return new KeymapNotifyEvent(this.firstEventOffset, this.sentEvent, this.keys);
@@ -114,6 +141,13 @@ public final class KeymapNotifyEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造KeymapNotifyEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param keys keys
+   */
   @java.lang.SuppressWarnings("all")
   KeymapNotifyEvent(final byte firstEventOffset, final boolean sentEvent, final byte[] keys) {
     if (keys == null) {
@@ -124,21 +158,41 @@ public final class KeymapNotifyEvent implements XEvent {
     this.keys = keys;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static KeymapNotifyEvent.KeymapNotifyEventBuilder builder() {
     return new KeymapNotifyEvent.KeymapNotifyEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Keys
+   *
+   * @return 获取到的Keys
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getKeys() {
     return this.keys;

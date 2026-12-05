@@ -11,14 +11,31 @@ public final class GetGeometry implements TwoWayRequest<GetGeometryReply> {
   public static final byte OPCODE = 14;
   private final int drawable;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetGeometryReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetGeometryReply.readGetGeometryReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetGeometry
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetGeometry readGetGeometry(X11Input in) throws IOException {
     GetGeometry.GetGeometryBuilder javaBuilder = GetGeometry.builder();
     byte[] pad1 = in.readPad(1);
@@ -41,6 +58,11 @@ public final class GetGeometry implements TwoWayRequest<GetGeometryReply> {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +72,18 @@ public final class GetGeometry implements TwoWayRequest<GetGeometryReply> {
     @java.lang.SuppressWarnings("all")
     private int drawable;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造GetGeometryBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetGeometryBuilder() {
     }
@@ -67,6 +97,11 @@ public final class GetGeometry implements TwoWayRequest<GetGeometryReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetGeometry build() {
       return new GetGeometry(this.drawable);
@@ -79,16 +114,31 @@ public final class GetGeometry implements TwoWayRequest<GetGeometryReply> {
     }
   }
 
+  /**
+   * 构造GetGeometry实例
+   *
+   * @param drawable drawable
+   */
   @java.lang.SuppressWarnings("all")
   GetGeometry(final int drawable) {
     this.drawable = drawable;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetGeometry.GetGeometryBuilder builder() {
     return new GetGeometry.GetGeometryBuilder();
   }
 
+  /**
+   * 获取Drawable
+   *
+   * @return 获取到的Drawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDrawable() {
     return this.drawable;

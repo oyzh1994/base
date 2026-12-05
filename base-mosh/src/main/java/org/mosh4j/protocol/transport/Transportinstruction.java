@@ -7,6 +7,9 @@ package org.mosh4j.protocol.transport;
 
 @com.google.protobuf.Generated
 public final class Transportinstruction extends com.google.protobuf.GeneratedFile {
+  /**
+   * 构造Transportinstruction实例
+   */
   private Transportinstruction() {}
   static {
     com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
@@ -17,10 +20,20 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       /* suffix= */ "",
       "Transportinstruction");
   }
+  /**
+   * 注册AllExtensions
+   *
+   * @param registry registry
+   */
   public static void registerAllExtensions(
       com.google.protobuf.ExtensionRegistryLite registry) {
   }
 
+  /**
+   * 注册AllExtensions
+   *
+   * @param registry registry
+   */
   public static void registerAllExtensions(
       com.google.protobuf.ExtensionRegistry registry) {
     registerAllExtensions(
@@ -128,11 +141,19 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
     private Instruction(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
     }
+    /**
+     * 构造Instruction实例
+     */
     private Instruction() {
       diff_ = com.google.protobuf.ByteString.EMPTY;
       chaff_ = com.google.protobuf.ByteString.EMPTY;
     }
 
+    /**
+     * 获取Descriptor
+     *
+     * @return 获取到的Descriptor
+     */
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Transportinstruction.internal_static_org_mosh4j_protocol_transport_Instruction_descriptor;
@@ -154,18 +175,12 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
     private int bitField0_;
     public static final int PROTOCOL_VERSION_FIELD_NUMBER = 1;
     private int protocolVersion_ = 0;
-    /**
-     * <code>optional uint32 protocol_version = 1;</code>
-     * @return Whether the protocolVersion field is set.
-     */
+
     @Override
     public boolean hasProtocolVersion() {
       return ((bitField0_ & 0x00000001) != 0);
     }
-    /**
-     * <code>optional uint32 protocol_version = 1;</code>
-     * @return The protocolVersion.
-     */
+
     @Override
     public int getProtocolVersion() {
       return protocolVersion_;
@@ -173,18 +188,12 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
 
     public static final int OLD_NUM_FIELD_NUMBER = 2;
     private long oldNum_ = 0L;
-    /**
-     * <code>optional uint64 old_num = 2;</code>
-     * @return Whether the oldNum field is set.
-     */
+
     @Override
     public boolean hasOldNum() {
       return ((bitField0_ & 0x00000002) != 0);
     }
-    /**
-     * <code>optional uint64 old_num = 2;</code>
-     * @return The oldNum.
-     */
+
     @Override
     public long getOldNum() {
       return oldNum_;
@@ -192,18 +201,12 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
 
     public static final int NEW_NUM_FIELD_NUMBER = 3;
     private long newNum_ = 0L;
-    /**
-     * <code>optional uint64 new_num = 3;</code>
-     * @return Whether the newNum field is set.
-     */
+
     @Override
     public boolean hasNewNum() {
       return ((bitField0_ & 0x00000004) != 0);
     }
-    /**
-     * <code>optional uint64 new_num = 3;</code>
-     * @return The newNum.
-     */
+
     @Override
     public long getNewNum() {
       return newNum_;
@@ -211,18 +214,12 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
 
     public static final int ACK_NUM_FIELD_NUMBER = 4;
     private long ackNum_ = 0L;
-    /**
-     * <code>optional uint64 ack_num = 4;</code>
-     * @return Whether the ackNum field is set.
-     */
+
     @Override
     public boolean hasAckNum() {
       return ((bitField0_ & 0x00000008) != 0);
     }
-    /**
-     * <code>optional uint64 ack_num = 4;</code>
-     * @return The ackNum.
-     */
+
     @Override
     public long getAckNum() {
       return ackNum_;
@@ -230,18 +227,12 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
 
     public static final int THROWAWAY_NUM_FIELD_NUMBER = 5;
     private long throwawayNum_ = 0L;
-    /**
-     * <code>optional uint64 throwaway_num = 5;</code>
-     * @return Whether the throwawayNum field is set.
-     */
+
     @Override
     public boolean hasThrowawayNum() {
       return ((bitField0_ & 0x00000010) != 0);
     }
-    /**
-     * <code>optional uint64 throwaway_num = 5;</code>
-     * @return The throwawayNum.
-     */
+
     @Override
     public long getThrowawayNum() {
       return throwawayNum_;
@@ -249,18 +240,12 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
 
     public static final int DIFF_FIELD_NUMBER = 6;
     private com.google.protobuf.ByteString diff_ = com.google.protobuf.ByteString.EMPTY;
-    /**
-     * <code>optional bytes diff = 6;</code>
-     * @return Whether the diff field is set.
-     */
+
     @Override
     public boolean hasDiff() {
       return ((bitField0_ & 0x00000020) != 0);
     }
-    /**
-     * <code>optional bytes diff = 6;</code>
-     * @return The diff.
-     */
+
     @Override
     public com.google.protobuf.ByteString getDiff() {
       return diff_;
@@ -268,18 +253,12 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
 
     public static final int CHAFF_FIELD_NUMBER = 7;
     private com.google.protobuf.ByteString chaff_ = com.google.protobuf.ByteString.EMPTY;
-    /**
-     * <code>optional bytes chaff = 7;</code>
-     * @return Whether the chaff field is set.
-     */
+
     @Override
     public boolean hasChaff() {
       return ((bitField0_ & 0x00000040) != 0);
     }
-    /**
-     * <code>optional bytes chaff = 7;</code>
-     * @return The chaff.
-     */
+
     @Override
     public com.google.protobuf.ByteString getChaff() {
       return chaff_;
@@ -322,6 +301,11 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
       getUnknownFields().writeTo(output);
     }
+    /**
+     * 计算Serialized大小0
+     *
+     * @return 处理结果
+     */
     private int computeSerializedSize_0() {
       int size = 0;
       if (((bitField0_ & 0x00000001) != 0)) {
@@ -459,43 +443,103 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       return hash;
     }
 
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static Instruction parseFrom(
         java.nio.ByteBuffer data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static Instruction parseFrom(
         java.nio.ByteBuffer data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static Instruction parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static Instruction parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static Instruction parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
+    /**
+     * 解析From
+     *
+     * @param data 数据
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws com.google.protobuf.InvalidProtocolBufferException 异常
+     */
     public static Instruction parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static Instruction parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessage
           .parseWithIOException(PARSER, input);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static Instruction parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -504,12 +548,27 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
 
+    /**
+     * 解析DelimitedFrom
+     *
+     * @param input 输入
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static Instruction parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessage
           .parseDelimitedWithIOException(PARSER, input);
     }
 
+    /**
+     * 解析DelimitedFrom
+     *
+     * @param input 输入
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static Instruction parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -517,12 +576,27 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       return com.google.protobuf.GeneratedMessage
           .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static Instruction parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessage
           .parseWithIOException(PARSER, input);
     }
+    /**
+     * 解析From
+     *
+     * @param input 输入
+     * @param extensionRegistry extensionRegistry
+     * @return 处理结果
+     * @throws java.io.IOException 异常
+     */
     public static Instruction parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -533,9 +607,20 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
 
     @Override
     public Builder newBuilderForType() { return newBuilder(); }
+    /**
+     * 创建构建器
+     *
+     * @return 处理结果
+     */
     public static Builder newBuilder() {
       return DEFAULT_INSTANCE.toBuilder();
     }
+    /**
+     * 创建构建器
+     *
+     * @param prototype prototype
+     * @return 处理结果
+     */
     public static Builder newBuilder(Instruction prototype) {
       return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
     }
@@ -558,6 +643,11 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
         // @@protoc_insertion_point(builder_implements:org.mosh4j.protocol.transport.Instruction)
         InstructionOrBuilder {
+      /**
+       * 获取Descriptor
+       *
+       * @return 获取到的Descriptor
+       */
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
         return Transportinstruction.internal_static_org_mosh4j_protocol_transport_Instruction_descriptor;
@@ -576,6 +666,11 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
 
       }
 
+      /**
+       * 构造Builder实例
+       *
+       * @param parent 父级
+       */
       private Builder(
           BuilderParent parent) {
         super(parent);
@@ -623,6 +718,11 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
         return result;
       }
 
+      /**
+       * 构建Partial0
+       *
+       * @param result 结果
+       */
       private void buildPartial0(Instruction result) {
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
@@ -667,6 +767,12 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
         }
       }
 
+      /**
+       * 合并From
+       *
+       * @param other other
+       * @return 处理结果
+       */
       public Builder mergeFrom(Instruction other) {
         if (other == Instruction.getDefaultInstance()) return this;
         if (other.hasProtocolVersion()) {
@@ -769,18 +875,12 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       private int bitField0_;
 
       private int protocolVersion_ ;
-      /**
-       * <code>optional uint32 protocol_version = 1;</code>
-       * @return Whether the protocolVersion field is set.
-       */
+
       @Override
       public boolean hasProtocolVersion() {
         return ((bitField0_ & 0x00000001) != 0);
       }
-      /**
-       * <code>optional uint32 protocol_version = 1;</code>
-       * @return The protocolVersion.
-       */
+
       @Override
       public int getProtocolVersion() {
         return protocolVersion_;
@@ -809,18 +909,12 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
 
       private long oldNum_ ;
-      /**
-       * <code>optional uint64 old_num = 2;</code>
-       * @return Whether the oldNum field is set.
-       */
+
       @Override
       public boolean hasOldNum() {
         return ((bitField0_ & 0x00000002) != 0);
       }
-      /**
-       * <code>optional uint64 old_num = 2;</code>
-       * @return The oldNum.
-       */
+
       @Override
       public long getOldNum() {
         return oldNum_;
@@ -849,18 +943,12 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
 
       private long newNum_ ;
-      /**
-       * <code>optional uint64 new_num = 3;</code>
-       * @return Whether the newNum field is set.
-       */
+
       @Override
       public boolean hasNewNum() {
         return ((bitField0_ & 0x00000004) != 0);
       }
-      /**
-       * <code>optional uint64 new_num = 3;</code>
-       * @return The newNum.
-       */
+
       @Override
       public long getNewNum() {
         return newNum_;
@@ -889,18 +977,12 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
 
       private long ackNum_ ;
-      /**
-       * <code>optional uint64 ack_num = 4;</code>
-       * @return Whether the ackNum field is set.
-       */
+
       @Override
       public boolean hasAckNum() {
         return ((bitField0_ & 0x00000008) != 0);
       }
-      /**
-       * <code>optional uint64 ack_num = 4;</code>
-       * @return The ackNum.
-       */
+
       @Override
       public long getAckNum() {
         return ackNum_;
@@ -929,18 +1011,12 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
 
       private long throwawayNum_ ;
-      /**
-       * <code>optional uint64 throwaway_num = 5;</code>
-       * @return Whether the throwawayNum field is set.
-       */
+
       @Override
       public boolean hasThrowawayNum() {
         return ((bitField0_ & 0x00000010) != 0);
       }
-      /**
-       * <code>optional uint64 throwaway_num = 5;</code>
-       * @return The throwawayNum.
-       */
+
       @Override
       public long getThrowawayNum() {
         return throwawayNum_;
@@ -969,18 +1045,12 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
 
       private com.google.protobuf.ByteString diff_ = com.google.protobuf.ByteString.EMPTY;
-      /**
-       * <code>optional bytes diff = 6;</code>
-       * @return Whether the diff field is set.
-       */
+
       @Override
       public boolean hasDiff() {
         return ((bitField0_ & 0x00000020) != 0);
       }
-      /**
-       * <code>optional bytes diff = 6;</code>
-       * @return The diff.
-       */
+
       @Override
       public com.google.protobuf.ByteString getDiff() {
         return diff_;
@@ -1009,18 +1079,12 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
 
       private com.google.protobuf.ByteString chaff_ = com.google.protobuf.ByteString.EMPTY;
-      /**
-       * <code>optional bytes chaff = 7;</code>
-       * @return Whether the chaff field is set.
-       */
+
       @Override
       public boolean hasChaff() {
         return ((bitField0_ & 0x00000040) != 0);
       }
-      /**
-       * <code>optional bytes chaff = 7;</code>
-       * @return The chaff.
-       */
+
       @Override
       public com.google.protobuf.ByteString getChaff() {
         return chaff_;
@@ -1057,6 +1121,11 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       DEFAULT_INSTANCE = new Instruction();
     }
 
+    /**
+     * 获取默认值实例
+     *
+     * @return 获取到的默认值实例
+     */
     public static Instruction getDefaultInstance() {
       return DEFAULT_INSTANCE;
     }
@@ -1083,6 +1152,11 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
     };
 
+    /**
+     * 获取parser
+     *
+     * @return 处理结果
+     */
     public static com.google.protobuf.Parser<Instruction> parser() {
       return PARSER;
     }
@@ -1105,6 +1179,11 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_org_mosh4j_protocol_transport_Instruction_fieldAccessorTable;
 
+  /**
+   * 获取Descriptor
+   *
+   * @return 获取到的Descriptor
+   */
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
     return descriptor;

@@ -23,6 +23,12 @@ import org.apache.zookeeper.server.ServerCnxn;
 import java.io.PrintWriter;
 
 public class RuokCommand extends AbstractFourLetterCommand {
+    /**
+     * 构造RuokCommand实例
+     *
+     * @param pw pw
+     * @param serverCnxn 服务端连接
+     */
     public RuokCommand(PrintWriter pw, ServerCnxn serverCnxn) {
         super(pw, serverCnxn);
     }

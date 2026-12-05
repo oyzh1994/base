@@ -33,8 +33,19 @@ public class CreateContainerTxn implements Record {
   private byte[] data;
   private java.util.List<org.apache.zookeeper.data.ACL> acl;
   private int parentCVersion;
+  /**
+   * 构造CreateContainerTxn实例
+   */
   public CreateContainerTxn() {
   }
+  /**
+   * 构造CreateContainerTxn实例
+   *
+   * @param path 路径
+   * @param data 数据
+   * @param acl acl
+   * @param parentCVersion 父级C版本
+   */
   public CreateContainerTxn(
         String path,
         byte[] data,
@@ -45,30 +56,77 @@ public class CreateContainerTxn implements Record {
     this.acl=acl;
     this.parentCVersion=parentCVersion;
   }
+  /**
+   * 获取路径
+   *
+   * @return 获取到的路径
+   */
   public String getPath() {
     return path;
   }
+  /**
+   * 设置路径
+   *
+   * @param m_ m
+   */
   public void setPath(String m_) {
     path=m_;
   }
+  /**
+   * 获取数据
+   *
+   * @return 获取到的数据
+   */
   public byte[] getData() {
     return data;
   }
+  /**
+   * 设置数据
+   *
+   * @param m_ m
+   */
   public void setData(byte[] m_) {
     data=m_;
   }
+  /**
+   * 获取Acl
+   *
+   * @return 获取到的Acl
+   */
   public java.util.List<org.apache.zookeeper.data.ACL> getAcl() {
     return acl;
   }
+  /**
+   * 设置Acl
+   *
+   * @param m_ m
+   */
   public void setAcl(java.util.List<org.apache.zookeeper.data.ACL> m_) {
     acl=m_;
   }
+  /**
+   * 获取父级C版本
+   *
+   * @return 获取到的父级C版本
+   */
   public int getParentCVersion() {
     return parentCVersion;
   }
+  /**
+   * 设置父级C版本
+   *
+   * @param m_ m
+   */
   public void setParentCVersion(int m_) {
     parentCVersion=m_;
   }
+  /**
+   * 序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void serialize(OutputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(this,tag);
     a_.writeString(path,"path");
@@ -86,6 +144,13 @@ public class CreateContainerTxn implements Record {
     a_.writeInt(parentCVersion,"parentCVersion");
     a_.endRecord(this,tag);
   }
+  /**
+   * 反序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void deserialize(InputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(tag);
     path=a_.readString("path");
@@ -105,6 +170,11 @@ public class CreateContainerTxn implements Record {
     parentCVersion=a_.readInt("parentCVersion");
     a_.endRecord(tag);
 }
+  /**
+   * 转换为字符串
+   *
+   * @return 结果字符串
+   */
   public String toString() {
     try {
       java.io.ByteArrayOutputStream s =
@@ -132,17 +202,42 @@ public class CreateContainerTxn implements Record {
     }
     return "ERROR";
   }
+  /**
+   * 写入
+   *
+   * @param out out
+   * @throws java.io.IOException 异常
+   */
   public void write(java.io.DataOutput out) throws java.io.IOException {
     BinaryOutputArchive archive = new BinaryOutputArchive(out);
     serialize(archive, "");
   }
+  /**
+   * 读取Fields
+   *
+   * @param in in
+   * @throws java.io.IOException 异常
+   */
   public void readFields(java.io.DataInput in) throws java.io.IOException {
     BinaryInputArchive archive = new BinaryInputArchive(in);
     deserialize(archive, "");
   }
+  /**
+   * 比较大小
+   *
+   * @param peer_ peer
+   * @return 处理结果
+   * @throws ClassCastException 异常
+   */
   public int compareTo (Object peer_) throws ClassCastException {
     throw new UnsupportedOperationException("comparing CreateContainerTxn is unimplemented");
   }
+  /**
+   * 比较对象是否相等
+   *
+   * @param peer_ peer
+   * @return 是否满足条件
+   */
   public boolean equals(Object peer_) {
     if (!(peer_ instanceof CreateContainerTxn)) {
       return false;
@@ -162,6 +257,11 @@ public class CreateContainerTxn implements Record {
     if (!ret) return ret;
      return ret;
   }
+  /**
+   * 获取哈希码
+   *
+   * @return 判断是否成立
+   */
   public int hashCode() {
     int result = 17;
     int ret;
@@ -175,6 +275,11 @@ public class CreateContainerTxn implements Record {
     result = 37*result + ret;
     return result;
   }
+  /**
+   * 获取signature
+   *
+   * @return 结果字符串
+   */
   public static String signature() {
     return "LCreateContainerTxn(sB[LACL(iLId(ss))]i)";
   }

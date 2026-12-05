@@ -10,14 +10,31 @@ public final class GetKeyboardControl implements TwoWayRequest<GetKeyboardContro
   public static final String PLUGIN_NAME = "xproto";
   public static final byte OPCODE = 103;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetKeyboardControlReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetKeyboardControlReply.readGetKeyboardControlReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetKeyboard控件
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetKeyboardControl readGetKeyboardControl(X11Input in) throws IOException {
     GetKeyboardControl.GetKeyboardControlBuilder javaBuilder = GetKeyboardControl.builder();
     byte[] pad1 = in.readPad(1);
@@ -37,20 +54,38 @@ public final class GetKeyboardControl implements TwoWayRequest<GetKeyboardContro
     return 4;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
 
 
   public static class GetKeyboardControlBuilder {
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 4;
     }
 
+    /**
+     * 构造GetKeyboardControlBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetKeyboardControlBuilder() {
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetKeyboardControl build() {
       return new GetKeyboardControl();
@@ -63,10 +98,18 @@ public final class GetKeyboardControl implements TwoWayRequest<GetKeyboardContro
     }
   }
 
+  /**
+   * 构造GetKeyboardControl实例
+   */
   @java.lang.SuppressWarnings("all")
   GetKeyboardControl() {
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetKeyboardControl.GetKeyboardControlBuilder builder() {
     return new GetKeyboardControl.GetKeyboardControlBuilder();

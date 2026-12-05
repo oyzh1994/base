@@ -12,6 +12,13 @@ public final class Trapezoid implements XStruct {
   private final Linefix left;
   private final Linefix right;
 
+  /**
+   * 读取Trapezoid
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Trapezoid readTrapezoid(X11Input in) throws IOException {
     Trapezoid.TrapezoidBuilder javaBuilder = Trapezoid.builder();
     int top = in.readInt32();
@@ -38,6 +45,11 @@ public final class Trapezoid implements XStruct {
     return 40;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -53,10 +65,18 @@ public final class Trapezoid implements XStruct {
     @java.lang.SuppressWarnings("all")
     private Linefix right;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 40;
     }
 
+    /**
+     * 构造TrapezoidBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     TrapezoidBuilder() {
     }
@@ -103,6 +123,11 @@ public final class Trapezoid implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Trapezoid build() {
       return new Trapezoid(this.top, this.bottom, this.left, this.right);
@@ -115,6 +140,14 @@ public final class Trapezoid implements XStruct {
     }
   }
 
+  /**
+   * 构造Trapezoid实例
+   *
+   * @param top top
+   * @param bottom bottom
+   * @param left left
+   * @param right right
+   */
   @java.lang.SuppressWarnings("all")
   Trapezoid(final int top, final int bottom, final Linefix left, final Linefix right) {
     if (left == null) {
@@ -129,26 +162,51 @@ public final class Trapezoid implements XStruct {
     this.right = right;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Trapezoid.TrapezoidBuilder builder() {
     return new Trapezoid.TrapezoidBuilder();
   }
 
+  /**
+   * 获取Top
+   *
+   * @return 获取到的Top
+   */
   @java.lang.SuppressWarnings("all")
   public int getTop() {
     return this.top;
   }
 
+  /**
+   * 获取Bottom
+   *
+   * @return 获取到的Bottom
+   */
   @java.lang.SuppressWarnings("all")
   public int getBottom() {
     return this.bottom;
   }
 
+  /**
+   * 获取Left
+   *
+   * @return 获取到的Left
+   */
   @java.lang.SuppressWarnings("all")
   public Linefix getLeft() {
     return this.left;
   }
 
+  /**
+   * 获取Right
+   *
+   * @return 获取到的Right
+   */
   @java.lang.SuppressWarnings("all")
   public Linefix getRight() {
     return this.right;

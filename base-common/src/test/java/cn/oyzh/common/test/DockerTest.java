@@ -27,6 +27,12 @@ public class DockerTest {
 
     private final String csdnUrl = "https://blog.csdn.net/u014390502/article/details/143472743";
 
+    /**
+     * 检查Link
+     *
+     * @throws IOException 异常
+     * @throws InterruptedException 异常
+     */
     @Test
     public void checkLink() throws IOException, InterruptedException {
         HttpClient client = HttpClient.newBuilder()
@@ -90,6 +96,15 @@ public class DockerTest {
         // System.out.println(tbody.text());
     }
 
+    /**
+     * 判断是否为Available
+     *
+     * @param client 客户端
+     * @param url URL
+     * @return 是否满足条件
+     * @throws IOException 异常
+     * @throws InterruptedException 异常
+     */
     private boolean isAvailable(HttpClient client, String url) throws IOException, InterruptedException {
         HttpRequest request = HttpRequest.newBuilder(URI.create(url))
                 .timeout(Duration.ofSeconds(1))

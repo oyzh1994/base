@@ -14,10 +14,22 @@ public final class ConvertSelection implements OneWayRequest {
   private final int property;
   private final int time;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取ConvertSelection
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ConvertSelection readConvertSelection(X11Input in) throws IOException {
     ConvertSelection.ConvertSelectionBuilder javaBuilder = ConvertSelection.builder();
     byte[] pad1 = in.readPad(1);
@@ -52,6 +64,11 @@ public final class ConvertSelection implements OneWayRequest {
     return 24;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -69,10 +86,18 @@ public final class ConvertSelection implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int time;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 24;
     }
 
+    /**
+     * 构造ConvertSelectionBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ConvertSelectionBuilder() {
     }
@@ -122,6 +147,11 @@ public final class ConvertSelection implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ConvertSelection build() {
       return new ConvertSelection(this.requestor, this.selection, this.target, this.property, this.time);
@@ -134,6 +164,15 @@ public final class ConvertSelection implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造ConvertSelection实例
+   *
+   * @param requestor requestor
+   * @param selection selection
+   * @param target 目标
+   * @param property 属性
+   * @param time 时间
+   */
   @java.lang.SuppressWarnings("all")
   ConvertSelection(final int requestor, final int selection, final int target, final int property, final int time) {
     this.requestor = requestor;
@@ -143,31 +182,61 @@ public final class ConvertSelection implements OneWayRequest {
     this.time = time;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ConvertSelection.ConvertSelectionBuilder builder() {
     return new ConvertSelection.ConvertSelectionBuilder();
   }
 
+  /**
+   * 获取Requestor
+   *
+   * @return 获取到的Requestor
+   */
   @java.lang.SuppressWarnings("all")
   public int getRequestor() {
     return this.requestor;
   }
 
+  /**
+   * 获取Selection
+   *
+   * @return 获取到的Selection
+   */
   @java.lang.SuppressWarnings("all")
   public int getSelection() {
     return this.selection;
   }
 
+  /**
+   * 获取目标
+   *
+   * @return 获取到的目标
+   */
   @java.lang.SuppressWarnings("all")
   public int getTarget() {
     return this.target;
   }
 
+  /**
+   * 获取属性
+   *
+   * @return 获取到的属性
+   */
   @java.lang.SuppressWarnings("all")
   public int getProperty() {
     return this.property;
   }
 
+  /**
+   * 获取时间
+   *
+   * @return 获取到的时间
+   */
   @java.lang.SuppressWarnings("all")
   public int getTime() {
     return this.time;

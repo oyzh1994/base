@@ -304,6 +304,11 @@ public class FileTxnLog implements TxnLog {
         return zxid;
     }
 
+    /**
+     * 关闭
+     *
+     * @param itr itr
+     */
     private void close(TxnIterator itr) {
         if (itr != null) {
             try {
@@ -452,6 +457,11 @@ public class FileTxnLog implements TxnLog {
      */
     static class PositionInputStream extends FilterInputStream {
         long position;
+        /**
+         * 构造PositionInputStream实例
+         *
+         * @param in in
+         */
         protected PositionInputStream(InputStream in) {
             super(in);
             position = 0;
@@ -466,6 +476,13 @@ public class FileTxnLog implements TxnLog {
             return rc;
         }
 
+        /**
+         * 读取
+         *
+         * @param b 参数
+         * @return 处理结果
+         * @throws IOException 异常
+         */
         public int read(byte[] b) throws IOException {
             int rc = super.read(b);
             if (rc > 0) {
@@ -491,6 +508,11 @@ public class FileTxnLog implements TxnLog {
             }
             return rc;
         }
+        /**
+         * 获取位置
+         *
+         * @return 获取到的位置
+         */
         public long getPosition() {
             return position;
         }

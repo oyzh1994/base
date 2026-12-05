@@ -10,6 +10,15 @@ public final class GetCrtcGammaSizeReply implements XReply {
   private final short sequenceNumber;
   private final short size;
 
+  /**
+   * 读取GetCrtcGamma大小Reply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetCrtcGammaSizeReply readGetCrtcGammaSizeReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     GetCrtcGammaSizeReply.GetCrtcGammaSizeReplyBuilder javaBuilder = GetCrtcGammaSizeReply.builder();
     int length = in.readCard32();
@@ -35,6 +44,11 @@ public final class GetCrtcGammaSizeReply implements XReply {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -46,10 +60,18 @@ public final class GetCrtcGammaSizeReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private short size;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造GetCrtcGammaSizeReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetCrtcGammaSizeReplyBuilder() {
     }
@@ -72,6 +94,11 @@ public final class GetCrtcGammaSizeReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetCrtcGammaSizeReply build() {
       return new GetCrtcGammaSizeReply(this.sequenceNumber, this.size);
@@ -84,17 +111,33 @@ public final class GetCrtcGammaSizeReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetCrtcGammaSizeReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param size 大小
+   */
   @java.lang.SuppressWarnings("all")
   GetCrtcGammaSizeReply(final short sequenceNumber, final short size) {
     this.sequenceNumber = sequenceNumber;
     this.size = size;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetCrtcGammaSizeReply.GetCrtcGammaSizeReplyBuilder builder() {
     return new GetCrtcGammaSizeReply.GetCrtcGammaSizeReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;

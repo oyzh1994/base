@@ -29,6 +29,12 @@ import java.nio.ByteBuffer;
 
 public class ServerAdminClient {
 
+    /**
+     * 执行ruok处理
+     *
+     * @param host 主机
+     * @param port 端口
+     */
     public static void ruok(String host, int port) {
         Socket s = null;
         try {
@@ -63,6 +69,12 @@ public class ServerAdminClient {
         }
     }
 
+    /**
+     * 输出
+     *
+     * @param host 主机
+     * @param port 端口
+     */
     public static void dump(String host, int port) {
         Socket s = null;
         try {
@@ -97,6 +109,12 @@ public class ServerAdminClient {
         }
     }
 
+    /**
+     * 执行stat处理
+     *
+     * @param host 主机
+     * @param port 端口
+     */
     public static void stat(String host, int port) {
         Socket s = null;
         try {
@@ -131,6 +149,12 @@ public class ServerAdminClient {
         }
     }
 
+    /**
+     * 执行kill处理
+     *
+     * @param host 主机
+     * @param port 端口
+     */
     public static void kill(String host, int port) {
         Socket s = null;
         try {
@@ -164,6 +188,13 @@ public class ServerAdminClient {
         }
     }
 
+    /**
+     * 设置跟踪信息Mask
+     *
+     * @param host 主机
+     * @param port 端口
+     * @param traceMaskStr 跟踪信息Mask字符串
+     */
     public static void setTraceMask(String host, int port, String traceMaskStr) {
         Socket s = null;
         try {
@@ -205,6 +236,12 @@ public class ServerAdminClient {
         }
     }
 
+    /**
+     * 获取跟踪信息Mask
+     *
+     * @param host 主机
+     * @param port 端口
+     */
     public static void getTraceMask(String host, int port) {
         Socket s = null;
         try {
@@ -242,6 +279,9 @@ public class ServerAdminClient {
         }
     }
 
+    /**
+     * 执行usage处理
+     */
     private static void usage() {
         System.out
                 .println("usage: java [-cp CLASSPATH] org.apache.zookeeper.ServerAdminClient "
@@ -249,6 +289,11 @@ public class ServerAdminClient {
 
     }
 
+    /**
+     * 程序入口
+     *
+     * @param args 参数
+     */
     public static void main(String[] args) {
         if (args.length < 3) {
             usage();

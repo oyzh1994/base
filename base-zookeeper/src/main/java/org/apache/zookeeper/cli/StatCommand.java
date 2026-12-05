@@ -38,6 +38,9 @@ public class StatCommand extends CliCommand {
         options.addOption("w", false, "watch");
     }
 
+    /**
+     * 构造StatCommand实例
+     */
     public StatCommand() {
         super("stat", "[-w] path");
     }
@@ -57,6 +60,12 @@ public class StatCommand extends CliCommand {
         return this;
     }
 
+    /**
+     * 执行retainCompatibility处理
+     *
+     * @param cmdArgs 命令参数
+     * @throws ParseException 异常
+     */
     private void retainCompatibility(String[] cmdArgs) throws ParseException {
         // stat path [watch]
         if (args.length > 2) {

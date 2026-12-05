@@ -6,6 +6,14 @@ import com.github.moaxcp.x11.protocol.XObject;
 import java.io.IOException;
 
 public interface ClientMessageDataUnion extends XObject {
+  /**
+   * 读取客户端消息数据Union
+   *
+   * @param in in
+   * @param format 格式
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   static ClientMessageDataUnion readClientMessageDataUnion(X11Input in, byte format) throws
       IOException {
     switch(format) {
@@ -20,7 +28,18 @@ public interface ClientMessageDataUnion extends XObject {
     }
   }
 
+  /**
+   * 写入
+   *
+   * @param in in
+   * @throws IOException 异常
+   */
   void write(X11Output in) throws IOException;
 
+  /**
+   * 获取格式
+   *
+   * @return 获取到的格式
+   */
   byte getFormat();
 }

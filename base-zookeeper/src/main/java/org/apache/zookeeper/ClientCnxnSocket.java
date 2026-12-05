@@ -72,6 +72,13 @@ public abstract class ClientCnxnSocket {
      */
     protected long sessionId;
 
+    /**
+     * 执行introduce处理
+     *
+     * @param sendThread send线程
+     * @param sessionId 会话标识
+     * @param outgoingQueue outgoing队列
+     */
     void introduce(ClientCnxn.SendThread sendThread, long sessionId,
                    LinkedBlockingDeque<Packet> outgoingQueue) {
         this.sendThread = sendThread;
@@ -79,39 +86,76 @@ public abstract class ClientCnxnSocket {
         this.outgoingQueue = outgoingQueue;
     }
 
+    /**
+     * 更新Now
+     */
     void updateNow() {
         now = Time.currentElapsedTime();
     }
 
+    /**
+     * 获取IdleRecv
+     *
+     * @return 获取到的IdleRecv
+     */
     int getIdleRecv() {
         return (int) (now - lastHeard);
     }
 
+    /**
+     * 获取IdleSend
+     *
+     * @return 获取到的IdleSend
+     */
     int getIdleSend() {
         return (int) (now - lastSend);
     }
 
+    /**
+     * 获取Sent数量
+     *
+     * @return 获取到的Sent数量
+     */
     long getSentCount() {
         return sentCount;
     }
 
+    /**
+     * 获取Recv数量
+     *
+     * @return 获取到的Recv数量
+     */
     long getRecvCount() {
         return recvCount;
     }
 
+    /**
+     * 更新LastHeard
+     */
     void updateLastHeard() {
         this.lastHeard = now;
     }
 
+    /**
+     * 更新LastSend
+     */
     void updateLastSend() {
         this.lastSend = now;
     }
 
+    /**
+     * 更新LastSendHeard
+     */
     void updateLastSendAndHeard() {
         this.lastSend = now;
         this.lastHeard = now;
     }
 
+    /**
+     * 读取长度
+     *
+     * @throws IOException 异常
+     */
     protected void readLength() throws IOException {
         int len = incomingBuffer.getInt();
         if (len < 0 || len >= packetLen) {
@@ -120,6 +164,11 @@ public abstract class ClientCnxnSocket {
         incomingBuffer = ByteBuffer.allocate(len);
     }
 
+    /**
+     * 读取Connect结果
+     *
+     * @throws IOException 异常
+     */
     void readConnectResult() throws IOException {
         if (JulLog.isTraceEnabled()) {
             StringBuilder buf = new StringBuilder("0x[");
@@ -150,8 +199,19 @@ public abstract class ClientCnxnSocket {
                 conRsp.getPasswd(), isRO);
     }
 
+    /**
+     * 判断是否为Connected
+     *
+     * @return 是否满足条件
+     */
     abstract boolean isConnected();
 
+    /**
+     * 连接
+     *
+     * @param addr addr
+     * @throws IOException 异常
+     */
     abstract void connect(InetSocketAddress addr) throws IOException;
 
     /**
@@ -226,6 +286,9 @@ public abstract class ClientCnxnSocket {
      */
     abstract void sendPacket(Packet p) throws IOException;
 
+    /**
+     * 初始化Properties
+     */
     protected void initProperties() {
         packetLen = Integer.getInteger(
                 clientConfig.getProperty(ZKConfig.JUTE_MAXBUFFER),

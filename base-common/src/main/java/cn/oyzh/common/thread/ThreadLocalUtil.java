@@ -9,6 +9,11 @@ import java.util.HashMap;
  * @since 2024-10-18
  */
 public class ThreadLocalUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private ThreadLocalUtil() {
+    }
 
     /**
      * 线程本地存储容器

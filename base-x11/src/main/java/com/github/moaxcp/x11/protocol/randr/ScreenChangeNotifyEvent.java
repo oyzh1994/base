@@ -34,6 +34,15 @@ public final class ScreenChangeNotifyEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取ScreenChangeNotify事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ScreenChangeNotifyEvent readScreenChangeNotifyEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     ScreenChangeNotifyEvent.ScreenChangeNotifyEventBuilder javaBuilder = ScreenChangeNotifyEvent.builder();
     byte rotation = in.readCard8();
@@ -82,6 +91,11 @@ public final class ScreenChangeNotifyEvent implements XEvent {
     out.writeCard16(mheight);
   }
 
+  /**
+   * 判断是否为RotationEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isRotationEnabled(Rotation... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -99,6 +113,11 @@ public final class ScreenChangeNotifyEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -134,6 +153,11 @@ public final class ScreenChangeNotifyEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private short mheight;
 
+    /**
+     * 判断是否为RotationEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isRotationEnabled(Rotation... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -146,6 +170,11 @@ public final class ScreenChangeNotifyEvent implements XEvent {
       return true;
     }
 
+    /**
+     * 获取rotationEnable
+     *
+     * @return 处理结果
+     */
     public ScreenChangeNotifyEvent.ScreenChangeNotifyEventBuilder rotationEnable(Rotation... maskEnums) {
       for (Rotation m : maskEnums) {
         rotation((byte) m.enableFor(rotation));
@@ -153,6 +182,11 @@ public final class ScreenChangeNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取rotationDisable
+     *
+     * @return 处理结果
+     */
     public ScreenChangeNotifyEvent.ScreenChangeNotifyEventBuilder rotationDisable(Rotation... maskEnums) {
       for (Rotation m : maskEnums) {
         rotation((byte) m.disableFor(rotation));
@@ -160,20 +194,40 @@ public final class ScreenChangeNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取subpixelOrder
+     *
+     * @param subpixelOrder subpixelOrder
+     * @return 处理结果
+     */
     public ScreenChangeNotifyEvent.ScreenChangeNotifyEventBuilder subpixelOrder(SubPixel subpixelOrder) {
       this.subpixelOrder = (short) subpixelOrder.getValue();
       return this;
     }
 
+    /**
+     * 获取subpixelOrder
+     *
+     * @param subpixelOrder subpixelOrder
+     * @return 处理结果
+     */
     public ScreenChangeNotifyEvent.ScreenChangeNotifyEventBuilder subpixelOrder(short subpixelOrder) {
       this.subpixelOrder = subpixelOrder;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造ScreenChangeNotifyEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ScreenChangeNotifyEventBuilder() {
     }
@@ -295,6 +349,11 @@ public final class ScreenChangeNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ScreenChangeNotifyEvent build() {
       return new ScreenChangeNotifyEvent(this.firstEventOffset, this.sentEvent, this.rotation, this.sequenceNumber, this.timestamp, this.configTimestamp, this.root, this.requestWindow, this.sizeID, this.subpixelOrder, this.width, this.height, this.mwidth, this.mheight);
@@ -307,6 +366,24 @@ public final class ScreenChangeNotifyEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造ScreenChangeNotifyEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param rotation rotation
+   * @param sequenceNumber sequence数值
+   * @param timestamp timestamp
+   * @param configTimestamp 配置Timestamp
+   * @param root 根
+   * @param requestWindow 请求窗口
+   * @param sizeID 大小标识
+   * @param subpixelOrder subpixelOrder
+   * @param width 宽度
+   * @param height 高度
+   * @param mwidth mwidth
+   * @param mheight mheight
+   */
   @java.lang.SuppressWarnings("all")
   ScreenChangeNotifyEvent(final byte firstEventOffset, final boolean sentEvent, final byte rotation, final short sequenceNumber, final int timestamp, final int configTimestamp, final int root, final int requestWindow, final short sizeID, final short subpixelOrder, final short width, final short height, final short mwidth, final short mheight) {
     this.firstEventOffset = firstEventOffset;
@@ -325,76 +402,151 @@ public final class ScreenChangeNotifyEvent implements XEvent {
     this.mheight = mheight;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ScreenChangeNotifyEvent.ScreenChangeNotifyEventBuilder builder() {
     return new ScreenChangeNotifyEvent.ScreenChangeNotifyEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Rotation
+   *
+   * @return 获取到的Rotation
+   */
   @java.lang.SuppressWarnings("all")
   public byte getRotation() {
     return this.rotation;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Timestamp
+   *
+   * @return 获取到的Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getTimestamp() {
     return this.timestamp;
   }
 
+  /**
+   * 获取配置Timestamp
+   *
+   * @return 获取到的配置Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getConfigTimestamp() {
     return this.configTimestamp;
   }
 
+  /**
+   * 获取根
+   *
+   * @return 获取到的根
+   */
   @java.lang.SuppressWarnings("all")
   public int getRoot() {
     return this.root;
   }
 
+  /**
+   * 获取请求窗口
+   *
+   * @return 获取到的请求窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getRequestWindow() {
     return this.requestWindow;
   }
 
+  /**
+   * 获取大小标识
+   *
+   * @return 获取到的大小标识
+   */
   @java.lang.SuppressWarnings("all")
   public short getSizeID() {
     return this.sizeID;
   }
 
+  /**
+   * 获取SubpixelOrder
+   *
+   * @return 获取到的SubpixelOrder
+   */
   @java.lang.SuppressWarnings("all")
   public short getSubpixelOrder() {
     return this.subpixelOrder;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;
   }
 
+  /**
+   * 获取Mwidth
+   *
+   * @return 获取到的Mwidth
+   */
   @java.lang.SuppressWarnings("all")
   public short getMwidth() {
     return this.mwidth;
   }
 
+  /**
+   * 获取Mheight
+   *
+   * @return 获取到的Mheight
+   */
   @java.lang.SuppressWarnings("all")
   public short getMheight() {
     return this.mheight;

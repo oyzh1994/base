@@ -18,6 +18,13 @@ public final class OutputChange implements NotifyDataUnion, XStruct {
   private final byte connection;
   private final byte subpixelOrder;
 
+  /**
+   * 读取输出Change
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static OutputChange readOutputChange(X11Input in) throws IOException {
     OutputChange.OutputChangeBuilder javaBuilder = OutputChange.builder();
     int timestamp = in.readCard32();
@@ -54,6 +61,11 @@ public final class OutputChange implements NotifyDataUnion, XStruct {
     out.writeCard8(subpixelOrder);
   }
 
+  /**
+   * 判断是否为RotationEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isRotationEnabled(Rotation... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -71,6 +83,11 @@ public final class OutputChange implements NotifyDataUnion, XStruct {
     return 28;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -96,6 +113,11 @@ public final class OutputChange implements NotifyDataUnion, XStruct {
     @java.lang.SuppressWarnings("all")
     private byte subpixelOrder;
 
+    /**
+     * 判断是否为RotationEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isRotationEnabled(Rotation... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -108,6 +130,11 @@ public final class OutputChange implements NotifyDataUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取rotationEnable
+     *
+     * @return 处理结果
+     */
     public OutputChange.OutputChangeBuilder rotationEnable(Rotation... maskEnums) {
       for (Rotation m : maskEnums) {
         rotation((short) m.enableFor(rotation));
@@ -115,6 +142,11 @@ public final class OutputChange implements NotifyDataUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取rotationDisable
+     *
+     * @return 处理结果
+     */
     public OutputChange.OutputChangeBuilder rotationDisable(Rotation... maskEnums) {
       for (Rotation m : maskEnums) {
         rotation((short) m.disableFor(rotation));
@@ -122,30 +154,62 @@ public final class OutputChange implements NotifyDataUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取连接
+     *
+     * @param connection 连接
+     * @return 处理结果
+     */
     public OutputChange.OutputChangeBuilder connection(Connection connection) {
       this.connection = (byte) connection.getValue();
       return this;
     }
 
+    /**
+     * 获取连接
+     *
+     * @param connection 连接
+     * @return 处理结果
+     */
     public OutputChange.OutputChangeBuilder connection(byte connection) {
       this.connection = connection;
       return this;
     }
 
+    /**
+     * 获取subpixelOrder
+     *
+     * @param subpixelOrder subpixelOrder
+     * @return 处理结果
+     */
     public OutputChange.OutputChangeBuilder subpixelOrder(SubPixel subpixelOrder) {
       this.subpixelOrder = (byte) subpixelOrder.getValue();
       return this;
     }
 
+    /**
+     * 获取subpixelOrder
+     *
+     * @param subpixelOrder subpixelOrder
+     * @return 处理结果
+     */
     public OutputChange.OutputChangeBuilder subpixelOrder(byte subpixelOrder) {
       this.subpixelOrder = subpixelOrder;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 28;
     }
 
+    /**
+     * 构造OutputChangeBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     OutputChangeBuilder() {
     }
@@ -213,6 +277,11 @@ public final class OutputChange implements NotifyDataUnion, XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public OutputChange build() {
       return new OutputChange(this.timestamp, this.configTimestamp, this.window, this.output, this.crtc, this.mode, this.rotation, this.connection, this.subpixelOrder);
@@ -225,6 +294,19 @@ public final class OutputChange implements NotifyDataUnion, XStruct {
     }
   }
 
+  /**
+   * 构造OutputChange实例
+   *
+   * @param timestamp timestamp
+   * @param configTimestamp 配置Timestamp
+   * @param window 窗口
+   * @param output 输出
+   * @param crtc crtc
+   * @param mode 模式
+   * @param rotation rotation
+   * @param connection 连接
+   * @param subpixelOrder subpixelOrder
+   */
   @java.lang.SuppressWarnings("all")
   OutputChange(final int timestamp, final int configTimestamp, final int window, final int output, final int crtc, final int mode, final short rotation, final byte connection, final byte subpixelOrder) {
     this.timestamp = timestamp;
@@ -238,51 +320,101 @@ public final class OutputChange implements NotifyDataUnion, XStruct {
     this.subpixelOrder = subpixelOrder;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static OutputChange.OutputChangeBuilder builder() {
     return new OutputChange.OutputChangeBuilder();
   }
 
+  /**
+   * 获取Timestamp
+   *
+   * @return 获取到的Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getTimestamp() {
     return this.timestamp;
   }
 
+  /**
+   * 获取配置Timestamp
+   *
+   * @return 获取到的配置Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getConfigTimestamp() {
     return this.configTimestamp;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取输出
+   *
+   * @return 获取到的输出
+   */
   @java.lang.SuppressWarnings("all")
   public int getOutput() {
     return this.output;
   }
 
+  /**
+   * 获取Crtc
+   *
+   * @return 获取到的Crtc
+   */
   @java.lang.SuppressWarnings("all")
   public int getCrtc() {
     return this.crtc;
   }
 
+  /**
+   * 获取模式
+   *
+   * @return 获取到的模式
+   */
   @java.lang.SuppressWarnings("all")
   public int getMode() {
     return this.mode;
   }
 
+  /**
+   * 获取Rotation
+   *
+   * @return 获取到的Rotation
+   */
   @java.lang.SuppressWarnings("all")
   public short getRotation() {
     return this.rotation;
   }
 
+  /**
+   * 获取连接
+   *
+   * @return 获取到的连接
+   */
   @java.lang.SuppressWarnings("all")
   public byte getConnection() {
     return this.connection;
   }
 
+  /**
+   * 获取SubpixelOrder
+   *
+   * @return 获取到的SubpixelOrder
+   */
   @java.lang.SuppressWarnings("all")
   public byte getSubpixelOrder() {
     return this.subpixelOrder;

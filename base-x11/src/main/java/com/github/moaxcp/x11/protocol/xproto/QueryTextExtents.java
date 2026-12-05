@@ -15,14 +15,31 @@ public final class QueryTextExtents implements TwoWayRequest<QueryTextExtentsRep
   private final int font;
   private final List<Char2b> string;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<QueryTextExtentsReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> QueryTextExtentsReply.readQueryTextExtentsReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取查询文本Extents
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryTextExtents readQueryTextExtents(X11Input in) throws IOException {
     QueryTextExtents.QueryTextExtentsBuilder javaBuilder = QueryTextExtents.builder();
     int javaStart = 1;
@@ -56,6 +73,11 @@ public final class QueryTextExtents implements TwoWayRequest<QueryTextExtentsRep
     out.writePadAlign(getSize());
   }
 
+  /**
+   * 获取Odd长度
+   *
+   * @return 是否满足条件
+   */
   public boolean getOddLength() {
     return ((string.size()) & (1)) > 0;
   }
@@ -65,6 +87,11 @@ public final class QueryTextExtents implements TwoWayRequest<QueryTextExtentsRep
     return 8 + XObject.sizeOf(string);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -76,10 +103,18 @@ public final class QueryTextExtents implements TwoWayRequest<QueryTextExtentsRep
     @java.lang.SuppressWarnings("all")
     private List<Char2b> string;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8 + XObject.sizeOf(string);
     }
 
+    /**
+     * 构造QueryTextExtentsBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryTextExtentsBuilder() {
     }
@@ -105,6 +140,11 @@ public final class QueryTextExtents implements TwoWayRequest<QueryTextExtentsRep
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryTextExtents build() {
       return new QueryTextExtents(this.font, this.string);
@@ -117,6 +157,12 @@ public final class QueryTextExtents implements TwoWayRequest<QueryTextExtentsRep
     }
   }
 
+  /**
+   * 构造QueryTextExtents实例
+   *
+   * @param font 字体
+   * @param string 字符串
+   */
   @java.lang.SuppressWarnings("all")
   QueryTextExtents(final int font, final List<Char2b> string) {
     if (string == null) {
@@ -126,16 +172,31 @@ public final class QueryTextExtents implements TwoWayRequest<QueryTextExtentsRep
     this.string = string;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryTextExtents.QueryTextExtentsBuilder builder() {
     return new QueryTextExtents.QueryTextExtentsBuilder();
   }
 
+  /**
+   * 获取字体
+   *
+   * @return 获取到的字体
+   */
   @java.lang.SuppressWarnings("all")
   public int getFont() {
     return this.font;
   }
 
+  /**
+   * 获取字符串
+   *
+   * @return 获取到的字符串
+   */
   @java.lang.SuppressWarnings("all")
   public List<Char2b> getString() {
     return this.string;

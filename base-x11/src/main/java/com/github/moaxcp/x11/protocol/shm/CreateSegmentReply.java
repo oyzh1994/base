@@ -11,6 +11,15 @@ public final class CreateSegmentReply implements XReply {
   private final short sequenceNumber;
   private final int shmFd;
 
+  /**
+   * 读取创建片段Reply
+   *
+   * @param nfd nfd
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CreateSegmentReply readCreateSegmentReply(byte nfd, short sequenceNumber, X11Input in) throws IOException {
     CreateSegmentReply.CreateSegmentReplyBuilder javaBuilder = CreateSegmentReply.builder();
     int length = in.readCard32();
@@ -37,6 +46,11 @@ public final class CreateSegmentReply implements XReply {
     return 36;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +64,18 @@ public final class CreateSegmentReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int shmFd;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 36;
     }
 
+    /**
+     * 构造CreateSegmentReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CreateSegmentReplyBuilder() {
     }
@@ -85,6 +107,11 @@ public final class CreateSegmentReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CreateSegmentReply build() {
       return new CreateSegmentReply(this.nfd, this.sequenceNumber, this.shmFd);
@@ -97,6 +124,13 @@ public final class CreateSegmentReply implements XReply {
     }
   }
 
+  /**
+   * 构造CreateSegmentReply实例
+   *
+   * @param nfd nfd
+   * @param sequenceNumber sequence数值
+   * @param shmFd shmFd
+   */
   @java.lang.SuppressWarnings("all")
   CreateSegmentReply(final byte nfd, final short sequenceNumber, final int shmFd) {
     this.nfd = nfd;
@@ -104,21 +138,41 @@ public final class CreateSegmentReply implements XReply {
     this.shmFd = shmFd;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CreateSegmentReply.CreateSegmentReplyBuilder builder() {
     return new CreateSegmentReply.CreateSegmentReplyBuilder();
   }
 
+  /**
+   * 获取Nfd
+   *
+   * @return 获取到的Nfd
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNfd() {
     return this.nfd;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取ShmFd
+   *
+   * @return 获取到的ShmFd
+   */
   @java.lang.SuppressWarnings("all")
   public int getShmFd() {
     return this.shmFd;

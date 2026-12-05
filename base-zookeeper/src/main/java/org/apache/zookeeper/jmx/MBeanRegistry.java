@@ -59,10 +59,18 @@ public class MBeanRegistry {
         MBeanRegistry.instance = instance;
     }
 
+    /**
+     * 获取实例
+     *
+     * @return 获取到的实例
+     */
     public static MBeanRegistry getInstance() {
         return instance;
     }
 
+    /**
+     * 构造MBeanRegistry实例
+     */
     public MBeanRegistry () {
         try {
             mBeanServer = ManagementFactory.getPlatformMBeanServer();
@@ -176,6 +184,13 @@ public class MBeanRegistry {
         return sb.toString();
     }
 
+    /**
+     * 构造Full路径
+     *
+     * @param prefix 前缀
+     * @param bean bean
+     * @return 结果字符串
+     */
     protected String makeFullPath(String prefix, ZKMBeanInfo bean) {
         return makeFullPath(prefix, bean == null ? null : bean.getName());
     }

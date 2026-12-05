@@ -47,9 +47,19 @@ final class AotCacheManager {
     private static final List<String> JVM_OPTION_ENVIRONMENTS =
             List.of("JAVA_TOOL_OPTIONS", "JDK_JAVA_OPTIONS", "_JAVA_OPTIONS");
 
+    /**
+     * 构造AotCacheManager实例
+     */
     private AotCacheManager() {
     }
 
+    /**
+     * 打开
+     *
+     * @param runtimeCache runtime缓存
+     * @param applicationIdentity applicationIdentity
+     * @return 处理结果
+     */
     static Session open(Path runtimeCache, String applicationIdentity) {
         List<String> inputArguments;
         try {
@@ -120,6 +130,11 @@ final class AotCacheManager {
         }
     }
 
+    /**
+     * 判断是否为Enabled
+     *
+     * @return 是否满足条件
+     */
     static boolean isEnabled() {
         if (Runtime.version().feature() < MINIMUM_JAVA_FEATURE
                 || !isSupportedVm(System.getProperty("java.vm.name", ""))) {
@@ -129,6 +144,12 @@ final class AotCacheManager {
         return value != null && Boolean.parseBoolean(value.trim());
     }
 
+    /**
+     * 判断是否为SupportedVm
+     *
+     * @param vmName vm名称
+     * @return 是否满足条件
+     */
     static boolean isSupportedVm(String vmName) {
         String normalized = vmName.toLowerCase(Locale.ROOT);
         return !normalized.isBlank()
@@ -137,6 +158,12 @@ final class AotCacheManager {
                 && !normalized.contains("j9");
     }
 
+    /**
+     * 判断是否为DisabledByArguments
+     *
+     * @param arguments arguments
+     * @return 是否满足条件
+     */
     static boolean isDisabledByArguments(List<String> arguments) {
         return arguments.stream().anyMatch(argument -> {
             String normalized = argument.toLowerCase(Locale.ROOT);
@@ -144,6 +171,12 @@ final class AotCacheManager {
         });
     }
 
+    /**
+     * 判断是否包含ConflictingEnvironment
+     *
+     * @param environment environment
+     * @return 是否满足条件
+     */
     static boolean hasConflictingEnvironment(Map<String, String> environment) {
         for (Map.Entry<String, String> entry : environment.entrySet()) {
             if (JVM_OPTION_ENVIRONMENTS.stream().noneMatch(name -> name.equalsIgnoreCase(entry.getKey()))) {
@@ -161,6 +194,12 @@ final class AotCacheManager {
         return false;
     }
 
+    /**
+     * 去除引号
+     *
+     * @param value 值
+     * @return 结果字符串
+     */
     private static String unquote(String value) {
         if (value.length() >= 2) {
             char first = value.charAt(0);
@@ -172,6 +211,14 @@ final class AotCacheManager {
         return value;
     }
 
+    /**
+     * 获取signature
+     *
+     * @param runtimeCache runtime缓存
+     * @param applicationIdentity applicationIdentity
+     * @param inputArguments 输入Arguments
+     * @return 结果字符串
+     */
     private static String signature(Path runtimeCache, String applicationIdentity, List<String> inputArguments) {
         List<String> compatibleArguments = compatibleArguments(inputArguments);
         StringBuilder identity = new StringBuilder("format=3\n");
@@ -190,17 +237,39 @@ final class AotCacheManager {
         return sha256(identity.toString());
     }
 
+    /**
+     * 获取compatibleArguments
+     *
+     * @param inputArguments 输入Arguments
+     * @return 结果字符串
+     */
     private static List<String> compatibleArguments(List<String> inputArguments) {
         return inputArguments.stream()
                 .filter(argument -> !isManagedArgument(argument) && !isSuppressedArgument(argument))
                 .toList();
     }
 
+    /**
+     * 追加字段
+     *
+     * @param identity identity
+     * @param name 名称
+     * @param value 值
+     */
     private static void appendField(StringBuilder identity, String name, Object value) {
         String text = String.valueOf(value);
         identity.append(name).append('=').append(text.length()).append(':').append(text).append('\n');
     }
 
+    /**
+     * 判断是否为Valid
+     *
+     * @param cache 缓存
+     * @param marker marker
+     * @param signature signature
+     * @return 是否满足条件
+     * @throws IOException 异常
+     */
     static boolean isValid(Path cache, Path marker, String signature) throws IOException {
         if (!Files.isRegularFile(cache) || !Files.isRegularFile(marker)) {
             return false;
@@ -220,6 +289,12 @@ final class AotCacheManager {
         }
     }
 
+    /**
+     * 判断是否为ManagedArgument
+     *
+     * @param argument argument
+     * @return 是否满足条件
+     */
     private static boolean isManagedArgument(String argument) {
         String normalized = argument.toLowerCase(Locale.ROOT);
         return normalized.startsWith("-xx:aotcache=")
@@ -228,11 +303,23 @@ final class AotCacheManager {
                 || normalized.startsWith("-xx:aotmode=");
     }
 
+    /**
+     * 判断是否为SuppressedArgument
+     *
+     * @param argument argument
+     * @return 是否满足条件
+     */
     private static boolean isSuppressedArgument(String argument) {
         String normalized = argument.toLowerCase(Locale.ROOT);
         return normalized.equals("-xshare:off") || normalized.equals("-xshare=off");
     }
 
+    /**
+     * 判断是否为UnsupportedSharedArchiveArgument
+     *
+     * @param argument argument
+     * @return 是否满足条件
+     */
     private static boolean isUnsupportedSharedArchiveArgument(String argument) {
         String normalized = argument.toLowerCase(Locale.ROOT);
         return ((normalized.startsWith("-xshare:") || normalized.startsWith("-xshare="))
@@ -248,6 +335,12 @@ final class AotCacheManager {
                 || normalized.equals("-xx:+requiresharedspaces");
     }
 
+    /**
+     * 创建Private目录
+     *
+     * @param directory 目录
+     * @throws IOException 异常
+     */
     private static void createPrivateDirectory(Path directory) throws IOException {
         Files.createDirectories(directory);
         if (Files.getFileAttributeView(directory, PosixFileAttributeView.class) == null) {
@@ -259,6 +352,12 @@ final class AotCacheManager {
                 PosixFilePermission.OWNER_EXECUTE));
     }
 
+    /**
+     * 获取sha256
+     *
+     * @param value 值
+     * @return 结果字符串
+     */
     private static String sha256(String value) {
         try {
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
@@ -268,6 +367,12 @@ final class AotCacheManager {
         }
     }
 
+    /**
+     * 转换为Hex
+     *
+     * @param value 值
+     * @return 结果字符串
+     */
     private static String toHex(byte[] value) {
         StringBuilder text = new StringBuilder(value.length * 2);
         for (byte item : value) {
@@ -276,6 +381,12 @@ final class AotCacheManager {
         return text.toString();
     }
 
+    /**
+     * 关闭Quietly
+     *
+     * @param lock 锁
+     * @param channel 通道
+     */
     private static void closeQuietly(FileLock lock, FileChannel channel) {
         try {
             if (lock != null && lock.isValid()) {
@@ -291,6 +402,11 @@ final class AotCacheManager {
         }
     }
 
+    /**
+     * 删除Quietly
+     *
+     * @param path 路径
+     */
     private static void deleteQuietly(Path path) {
         if (path == null) {
             return;
@@ -301,32 +417,67 @@ final class AotCacheManager {
         }
     }
 
+    /**
+     * 获取配置
+     *
+     * @param cache 缓存
+     * @return 处理结果
+     */
     private static Path configuration(Path cache) {
         String name = cache.getFileName().toString();
         String signature = name.substring(0, name.length() - CACHE_SUFFIX.length());
         return cache.resolveSibling(signature + CONFIG_SUFFIX);
     }
 
+    /**
+     * 获取legacy配置
+     *
+     * @param cache 缓存
+     * @return 处理结果
+     */
     private static Path legacyConfiguration(Path cache) {
         String name = cache.getFileName().toString();
         String signature = name.substring(0, name.length() - CACHE_SUFFIX.length());
         return cache.resolveSibling(signature + LEGACY_CONFIG_SUFFIX);
     }
 
+    /**
+     * 获取assembly状态
+     *
+     * @param cache 缓存
+     * @return 处理结果
+     */
     private static Path assemblyState(Path cache) {
         return cache.resolveSibling(cache.getFileName() + ASSEMBLY_STATE_SUFFIX);
     }
 
+    /**
+     * 获取assembly日志
+     *
+     * @param cache 缓存
+     * @return 处理结果
+     */
     private static Path assemblyLog(Path cache) {
         return cache.resolveSibling(cache.getFileName() + ASSEMBLY_LOG_SUFFIX);
     }
 
+    /**
+     * 获取temporary缓存
+     *
+     * @param cache 缓存
+     * @return 处理结果
+     */
     private static Path temporaryCache(Path cache) {
         String name = cache.getFileName().toString();
         String signature = name.substring(0, name.length() - CACHE_SUFFIX.length());
         return cache.resolveSibling(signature + ".aot.tmp");
     }
 
+    /**
+     * 获取assembly模式
+     *
+     * @return 处理结果
+     */
     private static AssemblyMode assemblyMode() {
         String value = System.getProperty(ASSEMBLY_PROPERTY, "auto").trim().toLowerCase(Locale.ROOT);
         return switch (value) {
@@ -337,10 +488,25 @@ final class AotCacheManager {
         };
     }
 
+    /**
+     * 判断是否为Windows
+     *
+     * @return 是否满足条件
+     */
     private static boolean isWindows() {
         return System.getProperty("os.name", "").toLowerCase(Locale.ROOT).startsWith("windows");
     }
 
+    /**
+     * 写入Assembly状态
+     *
+     * @param state 状态
+     * @param configuration 配置
+     * @param runtimeCache runtime缓存
+     * @param signature signature
+     * @param inputArguments 输入Arguments
+     * @return 是否满足条件
+     */
     private static boolean writeAssemblyState(Path state, Path configuration, Path runtimeCache,
                                               String signature, List<String> inputArguments) {
         Path temporary = state.resolveSibling(state.getFileName() + ".tmp");
@@ -366,6 +532,13 @@ final class AotCacheManager {
         }
     }
 
+    /**
+     * 移动Atomically
+     *
+     * @param source 来源
+     * @param target 目标
+     * @throws IOException 异常
+     */
     private static void moveAtomically(Path source, Path target) throws IOException {
         try {
             Files.move(source, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
@@ -374,6 +547,12 @@ final class AotCacheManager {
         }
     }
 
+    /**
+     * 追加日志
+     *
+     * @param log 日志
+     * @param message 消息
+     */
     private static void appendLog(Path log, String message) {
         if (log == null) {
             return;
@@ -386,6 +565,14 @@ final class AotCacheManager {
         }
     }
 
+    /**
+     * 写入Marker
+     *
+     * @param cache 缓存
+     * @param marker marker
+     * @param signature signature
+     * @return 是否满足条件
+     */
     private static boolean writeMarker(Path cache, Path marker, String signature) {
         if (!Files.isRegularFile(cache)) {
             return false;
@@ -410,6 +597,11 @@ final class AotCacheManager {
         }
     }
 
+    /**
+     * 执行cleanupOperationFiles处理
+     *
+     * @param cache 缓存
+     */
     private static void cleanupOperationFiles(Path cache) {
         Path marker = cache.resolveSibling(stripCacheSuffix(cache.getFileName().toString()) + MARKER_SUFFIX);
         Path training = cache.resolveSibling(stripCacheSuffix(cache.getFileName().toString()) + TRAINING_SUFFIX);
@@ -421,16 +613,35 @@ final class AotCacheManager {
         deleteQuietly(marker.resolveSibling(marker.getFileName() + ".tmp"));
     }
 
+    /**
+     * 执行cleanupTraining处理
+     *
+     * @param cache 缓存
+     * @param marker marker
+     */
     private static void cleanupTraining(Path cache, Path marker) {
         cleanupOperationFiles(cache);
         deleteQuietly(marker);
         deleteQuietly(cache);
     }
 
+    /**
+     * 获取strip缓存后缀
+     *
+     * @param name 名称
+     * @return 结果字符串
+     */
     private static String stripCacheSuffix(String name) {
         return name.endsWith(CACHE_SUFFIX) ? name.substring(0, name.length() - CACHE_SUFFIX.length()) : name;
     }
 
+    /**
+     * 启动Assembly辅助类
+     *
+     * @param cache 缓存
+     * @param signature signature
+     * @return 是否满足条件
+     */
     private static boolean startAssemblyHelper(Path cache, String signature) {
         Path log = assemblyLog(cache);
         try {
@@ -453,6 +664,11 @@ final class AotCacheManager {
         }
     }
 
+    /**
+     * 获取辅助类JavaExecutable
+     *
+     * @return 结果字符串
+     */
     private static String helperJavaExecutable() {
         String executable = isWindows() ? "javaw.exe" : "java";
         Path path = Path.of(System.getProperty("java.home"), "bin", executable);
@@ -462,6 +678,12 @@ final class AotCacheManager {
         return path.toString();
     }
 
+    /**
+     * 获取辅助类类路径
+     *
+     * @return 结果字符串
+     * @throws URISyntaxException 异常
+     */
     private static String helperClassPath() throws URISyntaxException {
         var source = AotAssemblyMain.class.getProtectionDomain().getCodeSource();
         if (source != null) {
@@ -470,6 +692,17 @@ final class AotCacheManager {
         return System.getProperty("java.class.path", "");
     }
 
+    /**
+     * 判断是否assemble
+     *
+     * @param cache 缓存
+     * @param marker marker
+     * @param configuration 配置
+     * @param state 状态
+     * @param log 日志
+     * @param signature signature
+     * @return 是否满足条件
+     */
     private static boolean assemble(Path cache, Path marker, Path configuration, Path state, Path log,
                                     String signature) {
         Path temporary = temporaryCache(cache);
@@ -545,6 +778,14 @@ final class AotCacheManager {
         }
     }
 
+    /**
+     * 读取Assembly状态
+     *
+     * @param state 状态
+     * @param signature signature
+     * @param configuration 配置
+     * @return 处理结果
+     */
     private static Properties readAssemblyState(Path state, String signature, Path configuration) {
         Properties properties = new Properties();
         try (InputStream input = Files.newInputStream(state)) {
@@ -568,6 +809,12 @@ final class AotCacheManager {
         }
     }
 
+    /**
+     * 获取assemblyArguments
+     *
+     * @param properties properties
+     * @return 结果字符串
+     */
     private static List<String> assemblyArguments(Properties properties) {
         int count = Integer.parseInt(properties.getProperty("argument.count", "0"));
         List<String> arguments = new ArrayList<>(count);
@@ -583,6 +830,13 @@ final class AotCacheManager {
         return arguments;
     }
 
+    /**
+     * 获取assembleDetached缓存
+     *
+     * @param directory 目录
+     * @param signature signature
+     * @return 处理结果
+     */
     static int assembleDetachedCache(Path directory, String signature) {
         if (directory == null || !isSignature(signature)) {
             return 2;
@@ -630,6 +884,12 @@ final class AotCacheManager {
         }
     }
 
+    /**
+     * 判断是否为Signature
+     *
+     * @param value 值
+     * @return 是否满足条件
+     */
     private static boolean isSignature(String value) {
         if (value == null || value.length() != 64) {
             return false;
@@ -659,6 +919,22 @@ final class AotCacheManager {
         private final FileLock lock;
         private boolean completed;
 
+        /**
+         * 构造Session实例
+         *
+         * @param mode 模式
+         * @param cache 缓存
+         * @param marker marker
+         * @param training training
+         * @param configuration 配置
+         * @param assemblyState assembly状态
+         * @param assemblyLog assembly日志
+         * @param inputArguments 输入Arguments
+         * @param signature signature
+         * @param assemblyMode assembly模式
+         * @param channel 通道
+         * @param lock 锁
+         */
         private Session(Mode mode, Path cache, Path marker, Path training, Path configuration,
                         Path assemblyState, Path assemblyLog, List<String> inputArguments, String signature,
                         AssemblyMode assemblyMode, FileChannel channel, FileLock lock) {
@@ -676,16 +952,46 @@ final class AotCacheManager {
             this.lock = lock;
         }
 
+        /**
+         * 获取disabled
+         *
+         * @param inputArguments 输入Arguments
+         * @return 处理结果
+         */
         static Session disabled(List<String> inputArguments) {
             return new Session(Mode.DISABLED, null, null, null, null, null, null,
                     inputArguments, null, null, null, null);
         }
 
+        /**
+         * 获取use
+         *
+         * @param cache 缓存
+         * @param inputArguments 输入Arguments
+         * @param signature signature
+         * @return 处理结果
+         */
         private static Session use(Path cache, List<String> inputArguments, String signature) {
             return new Session(Mode.USE, cache, null, null, null, null, null,
                     inputArguments, signature, null, null, null);
         }
 
+        /**
+         * 获取training
+         *
+         * @param cache 缓存
+         * @param marker marker
+         * @param training training
+         * @param configuration 配置
+         * @param assemblyState assembly状态
+         * @param assemblyLog assembly日志
+         * @param inputArguments 输入Arguments
+         * @param signature signature
+         * @param assemblyMode assembly模式
+         * @param channel 通道
+         * @param lock 锁
+         * @return 处理结果
+         */
         private static Session training(Path cache, Path marker, Path training, Path configuration,
                                         Path assemblyState, Path assemblyLog, List<String> inputArguments,
                                         String signature, AssemblyMode assemblyMode,
@@ -694,10 +1000,20 @@ final class AotCacheManager {
                     assemblyLog, inputArguments, signature, assemblyMode, channel, lock);
         }
 
+        /**
+         * 判断是否requires子级Process
+         *
+         * @return 是否满足条件
+         */
         boolean requiresChildProcess() {
             return mode != Mode.DISABLED;
         }
 
+        /**
+         * 获取jvmArguments
+         *
+         * @return 结果字符串
+         */
         List<String> jvmArguments() {
             if (mode == Mode.DISABLED) {
                 List<String> result = new ArrayList<>(inputArguments);
@@ -721,6 +1037,9 @@ final class AotCacheManager {
             return List.copyOf(result);
         }
 
+        /**
+         * 执行complete处理
+         */
         void complete() {
             if (mode != Mode.TRAINING || completed) {
                 return;
@@ -772,10 +1091,20 @@ final class AotCacheManager {
 
         private final boolean twoStep;
 
+        /**
+         * 构造AssemblyMode实例
+         *
+         * @param twoStep two步骤
+         */
         AssemblyMode(boolean twoStep) {
             this.twoStep = twoStep;
         }
 
+        /**
+         * 判断是否two步骤
+         *
+         * @return 是否满足条件
+         */
         boolean twoStep() {
             return twoStep;
         }

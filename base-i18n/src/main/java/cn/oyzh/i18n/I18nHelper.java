@@ -8,6 +8,11 @@ package cn.oyzh.i18n;
  * @since 2024-11-01
  */
 public class I18nHelper {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private I18nHelper() {
+    }
 
     public static final String CMD = "base.cmd";
 
@@ -3492,6 +3497,11 @@ public class I18nHelper {
         return I18nResourceBundle.i18nString(PLEASE, INPUT, PROCEDURE, NAME);
     }
 
+    /**
+     * 获取please输入Sequence名称
+     *
+     * @return 结果字符串
+     */
     public static String pleaseInputSequenceName() {
         return I18nResourceBundle.i18nString(PLEASE, INPUT, sequence, NAME);
     }
@@ -10152,118 +10162,263 @@ public class I18nHelper {
         return I18nResourceBundle.i18nString(BIT);
     }
 
+    /**
+     * 获取performance
+     *
+     * @return 结果字符串
+     */
     public static String performance() {
         return I18nResourceBundle.i18nString(performance);
     }
 
+    /**
+     * 获取balance
+     *
+     * @return 结果字符串
+     */
     public static String balance() {
         return I18nResourceBundle.i18nString(balance);
     }
 
+    /**
+     * 获取compatible
+     *
+     * @return 结果字符串
+     */
     public static String compatible() {
         return I18nResourceBundle.i18nString(compatible);
     }
 
+    /**
+     * 获取restartTip1
+     *
+     * @return 结果字符串
+     */
     public static String restartTip1() {
         return I18nResourceBundle.i18nString(restartTip1);
     }
 
+    /**
+     * 获取xserver
+     *
+     * @return 结果字符串
+     */
     public static String xserver() {
         return I18nResourceBundle.i18nString(xserver);
     }
 
+    /**
+     * 获取notStarted
+     *
+     * @return 结果字符串
+     */
     public static String notStarted() {
         return I18nResourceBundle.i18nString(notStarted);
     }
 
+    /**
+     * 获取start1
+     *
+     * @return 结果字符串
+     */
     public static String start1() {
         return I18nResourceBundle.i18nString(START1);
     }
 
+    /**
+     * 获取stop1
+     *
+     * @return 结果字符串
+     */
     public static String stop1() {
         return I18nResourceBundle.i18nString(STOP1);
     }
 
+    /**
+     * 获取sequence
+     *
+     * @return 结果字符串
+     */
     public static String sequence() {
         return I18nResourceBundle.i18nString(sequence);
     }
 
+    /**
+     * 获取designSequence
+     *
+     * @return 结果字符串
+     */
     public static String designSequence() {
         return I18nResourceBundle.i18nString(DESIGN, sequence);
     }
 
+    /**
+     * 删除Sequence
+     *
+     * @return 结果字符串
+     */
     public static String deleteSequence() {
         return I18nResourceBundle.i18nString(DELETE, sequence);
     }
 
+    /**
+     * 重命名Sequence
+     *
+     * @return 结果字符串
+     */
     public static String renameSequence() {
         return I18nResourceBundle.i18nString(RENAME, sequence);
     }
 
+    /**
+     * 获取cloneSequence
+     *
+     * @return 结果字符串
+     */
     public static String cloneSequence() {
         return I18nResourceBundle.i18nString(CLONE, sequence);
     }
 
+    /**
+     * 获取sequence信息
+     *
+     * @return 结果字符串
+     */
     public static String sequenceInfo() {
         return I18nResourceBundle.i18nString(sequence, INFO);
     }
 
+    /**
+     * 添加Sequence
+     *
+     * @return 结果字符串
+     */
     public static String addSequence() {
         return I18nResourceBundle.i18nString(ADD, sequence);
     }
 
+    /**
+     * 编辑Provider
+     *
+     * @return 结果字符串
+     */
     public static String editProvider() {
         return I18nResourceBundle.i18nString(EDIT, provider);
     }
 
+    /**
+     * 获取off
+     *
+     * @return 结果字符串
+     */
     public static String off() {
         return I18nResourceBundle.i18nString(off);
     }
 
+    /**
+     * 获取low
+     *
+     * @return 结果字符串
+     */
     public static String low() {
         return I18nResourceBundle.i18nString(low);
     }
 
+    /**
+     * 获取medium
+     *
+     * @return 结果字符串
+     */
     public static String medium() {
         return I18nResourceBundle.i18nString(medium);
     }
 
+    /**
+     * 获取high
+     *
+     * @return 结果字符串
+     */
     public static String high() {
         return I18nResourceBundle.i18nString(high);
     }
 
+    /**
+     * 获取xhigh
+     *
+     * @return 结果字符串
+     */
     public static String xhigh() {
         return I18nResourceBundle.i18nString(xhigh);
     }
 
+    /**
+     * 获取thinkingIntensity
+     *
+     * @return 结果字符串
+     */
     public static String thinkingIntensity() {
         return I18nResourceBundle.i18nString(thinkingIntensity);
     }
 
+    /**
+     * 初始化LLMFail
+     *
+     * @return 结果字符串
+     */
     public static String initLLMFail() {
         return I18nResourceBundle.i18nString(INIT, llm, FAIL);
     }
 
+    /**
+     * 获取thinking
+     *
+     * @return 结果字符串
+     */
     public static String thinking() {
         return I18nResourceBundle.i18nString(thinking);
     }
 
+    /**
+     * 获取会话
+     *
+     * @return 结果字符串
+     */
     public static String session() {
         return I18nResourceBundle.i18nString(SESSION);
     }
 
+    /**
+     * 恢复
+     *
+     * @return 结果字符串
+     */
     public static String restore() {
         return I18nResourceBundle.i18nString(RESTORE);
     }
 
+    /**
+     * 获取llm
+     *
+     * @return 结果字符串
+     */
     public static String llm() {
         return I18nResourceBundle.i18nString(llm);
     }
 
+    /**
+     * 获取llmProvider
+     *
+     * @return 结果字符串
+     */
     public static String llmProvider() {
         return I18nResourceBundle.i18nString(llm, provider);
     }
 
+    /**
+     * 获取remark
+     *
+     * @return 结果字符串
+     */
     public static String remark() {
         return I18nResourceBundle.i18nString(remark);
     }

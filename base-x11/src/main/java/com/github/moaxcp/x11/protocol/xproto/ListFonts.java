@@ -12,14 +12,31 @@ public final class ListFonts implements TwoWayRequest<ListFontsReply> {
   private final short maxNames;
   private final byte[] pattern;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<ListFontsReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> ListFontsReply.readListFontsReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取列表Fonts
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static ListFonts readListFonts(X11Input in) throws IOException {
     ListFonts.ListFontsBuilder javaBuilder = ListFonts.builder();
     byte[] pad1 = in.readPad(1);
@@ -50,6 +67,11 @@ public final class ListFonts implements TwoWayRequest<ListFontsReply> {
     return 8 + 1 * pattern.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -61,10 +83,18 @@ public final class ListFonts implements TwoWayRequest<ListFontsReply> {
     @java.lang.SuppressWarnings("all")
     private byte[] pattern;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8 + 1 * pattern.length;
     }
 
+    /**
+     * 构造ListFontsBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ListFontsBuilder() {
     }
@@ -90,6 +120,11 @@ public final class ListFonts implements TwoWayRequest<ListFontsReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public ListFonts build() {
       return new ListFonts(this.maxNames, this.pattern);
@@ -102,6 +137,12 @@ public final class ListFonts implements TwoWayRequest<ListFontsReply> {
     }
   }
 
+  /**
+   * 构造ListFonts实例
+   *
+   * @param maxNames 最大值Names
+   * @param pattern 模式
+   */
   @java.lang.SuppressWarnings("all")
   ListFonts(final short maxNames, final byte[] pattern) {
     if (pattern == null) {
@@ -111,16 +152,31 @@ public final class ListFonts implements TwoWayRequest<ListFontsReply> {
     this.pattern = pattern;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static ListFonts.ListFontsBuilder builder() {
     return new ListFonts.ListFontsBuilder();
   }
 
+  /**
+   * 获取最大值Names
+   *
+   * @return 获取到的最大值Names
+   */
   @java.lang.SuppressWarnings("all")
   public short getMaxNames() {
     return this.maxNames;
   }
 
+  /**
+   * 获取模式
+   *
+   * @return 获取到的模式
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getPattern() {
     return this.pattern;

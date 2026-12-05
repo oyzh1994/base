@@ -5,6 +5,13 @@ import com.github.moaxcp.x11.protocol.X11Output;
 import java.io.IOException;
 
 public interface BehaviorUnion {
+  /**
+   * 读取BehaviorUnion
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   static BehaviorUnion readBehaviorUnion(X11Input in) throws IOException {
     byte type = in.readCard8();
     byte data = in.readCard8();
@@ -23,5 +30,11 @@ public interface BehaviorUnion {
     }
   }
 
+  /**
+   * 写入
+   *
+   * @param out out
+   * @throws IOException 异常
+   */
   void write(X11Output out) throws IOException;
 }

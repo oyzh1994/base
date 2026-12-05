@@ -16,10 +16,22 @@ public final class ChangeProviderProperty implements OneWayRequest {
   private final int numItems;
   private final byte[] data;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取ChangeProvider属性
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ChangeProviderProperty readChangeProviderProperty(X11Input in) throws IOException {
     ChangeProviderProperty.ChangeProviderPropertyBuilder javaBuilder = ChangeProviderProperty.builder();
     byte majorOpcode = in.readCard8();
@@ -64,6 +76,11 @@ public final class ChangeProviderProperty implements OneWayRequest {
     return 24 + 1 * data.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -85,10 +102,18 @@ public final class ChangeProviderProperty implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte[] data;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 24 + 1 * data.length;
     }
 
+    /**
+     * 构造ChangeProviderPropertyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ChangeProviderPropertyBuilder() {
     }
@@ -159,6 +184,11 @@ public final class ChangeProviderProperty implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ChangeProviderProperty build() {
       return new ChangeProviderProperty(this.provider, this.property, this.type, this.format, this.mode, this.numItems, this.data);
@@ -171,6 +201,17 @@ public final class ChangeProviderProperty implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造ChangeProviderProperty实例
+   *
+   * @param provider provider
+   * @param property 属性
+   * @param type 类型
+   * @param format 格式
+   * @param mode 模式
+   * @param numItems 数值Items
+   * @param data 数据
+   */
   @java.lang.SuppressWarnings("all")
   ChangeProviderProperty(final int provider, final int property, final int type, final byte format, final byte mode, final int numItems, final byte[] data) {
     if (data == null) {
@@ -185,41 +226,81 @@ public final class ChangeProviderProperty implements OneWayRequest {
     this.data = data;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ChangeProviderProperty.ChangeProviderPropertyBuilder builder() {
     return new ChangeProviderProperty.ChangeProviderPropertyBuilder();
   }
 
+  /**
+   * 获取Provider
+   *
+   * @return 获取到的Provider
+   */
   @java.lang.SuppressWarnings("all")
   public int getProvider() {
     return this.provider;
   }
 
+  /**
+   * 获取属性
+   *
+   * @return 获取到的属性
+   */
   @java.lang.SuppressWarnings("all")
   public int getProperty() {
     return this.property;
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public int getType() {
     return this.type;
   }
 
+  /**
+   * 获取格式
+   *
+   * @return 获取到的格式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFormat() {
     return this.format;
   }
 
+  /**
+   * 获取模式
+   *
+   * @return 获取到的模式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMode() {
     return this.mode;
   }
 
+  /**
+   * 获取数值Items
+   *
+   * @return 获取到的数值Items
+   */
   @java.lang.SuppressWarnings("all")
   public int getNumItems() {
     return this.numItems;
   }
 
+  /**
+   * 获取数据
+   *
+   * @return 获取到的数据
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getData() {
     return this.data;

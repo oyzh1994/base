@@ -58,6 +58,11 @@ public class LeaderZooKeeperServer extends QuorumZooKeeperServer {
         super(logFactory, self.tickTime, self.minSessionTimeout, self.maxSessionTimeout, zkDb, self);
     }
 
+    /**
+     * 获取Leader
+     *
+     * @return 获取到的Leader
+     */
     public Leader getLeader(){
         return self.leader;
     }
@@ -80,6 +85,9 @@ public class LeaderZooKeeperServer extends QuorumZooKeeperServer {
         setupContainerManager();
     }
 
+    /**
+     * 初始化ContainerManager
+     */
     private synchronized void setupContainerManager() {
         containerManager = new ContainerManager(getZKDatabase(), prepRequestProcessor,
                 Integer.getInteger("znode.container.checkIntervalMs", (int) TimeUnit.MINUTES.toMillis(1)),
@@ -117,10 +125,24 @@ public class LeaderZooKeeperServer extends QuorumZooKeeperServer {
                 getZooKeeperServerListener());
     }
 
+    /**
+     * 判断是否touch
+     *
+     * @param sess sess
+     * @param to to
+     * @return 是否满足条件
+     */
     public boolean touch(long sess, int to) {
         return sessionTracker.touchSession(sess, to);
     }
 
+    /**
+     * 检查IfValidGlobal会话
+     *
+     * @param sess sess
+     * @param to to
+     * @return 是否满足条件
+     */
     public boolean checkIfValidGlobalSession(long sess, int to) {
         if (self.areLocalSessionsEnabled() &&
             !upgradeableSessionTracker.isGlobalSession(sess)) {
@@ -163,6 +185,12 @@ public class LeaderZooKeeperServer extends QuorumZooKeeperServer {
         }
     }
 
+    /**
+     * 注册JMX
+     *
+     * @param leaderBean leaderBean
+     * @param localPeerBean localPeerBean
+     */
     public void registerJMX(LeaderBean leaderBean,
             LocalPeerBean localPeerBean)
     {
@@ -198,6 +226,11 @@ public class LeaderZooKeeperServer extends QuorumZooKeeperServer {
         jmxDataTreeBean = null;
     }
 
+    /**
+     * 注销JMX
+     *
+     * @param leader leader
+     */
     protected void unregisterJMX(Leader leader) {
         // unregister from JMX
         try {
@@ -215,10 +248,6 @@ public class LeaderZooKeeperServer extends QuorumZooKeeperServer {
         return "leader";
     }
 
-    /**
-     * Returns the id of the associated QuorumPeer, which will do for a unique
-     * id of this server.
-     */
     @Override
     public long getServerId() {
         return self.getId();

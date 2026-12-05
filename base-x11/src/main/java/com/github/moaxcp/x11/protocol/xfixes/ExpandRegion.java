@@ -15,10 +15,22 @@ public final class ExpandRegion implements OneWayRequest {
   private final short top;
   private final short bottom;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取ExpandRegion
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ExpandRegion readExpandRegion(X11Input in) throws IOException {
     ExpandRegion.ExpandRegionBuilder javaBuilder = ExpandRegion.builder();
     byte majorOpcode = in.readCard8();
@@ -56,6 +68,11 @@ public final class ExpandRegion implements OneWayRequest {
     return 20;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -75,10 +92,18 @@ public final class ExpandRegion implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private short bottom;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 20;
     }
 
+    /**
+     * 构造ExpandRegionBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ExpandRegionBuilder() {
     }
@@ -137,6 +162,11 @@ public final class ExpandRegion implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ExpandRegion build() {
       return new ExpandRegion(this.source, this.destination, this.left, this.right, this.top, this.bottom);
@@ -149,6 +179,16 @@ public final class ExpandRegion implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造ExpandRegion实例
+   *
+   * @param source 来源
+   * @param destination destination
+   * @param left left
+   * @param right right
+   * @param top top
+   * @param bottom bottom
+   */
   @java.lang.SuppressWarnings("all")
   ExpandRegion(final int source, final int destination, final short left, final short right, final short top, final short bottom) {
     this.source = source;
@@ -159,36 +199,71 @@ public final class ExpandRegion implements OneWayRequest {
     this.bottom = bottom;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ExpandRegion.ExpandRegionBuilder builder() {
     return new ExpandRegion.ExpandRegionBuilder();
   }
 
+  /**
+   * 获取来源
+   *
+   * @return 获取到的来源
+   */
   @java.lang.SuppressWarnings("all")
   public int getSource() {
     return this.source;
   }
 
+  /**
+   * 获取Destination
+   *
+   * @return 获取到的Destination
+   */
   @java.lang.SuppressWarnings("all")
   public int getDestination() {
     return this.destination;
   }
 
+  /**
+   * 获取Left
+   *
+   * @return 获取到的Left
+   */
   @java.lang.SuppressWarnings("all")
   public short getLeft() {
     return this.left;
   }
 
+  /**
+   * 获取Right
+   *
+   * @return 获取到的Right
+   */
   @java.lang.SuppressWarnings("all")
   public short getRight() {
     return this.right;
   }
 
+  /**
+   * 获取Top
+   *
+   * @return 获取到的Top
+   */
   @java.lang.SuppressWarnings("all")
   public short getTop() {
     return this.top;
   }
 
+  /**
+   * 获取Bottom
+   *
+   * @return 获取到的Bottom
+   */
   @java.lang.SuppressWarnings("all")
   public short getBottom() {
     return this.bottom;

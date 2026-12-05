@@ -27,6 +27,9 @@ import java.util.List;
  */
 public class WhoAmICommand extends CliCommand {
 
+    /**
+     * 构造WhoAmICommand实例
+     */
     public WhoAmICommand() {
         super("whoami", "");
     }

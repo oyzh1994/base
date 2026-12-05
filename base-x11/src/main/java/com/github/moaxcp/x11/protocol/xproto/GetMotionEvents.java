@@ -13,14 +13,31 @@ public final class GetMotionEvents implements TwoWayRequest<GetMotionEventsReply
   private final int start;
   private final int stop;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetMotionEventsReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetMotionEventsReply.readGetMotionEventsReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetMotionEvents
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetMotionEvents readGetMotionEvents(X11Input in) throws IOException {
     GetMotionEvents.GetMotionEventsBuilder javaBuilder = GetMotionEvents.builder();
     byte[] pad1 = in.readPad(1);
@@ -49,6 +66,11 @@ public final class GetMotionEvents implements TwoWayRequest<GetMotionEventsReply
     return 16;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -62,10 +84,18 @@ public final class GetMotionEvents implements TwoWayRequest<GetMotionEventsReply
     @java.lang.SuppressWarnings("all")
     private int stop;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16;
     }
 
+    /**
+     * 构造GetMotionEventsBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetMotionEventsBuilder() {
     }
@@ -97,6 +127,11 @@ public final class GetMotionEvents implements TwoWayRequest<GetMotionEventsReply
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetMotionEvents build() {
       return new GetMotionEvents(this.window, this.start, this.stop);
@@ -109,6 +144,13 @@ public final class GetMotionEvents implements TwoWayRequest<GetMotionEventsReply
     }
   }
 
+  /**
+   * 构造GetMotionEvents实例
+   *
+   * @param window 窗口
+   * @param start start
+   * @param stop stop
+   */
   @java.lang.SuppressWarnings("all")
   GetMotionEvents(final int window, final int start, final int stop) {
     this.window = window;
@@ -116,21 +158,41 @@ public final class GetMotionEvents implements TwoWayRequest<GetMotionEventsReply
     this.stop = stop;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetMotionEvents.GetMotionEventsBuilder builder() {
     return new GetMotionEvents.GetMotionEventsBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Start
+   *
+   * @return 获取到的Start
+   */
   @java.lang.SuppressWarnings("all")
   public int getStart() {
     return this.start;
   }
 
+  /**
+   * 获取Stop
+   *
+   * @return 获取到的Stop
+   */
   @java.lang.SuppressWarnings("all")
   public int getStop() {
     return this.stop;

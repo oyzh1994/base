@@ -395,6 +395,11 @@ public abstract class KeeperException extends Exception {
         }
 
         private final int code;
+        /**
+         * 构造Code实例
+         *
+         * @param code 代码
+         */
         Code(int code) {
             this.code = code;
         }
@@ -415,6 +420,12 @@ public abstract class KeeperException extends Exception {
         }
     }
 
+    /**
+     * 获取代码消息
+     *
+     * @param code 代码
+     * @return 获取到的代码消息
+     */
     static String getCodeMessage(Code code) {
         switch (code) {
             case OK:
@@ -478,10 +489,21 @@ public abstract class KeeperException extends Exception {
 
     private String path;
 
+    /**
+     * 构造KeeperException实例
+     *
+     * @param code 代码
+     */
     public KeeperException(Code code) {
         this.code = code;
     }
 
+    /**
+     * 构造KeeperException实例
+     *
+     * @param code 代码
+     * @param path 路径
+     */
     KeeperException(Code code, String path) {
         this.code = code;
         this.path = path;
@@ -521,6 +543,11 @@ public abstract class KeeperException extends Exception {
         return "KeeperErrorCode = " + getCodeMessage(code) + " for " + path;
     }
 
+    /**
+     * 设置MultiResults
+     *
+     * @param results results
+     */
     void setMultiResults(List<OpResult> results) {
         this.results = results;
     }
@@ -541,6 +568,9 @@ public abstract class KeeperException extends Exception {
      *  @see Code#APIERROR
      */
     public static class APIErrorException extends KeeperException {
+        /**
+         * 构造APIErrorException实例
+         */
         public APIErrorException() {
             super(Code.APIERROR);
         }
@@ -550,6 +580,9 @@ public abstract class KeeperException extends Exception {
      *  @see Code#AUTHFAILED
      */
     public static class AuthFailedException extends KeeperException {
+        /**
+         * 构造AuthFailedException实例
+         */
         public AuthFailedException() {
             super(Code.AUTHFAILED);
         }
@@ -559,9 +592,17 @@ public abstract class KeeperException extends Exception {
      *  @see Code#BADARGUMENTS
      */
     public static class BadArgumentsException extends KeeperException {
+        /**
+         * 构造BadArgumentsException实例
+         */
         public BadArgumentsException() {
             super(Code.BADARGUMENTS);
         }
+        /**
+         * 构造BadArgumentsException实例
+         *
+         * @param path 路径
+         */
         public BadArgumentsException(String path) {
             super(Code.BADARGUMENTS, path);
         }
@@ -571,9 +612,17 @@ public abstract class KeeperException extends Exception {
      * @see Code#BADVERSION
      */
     public static class BadVersionException extends KeeperException {
+        /**
+         * 构造BadVersionException实例
+         */
         public BadVersionException() {
             super(Code.BADVERSION);
         }
+        /**
+         * 构造BadVersionException实例
+         *
+         * @param path 路径
+         */
         public BadVersionException(String path) {
             super(Code.BADVERSION, path);
         }
@@ -583,6 +632,9 @@ public abstract class KeeperException extends Exception {
      * @see Code#CONNECTIONLOSS
      */
     public static class ConnectionLossException extends KeeperException {
+        /**
+         * 构造ConnectionLossException实例
+         */
         public ConnectionLossException() {
             super(Code.CONNECTIONLOSS);
         }
@@ -592,6 +644,9 @@ public abstract class KeeperException extends Exception {
      * @see Code#DATAINCONSISTENCY
      */
     public static class DataInconsistencyException extends KeeperException {
+        /**
+         * 构造DataInconsistencyException实例
+         */
         public DataInconsistencyException() {
             super(Code.DATAINCONSISTENCY);
         }
@@ -601,9 +656,17 @@ public abstract class KeeperException extends Exception {
      * @see Code#INVALIDACL
      */
     public static class InvalidACLException extends KeeperException {
+        /**
+         * 构造InvalidACLException实例
+         */
         public InvalidACLException() {
             super(Code.INVALIDACL);
         }
+        /**
+         * 构造InvalidACLException实例
+         *
+         * @param path 路径
+         */
         public InvalidACLException(String path) {
             super(Code.INVALIDACL, path);
         }
@@ -613,6 +676,9 @@ public abstract class KeeperException extends Exception {
      * @see Code#INVALIDCALLBACK
      */
     public static class InvalidCallbackException extends KeeperException {
+        /**
+         * 构造InvalidCallbackException实例
+         */
         public InvalidCallbackException() {
             super(Code.INVALIDCALLBACK);
         }
@@ -622,6 +688,9 @@ public abstract class KeeperException extends Exception {
      * @see Code#MARSHALLINGERROR
      */
     public static class MarshallingErrorException extends KeeperException {
+        /**
+         * 构造MarshallingErrorException实例
+         */
         public MarshallingErrorException() {
             super(Code.MARSHALLINGERROR);
         }
@@ -631,6 +700,9 @@ public abstract class KeeperException extends Exception {
      * @see Code#NOAUTH
      */
     public static class NoAuthException extends KeeperException {
+        /**
+         * 构造NoAuthException实例
+         */
         public NoAuthException() {
             super(Code.NOAUTH);
         }
@@ -640,6 +712,9 @@ public abstract class KeeperException extends Exception {
      * @see Code#NEWCONFIGNOQUORUM
      */
     public static class NewConfigNoQuorum extends KeeperException {
+        /**
+         * 构造NewConfigNoQuorum实例
+         */
         public NewConfigNoQuorum() {
             super(Code.NEWCONFIGNOQUORUM);
         }
@@ -649,6 +724,9 @@ public abstract class KeeperException extends Exception {
      * @see Code#RECONFIGINPROGRESS
      */
     public static class ReconfigInProgress extends KeeperException {
+        /**
+         * 构造ReconfigInProgress实例
+         */
         public ReconfigInProgress() {
             super(Code.RECONFIGINPROGRESS);
         }
@@ -658,9 +736,17 @@ public abstract class KeeperException extends Exception {
      * @see Code#NOCHILDRENFOREPHEMERALS
      */
     public static class NoChildrenForEphemeralsException extends KeeperException {
+        /**
+         * 构造NoChildrenForEphemeralsException实例
+         */
         public NoChildrenForEphemeralsException() {
             super(Code.NOCHILDRENFOREPHEMERALS);
         }
+        /**
+         * 构造NoChildrenForEphemeralsException实例
+         *
+         * @param path 路径
+         */
         public NoChildrenForEphemeralsException(String path) {
             super(Code.NOCHILDRENFOREPHEMERALS, path);
         }
@@ -670,9 +756,17 @@ public abstract class KeeperException extends Exception {
      * @see Code#NODEEXISTS
      */
     public static class NodeExistsException extends KeeperException {
+        /**
+         * 构造NodeExistsException实例
+         */
         public NodeExistsException() {
             super(Code.NODEEXISTS);
         }
+        /**
+         * 构造NodeExistsException实例
+         *
+         * @param path 路径
+         */
         public NodeExistsException(String path) {
             super(Code.NODEEXISTS, path);
         }
@@ -682,9 +776,17 @@ public abstract class KeeperException extends Exception {
      * @see Code#NONODE
      */
     public static class NoNodeException extends KeeperException {
+        /**
+         * 构造NoNodeException实例
+         */
         public NoNodeException() {
             super(Code.NONODE);
         }
+        /**
+         * 构造NoNodeException实例
+         *
+         * @param path 路径
+         */
         public NoNodeException(String path) {
             super(Code.NONODE, path);
         }
@@ -694,9 +796,17 @@ public abstract class KeeperException extends Exception {
      * @see Code#NOTEMPTY
      */
     public static class NotEmptyException extends KeeperException {
+        /**
+         * 构造NotEmptyException实例
+         */
         public NotEmptyException() {
             super(Code.NOTEMPTY);
         }
+        /**
+         * 构造NotEmptyException实例
+         *
+         * @param path 路径
+         */
         public NotEmptyException(String path) {
             super(Code.NOTEMPTY, path);
         }
@@ -706,6 +816,9 @@ public abstract class KeeperException extends Exception {
      * @see Code#OPERATIONTIMEOUT
      */
     public static class OperationTimeoutException extends KeeperException {
+        /**
+         * 构造OperationTimeoutException实例
+         */
         public OperationTimeoutException() {
             super(Code.OPERATIONTIMEOUT);
         }
@@ -715,6 +828,9 @@ public abstract class KeeperException extends Exception {
      * @see Code#RUNTIMEINCONSISTENCY
      */
     public static class RuntimeInconsistencyException extends KeeperException {
+        /**
+         * 构造RuntimeInconsistencyException实例
+         */
         public RuntimeInconsistencyException() {
             super(Code.RUNTIMEINCONSISTENCY);
         }
@@ -724,6 +840,9 @@ public abstract class KeeperException extends Exception {
      * @see Code#SESSIONEXPIRED
      */
     public static class SessionExpiredException extends KeeperException {
+        /**
+         * 构造SessionExpiredException实例
+         */
         public SessionExpiredException() {
             super(Code.SESSIONEXPIRED);
         }
@@ -733,6 +852,9 @@ public abstract class KeeperException extends Exception {
      * @see Code#UNKNOWNSESSION
      */
     public static class UnknownSessionException extends KeeperException {
+        /**
+         * 构造UnknownSessionException实例
+         */
         public UnknownSessionException() {
             super(Code.UNKNOWNSESSION);
         }
@@ -742,6 +864,9 @@ public abstract class KeeperException extends Exception {
      * @see Code#SESSIONMOVED
      */
     public static class SessionMovedException extends KeeperException {
+        /**
+         * 构造SessionMovedException实例
+         */
         public SessionMovedException() {
             super(Code.SESSIONMOVED);
         }
@@ -751,6 +876,9 @@ public abstract class KeeperException extends Exception {
      * @see Code#NOTREADONLY
      */
     public static class NotReadOnlyException extends KeeperException {
+        /**
+         * 构造NotReadOnlyException实例
+         */
         public NotReadOnlyException() {
             super(Code.NOTREADONLY);
         }
@@ -760,6 +888,9 @@ public abstract class KeeperException extends Exception {
      * @see Code#EPHEMERALONLOCALSESSION
      */
     public static class EphemeralOnLocalSessionException extends KeeperException {
+        /**
+         * 构造EphemeralOnLocalSessionException实例
+         */
         public EphemeralOnLocalSessionException() {
             super(Code.EPHEMERALONLOCALSESSION);
         }
@@ -769,6 +900,9 @@ public abstract class KeeperException extends Exception {
      * @see Code#SYSTEMERROR
      */
     public static class SystemErrorException extends KeeperException {
+        /**
+         * 构造SystemErrorException实例
+         */
         public SystemErrorException() {
             super(Code.SYSTEMERROR);
         }
@@ -778,6 +912,9 @@ public abstract class KeeperException extends Exception {
      * @see Code#UNIMPLEMENTED
      */
     public static class UnimplementedException extends KeeperException {
+        /**
+         * 构造UnimplementedException实例
+         */
         public UnimplementedException() {
             super(Code.UNIMPLEMENTED);
         }
@@ -787,10 +924,18 @@ public abstract class KeeperException extends Exception {
      * @see Code#NOWATCHER
      */
     public static class NoWatcherException extends KeeperException {
+        /**
+         * 构造NoWatcherException实例
+         */
         public NoWatcherException() {
             super(Code.NOWATCHER);
         }
 
+        /**
+         * 构造NoWatcherException实例
+         *
+         * @param path 路径
+         */
         public NoWatcherException(String path) {
             super(Code.NOWATCHER, path);
         }

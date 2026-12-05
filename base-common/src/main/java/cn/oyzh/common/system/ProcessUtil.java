@@ -26,6 +26,11 @@ import java.util.Objects;
  * @since 2024-12-18
  */
 public class ProcessUtil {
+/**
+ * 私有构造，禁止实例化
+ */
+private ProcessUtil() {
+}
 
 //    /**
 //     * 重启应用

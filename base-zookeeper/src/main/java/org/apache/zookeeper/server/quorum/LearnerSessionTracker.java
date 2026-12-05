@@ -59,6 +59,16 @@ public class LearnerSessionTracker extends UpgradeableSessionTracker {
     private final boolean localSessionsEnabled;
     private final ConcurrentMap<Long, Integer> globalSessionsWithTimeouts;
 
+    /**
+     * 构造LearnerSessionTracker实例
+     *
+     * @param expirer expirer
+     * @param sessionsWithTimeouts sessionsTimeouts
+     * @param tickTime tick时间
+     * @param id 标识
+     * @param localSessionsEnabled localSessionsEnabled
+     * @param listener 监听器
+     */
     public LearnerSessionTracker(SessionExpirer expirer,
             ConcurrentMap<Long, Integer> sessionsWithTimeouts,
             int tickTime, long id, boolean localSessionsEnabled,
@@ -75,6 +85,11 @@ public class LearnerSessionTracker extends UpgradeableSessionTracker {
         }
     }
 
+    /**
+     * 删除会话
+     *
+     * @param sessionId 会话标识
+     */
     public void removeSession(long sessionId) {
         if (localSessionTracker != null) {
             localSessionTracker.removeSession(sessionId);
@@ -83,22 +98,41 @@ public class LearnerSessionTracker extends UpgradeableSessionTracker {
         touchTable.get().remove(sessionId);
     }
 
+    /**
+     * 启动
+     */
     public void start() {
         if (localSessionTracker != null) {
             localSessionTracker.start();
         }
     }
 
+    /**
+     * 关闭
+     */
     public void shutdown() {
         if (localSessionTracker != null) {
             localSessionTracker.shutdown();
         }
     }
 
+    /**
+     * 判断是否为Global会话
+     *
+     * @param sessionId 会话标识
+     * @return 是否满足条件
+     */
     public boolean isGlobalSession(long sessionId) {
         return globalSessionsWithTimeouts.containsKey(sessionId);
     }
 
+    /**
+     * 添加Global会话
+     *
+     * @param sessionId 会话标识
+     * @param sessionTimeout 会话超时时间
+     * @return 是否满足条件
+     */
     public boolean addGlobalSession(long sessionId, int sessionTimeout) {
         boolean added =
             globalSessionsWithTimeouts.put(sessionId, sessionTimeout) == null;
@@ -111,6 +145,13 @@ public class LearnerSessionTracker extends UpgradeableSessionTracker {
         return added;
     }
 
+    /**
+     * 添加会话
+     *
+     * @param sessionId 会话标识
+     * @param sessionTimeout 会话超时时间
+     * @return 是否满足条件
+     */
     public boolean addSession(long sessionId, int sessionTimeout) {
         boolean added;
         if (localSessionsEnabled && !isGlobalSession(sessionId)) {
@@ -129,6 +170,13 @@ public class LearnerSessionTracker extends UpgradeableSessionTracker {
         return added;
     }
 
+    /**
+     * 判断是否touch会话
+     *
+     * @param sessionId 会话标识
+     * @param sessionTimeout 会话超时时间
+     * @return 是否满足条件
+     */
     public boolean touchSession(long sessionId, int sessionTimeout) {
         if (localSessionsEnabled) {
             if (localSessionTracker.touchSession(sessionId, sessionTimeout)) {
@@ -142,10 +190,21 @@ public class LearnerSessionTracker extends UpgradeableSessionTracker {
         return true;
     }
 
+    /**
+     * 获取快照
+     *
+     * @return 结果集合
+     */
     public Map<Long, Integer> snapshot() {
         return touchTable.getAndSet(new ConcurrentHashMap<Long, Integer>());
     }
 
+    /**
+     * 创建会话
+     *
+     * @param sessionTimeout 会话超时时间
+     * @return 处理结果
+     */
     public long createSession(int sessionTimeout) {
         if (localSessionsEnabled) {
             return localSessionTracker.createSession(sessionTimeout);
@@ -153,6 +212,14 @@ public class LearnerSessionTracker extends UpgradeableSessionTracker {
         return nextSessionId.getAndIncrement();
     }
 
+    /**
+     * 检查会话
+     *
+     * @param sessionId 会话标识
+     * @param owner owner
+     * @throws SessionExpiredException 异常
+     * @throws SessionMovedException 异常
+     */
     public void checkSession(long sessionId, Object owner)
             throws SessionExpiredException, SessionMovedException  {
         if (localSessionTracker != null) {
@@ -171,6 +238,13 @@ public class LearnerSessionTracker extends UpgradeableSessionTracker {
         }
     }
 
+    /**
+     * 设置Owner
+     *
+     * @param sessionId 会话标识
+     * @param owner owner
+     * @throws SessionExpiredException 异常
+     */
     public void setOwner(long sessionId, Object owner)
             throws SessionExpiredException {
         if (localSessionTracker != null) {
@@ -189,6 +263,11 @@ public class LearnerSessionTracker extends UpgradeableSessionTracker {
         }
     }
 
+    /**
+     * 输出Sessions
+     *
+     * @param pwriter 打印写入器
+     */
     public void dumpSessions(PrintWriter pwriter) {
         if (localSessionTracker != null) {
             pwriter.print("Local ");
@@ -208,6 +287,11 @@ public class LearnerSessionTracker extends UpgradeableSessionTracker {
         }
     }
 
+    /**
+     * 设置会话Closing
+     *
+     * @param sessionId 会话标识
+     */
     public void setSessionClosing(long sessionId) {
         // Global sessions handled on the leader; this call is a no-op if
         // not tracked as a local session so safe to call in both cases.

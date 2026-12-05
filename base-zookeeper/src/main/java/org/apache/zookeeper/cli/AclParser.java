@@ -54,6 +54,12 @@ public class AclParser {
         return acl;
     }
 
+    /**
+     * 从字符串获取Perm
+     *
+     * @param permString perm字符串
+     * @return 获取到的Perm
+     */
     static private int getPermFromString(String permString) {
         int perm = 0;
         for (int i = 0; i < permString.length(); i++) {

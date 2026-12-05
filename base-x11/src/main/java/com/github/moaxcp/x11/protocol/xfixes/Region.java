@@ -17,6 +17,11 @@ public enum Region implements IntValue {
 
   private int value;
 
+  /**
+   * 构造Region实例
+   *
+   * @param value 值
+   */
   Region(int value) {
     this.value = value;
   }
@@ -26,6 +31,12 @@ public enum Region implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static Region getByCode(int code) {
     return byCode.get(code);
   }

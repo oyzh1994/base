@@ -136,6 +136,12 @@ public class QuorumCnxManager {
     private AtomicInteger threadCnt = new AtomicInteger(0);
 
     static public class Message {
+        /**
+         * 构造Message实例
+         *
+         * @param buffer 缓冲区
+         * @param sid sid
+         */
         Message(ByteBuffer buffer, long sid) {
             this.buffer = buffer;
             this.sid = sid;
@@ -153,6 +159,12 @@ public class QuorumCnxManager {
         public Long sid;
         public InetSocketAddress electionAddr;
 
+        /**
+         * 构造InitialMessage实例
+         *
+         * @param sid sid
+         * @param address 地址
+         */
         InitialMessage(Long sid, InetSocketAddress address) {
             this.sid = sid;
             this.electionAddr = address;
@@ -160,11 +172,25 @@ public class QuorumCnxManager {
 
         @SuppressWarnings("serial")
         public static class InitialMessageException extends Exception {
+            /**
+             * 构造InitialMessageException实例
+             *
+             * @param message 消息
+             */
             InitialMessageException(String message, Object... args) {
                 super(String.format(message, args));
             }
         }
 
+        /**
+         * 解析
+         *
+         * @param protocolVersion protocol版本
+         * @param din din
+         * @return 处理结果
+         * @throws InitialMessageException 异常
+         * @throws IOException 异常
+         */
         static public InitialMessage parse(Long protocolVersion, DataInputStream din)
             throws InitialMessageException, IOException {
             Long sid;
@@ -211,6 +237,11 @@ public class QuorumCnxManager {
         }
     }
 
+    /**
+     * 构造QuorumCnxManager实例
+     *
+     * @param self self
+     */
     public QuorumCnxManager(QuorumPeer self) {
         this.recvQueue = new ArrayBlockingQueue<Message>(RECV_CAPACITY);
         this.queueSendMap = new ConcurrentHashMap<Long, ArrayBlockingQueue<ByteBuffer>>();
@@ -599,15 +630,15 @@ public class QuorumCnxManager {
 
         volatile ServerSocket ss = null;
 
+        /**
+         * 构造Listener实例
+         */
         public Listener() {
             // During startup of thread, thread name will be overridden to
             // specific election address
             super("ListenerThread");
         }
 
-        /**
-         * Sleeps on accept().
-         */
         @Override
         public void run() {
             int numRetries = 0;
@@ -723,6 +754,11 @@ public class QuorumCnxManager {
             JulLog.debug("Address of remote peer: " + this.sid);
         }
 
+        /**
+         * 设置Recv
+         *
+         * @param recvWorker recvWorker
+         */
         synchronized void setRecv(RecvWorker recvWorker) {
             this.recvWorker = recvWorker;
         }
@@ -736,6 +772,11 @@ public class QuorumCnxManager {
             return recvWorker;
         }
 
+        /**
+         * 判断是否finish
+         *
+         * @return 是否满足条件
+         */
         synchronized boolean finish() {
             if (JulLog.isDebugEnabled()) {
                 JulLog.debug("Calling finish for " + sid);
@@ -765,6 +806,12 @@ public class QuorumCnxManager {
             return running;
         }
 
+        /**
+         * 发送
+         *
+         * @param b 参数
+         * @throws IOException 异常
+         */
         synchronized void send(ByteBuffer b) throws IOException {
             byte[] msgBytes = new byte[b.capacity()];
             try {
@@ -853,6 +900,13 @@ public class QuorumCnxManager {
         DataInputStream din;
         final SendWorker sw;
 
+        /**
+         * 构造RecvWorker实例
+         *
+         * @param sock sock
+         * @param sid sid
+         * @param sw sw
+         */
         RecvWorker(Socket sock, Long sid, SendWorker sw) {
             super("RecvWorker:" + sid);
             this.sid = sid;

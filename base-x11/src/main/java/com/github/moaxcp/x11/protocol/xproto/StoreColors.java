@@ -14,10 +14,22 @@ public final class StoreColors implements OneWayRequest {
   private final int cmap;
   private final List<Coloritem> items;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取StoreColors
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static StoreColors readStoreColors(X11Input in) throws IOException {
     StoreColors.StoreColorsBuilder javaBuilder = StoreColors.builder();
     int javaStart = 1;
@@ -56,6 +68,11 @@ public final class StoreColors implements OneWayRequest {
     return 8 + XObject.sizeOf(items);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -67,10 +84,18 @@ public final class StoreColors implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private List<Coloritem> items;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8 + XObject.sizeOf(items);
     }
 
+    /**
+     * 构造StoreColorsBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     StoreColorsBuilder() {
     }
@@ -96,6 +121,11 @@ public final class StoreColors implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public StoreColors build() {
       return new StoreColors(this.cmap, this.items);
@@ -108,6 +138,12 @@ public final class StoreColors implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造StoreColors实例
+   *
+   * @param cmap cmap
+   * @param items items
+   */
   @java.lang.SuppressWarnings("all")
   StoreColors(final int cmap, final List<Coloritem> items) {
     if (items == null) {
@@ -117,16 +153,31 @@ public final class StoreColors implements OneWayRequest {
     this.items = items;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static StoreColors.StoreColorsBuilder builder() {
     return new StoreColors.StoreColorsBuilder();
   }
 
+  /**
+   * 获取Cmap
+   *
+   * @return 获取到的Cmap
+   */
   @java.lang.SuppressWarnings("all")
   public int getCmap() {
     return this.cmap;
   }
 
+  /**
+   * 获取Items
+   *
+   * @return 获取到的Items
+   */
   @java.lang.SuppressWarnings("all")
   public List<Coloritem> getItems() {
     return this.items;

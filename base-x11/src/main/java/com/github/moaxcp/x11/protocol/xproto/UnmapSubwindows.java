@@ -10,10 +10,22 @@ public final class UnmapSubwindows implements OneWayRequest {
   public static final byte OPCODE = 11;
   private final int window;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取UnmapSubwindows
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static UnmapSubwindows readUnmapSubwindows(X11Input in) throws IOException {
     UnmapSubwindows.UnmapSubwindowsBuilder javaBuilder = UnmapSubwindows.builder();
     byte[] pad1 = in.readPad(1);
@@ -36,6 +48,11 @@ public final class UnmapSubwindows implements OneWayRequest {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -45,10 +62,18 @@ public final class UnmapSubwindows implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int window;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造UnmapSubwindowsBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     UnmapSubwindowsBuilder() {
     }
@@ -62,6 +87,11 @@ public final class UnmapSubwindows implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public UnmapSubwindows build() {
       return new UnmapSubwindows(this.window);
@@ -74,16 +104,31 @@ public final class UnmapSubwindows implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造UnmapSubwindows实例
+   *
+   * @param window 窗口
+   */
   @java.lang.SuppressWarnings("all")
   UnmapSubwindows(final int window) {
     this.window = window;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static UnmapSubwindows.UnmapSubwindowsBuilder builder() {
     return new UnmapSubwindows.UnmapSubwindowsBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;

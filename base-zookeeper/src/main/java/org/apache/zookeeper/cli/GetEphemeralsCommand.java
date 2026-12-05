@@ -33,6 +33,9 @@ public class GetEphemeralsCommand extends CliCommand {
     private static Options options = new Options();
     private String[] args;
 
+    /**
+     * 构造GetEphemeralsCommand实例
+     */
     public GetEphemeralsCommand() {
         super("getEphemerals", "path");
     }

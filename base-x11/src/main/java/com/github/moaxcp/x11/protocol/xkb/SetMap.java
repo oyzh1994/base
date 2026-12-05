@@ -38,10 +38,22 @@ public final class SetMap implements OneWayRequest {
   private final List<KeyModMap> modmap;
   private final List<KeyVModMap> vmodmap;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Set映射
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetMap readSetMap(X11Input in) throws IOException {
     SetMap.SetMapBuilder javaBuilder = SetMap.builder();
     byte majorOpcode = in.readCard8();
@@ -226,6 +238,11 @@ public final class SetMap implements OneWayRequest {
     out.writePadAlign(getSize());
   }
 
+  /**
+   * 判断是否为PresentEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isPresentEnabled(MapPart... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -238,6 +255,11 @@ public final class SetMap implements OneWayRequest {
     return true;
   }
 
+  /**
+   * 判断是否为FlagsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isFlagsEnabled(SetMapFlags... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -255,6 +277,11 @@ public final class SetMap implements OneWayRequest {
     return 36 + (MapPart.KEY_TYPES.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(types) : 0) + (MapPart.KEY_SYMS.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(syms) : 0) + (MapPart.KEY_ACTIONS.isEnabled(Short.toUnsignedInt(present)) ? 1 * actionsCount.length : 0) + XObject.getSizeForPadAlign(4, (MapPart.KEY_ACTIONS.isEnabled(Short.toUnsignedInt(present)) ? 1 * actionsCount.length : 0)) + (MapPart.KEY_ACTIONS.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(actions) : 0) + (MapPart.KEY_BEHAVIORS.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(behaviors) : 0) + (MapPart.VIRTUAL_MODS.isEnabled(Short.toUnsignedInt(present)) ? 1 * vmods.length : 0) + XObject.getSizeForPadAlign(4, (MapPart.VIRTUAL_MODS.isEnabled(Short.toUnsignedInt(present)) ? 1 * vmods.length : 0)) + (MapPart.EXPLICIT_COMPONENTS.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(explicit) : 0) + (MapPart.MODIFIER_MAP.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(modmap) : 0) + (MapPart.VIRTUAL_MOD_MAP.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(vmodmap) : 0);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -314,6 +341,11 @@ public final class SetMap implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private List<KeyVModMap> vmodmap;
 
+    /**
+     * 判断是否为PresentEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isPresentEnabled(MapPart... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -326,6 +358,11 @@ public final class SetMap implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取presentEnable
+     *
+     * @return 结果集合
+     */
     public SetMap.SetMapBuilder presentEnable(MapPart... maskEnums) {
       for (MapPart m : maskEnums) {
         present((short) m.enableFor(present));
@@ -333,6 +370,11 @@ public final class SetMap implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取presentDisable
+     *
+     * @return 结果集合
+     */
     public SetMap.SetMapBuilder presentDisable(MapPart... maskEnums) {
       for (MapPart m : maskEnums) {
         present((short) m.disableFor(present));
@@ -340,6 +382,11 @@ public final class SetMap implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 判断是否为FlagsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isFlagsEnabled(SetMapFlags... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -352,6 +399,11 @@ public final class SetMap implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取flagsEnable
+     *
+     * @return 结果集合
+     */
     public SetMap.SetMapBuilder flagsEnable(SetMapFlags... maskEnums) {
       for (SetMapFlags m : maskEnums) {
         flags((short) m.enableFor(flags));
@@ -359,6 +411,11 @@ public final class SetMap implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取flagsDisable
+     *
+     * @return 结果集合
+     */
     public SetMap.SetMapBuilder flagsDisable(SetMapFlags... maskEnums) {
       for (SetMapFlags m : maskEnums) {
         flags((short) m.disableFor(flags));
@@ -366,64 +423,126 @@ public final class SetMap implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取types
+     *
+     * @param types types
+     * @return 结果集合
+     */
     public SetMap.SetMapBuilder types(List<SetKeyType> types) {
       this.types = types;
       presentEnable(MapPart.KEY_TYPES);
       return this;
     }
 
+    /**
+     * 获取syms
+     *
+     * @param syms syms
+     * @return 结果集合
+     */
     public SetMap.SetMapBuilder syms(List<KeySymMap> syms) {
       this.syms = syms;
       presentEnable(MapPart.KEY_SYMS);
       return this;
     }
 
+    /**
+     * 获取actions数量
+     *
+     * @param actionsCount actions数量
+     * @return 结果集合
+     */
     public SetMap.SetMapBuilder actionsCount(byte[] actionsCount) {
       this.actionsCount = actionsCount;
       presentEnable(MapPart.KEY_ACTIONS);
       return this;
     }
 
+    /**
+     * 获取actions
+     *
+     * @param actions actions
+     * @return 结果集合
+     */
     public SetMap.SetMapBuilder actions(List<ActionUnion> actions) {
       this.actions = actions;
       presentEnable(MapPart.KEY_ACTIONS);
       return this;
     }
 
+    /**
+     * 获取behaviors
+     *
+     * @param behaviors behaviors
+     * @return 结果集合
+     */
     public SetMap.SetMapBuilder behaviors(List<SetBehavior> behaviors) {
       this.behaviors = behaviors;
       presentEnable(MapPart.KEY_BEHAVIORS);
       return this;
     }
 
+    /**
+     * 获取vmods
+     *
+     * @param vmods vmods
+     * @return 结果集合
+     */
     public SetMap.SetMapBuilder vmods(byte[] vmods) {
       this.vmods = vmods;
       presentEnable(MapPart.VIRTUAL_MODS);
       return this;
     }
 
+    /**
+     * 获取explicit
+     *
+     * @param explicit explicit
+     * @return 结果集合
+     */
     public SetMap.SetMapBuilder explicit(List<SetExplicit> explicit) {
       this.explicit = explicit;
       presentEnable(MapPart.EXPLICIT_COMPONENTS);
       return this;
     }
 
+    /**
+     * 获取modmap
+     *
+     * @param modmap modmap
+     * @return 结果集合
+     */
     public SetMap.SetMapBuilder modmap(List<KeyModMap> modmap) {
       this.modmap = modmap;
       presentEnable(MapPart.MODIFIER_MAP);
       return this;
     }
 
+    /**
+     * 获取vmodmap
+     *
+     * @param vmodmap vmodmap
+     * @return 结果集合
+     */
     public SetMap.SetMapBuilder vmodmap(List<KeyVModMap> vmodmap) {
       this.vmodmap = vmodmap;
       presentEnable(MapPart.VIRTUAL_MOD_MAP);
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 36 + (MapPart.KEY_TYPES.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(types) : 0) + (MapPart.KEY_SYMS.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(syms) : 0) + (MapPart.KEY_ACTIONS.isEnabled(Short.toUnsignedInt(present)) ? 1 * actionsCount.length : 0) + XObject.getSizeForPadAlign(4, (MapPart.KEY_ACTIONS.isEnabled(Short.toUnsignedInt(present)) ? 1 * actionsCount.length : 0)) + (MapPart.KEY_ACTIONS.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(actions) : 0) + (MapPart.KEY_BEHAVIORS.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(behaviors) : 0) + (MapPart.VIRTUAL_MODS.isEnabled(Short.toUnsignedInt(present)) ? 1 * vmods.length : 0) + XObject.getSizeForPadAlign(4, (MapPart.VIRTUAL_MODS.isEnabled(Short.toUnsignedInt(present)) ? 1 * vmods.length : 0)) + (MapPart.EXPLICIT_COMPONENTS.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(explicit) : 0) + (MapPart.MODIFIER_MAP.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(modmap) : 0) + (MapPart.VIRTUAL_MOD_MAP.isEnabled(Short.toUnsignedInt(present)) ? XObject.sizeOf(vmodmap) : 0);
     }
 
+    /**
+     * 构造SetMapBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetMapBuilder() {
     }
@@ -581,6 +700,11 @@ public final class SetMap implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetMap build() {
       return new SetMap(this.deviceSpec, this.present, this.flags, this.minKeyCode, this.maxKeyCode, this.firstType, this.firstKeySym, this.totalSyms, this.firstKeyAction, this.firstKeyBehavior, this.nKeyBehaviors, this.firstKeyExplicit, this.nKeyExplicit, this.firstModMapKey, this.nModMapKeys, this.firstVModMapKey, this.nVModMapKeys, this.types, this.syms, this.actionsCount, this.actions, this.behaviors, this.vmods, this.explicit, this.modmap, this.vmodmap);
@@ -593,6 +717,36 @@ public final class SetMap implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造SetMap实例
+   *
+   * @param deviceSpec deviceSpec
+   * @param present present
+   * @param flags flags
+   * @param minKeyCode 最小值键代码
+   * @param maxKeyCode 最大值键代码
+   * @param firstType first类型
+   * @param firstKeySym first键Sym
+   * @param totalSyms 总数Syms
+   * @param firstKeyAction first键Action
+   * @param firstKeyBehavior first键Behavior
+   * @param nKeyBehaviors n键Behaviors
+   * @param firstKeyExplicit first键Explicit
+   * @param nKeyExplicit n键Explicit
+   * @param firstModMapKey firstMod映射键
+   * @param nModMapKeys nMod映射Keys
+   * @param firstVModMapKey firstVMod映射键
+   * @param nVModMapKeys nVMod映射Keys
+   * @param types types
+   * @param syms syms
+   * @param actionsCount actions数量
+   * @param actions actions
+   * @param behaviors behaviors
+   * @param vmods vmods
+   * @param explicit explicit
+   * @param modmap modmap
+   * @param vmodmap vmodmap
+   */
   @java.lang.SuppressWarnings("all")
   SetMap(final short deviceSpec, final short present, final short flags, final byte minKeyCode, final byte maxKeyCode, final byte firstType, final byte firstKeySym, final short totalSyms, final byte firstKeyAction, final byte firstKeyBehavior, final byte nKeyBehaviors, final byte firstKeyExplicit, final byte nKeyExplicit, final byte firstModMapKey, final byte nModMapKeys, final byte firstVModMapKey, final byte nVModMapKeys, final List<SetKeyType> types, final List<KeySymMap> syms, final byte[] actionsCount, final List<ActionUnion> actions, final List<SetBehavior> behaviors, final byte[] vmods, final List<SetExplicit> explicit, final List<KeyModMap> modmap, final List<KeyVModMap> vmodmap) {
     if (types == null) {
@@ -650,136 +804,271 @@ public final class SetMap implements OneWayRequest {
     this.vmodmap = vmodmap;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetMap.SetMapBuilder builder() {
     return new SetMap.SetMapBuilder();
   }
 
+  /**
+   * 获取DeviceSpec
+   *
+   * @return 获取到的DeviceSpec
+   */
   @java.lang.SuppressWarnings("all")
   public short getDeviceSpec() {
     return this.deviceSpec;
   }
 
+  /**
+   * 获取Present
+   *
+   * @return 获取到的Present
+   */
   @java.lang.SuppressWarnings("all")
   public short getPresent() {
     return this.present;
   }
 
+  /**
+   * 获取Flags
+   *
+   * @return 获取到的Flags
+   */
   @java.lang.SuppressWarnings("all")
   public short getFlags() {
     return this.flags;
   }
 
+  /**
+   * 获取最小值键代码
+   *
+   * @return 获取到的最小值键代码
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMinKeyCode() {
     return this.minKeyCode;
   }
 
+  /**
+   * 获取最大值键代码
+   *
+   * @return 获取到的最大值键代码
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMaxKeyCode() {
     return this.maxKeyCode;
   }
 
+  /**
+   * 获取First类型
+   *
+   * @return 获取到的First类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstType() {
     return this.firstType;
   }
 
+  /**
+   * 获取First键Sym
+   *
+   * @return 获取到的First键Sym
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstKeySym() {
     return this.firstKeySym;
   }
 
+  /**
+   * 获取总数Syms
+   *
+   * @return 获取到的总数Syms
+   */
   @java.lang.SuppressWarnings("all")
   public short getTotalSyms() {
     return this.totalSyms;
   }
 
+  /**
+   * 获取First键Action
+   *
+   * @return 获取到的First键Action
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstKeyAction() {
     return this.firstKeyAction;
   }
 
+  /**
+   * 获取First键Behavior
+   *
+   * @return 获取到的First键Behavior
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstKeyBehavior() {
     return this.firstKeyBehavior;
   }
 
+  /**
+   * 获取N键Behaviors
+   *
+   * @return 获取到的N键Behaviors
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNKeyBehaviors() {
     return this.nKeyBehaviors;
   }
 
+  /**
+   * 获取First键Explicit
+   *
+   * @return 获取到的First键Explicit
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstKeyExplicit() {
     return this.firstKeyExplicit;
   }
 
+  /**
+   * 获取N键Explicit
+   *
+   * @return 获取到的N键Explicit
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNKeyExplicit() {
     return this.nKeyExplicit;
   }
 
+  /**
+   * 获取FirstMod映射键
+   *
+   * @return 获取到的FirstMod映射键
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstModMapKey() {
     return this.firstModMapKey;
   }
 
+  /**
+   * 获取NMod映射Keys
+   *
+   * @return 获取到的NMod映射Keys
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNModMapKeys() {
     return this.nModMapKeys;
   }
 
+  /**
+   * 获取FirstVMod映射键
+   *
+   * @return 获取到的FirstVMod映射键
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstVModMapKey() {
     return this.firstVModMapKey;
   }
 
+  /**
+   * 获取NVMod映射Keys
+   *
+   * @return 获取到的NVMod映射Keys
+   */
   @java.lang.SuppressWarnings("all")
   public byte getNVModMapKeys() {
     return this.nVModMapKeys;
   }
 
+  /**
+   * 获取Types
+   *
+   * @return 获取到的Types
+   */
   @java.lang.SuppressWarnings("all")
   public List<SetKeyType> getTypes() {
     return this.types;
   }
 
+  /**
+   * 获取Syms
+   *
+   * @return 获取到的Syms
+   */
   @java.lang.SuppressWarnings("all")
   public List<KeySymMap> getSyms() {
     return this.syms;
   }
 
+  /**
+   * 获取Actions数量
+   *
+   * @return 获取到的Actions数量
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getActionsCount() {
     return this.actionsCount;
   }
 
+  /**
+   * 获取Actions
+   *
+   * @return 获取到的Actions
+   */
   @java.lang.SuppressWarnings("all")
   public List<ActionUnion> getActions() {
     return this.actions;
   }
 
+  /**
+   * 获取Behaviors
+   *
+   * @return 获取到的Behaviors
+   */
   @java.lang.SuppressWarnings("all")
   public List<SetBehavior> getBehaviors() {
     return this.behaviors;
   }
 
+  /**
+   * 获取Vmods
+   *
+   * @return 获取到的Vmods
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getVmods() {
     return this.vmods;
   }
 
+  /**
+   * 获取Explicit
+   *
+   * @return 获取到的Explicit
+   */
   @java.lang.SuppressWarnings("all")
   public List<SetExplicit> getExplicit() {
     return this.explicit;
   }
 
+  /**
+   * 获取Modmap
+   *
+   * @return 获取到的Modmap
+   */
   @java.lang.SuppressWarnings("all")
   public List<KeyModMap> getModmap() {
     return this.modmap;
   }
 
+  /**
+   * 获取Vmodmap
+   *
+   * @return 获取到的Vmodmap
+   */
   @java.lang.SuppressWarnings("all")
   public List<KeyVModMap> getVmodmap() {
     return this.vmodmap;

@@ -27,6 +27,11 @@ import java.nio.ByteBuffer;
 
 public class ByteBufferOutputStream extends OutputStream {
     ByteBuffer bb;
+    /**
+     * 构造ByteBufferOutputStream实例
+     *
+     * @param bb bb
+     */
     public ByteBufferOutputStream(ByteBuffer bb) {
         this.bb = bb;
     }
@@ -42,6 +47,13 @@ public class ByteBufferOutputStream extends OutputStream {
     public void write(byte[] b, int off, int len) throws IOException {
         bb.put(b, off, len);
     }
+    /**
+     * 执行record2字节缓冲区处理
+     *
+     * @param record 记录
+     * @param bb bb
+     * @throws IOException 异常
+     */
     static public void record2ByteBuffer(Record record, ByteBuffer bb)
     throws IOException {
         BinaryOutputArchive oa;

@@ -27,19 +27,40 @@ import org.apache.zookeeper.server.ZooKeeperServerBean;
 public class LeaderBean extends ZooKeeperServerBean implements LeaderMXBean {
     private final Leader leader;
 
+    /**
+     * 构造LeaderBean实例
+     *
+     * @param leader leader
+     * @param zks zks
+     */
     public LeaderBean(Leader leader, ZooKeeperServer zks) {
         super(zks);
         this.leader = leader;
     }
 
+    /**
+     * 获取名称
+     *
+     * @return 获取到的名称
+     */
     public String getName() {
         return "Leader";
     }
 
+    /**
+     * 获取当前ZXID
+     *
+     * @return 获取到的当前ZXID
+     */
     public String getCurrentZxid() {
         return "0x" + Long.toHexString(zks.getZxid());
     }
 
+    /**
+     * 获取follower信息
+     *
+     * @return 结果字符串
+     */
     public String followerInfo() {
         StringBuilder sb = new StringBuilder();
         for (LearnerHandler handler : leader.getLearners()) {

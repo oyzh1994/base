@@ -100,16 +100,31 @@ public final class DisplayName {
     return String.format("%s:%d.%d", Objects.toString(hostName, ""), displayNumber, screenNumber);
   }
 
+  /**
+   * 获取主机名称
+   *
+   * @return 获取到的主机名称
+   */
   @java.lang.SuppressWarnings("all")
   public String getHostName() {
     return this.hostName;
   }
 
+  /**
+   * 获取Display数值
+   *
+   * @return 获取到的Display数值
+   */
   @java.lang.SuppressWarnings("all")
   public int getDisplayNumber() {
     return this.displayNumber;
   }
 
+  /**
+   * 获取Screen数值
+   *
+   * @return 获取到的Screen数值
+   */
   @java.lang.SuppressWarnings("all")
   public int getScreenNumber() {
     return this.screenNumber;

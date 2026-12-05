@@ -127,6 +127,9 @@ public class Login {
         // you can decrease the interval of expiration of tickets (for example, to 3 minutes) by running :
         //  "modprinc -maxlife 3mins <principal>" in kadmin.
         t = new Thread(new Runnable() {
+            /**
+             * 执行运行逻辑
+             */
             public void run() {
                 JulLog.info("TGT refresh thread started.");
                 while (true) {  // renewal thread's main loop. if it exits from here, thread will exit.
@@ -260,6 +263,9 @@ public class Login {
         t.setDaemon(true);
     }
 
+    /**
+     * 启动线程IfNeeded
+     */
     public void startThreadIfNeeded() {
         // thread object 't' will be null if a refresh thread is not needed.
         if (t != null) {
@@ -267,6 +273,9 @@ public class Login {
         }
     }
 
+    /**
+     * 关闭
+     */
     public void shutdown() {
         if ((t != null) && (t.isAlive())) {
             t.interrupt();
@@ -278,14 +287,31 @@ public class Login {
         }
     }
 
+    /**
+     * 获取Subject
+     *
+     * @return 获取到的Subject
+     */
     public Subject getSubject() {
         return subject;
     }
 
+    /**
+     * 获取Login上下文名称
+     *
+     * @return 获取到的Login上下文名称
+     */
     public String getLoginContextName() {
         return loginContextName;
     }
 
+    /**
+     * 获取login
+     *
+     * @param loginContextName login上下文名称
+     * @return 处理结果
+     * @throws LoginException 异常
+     */
     private synchronized LoginContext login(final String loginContextName) throws LoginException {
         if (loginContextName == null) {
             throw new LoginException("loginContext name (JAAS file section header) was null. " +
@@ -299,6 +325,11 @@ public class Login {
         return loginContext;
     }
 
+    /**
+     * 获取Login上下文消息
+     *
+     * @return 获取到的Login上下文消息
+     */
     private String getLoginContextMessage() {
         if (zkConfig instanceof ZKClientConfig) {
             return ZKClientConfig.LOGIN_CONTEXT_NAME_KEY + "(=" + zkConfig.getProperty(
@@ -326,6 +357,11 @@ public class Login {
         }
     }
 
+    /**
+     * 获取TGT
+     *
+     * @return 获取到的TGT
+     */
     private synchronized KerberosTicket getTGT() {
         Set<KerberosTicket> tickets = subject.getPrivateCredentials(KerberosTicket.class);
         for(KerberosTicket ticket: tickets) {
@@ -339,6 +375,11 @@ public class Login {
         return null;
     }
 
+    /**
+     * 判断是否包含Sufficient时间Elapsed
+     *
+     * @return 是否满足条件
+     */
     private boolean hasSufficientTimeElapsed() {
         long now = Time.currentElapsedTime();
         if (now - getLastLogin() < MIN_TIME_BEFORE_RELOGIN ) {

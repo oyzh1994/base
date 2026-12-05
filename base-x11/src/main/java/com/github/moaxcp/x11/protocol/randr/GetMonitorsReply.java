@@ -15,6 +15,15 @@ public final class GetMonitorsReply implements XReply {
   private final int nOutputs;
   private final List<MonitorInfo> monitors;
 
+  /**
+   * 读取GetMonitorsReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetMonitorsReply readGetMonitorsReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     GetMonitorsReply.GetMonitorsReplyBuilder javaBuilder = GetMonitorsReply.builder();
     int length = in.readCard32();
@@ -59,6 +68,11 @@ public final class GetMonitorsReply implements XReply {
     return 32 + XObject.sizeOf(monitors);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -74,10 +88,18 @@ public final class GetMonitorsReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private List<MonitorInfo> monitors;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + XObject.sizeOf(monitors);
     }
 
+    /**
+     * 构造GetMonitorsReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetMonitorsReplyBuilder() {
     }
@@ -121,6 +143,11 @@ public final class GetMonitorsReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetMonitorsReply build() {
       return new GetMonitorsReply(this.sequenceNumber, this.timestamp, this.nOutputs, this.monitors);
@@ -133,6 +160,14 @@ public final class GetMonitorsReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetMonitorsReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param timestamp timestamp
+   * @param nOutputs nOutputs
+   * @param monitors monitors
+   */
   @java.lang.SuppressWarnings("all")
   GetMonitorsReply(final short sequenceNumber, final int timestamp, final int nOutputs, final List<MonitorInfo> monitors) {
     if (monitors == null) {
@@ -144,26 +179,51 @@ public final class GetMonitorsReply implements XReply {
     this.monitors = monitors;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetMonitorsReply.GetMonitorsReplyBuilder builder() {
     return new GetMonitorsReply.GetMonitorsReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Timestamp
+   *
+   * @return 获取到的Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getTimestamp() {
     return this.timestamp;
   }
 
+  /**
+   * 获取NOutputs
+   *
+   * @return 获取到的NOutputs
+   */
   @java.lang.SuppressWarnings("all")
   public int getNOutputs() {
     return this.nOutputs;
   }
 
+  /**
+   * 获取Monitors
+   *
+   * @return 获取到的Monitors
+   */
   @java.lang.SuppressWarnings("all")
   public List<MonitorInfo> getMonitors() {
     return this.monitors;

@@ -33,6 +33,15 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取NewKeyboardNotify事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static NewKeyboardNotifyEvent readNewKeyboardNotifyEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     NewKeyboardNotifyEvent.NewKeyboardNotifyEventBuilder javaBuilder = NewKeyboardNotifyEvent.builder();
     byte xkbType = in.readCard8();
@@ -83,6 +92,11 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     out.writePad(14);
   }
 
+  /**
+   * 判断是否为ChangedEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isChangedEnabled(NKNDetail... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -100,6 +114,11 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -135,6 +154,11 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private short changed;
 
+    /**
+     * 判断是否为ChangedEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isChangedEnabled(NKNDetail... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -147,6 +171,11 @@ public final class NewKeyboardNotifyEvent implements XEvent {
       return true;
     }
 
+    /**
+     * 获取changedEnable
+     *
+     * @return 处理结果
+     */
     public NewKeyboardNotifyEvent.NewKeyboardNotifyEventBuilder changedEnable(NKNDetail... maskEnums) {
       for (NKNDetail m : maskEnums) {
         changed((short) m.enableFor(changed));
@@ -154,6 +183,11 @@ public final class NewKeyboardNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取changedDisable
+     *
+     * @return 处理结果
+     */
     public NewKeyboardNotifyEvent.NewKeyboardNotifyEventBuilder changedDisable(NKNDetail... maskEnums) {
       for (NKNDetail m : maskEnums) {
         changed((short) m.disableFor(changed));
@@ -161,10 +195,18 @@ public final class NewKeyboardNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造NewKeyboardNotifyEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     NewKeyboardNotifyEventBuilder() {
     }
@@ -295,6 +337,11 @@ public final class NewKeyboardNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public NewKeyboardNotifyEvent build() {
       return new NewKeyboardNotifyEvent(this.firstEventOffset, this.sentEvent, this.xkbType, this.sequenceNumber, this.time, this.deviceID, this.oldDeviceID, this.minKeyCode, this.maxKeyCode, this.oldMinKeyCode, this.oldMaxKeyCode, this.requestMajor, this.requestMinor, this.changed);
@@ -307,6 +354,24 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造NewKeyboardNotifyEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param xkbType xkb类型
+   * @param sequenceNumber sequence数值
+   * @param time 时间
+   * @param deviceID device标识
+   * @param oldDeviceID 旧Device标识
+   * @param minKeyCode 最小值键代码
+   * @param maxKeyCode 最大值键代码
+   * @param oldMinKeyCode 旧最小值键代码
+   * @param oldMaxKeyCode 旧最大值键代码
+   * @param requestMajor 请求Major
+   * @param requestMinor 请求Minor
+   * @param changed changed
+   */
   @java.lang.SuppressWarnings("all")
   NewKeyboardNotifyEvent(final byte firstEventOffset, final boolean sentEvent, final byte xkbType, final short sequenceNumber, final int time, final byte deviceID, final byte oldDeviceID, final byte minKeyCode, final byte maxKeyCode, final byte oldMinKeyCode, final byte oldMaxKeyCode, final byte requestMajor, final byte requestMinor, final short changed) {
     this.firstEventOffset = firstEventOffset;
@@ -325,76 +390,151 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     this.changed = changed;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static NewKeyboardNotifyEvent.NewKeyboardNotifyEventBuilder builder() {
     return new NewKeyboardNotifyEvent.NewKeyboardNotifyEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Xkb类型
+   *
+   * @return 获取到的Xkb类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getXkbType() {
     return this.xkbType;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取时间
+   *
+   * @return 获取到的时间
+   */
   @java.lang.SuppressWarnings("all")
   public int getTime() {
     return this.time;
   }
 
+  /**
+   * 获取Device标识
+   *
+   * @return 获取到的Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceID() {
     return this.deviceID;
   }
 
+  /**
+   * 获取旧Device标识
+   *
+   * @return 获取到的旧Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getOldDeviceID() {
     return this.oldDeviceID;
   }
 
+  /**
+   * 获取最小值键代码
+   *
+   * @return 获取到的最小值键代码
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMinKeyCode() {
     return this.minKeyCode;
   }
 
+  /**
+   * 获取最大值键代码
+   *
+   * @return 获取到的最大值键代码
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMaxKeyCode() {
     return this.maxKeyCode;
   }
 
+  /**
+   * 获取旧最小值键代码
+   *
+   * @return 获取到的旧最小值键代码
+   */
   @java.lang.SuppressWarnings("all")
   public byte getOldMinKeyCode() {
     return this.oldMinKeyCode;
   }
 
+  /**
+   * 获取旧最大值键代码
+   *
+   * @return 获取到的旧最大值键代码
+   */
   @java.lang.SuppressWarnings("all")
   public byte getOldMaxKeyCode() {
     return this.oldMaxKeyCode;
   }
 
+  /**
+   * 获取请求Major
+   *
+   * @return 获取到的请求Major
+   */
   @java.lang.SuppressWarnings("all")
   public byte getRequestMajor() {
     return this.requestMajor;
   }
 
+  /**
+   * 获取请求Minor
+   *
+   * @return 获取到的请求Minor
+   */
   @java.lang.SuppressWarnings("all")
   public byte getRequestMinor() {
     return this.requestMinor;
   }
 
+  /**
+   * 获取Changed
+   *
+   * @return 获取到的Changed
+   */
   @java.lang.SuppressWarnings("all")
   public short getChanged() {
     return this.changed;

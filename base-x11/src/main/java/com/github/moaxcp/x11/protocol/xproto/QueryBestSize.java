@@ -14,14 +14,31 @@ public final class QueryBestSize implements TwoWayRequest<QueryBestSizeReply> {
   private final short width;
   private final short height;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<QueryBestSizeReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> QueryBestSizeReply.readQueryBestSizeReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取查询Best大小
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryBestSize readQueryBestSize(X11Input in) throws IOException {
     QueryBestSize.QueryBestSizeBuilder javaBuilder = QueryBestSize.builder();
     byte clazz = in.readCard8();
@@ -51,6 +68,11 @@ public final class QueryBestSize implements TwoWayRequest<QueryBestSizeReply> {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -66,20 +88,40 @@ public final class QueryBestSize implements TwoWayRequest<QueryBestSizeReply> {
     @java.lang.SuppressWarnings("all")
     private short height;
 
+    /**
+     * 获取clazz
+     *
+     * @param clazz clazz
+     * @return 处理结果
+     */
     public QueryBestSize.QueryBestSizeBuilder clazz(QueryShapeOf clazz) {
       this.clazz = (byte) clazz.getValue();
       return this;
     }
 
+    /**
+     * 获取clazz
+     *
+     * @param clazz clazz
+     * @return 处理结果
+     */
     public QueryBestSize.QueryBestSizeBuilder clazz(byte clazz) {
       this.clazz = clazz;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造QueryBestSizeBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryBestSizeBuilder() {
     }
@@ -111,6 +153,11 @@ public final class QueryBestSize implements TwoWayRequest<QueryBestSizeReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryBestSize build() {
       return new QueryBestSize(this.clazz, this.drawable, this.width, this.height);
@@ -123,6 +170,14 @@ public final class QueryBestSize implements TwoWayRequest<QueryBestSizeReply> {
     }
   }
 
+  /**
+   * 构造QueryBestSize实例
+   *
+   * @param clazz clazz
+   * @param drawable drawable
+   * @param width 宽度
+   * @param height 高度
+   */
   @java.lang.SuppressWarnings("all")
   QueryBestSize(final byte clazz, final int drawable, final short width, final short height) {
     this.clazz = clazz;
@@ -131,26 +186,51 @@ public final class QueryBestSize implements TwoWayRequest<QueryBestSizeReply> {
     this.height = height;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryBestSize.QueryBestSizeBuilder builder() {
     return new QueryBestSize.QueryBestSizeBuilder();
   }
 
+  /**
+   * 获取Clazz
+   *
+   * @return 获取到的Clazz
+   */
   @java.lang.SuppressWarnings("all")
   public byte getClazz() {
     return this.clazz;
   }
 
+  /**
+   * 获取Drawable
+   *
+   * @return 获取到的Drawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDrawable() {
     return this.drawable;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;

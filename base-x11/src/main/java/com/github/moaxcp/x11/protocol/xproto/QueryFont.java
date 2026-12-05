@@ -11,14 +11,31 @@ public final class QueryFont implements TwoWayRequest<QueryFontReply> {
   public static final byte OPCODE = 47;
   private final int font;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<QueryFontReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> QueryFontReply.readQueryFontReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取查询字体
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryFont readQueryFont(X11Input in) throws IOException {
     QueryFont.QueryFontBuilder javaBuilder = QueryFont.builder();
     byte[] pad1 = in.readPad(1);
@@ -41,6 +58,11 @@ public final class QueryFont implements TwoWayRequest<QueryFontReply> {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +72,18 @@ public final class QueryFont implements TwoWayRequest<QueryFontReply> {
     @java.lang.SuppressWarnings("all")
     private int font;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造QueryFontBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryFontBuilder() {
     }
@@ -67,6 +97,11 @@ public final class QueryFont implements TwoWayRequest<QueryFontReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryFont build() {
       return new QueryFont(this.font);
@@ -79,16 +114,31 @@ public final class QueryFont implements TwoWayRequest<QueryFontReply> {
     }
   }
 
+  /**
+   * 构造QueryFont实例
+   *
+   * @param font 字体
+   */
   @java.lang.SuppressWarnings("all")
   QueryFont(final int font) {
     this.font = font;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryFont.QueryFontBuilder builder() {
     return new QueryFont.QueryFontBuilder();
   }
 
+  /**
+   * 获取字体
+   *
+   * @return 获取到的字体
+   */
   @java.lang.SuppressWarnings("all")
   public int getFont() {
     return this.font;

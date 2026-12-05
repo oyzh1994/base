@@ -14,6 +14,9 @@ import java.util.List;
  */
 public class JsonTest2 {
 
+    /**
+     * 执行test2处理
+     */
     @Test
     public void test2() {
         JsonBean1 jb = new JsonBean1();
@@ -33,6 +36,9 @@ public class JsonTest2 {
         System.out.println(json1);
     }
 
+    /**
+     * 执行test3处理
+     */
     @Test
     public void test3() {
         String xx = """
@@ -57,6 +63,9 @@ public class JsonTest2 {
         System.out.println(o);
     }
 
+    /**
+     * 执行test4处理
+     */
     @Test
     public void test4() {
         String json = """

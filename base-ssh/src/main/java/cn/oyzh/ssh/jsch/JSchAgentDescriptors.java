@@ -8,9 +8,17 @@ public final class JSchAgentDescriptors {
 
     public static final String UNIX_IDENTITY_AGENT = JschUtil.UNIX_IDENTITY_AGENT;
 
+    /**
+     * 构造JSchAgentDescriptors实例
+     */
     private JSchAgentDescriptors() {
     }
 
+    /**
+     * 获取默认值IdentityAgent
+     *
+     * @return 结果字符串
+     */
     public static String defaultIdentityAgent() {
         return JschUtil.defaultIdentityAgent();
     }

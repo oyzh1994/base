@@ -19,6 +19,11 @@ import java.util.List;
  * @since 2025-09-05
  */
 public class ProxyUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private ProxyUtil() {
+    }
 
     /**
      * 实现SOCKS5协议握手（包括认证）

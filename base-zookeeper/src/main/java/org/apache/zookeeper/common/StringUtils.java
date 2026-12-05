@@ -23,6 +23,9 @@ import java.util.List;
 
 public class StringUtils {
 
+    /**
+     * 构造StringUtils实例
+     */
     private StringUtils() {/** non instantiable and non inheritable **/}
 
     /**

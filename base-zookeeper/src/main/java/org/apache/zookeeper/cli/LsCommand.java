@@ -43,10 +43,16 @@ public class LsCommand extends CliCommand {
         options.addOption("w", false, "watch");
     }
 
+    /**
+     * 构造LsCommand实例
+     */
     public LsCommand() {
         super("ls", "[-s] [-w] path");
     }
 
+    /**
+     * 打印Help
+     */
     private void printHelp() {
         HelpFormatter formatter = new HelpFormatter();
         formatter.printHelp("ls [options] path", options);
@@ -70,6 +76,12 @@ public class LsCommand extends CliCommand {
         return this;
     }
 
+    /**
+     * 执行retainCompatibility处理
+     *
+     * @param cmdArgs 命令参数
+     * @throws ParseException 异常
+     */
     private void retainCompatibility(String[] cmdArgs) throws ParseException {
         // get path [watch]
         if (args.length > 2) {
@@ -109,6 +121,12 @@ public class LsCommand extends CliCommand {
         return watch;
     }
 
+    /**
+     * 打印子级
+     *
+     * @param children 子级
+     * @return 结果字符串
+     */
     private String printChildren(List<String> children) {
         Collections.sort(children);
         StringBuilder sb = new StringBuilder();

@@ -11,10 +11,22 @@ public final class CreateRegionFromPicture implements OneWayRequest {
   private final int region;
   private final int picture;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取创建RegionFromPicture
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CreateRegionFromPicture readCreateRegionFromPicture(X11Input in) throws IOException {
     CreateRegionFromPicture.CreateRegionFromPictureBuilder javaBuilder = CreateRegionFromPicture.builder();
     byte majorOpcode = in.readCard8();
@@ -40,6 +52,11 @@ public final class CreateRegionFromPicture implements OneWayRequest {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -51,10 +68,18 @@ public final class CreateRegionFromPicture implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int picture;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造CreateRegionFromPictureBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CreateRegionFromPictureBuilder() {
     }
@@ -77,6 +102,11 @@ public final class CreateRegionFromPicture implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CreateRegionFromPicture build() {
       return new CreateRegionFromPicture(this.region, this.picture);
@@ -89,22 +119,43 @@ public final class CreateRegionFromPicture implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造CreateRegionFromPicture实例
+   *
+   * @param region region
+   * @param picture picture
+   */
   @java.lang.SuppressWarnings("all")
   CreateRegionFromPicture(final int region, final int picture) {
     this.region = region;
     this.picture = picture;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CreateRegionFromPicture.CreateRegionFromPictureBuilder builder() {
     return new CreateRegionFromPicture.CreateRegionFromPictureBuilder();
   }
 
+  /**
+   * 获取Region
+   *
+   * @return 获取到的Region
+   */
   @java.lang.SuppressWarnings("all")
   public int getRegion() {
     return this.region;
   }
 
+  /**
+   * 获取Picture
+   *
+   * @return 获取到的Picture
+   */
   @java.lang.SuppressWarnings("all")
   public int getPicture() {
     return this.picture;

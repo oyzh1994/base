@@ -100,6 +100,12 @@ public class SqliteStandardOperator extends JdbcStandardOperator {
         }
     }
 
+    /**
+     * 执行rebuild表处理
+     *
+     * @param connection 连接
+     * @throws SQLException 异常
+     */
     private void rebuildTable(JdbcConn connection) throws SQLException {
         try {
             connection.setAutoCommit(false);
@@ -113,6 +119,12 @@ public class SqliteStandardOperator extends JdbcStandardOperator {
         }
     }
 
+    /**
+     * 构建条件
+     *
+     * @param deleteParam 删除参数
+     * @return 结果字符串
+     */
     private String buildCondition(DeleteParam deleteParam) {
         if (deleteParam == null || CollectionUtil.isEmpty(deleteParam.getQueryParams())) {
             return "";

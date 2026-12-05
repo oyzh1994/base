@@ -25,12 +25,29 @@ public class JMap extends JCompType {
    
     static private int level = 0;
     
+    /**
+     * 获取级别
+     *
+     * @return 获取到的级别
+     */
     static private String getLevel() { return Integer.toString(level); }
     
+    /**
+     * 执行incr级别处理
+     */
     static private void incrLevel() { level++; }
     
+    /**
+     * 执行decr级别处理
+     */
     static private void decrLevel() { level--; }
     
+    /**
+     * 获取标识
+     *
+     * @param id 标识
+     * @return 获取到的标识
+     */
     static private String getId(String id) { return id+getLevel(); }
     
     private JType mKey;
@@ -44,15 +61,34 @@ public class JMap extends JCompType {
         mValue = t2;
     }
     
+    /**
+     * 获取Signature
+     *
+     * @return 获取到的Signature
+     */
     public String getSignature() {
         return "{" + mKey.getSignature() + mValue.getSignature() +"}";
     }
     
+    /**
+     * 获取genJavaCompareTo
+     *
+     * @param fname fname
+     * @return 结果字符串
+     */
     public String genJavaCompareTo(String fname) {
         return "    throw new UnsupportedOperationException(\"comparing "
             + fname + " is unimplemented\");\n";
     }
     
+    /**
+     * 获取genJava读取包装器
+     *
+     * @param fname fname
+     * @param tag tag
+     * @param decl decl
+     * @return 结果字符串
+     */
     public String genJavaReadWrapper(String fname, String tag, boolean decl) {
         StringBuilder ret = new StringBuilder("");
         if (decl) {
@@ -73,10 +109,24 @@ public class JMap extends JCompType {
         return ret.toString();
     }
     
+    /**
+     * 获取genJava读取方法
+     *
+     * @param fname fname
+     * @param tag tag
+     * @return 结果字符串
+     */
     public String genJavaReadMethod(String fname, String tag) {
         return genJavaReadWrapper(fname, tag, false);
     }
     
+    /**
+     * 获取genJava写入包装器
+     *
+     * @param fname fname
+     * @param tag tag
+     * @return 结果字符串
+     */
     public String genJavaWriteWrapper(String fname, String tag) {
         StringBuilder ret = new StringBuilder("    {\n");
         incrLevel();
@@ -95,10 +145,24 @@ public class JMap extends JCompType {
         return ret.toString();
     }
     
+    /**
+     * 获取genJava写入方法
+     *
+     * @param fname fname
+     * @param tag tag
+     * @return 结果字符串
+     */
     public String genJavaWriteMethod(String fname, String tag) {
         return genJavaWriteWrapper(fname, tag);
     }
 
+    /**
+     * 获取genCsharp写入包装器
+     *
+     * @param fname fname
+     * @param tag tag
+     * @return 结果字符串
+     */
     public String genCsharpWriteWrapper(String fname, int tag) {
         StringBuilder ret = new StringBuilder("    {\n");
         incrLevel();
@@ -117,10 +181,25 @@ public class JMap extends JCompType {
         return ret.toString();
     }
 
+    /**
+     * 获取genCsharp写入方法
+     *
+     * @param fname fname
+     * @param tag tag
+     * @return 结果字符串
+     */
     String genCsharpWriteMethod(String fname, int tag) {
         return genCsharpWriteWrapper(fname, tag);
     }
 
+    /**
+     * 获取genCsharp读取包装器
+     *
+     * @param fname fname
+     * @param tag tag
+     * @param decl decl
+     * @return 结果字符串
+     */
     public String genCsharpReadWrapper(String fname, int tag, boolean decl) {
         StringBuilder ret = new StringBuilder("");
         if (decl) {
@@ -143,6 +222,13 @@ public class JMap extends JCompType {
 
 
 
+    /**
+     * 获取genCsharp读取方法
+     *
+     * @param fname fname
+     * @param tag tag
+     * @return 结果字符串
+     */
     String genCsharpReadMethod(String fname, int tag) {
         return genCsharpReadWrapper(fname, tag, false);
     }

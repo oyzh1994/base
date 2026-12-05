@@ -15,6 +15,15 @@ public final class FetchRegionReply implements XReply {
   private final Rectangle extents;
   private final List<Rectangle> rectangles;
 
+  /**
+   * 读取FetchRegionReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static FetchRegionReply readFetchRegionReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     FetchRegionReply.FetchRegionReplyBuilder javaBuilder = FetchRegionReply.builder();
     int length = in.readCard32();
@@ -54,6 +63,11 @@ public final class FetchRegionReply implements XReply {
     return 32 + XObject.sizeOf(rectangles);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -67,10 +81,18 @@ public final class FetchRegionReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private List<Rectangle> rectangles;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + XObject.sizeOf(rectangles);
     }
 
+    /**
+     * 构造FetchRegionReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     FetchRegionReplyBuilder() {
     }
@@ -108,6 +130,11 @@ public final class FetchRegionReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public FetchRegionReply build() {
       return new FetchRegionReply(this.sequenceNumber, this.extents, this.rectangles);
@@ -120,6 +147,13 @@ public final class FetchRegionReply implements XReply {
     }
   }
 
+  /**
+   * 构造FetchRegionReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param extents extents
+   * @param rectangles rectangles
+   */
   @java.lang.SuppressWarnings("all")
   FetchRegionReply(final short sequenceNumber, final Rectangle extents, final List<Rectangle> rectangles) {
     if (extents == null) {
@@ -133,21 +167,41 @@ public final class FetchRegionReply implements XReply {
     this.rectangles = rectangles;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static FetchRegionReply.FetchRegionReplyBuilder builder() {
     return new FetchRegionReply.FetchRegionReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Extents
+   *
+   * @return 获取到的Extents
+   */
   @java.lang.SuppressWarnings("all")
   public Rectangle getExtents() {
     return this.extents;
   }
 
+  /**
+   * 获取Rectangles
+   *
+   * @return 获取到的Rectangles
+   */
   @java.lang.SuppressWarnings("all")
   public List<Rectangle> getRectangles() {
     return this.rectangles;

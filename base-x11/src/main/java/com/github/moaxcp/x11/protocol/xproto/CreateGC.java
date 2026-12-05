@@ -35,10 +35,22 @@ public final class CreateGC implements OneWayRequest {
   private final int dashes;
   private final int arcMode;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取创建GC
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CreateGC readCreateGC(X11Input in) throws IOException {
     CreateGC.CreateGCBuilder javaBuilder = CreateGC.builder();
     byte[] pad1 = in.readPad(1);
@@ -248,6 +260,11 @@ public final class CreateGC implements OneWayRequest {
     out.writePadAlign(getSize());
   }
 
+  /**
+   * 判断是否为值MaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isValueMaskEnabled(Gc... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -265,6 +282,11 @@ public final class CreateGC implements OneWayRequest {
     return 16 + (Gc.FUNCTION.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.PLANE_MASK.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.FOREGROUND.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.BACKGROUND.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.LINE_WIDTH.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.LINE_STYLE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.CAP_STYLE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.JOIN_STYLE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.FILL_STYLE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.FILL_RULE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.TILE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.STIPPLE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.TILE_STIPPLE_ORIGIN_X.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.TILE_STIPPLE_ORIGIN_Y.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.FONT.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.SUBWINDOW_MODE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.GRAPHICS_EXPOSURES.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.CLIP_ORIGIN_X.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.CLIP_ORIGIN_Y.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.CLIP_MASK.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.DASH_OFFSET.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.DASH_LIST.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.ARC_MODE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -324,11 +346,22 @@ public final class CreateGC implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int arcMode;
 
+    /**
+     * 获取值Mask
+     *
+     * @param valueMask 值Mask
+     * @return 处理结果
+     */
     private CreateGC.CreateGCBuilder valueMask(int valueMask) {
       this.valueMask = valueMask;
       return this;
     }
 
+    /**
+     * 判断是否为值MaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isValueMaskEnabled(Gc... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -341,6 +374,11 @@ public final class CreateGC implements OneWayRequest {
       return true;
     }
 
+    /**
+     * 获取值MaskEnable
+     *
+     * @return 处理结果
+     */
     private CreateGC.CreateGCBuilder valueMaskEnable(Gc... maskEnums) {
       for (Gc m : maskEnums) {
         valueMask((int) m.enableFor(valueMask));
@@ -348,6 +386,11 @@ public final class CreateGC implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取值MaskDisable
+     *
+     * @return 处理结果
+     */
     private CreateGC.CreateGCBuilder valueMaskDisable(Gc... maskEnums) {
       for (Gc m : maskEnums) {
         valueMask((int) m.disableFor(valueMask));
@@ -355,196 +398,390 @@ public final class CreateGC implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 获取function
+     *
+     * @param function function
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder function(int function) {
       this.function = function;
       valueMaskEnable(Gc.FUNCTION);
       return this;
     }
 
+    /**
+     * 获取function
+     *
+     * @param function function
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder function(Gx function) {
       this.function = (int) function.getValue();
       valueMaskEnable(Gc.FUNCTION);
       return this;
     }
 
+    /**
+     * 获取planeMask
+     *
+     * @param planeMask planeMask
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder planeMask(int planeMask) {
       this.planeMask = planeMask;
       valueMaskEnable(Gc.PLANE_MASK);
       return this;
     }
 
+    /**
+     * 获取foreground
+     *
+     * @param foreground foreground
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder foreground(int foreground) {
       this.foreground = foreground;
       valueMaskEnable(Gc.FOREGROUND);
       return this;
     }
 
+    /**
+     * 获取background
+     *
+     * @param background background
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder background(int background) {
       this.background = background;
       valueMaskEnable(Gc.BACKGROUND);
       return this;
     }
 
+    /**
+     * 获取行宽度
+     *
+     * @param lineWidth 行宽度
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder lineWidth(int lineWidth) {
       this.lineWidth = lineWidth;
       valueMaskEnable(Gc.LINE_WIDTH);
       return this;
     }
 
+    /**
+     * 获取行Style
+     *
+     * @param lineStyle 行Style
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder lineStyle(int lineStyle) {
       this.lineStyle = lineStyle;
       valueMaskEnable(Gc.LINE_STYLE);
       return this;
     }
 
+    /**
+     * 获取行Style
+     *
+     * @param lineStyle 行Style
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder lineStyle(LineStyle lineStyle) {
       this.lineStyle = (int) lineStyle.getValue();
       valueMaskEnable(Gc.LINE_STYLE);
       return this;
     }
 
+    /**
+     * 获取capStyle
+     *
+     * @param capStyle capStyle
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder capStyle(int capStyle) {
       this.capStyle = capStyle;
       valueMaskEnable(Gc.CAP_STYLE);
       return this;
     }
 
+    /**
+     * 获取capStyle
+     *
+     * @param capStyle capStyle
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder capStyle(CapStyle capStyle) {
       this.capStyle = (int) capStyle.getValue();
       valueMaskEnable(Gc.CAP_STYLE);
       return this;
     }
 
+    /**
+     * 拼接Style
+     *
+     * @param joinStyle joinStyle
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder joinStyle(int joinStyle) {
       this.joinStyle = joinStyle;
       valueMaskEnable(Gc.JOIN_STYLE);
       return this;
     }
 
+    /**
+     * 拼接Style
+     *
+     * @param joinStyle joinStyle
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder joinStyle(JoinStyle joinStyle) {
       this.joinStyle = (int) joinStyle.getValue();
       valueMaskEnable(Gc.JOIN_STYLE);
       return this;
     }
 
+    /**
+     * 获取fillStyle
+     *
+     * @param fillStyle fillStyle
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder fillStyle(int fillStyle) {
       this.fillStyle = fillStyle;
       valueMaskEnable(Gc.FILL_STYLE);
       return this;
     }
 
+    /**
+     * 获取fillStyle
+     *
+     * @param fillStyle fillStyle
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder fillStyle(FillStyle fillStyle) {
       this.fillStyle = (int) fillStyle.getValue();
       valueMaskEnable(Gc.FILL_STYLE);
       return this;
     }
 
+    /**
+     * 获取fill规则
+     *
+     * @param fillRule fill规则
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder fillRule(int fillRule) {
       this.fillRule = fillRule;
       valueMaskEnable(Gc.FILL_RULE);
       return this;
     }
 
+    /**
+     * 获取fill规则
+     *
+     * @param fillRule fill规则
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder fillRule(FillRule fillRule) {
       this.fillRule = (int) fillRule.getValue();
       valueMaskEnable(Gc.FILL_RULE);
       return this;
     }
 
+    /**
+     * 获取tile
+     *
+     * @param tile tile
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder tile(int tile) {
       this.tile = tile;
       valueMaskEnable(Gc.TILE);
       return this;
     }
 
+    /**
+     * 获取stipple
+     *
+     * @param stipple stipple
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder stipple(int stipple) {
       this.stipple = stipple;
       valueMaskEnable(Gc.STIPPLE);
       return this;
     }
 
+    /**
+     * 获取tileStippleX原始值
+     *
+     * @param tileStippleXOrigin tileStippleX原始值
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder tileStippleXOrigin(int tileStippleXOrigin) {
       this.tileStippleXOrigin = tileStippleXOrigin;
       valueMaskEnable(Gc.TILE_STIPPLE_ORIGIN_X);
       return this;
     }
 
+    /**
+     * 获取tileStippleY原始值
+     *
+     * @param tileStippleYOrigin tileStippleY原始值
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder tileStippleYOrigin(int tileStippleYOrigin) {
       this.tileStippleYOrigin = tileStippleYOrigin;
       valueMaskEnable(Gc.TILE_STIPPLE_ORIGIN_Y);
       return this;
     }
 
+    /**
+     * 获取字体
+     *
+     * @param font 字体
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder font(int font) {
       this.font = font;
       valueMaskEnable(Gc.FONT);
       return this;
     }
 
+    /**
+     * 获取subwindow模式
+     *
+     * @param subwindowMode subwindow模式
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder subwindowMode(int subwindowMode) {
       this.subwindowMode = subwindowMode;
       valueMaskEnable(Gc.SUBWINDOW_MODE);
       return this;
     }
 
+    /**
+     * 获取subwindow模式
+     *
+     * @param subwindowMode subwindow模式
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder subwindowMode(SubwindowMode subwindowMode) {
       this.subwindowMode = (int) subwindowMode.getValue();
       valueMaskEnable(Gc.SUBWINDOW_MODE);
       return this;
     }
 
+    /**
+     * 获取graphicsExposures
+     *
+     * @param graphicsExposures graphicsExposures
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder graphicsExposures(int graphicsExposures) {
       this.graphicsExposures = graphicsExposures;
       valueMaskEnable(Gc.GRAPHICS_EXPOSURES);
       return this;
     }
 
+    /**
+     * 获取clipX原始值
+     *
+     * @param clipXOrigin clipX原始值
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder clipXOrigin(int clipXOrigin) {
       this.clipXOrigin = clipXOrigin;
       valueMaskEnable(Gc.CLIP_ORIGIN_X);
       return this;
     }
 
+    /**
+     * 获取clipY原始值
+     *
+     * @param clipYOrigin clipY原始值
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder clipYOrigin(int clipYOrigin) {
       this.clipYOrigin = clipYOrigin;
       valueMaskEnable(Gc.CLIP_ORIGIN_Y);
       return this;
     }
 
+    /**
+     * 获取clipMask
+     *
+     * @param clipMask clipMask
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder clipMask(int clipMask) {
       this.clipMask = clipMask;
       valueMaskEnable(Gc.CLIP_MASK);
       return this;
     }
 
+    /**
+     * 获取dash偏移量
+     *
+     * @param dashOffset dash偏移量
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder dashOffset(int dashOffset) {
       this.dashOffset = dashOffset;
       valueMaskEnable(Gc.DASH_OFFSET);
       return this;
     }
 
+    /**
+     * 获取dashes
+     *
+     * @param dashes dashes
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder dashes(int dashes) {
       this.dashes = dashes;
       valueMaskEnable(Gc.DASH_LIST);
       return this;
     }
 
+    /**
+     * 获取arc模式
+     *
+     * @param arcMode arc模式
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder arcMode(int arcMode) {
       this.arcMode = arcMode;
       valueMaskEnable(Gc.ARC_MODE);
       return this;
     }
 
+    /**
+     * 获取arc模式
+     *
+     * @param arcMode arc模式
+     * @return 处理结果
+     */
     public CreateGC.CreateGCBuilder arcMode(ArcMode arcMode) {
       this.arcMode = (int) arcMode.getValue();
       valueMaskEnable(Gc.ARC_MODE);
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16 + (Gc.FUNCTION.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.PLANE_MASK.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.FOREGROUND.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.BACKGROUND.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.LINE_WIDTH.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.LINE_STYLE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.CAP_STYLE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.JOIN_STYLE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.FILL_STYLE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.FILL_RULE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.TILE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.STIPPLE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.TILE_STIPPLE_ORIGIN_X.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.TILE_STIPPLE_ORIGIN_Y.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.FONT.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.SUBWINDOW_MODE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.GRAPHICS_EXPOSURES.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.CLIP_ORIGIN_X.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.CLIP_ORIGIN_Y.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.CLIP_MASK.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.DASH_OFFSET.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.DASH_LIST.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0) + (Gc.ARC_MODE.isEnabled((int) (Integer.toUnsignedLong(valueMask))) ? 4 : 0);
     }
 
+    /**
+     * 构造CreateGCBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CreateGCBuilder() {
     }
@@ -567,6 +804,11 @@ public final class CreateGC implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CreateGC build() {
       return new CreateGC(this.cid, this.drawable, this.valueMask, this.function, this.planeMask, this.foreground, this.background, this.lineWidth, this.lineStyle, this.capStyle, this.joinStyle, this.fillStyle, this.fillRule, this.tile, this.stipple, this.tileStippleXOrigin, this.tileStippleYOrigin, this.font, this.subwindowMode, this.graphicsExposures, this.clipXOrigin, this.clipYOrigin, this.clipMask, this.dashOffset, this.dashes, this.arcMode);
@@ -579,6 +821,36 @@ public final class CreateGC implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造CreateGC实例
+   *
+   * @param cid cid
+   * @param drawable drawable
+   * @param valueMask 值Mask
+   * @param function function
+   * @param planeMask planeMask
+   * @param foreground foreground
+   * @param background background
+   * @param lineWidth 行宽度
+   * @param lineStyle 行Style
+   * @param capStyle capStyle
+   * @param joinStyle joinStyle
+   * @param fillStyle fillStyle
+   * @param fillRule fill规则
+   * @param tile tile
+   * @param stipple stipple
+   * @param tileStippleXOrigin tileStippleX原始值
+   * @param tileStippleYOrigin tileStippleY原始值
+   * @param font 字体
+   * @param subwindowMode subwindow模式
+   * @param graphicsExposures graphicsExposures
+   * @param clipXOrigin clipX原始值
+   * @param clipYOrigin clipY原始值
+   * @param clipMask clipMask
+   * @param dashOffset dash偏移量
+   * @param dashes dashes
+   * @param arcMode arc模式
+   */
   @java.lang.SuppressWarnings("all")
   CreateGC(final int cid, final int drawable, final int valueMask, final int function, final int planeMask, final int foreground, final int background, final int lineWidth, final int lineStyle, final int capStyle, final int joinStyle, final int fillStyle, final int fillRule, final int tile, final int stipple, final int tileStippleXOrigin, final int tileStippleYOrigin, final int font, final int subwindowMode, final int graphicsExposures, final int clipXOrigin, final int clipYOrigin, final int clipMask, final int dashOffset, final int dashes, final int arcMode) {
     this.cid = cid;
@@ -609,136 +881,271 @@ public final class CreateGC implements OneWayRequest {
     this.arcMode = arcMode;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CreateGC.CreateGCBuilder builder() {
     return new CreateGC.CreateGCBuilder();
   }
 
+  /**
+   * 获取Cid
+   *
+   * @return 获取到的Cid
+   */
   @java.lang.SuppressWarnings("all")
   public int getCid() {
     return this.cid;
   }
 
+  /**
+   * 获取Drawable
+   *
+   * @return 获取到的Drawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDrawable() {
     return this.drawable;
   }
 
+  /**
+   * 获取值Mask
+   *
+   * @return 获取到的值Mask
+   */
   @java.lang.SuppressWarnings("all")
   public int getValueMask() {
     return this.valueMask;
   }
 
+  /**
+   * 获取Function
+   *
+   * @return 获取到的Function
+   */
   @java.lang.SuppressWarnings("all")
   public int getFunction() {
     return this.function;
   }
 
+  /**
+   * 获取PlaneMask
+   *
+   * @return 获取到的PlaneMask
+   */
   @java.lang.SuppressWarnings("all")
   public int getPlaneMask() {
     return this.planeMask;
   }
 
+  /**
+   * 获取Foreground
+   *
+   * @return 获取到的Foreground
+   */
   @java.lang.SuppressWarnings("all")
   public int getForeground() {
     return this.foreground;
   }
 
+  /**
+   * 获取Background
+   *
+   * @return 获取到的Background
+   */
   @java.lang.SuppressWarnings("all")
   public int getBackground() {
     return this.background;
   }
 
+  /**
+   * 获取行宽度
+   *
+   * @return 获取到的行宽度
+   */
   @java.lang.SuppressWarnings("all")
   public int getLineWidth() {
     return this.lineWidth;
   }
 
+  /**
+   * 获取行Style
+   *
+   * @return 获取到的行Style
+   */
   @java.lang.SuppressWarnings("all")
   public int getLineStyle() {
     return this.lineStyle;
   }
 
+  /**
+   * 获取CapStyle
+   *
+   * @return 获取到的CapStyle
+   */
   @java.lang.SuppressWarnings("all")
   public int getCapStyle() {
     return this.capStyle;
   }
 
+  /**
+   * 获取JoinStyle
+   *
+   * @return 获取到的JoinStyle
+   */
   @java.lang.SuppressWarnings("all")
   public int getJoinStyle() {
     return this.joinStyle;
   }
 
+  /**
+   * 获取FillStyle
+   *
+   * @return 获取到的FillStyle
+   */
   @java.lang.SuppressWarnings("all")
   public int getFillStyle() {
     return this.fillStyle;
   }
 
+  /**
+   * 获取Fill规则
+   *
+   * @return 获取到的Fill规则
+   */
   @java.lang.SuppressWarnings("all")
   public int getFillRule() {
     return this.fillRule;
   }
 
+  /**
+   * 获取Tile
+   *
+   * @return 获取到的Tile
+   */
   @java.lang.SuppressWarnings("all")
   public int getTile() {
     return this.tile;
   }
 
+  /**
+   * 获取Stipple
+   *
+   * @return 获取到的Stipple
+   */
   @java.lang.SuppressWarnings("all")
   public int getStipple() {
     return this.stipple;
   }
 
+  /**
+   * 获取TileStippleX原始值
+   *
+   * @return 获取到的TileStippleX原始值
+   */
   @java.lang.SuppressWarnings("all")
   public int getTileStippleXOrigin() {
     return this.tileStippleXOrigin;
   }
 
+  /**
+   * 获取TileStippleY原始值
+   *
+   * @return 获取到的TileStippleY原始值
+   */
   @java.lang.SuppressWarnings("all")
   public int getTileStippleYOrigin() {
     return this.tileStippleYOrigin;
   }
 
+  /**
+   * 获取字体
+   *
+   * @return 获取到的字体
+   */
   @java.lang.SuppressWarnings("all")
   public int getFont() {
     return this.font;
   }
 
+  /**
+   * 获取Subwindow模式
+   *
+   * @return 获取到的Subwindow模式
+   */
   @java.lang.SuppressWarnings("all")
   public int getSubwindowMode() {
     return this.subwindowMode;
   }
 
+  /**
+   * 获取GraphicsExposures
+   *
+   * @return 获取到的GraphicsExposures
+   */
   @java.lang.SuppressWarnings("all")
   public int getGraphicsExposures() {
     return this.graphicsExposures;
   }
 
+  /**
+   * 获取ClipX原始值
+   *
+   * @return 获取到的ClipX原始值
+   */
   @java.lang.SuppressWarnings("all")
   public int getClipXOrigin() {
     return this.clipXOrigin;
   }
 
+  /**
+   * 获取ClipY原始值
+   *
+   * @return 获取到的ClipY原始值
+   */
   @java.lang.SuppressWarnings("all")
   public int getClipYOrigin() {
     return this.clipYOrigin;
   }
 
+  /**
+   * 获取ClipMask
+   *
+   * @return 获取到的ClipMask
+   */
   @java.lang.SuppressWarnings("all")
   public int getClipMask() {
     return this.clipMask;
   }
 
+  /**
+   * 获取Dash偏移量
+   *
+   * @return 获取到的Dash偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public int getDashOffset() {
     return this.dashOffset;
   }
 
+  /**
+   * 获取Dashes
+   *
+   * @return 获取到的Dashes
+   */
   @java.lang.SuppressWarnings("all")
   public int getDashes() {
     return this.dashes;
   }
 
+  /**
+   * 获取Arc模式
+   *
+   * @return 获取到的Arc模式
+   */
   @java.lang.SuppressWarnings("all")
   public int getArcMode() {
     return this.arcMode;

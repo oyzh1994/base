@@ -88,6 +88,11 @@ public class Learner {
     final ConcurrentHashMap<Long, ServerCnxn> pendingRevalidations =
         new ConcurrentHashMap<Long, ServerCnxn>();
 
+    /**
+     * 获取PendingRevalidations数量
+     *
+     * @return 获取到的PendingRevalidations数量
+     */
     public int getPendingRevalidationsCount() {
         return pendingRevalidations.size();
     }
@@ -571,6 +576,12 @@ public class Learner {
         }
     }
 
+    /**
+     * 执行revalidate处理
+     *
+     * @param qp qp
+     * @throws IOException 异常
+     */
     protected void revalidate(QuorumPacket qp) throws IOException {
         ByteArrayInputStream bis = new ByteArrayInputStream(qp
                 .getData());
@@ -593,6 +604,12 @@ public class Learner {
         }
     }
 
+    /**
+     * 执行ping处理
+     *
+     * @param qp qp
+     * @throws IOException 异常
+     */
     protected void ping(QuorumPacket qp) throws IOException {
         // Send back the ping with our session data
         ByteArrayOutputStream bos = new ByteArrayOutputStream();

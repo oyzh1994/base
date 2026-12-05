@@ -21,6 +21,9 @@ public final class CompactJarToolV2 {
      */
     private static final int DEFAULT_ZSTD_LEVEL = Zstd.maxCompressionLevel();
 
+    /**
+     * 构造CompactJarToolV2实例
+     */
     private CompactJarToolV2() {
     }
 

@@ -26,34 +26,74 @@ import org.apache.zookeeper.jmx.ZKMBeanInfo;
 public class DataTreeBean implements DataTreeMXBean, ZKMBeanInfo {
     DataTree dataTree;
 
+    /**
+     * 构造DataTreeBean实例
+     *
+     * @param dataTree 数据树
+     */
     public DataTreeBean(DataTree dataTree){
         this.dataTree = dataTree;
     }
 
+    /**
+     * 获取节点数量
+     *
+     * @return 获取到的节点数量
+     */
     public int getNodeCount() {
         return dataTree.getNodeCount();
     }
 
+    /**
+     * 获取approximate数据大小
+     *
+     * @return 处理结果
+     */
     public long approximateDataSize() {
         return dataTree.approximateDataSize();
     }
 
+    /**
+     * 统计Ephemerals
+     *
+     * @return 处理结果
+     */
     public int countEphemerals() {
         return dataTree.getEphemeralsCount();
     }
 
+    /**
+     * 获取Watch数量
+     *
+     * @return 获取到的Watch数量
+     */
     public int getWatchCount() {
         return dataTree.getWatchCount();
     }
 
+    /**
+     * 获取名称
+     *
+     * @return 获取到的名称
+     */
     public String getName() {
         return "InMemoryDataTree";
     }
 
+    /**
+     * 判断是否为Hidden
+     *
+     * @return 是否满足条件
+     */
     public boolean isHidden() {
         return false;
     }
 
+    /**
+     * 获取LastZXID
+     *
+     * @return 获取到的LastZXID
+     */
     public String getLastZxid() {
         return "0x" + Long.toHexString(dataTree.lastProcessedZxid);
     }

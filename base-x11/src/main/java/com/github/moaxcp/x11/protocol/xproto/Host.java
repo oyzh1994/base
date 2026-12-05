@@ -11,6 +11,13 @@ public final class Host implements XStruct {
   private final byte family;
   private final byte[] address;
 
+  /**
+   * 读取主机
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Host readHost(X11Input in) throws IOException {
     Host.HostBuilder javaBuilder = Host.builder();
     byte family = in.readCard8();
@@ -38,6 +45,11 @@ public final class Host implements XStruct {
     return 4 + 1 * address.length + XObject.getSizeForPadAlign(4, 1 * address.length);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -49,20 +61,40 @@ public final class Host implements XStruct {
     @java.lang.SuppressWarnings("all")
     private byte[] address;
 
+    /**
+     * 获取family
+     *
+     * @param family family
+     * @return 处理结果
+     */
     public Host.HostBuilder family(Family family) {
       this.family = (byte) family.getValue();
       return this;
     }
 
+    /**
+     * 获取family
+     *
+     * @param family family
+     * @return 处理结果
+     */
     public Host.HostBuilder family(byte family) {
       this.family = family;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 4 + 1 * address.length + XObject.getSizeForPadAlign(4, 1 * address.length);
     }
 
+    /**
+     * 构造HostBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     HostBuilder() {
     }
@@ -79,6 +111,11 @@ public final class Host implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Host build() {
       return new Host(this.family, this.address);
@@ -91,6 +128,12 @@ public final class Host implements XStruct {
     }
   }
 
+  /**
+   * 构造Host实例
+   *
+   * @param family family
+   * @param address 地址
+   */
   @java.lang.SuppressWarnings("all")
   Host(final byte family, final byte[] address) {
     if (address == null) {
@@ -100,16 +143,31 @@ public final class Host implements XStruct {
     this.address = address;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Host.HostBuilder builder() {
     return new Host.HostBuilder();
   }
 
+  /**
+   * 获取Family
+   *
+   * @return 获取到的Family
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFamily() {
     return this.family;
   }
 
+  /**
+   * 获取地址
+   *
+   * @return 获取到的地址
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getAddress() {
     return this.address;

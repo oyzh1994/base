@@ -13,6 +13,13 @@ public final class Pictdepth implements XStruct {
   private final byte depth;
   private final List<Pictvisual> visuals;
 
+  /**
+   * 读取Pictdepth
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Pictdepth readPictdepth(X11Input in) throws IOException {
     Pictdepth.PictdepthBuilder javaBuilder = Pictdepth.builder();
     byte depth = in.readCard8();
@@ -45,6 +52,11 @@ public final class Pictdepth implements XStruct {
     return 8 + XObject.sizeOf(visuals);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -56,10 +68,18 @@ public final class Pictdepth implements XStruct {
     @java.lang.SuppressWarnings("all")
     private List<Pictvisual> visuals;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8 + XObject.sizeOf(visuals);
     }
 
+    /**
+     * 构造PictdepthBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     PictdepthBuilder() {
     }
@@ -85,6 +105,11 @@ public final class Pictdepth implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Pictdepth build() {
       return new Pictdepth(this.depth, this.visuals);
@@ -97,6 +122,12 @@ public final class Pictdepth implements XStruct {
     }
   }
 
+  /**
+   * 构造Pictdepth实例
+   *
+   * @param depth depth
+   * @param visuals visuals
+   */
   @java.lang.SuppressWarnings("all")
   Pictdepth(final byte depth, final List<Pictvisual> visuals) {
     if (visuals == null) {
@@ -106,16 +137,31 @@ public final class Pictdepth implements XStruct {
     this.visuals = visuals;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Pictdepth.PictdepthBuilder builder() {
     return new Pictdepth.PictdepthBuilder();
   }
 
+  /**
+   * 获取Depth
+   *
+   * @return 获取到的Depth
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDepth() {
     return this.depth;
   }
 
+  /**
+   * 获取Visuals
+   *
+   * @return 获取到的Visuals
+   */
   @java.lang.SuppressWarnings("all")
   public List<Pictvisual> getVisuals() {
     return this.visuals;

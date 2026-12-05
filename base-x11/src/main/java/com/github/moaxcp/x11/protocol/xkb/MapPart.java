@@ -31,6 +31,11 @@ public enum MapPart implements IntValue {
 
   private int value;
 
+  /**
+   * 构造MapPart实例
+   *
+   * @param value 值
+   */
   MapPart(int value) {
     this.value = value;
   }
@@ -40,6 +45,12 @@ public enum MapPart implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static MapPart getByCode(int code) {
     return byCode.get(code);
   }

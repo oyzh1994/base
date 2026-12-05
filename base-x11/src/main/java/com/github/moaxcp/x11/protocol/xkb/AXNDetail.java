@@ -29,6 +29,11 @@ public enum AXNDetail implements IntValue {
 
   private int value;
 
+  /**
+   * 构造AXNDetail实例
+   *
+   * @param value 值
+   */
   AXNDetail(int value) {
     this.value = value;
   }
@@ -38,6 +43,12 @@ public enum AXNDetail implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static AXNDetail getByCode(int code) {
     return byCode.get(code);
   }

@@ -26,9 +26,14 @@ import java.util.UUID;
  * sqlite工具类
  *
  * @author oyzh
- * @since 2024-10-18
+ * @since 2026-10-21
  */
 public class SqliteUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private SqliteUtil() {
+    }
 
     /**
      * 包装标识符
@@ -235,6 +240,14 @@ public class SqliteUtil {
         JdbcHelper.execute(connection, "DROP TABLE " + wrap(backupName));
     }
 
+    /**
+     * 读取Columns
+     *
+     * @param connection 连接
+     * @param tableName 表名称
+     * @return 结果字符串
+     * @throws SQLException 异常
+     */
     private static Map<String, String> readColumns(JdbcConn connection, String tableName) throws SQLException {
         Map<String, String> columns = new LinkedHashMap<>();
         ResultSet resultSet = connection.getColumns(tableName, null);
@@ -247,6 +260,14 @@ public class SqliteUtil {
         return columns;
     }
 
+    /**
+     * 读取PrimaryKeys
+     *
+     * @param connection 连接
+     * @param tableName 表名称
+     * @return 结果字符串
+     * @throws SQLException 异常
+     */
     private static Set<String> readPrimaryKeys(JdbcConn connection, String tableName) throws SQLException {
         Set<String> primaryKeys = new LinkedHashSet<>();
         ResultSet resultSet = connection.getMetaData().getPrimaryKeys(null, null, tableName);
@@ -258,6 +279,12 @@ public class SqliteUtil {
         return primaryKeys;
     }
 
+    /**
+     * 获取primary键Names
+     *
+     * @param columns columns
+     * @return 结果字符串
+     */
     private static Set<String> primaryKeyNames(List<ColumnDefinition> columns) {
         Set<String> primaryKeys = new LinkedHashSet<>();
         for (ColumnDefinition column : columns) {
@@ -268,6 +295,12 @@ public class SqliteUtil {
         return primaryKeys;
     }
 
+    /**
+     * 规范化类型
+     *
+     * @param type 类型
+     * @return 结果字符串
+     */
     private static String normalizeType(String type) {
         if (type == null) {
             return "";
@@ -295,6 +328,12 @@ public class SqliteUtil {
         return normalized;
     }
 
+    /**
+     * 转换为字节数组
+     *
+     * @param bytes 字节数组
+     * @return 结果集合
+     */
     private static byte[] toByteArray(Byte[] bytes) {
         byte[] result = new byte[bytes.length];
         for (int index = 0; index < bytes.length; index++) {
@@ -303,6 +342,12 @@ public class SqliteUtil {
         return result;
     }
 
+    /**
+     * 转换为BlobLiteral
+     *
+     * @param bytes 字节数组
+     * @return 结果字符串
+     */
     private static String toBlobLiteral(byte[] bytes) {
         StringBuilder value = new StringBuilder("X'");
         for (byte data : bytes) {

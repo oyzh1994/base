@@ -10,6 +10,15 @@ public final class QueryCapabilitiesReply implements XReply {
   private final short sequenceNumber;
   private final int capabilities;
 
+  /**
+   * 读取查询CapabilitiesReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryCapabilitiesReply readQueryCapabilitiesReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     QueryCapabilitiesReply.QueryCapabilitiesReplyBuilder javaBuilder = QueryCapabilitiesReply.builder();
     int length = in.readCard32();
@@ -34,6 +43,11 @@ public final class QueryCapabilitiesReply implements XReply {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -45,10 +59,18 @@ public final class QueryCapabilitiesReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int capabilities;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造QueryCapabilitiesReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryCapabilitiesReplyBuilder() {
     }
@@ -71,6 +93,11 @@ public final class QueryCapabilitiesReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryCapabilitiesReply build() {
       return new QueryCapabilitiesReply(this.sequenceNumber, this.capabilities);
@@ -83,22 +110,43 @@ public final class QueryCapabilitiesReply implements XReply {
     }
   }
 
+  /**
+   * 构造QueryCapabilitiesReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param capabilities capabilities
+   */
   @java.lang.SuppressWarnings("all")
   QueryCapabilitiesReply(final short sequenceNumber, final int capabilities) {
     this.sequenceNumber = sequenceNumber;
     this.capabilities = capabilities;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryCapabilitiesReply.QueryCapabilitiesReplyBuilder builder() {
     return new QueryCapabilitiesReply.QueryCapabilitiesReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Capabilities
+   *
+   * @return 获取到的Capabilities
+   */
   @java.lang.SuppressWarnings("all")
   public int getCapabilities() {
     return this.capabilities;

@@ -45,6 +45,9 @@ public class SetQuotaCommand extends CliCommand {
     private String[] args;
     private CommandLine cl;
 
+    /**
+     * 构造SetQuotaCommand实例
+     */
     public SetQuotaCommand() {
         super("setquota", "-n|-b val path");
 
@@ -88,6 +91,18 @@ public class SetQuotaCommand extends CliCommand {
         return false;
     }
 
+    /**
+     * 创建Quota
+     *
+     * @param zk zk
+     * @param path 路径
+     * @param bytes 字节数组
+     * @param numNodes 数值Nodes
+     * @return 是否满足条件
+     * @throws KeeperException 异常
+     * @throws IOException 异常
+     * @throws InterruptedException 异常
+     */
     public static boolean createQuota(ZooKeeper zk, String path,
             long bytes, int numNodes)
             throws KeeperException, IOException, InterruptedException {
@@ -178,6 +193,14 @@ public class SetQuotaCommand extends CliCommand {
         return true;
     }
 
+    /**
+     * 检查If父级Quota
+     *
+     * @param zk zk
+     * @param path 路径
+     * @throws InterruptedException 异常
+     * @throws KeeperException 异常
+     */
     private static void checkIfParentQuota(ZooKeeper zk, String path)
             throws InterruptedException, KeeperException {
         final String[] splits = path.split("/");

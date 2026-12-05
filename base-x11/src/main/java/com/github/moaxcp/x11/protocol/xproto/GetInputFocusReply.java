@@ -11,6 +11,15 @@ public final class GetInputFocusReply implements XReply {
   private final short sequenceNumber;
   private final int focus;
 
+  /**
+   * 读取Get输入FocusReply
+   *
+   * @param revertTo revertTo
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetInputFocusReply readGetInputFocusReply(byte revertTo, short sequenceNumber, X11Input in) throws IOException {
     GetInputFocusReply.GetInputFocusReplyBuilder javaBuilder = GetInputFocusReply.builder();
     int length = in.readCard32();
@@ -36,6 +45,11 @@ public final class GetInputFocusReply implements XReply {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -49,20 +63,40 @@ public final class GetInputFocusReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int focus;
 
+    /**
+     * 获取revertTo
+     *
+     * @param revertTo revertTo
+     * @return 处理结果
+     */
     public GetInputFocusReply.GetInputFocusReplyBuilder revertTo(InputFocus revertTo) {
       this.revertTo = (byte) revertTo.getValue();
       return this;
     }
 
+    /**
+     * 获取revertTo
+     *
+     * @param revertTo revertTo
+     * @return 处理结果
+     */
     public GetInputFocusReply.GetInputFocusReplyBuilder revertTo(byte revertTo) {
       this.revertTo = revertTo;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造GetInputFocusReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetInputFocusReplyBuilder() {
     }
@@ -85,6 +119,11 @@ public final class GetInputFocusReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetInputFocusReply build() {
       return new GetInputFocusReply(this.revertTo, this.sequenceNumber, this.focus);
@@ -97,6 +136,13 @@ public final class GetInputFocusReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetInputFocusReply实例
+   *
+   * @param revertTo revertTo
+   * @param sequenceNumber sequence数值
+   * @param focus focus
+   */
   @java.lang.SuppressWarnings("all")
   GetInputFocusReply(final byte revertTo, final short sequenceNumber, final int focus) {
     this.revertTo = revertTo;
@@ -104,21 +150,41 @@ public final class GetInputFocusReply implements XReply {
     this.focus = focus;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetInputFocusReply.GetInputFocusReplyBuilder builder() {
     return new GetInputFocusReply.GetInputFocusReplyBuilder();
   }
 
+  /**
+   * 获取RevertTo
+   *
+   * @return 获取到的RevertTo
+   */
   @java.lang.SuppressWarnings("all")
   public byte getRevertTo() {
     return this.revertTo;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Focus
+   *
+   * @return 获取到的Focus
+   */
   @java.lang.SuppressWarnings("all")
   public int getFocus() {
     return this.focus;

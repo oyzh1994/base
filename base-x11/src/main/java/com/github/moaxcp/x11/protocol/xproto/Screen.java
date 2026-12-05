@@ -27,6 +27,13 @@ public final class Screen implements XStruct {
   private final byte rootDepth;
   private final List<Depth> allowedDepths;
 
+  /**
+   * 读取Screen
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Screen readScreen(X11Input in) throws IOException {
     Screen.ScreenBuilder javaBuilder = Screen.builder();
     int root = in.readCard32();
@@ -92,6 +99,11 @@ public final class Screen implements XStruct {
     }
   }
 
+  /**
+   * 判断是否为当前输入MasksEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isCurrentInputMasksEnabled(EventMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -109,6 +121,11 @@ public final class Screen implements XStruct {
     return 40 + XObject.sizeOf(allowedDepths);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -148,6 +165,11 @@ public final class Screen implements XStruct {
     @java.lang.SuppressWarnings("all")
     private List<Depth> allowedDepths;
 
+    /**
+     * 判断是否为当前输入MasksEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isCurrentInputMasksEnabled(EventMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -160,6 +182,11 @@ public final class Screen implements XStruct {
       return true;
     }
 
+    /**
+     * 获取当前输入MasksEnable
+     *
+     * @return 处理结果
+     */
     public Screen.ScreenBuilder currentInputMasksEnable(EventMask... maskEnums) {
       for (EventMask m : maskEnums) {
         currentInputMasks((int) m.enableFor(currentInputMasks));
@@ -167,6 +194,11 @@ public final class Screen implements XStruct {
       return this;
     }
 
+    /**
+     * 获取当前输入MasksDisable
+     *
+     * @return 处理结果
+     */
     public Screen.ScreenBuilder currentInputMasksDisable(EventMask... maskEnums) {
       for (EventMask m : maskEnums) {
         currentInputMasks((int) m.disableFor(currentInputMasks));
@@ -174,20 +206,40 @@ public final class Screen implements XStruct {
       return this;
     }
 
+    /**
+     * 获取backingStores
+     *
+     * @param backingStores backingStores
+     * @return 处理结果
+     */
     public Screen.ScreenBuilder backingStores(BackingStore backingStores) {
       this.backingStores = (byte) backingStores.getValue();
       return this;
     }
 
+    /**
+     * 获取backingStores
+     *
+     * @param backingStores backingStores
+     * @return 处理结果
+     */
     public Screen.ScreenBuilder backingStores(byte backingStores) {
       this.backingStores = backingStores;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 40 + XObject.sizeOf(allowedDepths);
     }
 
+    /**
+     * 构造ScreenBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ScreenBuilder() {
     }
@@ -330,6 +382,11 @@ public final class Screen implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Screen build() {
       return new Screen(this.root, this.defaultColormap, this.whitePixel, this.blackPixel, this.currentInputMasks, this.widthInPixels, this.heightInPixels, this.widthInMillimeters, this.heightInMillimeters, this.minInstalledMaps, this.maxInstalledMaps, this.rootVisual, this.backingStores, this.saveUnders, this.rootDepth, this.allowedDepths);
@@ -342,6 +399,26 @@ public final class Screen implements XStruct {
     }
   }
 
+  /**
+   * 构造Screen实例
+   *
+   * @param root 根
+   * @param defaultColormap 默认值Colormap
+   * @param whitePixel whitePixel
+   * @param blackPixel blackPixel
+   * @param currentInputMasks 当前输入Masks
+   * @param widthInPixels 宽度InPixels
+   * @param heightInPixels 高度InPixels
+   * @param widthInMillimeters 宽度InMillimeters
+   * @param heightInMillimeters 高度InMillimeters
+   * @param minInstalledMaps 最小值InstalledMaps
+   * @param maxInstalledMaps 最大值InstalledMaps
+   * @param rootVisual 根Visual
+   * @param backingStores backingStores
+   * @param saveUnders 保存Unders
+   * @param rootDepth 根Depth
+   * @param allowedDepths allowedDepths
+   */
   @java.lang.SuppressWarnings("all")
   Screen(final int root, final int defaultColormap, final int whitePixel, final int blackPixel, final int currentInputMasks, final short widthInPixels, final short heightInPixels, final short widthInMillimeters, final short heightInMillimeters, final short minInstalledMaps, final short maxInstalledMaps, final int rootVisual, final byte backingStores, final boolean saveUnders, final byte rootDepth, final List<Depth> allowedDepths) {
     if (allowedDepths == null) {
@@ -365,86 +442,171 @@ public final class Screen implements XStruct {
     this.allowedDepths = allowedDepths;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Screen.ScreenBuilder builder() {
     return new Screen.ScreenBuilder();
   }
 
+  /**
+   * 获取根
+   *
+   * @return 获取到的根
+   */
   @java.lang.SuppressWarnings("all")
   public int getRoot() {
     return this.root;
   }
 
+  /**
+   * 获取默认值Colormap
+   *
+   * @return 获取到的默认值Colormap
+   */
   @java.lang.SuppressWarnings("all")
   public int getDefaultColormap() {
     return this.defaultColormap;
   }
 
+  /**
+   * 获取WhitePixel
+   *
+   * @return 获取到的WhitePixel
+   */
   @java.lang.SuppressWarnings("all")
   public int getWhitePixel() {
     return this.whitePixel;
   }
 
+  /**
+   * 获取BlackPixel
+   *
+   * @return 获取到的BlackPixel
+   */
   @java.lang.SuppressWarnings("all")
   public int getBlackPixel() {
     return this.blackPixel;
   }
 
+  /**
+   * 获取当前输入Masks
+   *
+   * @return 获取到的当前输入Masks
+   */
   @java.lang.SuppressWarnings("all")
   public int getCurrentInputMasks() {
     return this.currentInputMasks;
   }
 
+  /**
+   * 获取宽度InPixels
+   *
+   * @return 获取到的宽度InPixels
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidthInPixels() {
     return this.widthInPixels;
   }
 
+  /**
+   * 获取高度InPixels
+   *
+   * @return 获取到的高度InPixels
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeightInPixels() {
     return this.heightInPixels;
   }
 
+  /**
+   * 获取宽度InMillimeters
+   *
+   * @return 获取到的宽度InMillimeters
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidthInMillimeters() {
     return this.widthInMillimeters;
   }
 
+  /**
+   * 获取高度InMillimeters
+   *
+   * @return 获取到的高度InMillimeters
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeightInMillimeters() {
     return this.heightInMillimeters;
   }
 
+  /**
+   * 获取最小值InstalledMaps
+   *
+   * @return 获取到的最小值InstalledMaps
+   */
   @java.lang.SuppressWarnings("all")
   public short getMinInstalledMaps() {
     return this.minInstalledMaps;
   }
 
+  /**
+   * 获取最大值InstalledMaps
+   *
+   * @return 获取到的最大值InstalledMaps
+   */
   @java.lang.SuppressWarnings("all")
   public short getMaxInstalledMaps() {
     return this.maxInstalledMaps;
   }
 
+  /**
+   * 获取根Visual
+   *
+   * @return 获取到的根Visual
+   */
   @java.lang.SuppressWarnings("all")
   public int getRootVisual() {
     return this.rootVisual;
   }
 
+  /**
+   * 获取BackingStores
+   *
+   * @return 获取到的BackingStores
+   */
   @java.lang.SuppressWarnings("all")
   public byte getBackingStores() {
     return this.backingStores;
   }
 
+  /**
+   * 判断是否为保存Unders
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSaveUnders() {
     return this.saveUnders;
   }
 
+  /**
+   * 获取根Depth
+   *
+   * @return 获取到的根Depth
+   */
   @java.lang.SuppressWarnings("all")
   public byte getRootDepth() {
     return this.rootDepth;
   }
 
+  /**
+   * 获取AllowedDepths
+   *
+   * @return 获取到的AllowedDepths
+   */
   @java.lang.SuppressWarnings("all")
   public List<Depth> getAllowedDepths() {
     return this.allowedDepths;

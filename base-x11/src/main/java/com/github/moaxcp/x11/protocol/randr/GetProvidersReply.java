@@ -11,6 +11,15 @@ public final class GetProvidersReply implements XReply {
   private final int timestamp;
   private final int[] providers;
 
+  /**
+   * 读取GetProvidersReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetProvidersReply readGetProvidersReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     GetProvidersReply.GetProvidersReplyBuilder javaBuilder = GetProvidersReply.builder();
     int length = in.readCard32();
@@ -47,6 +56,11 @@ public final class GetProvidersReply implements XReply {
     return 32 + 4 * providers.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -60,10 +74,18 @@ public final class GetProvidersReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int[] providers;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + 4 * providers.length;
     }
 
+    /**
+     * 构造GetProvidersReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetProvidersReplyBuilder() {
     }
@@ -98,6 +120,11 @@ public final class GetProvidersReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetProvidersReply build() {
       return new GetProvidersReply(this.sequenceNumber, this.timestamp, this.providers);
@@ -110,6 +137,13 @@ public final class GetProvidersReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetProvidersReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param timestamp timestamp
+   * @param providers providers
+   */
   @java.lang.SuppressWarnings("all")
   GetProvidersReply(final short sequenceNumber, final int timestamp, final int[] providers) {
     if (providers == null) {
@@ -120,21 +154,41 @@ public final class GetProvidersReply implements XReply {
     this.providers = providers;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetProvidersReply.GetProvidersReplyBuilder builder() {
     return new GetProvidersReply.GetProvidersReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Timestamp
+   *
+   * @return 获取到的Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getTimestamp() {
     return this.timestamp;
   }
 
+  /**
+   * 获取Providers
+   *
+   * @return 获取到的Providers
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getProviders() {
     return this.providers;

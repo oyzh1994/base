@@ -12,6 +12,11 @@ public final class RttEstimator {
     private long rttvarMs = 0;
     private boolean initialized = false;
 
+    /**
+     * 更新
+     *
+     * @param rttMs rttMs
+     */
     public void update(long rttMs) {
         if (rttMs <= 0) return;
         if (!initialized) {
@@ -25,10 +30,20 @@ public final class RttEstimator {
         srttMs = (7 * srttMs + rttMs) / 8;
     }
 
+    /**
+     * 获取SrttMs
+     *
+     * @return 获取到的SrttMs
+     */
     public long getSrttMs() {
         return srttMs;
     }
 
+    /**
+     * 获取RtoMs
+     *
+     * @return 获取到的RtoMs
+     */
     public long getRtoMs() {
         if (!initialized) return 1000;
         long rto = srttMs + 4 * rttvarMs;

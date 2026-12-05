@@ -10,6 +10,15 @@ public final class ListOutputPropertiesReply implements XReply {
   private final short sequenceNumber;
   private final int[] atoms;
 
+  /**
+   * 读取列表输出PropertiesReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static ListOutputPropertiesReply readListOutputPropertiesReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     ListOutputPropertiesReply.ListOutputPropertiesReplyBuilder javaBuilder = ListOutputPropertiesReply.builder();
     int length = in.readCard32();
@@ -43,6 +52,11 @@ public final class ListOutputPropertiesReply implements XReply {
     return 32 + 4 * atoms.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -54,10 +68,18 @@ public final class ListOutputPropertiesReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int[] atoms;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + 4 * atoms.length;
     }
 
+    /**
+     * 构造ListOutputPropertiesReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ListOutputPropertiesReplyBuilder() {
     }
@@ -83,6 +105,11 @@ public final class ListOutputPropertiesReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public ListOutputPropertiesReply build() {
       return new ListOutputPropertiesReply(this.sequenceNumber, this.atoms);
@@ -95,6 +122,12 @@ public final class ListOutputPropertiesReply implements XReply {
     }
   }
 
+  /**
+   * 构造ListOutputPropertiesReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param atoms atoms
+   */
   @java.lang.SuppressWarnings("all")
   ListOutputPropertiesReply(final short sequenceNumber, final int[] atoms) {
     if (atoms == null) {
@@ -104,16 +137,31 @@ public final class ListOutputPropertiesReply implements XReply {
     this.atoms = atoms;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static ListOutputPropertiesReply.ListOutputPropertiesReplyBuilder builder() {
     return new ListOutputPropertiesReply.ListOutputPropertiesReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Atoms
+   *
+   * @return 获取到的Atoms
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getAtoms() {
     return this.atoms;

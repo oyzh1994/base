@@ -11,10 +11,22 @@ public final class CreateRegionFromBorderClip implements OneWayRequest {
   private final int region;
   private final int window;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取创建RegionFromBorderClip
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static CreateRegionFromBorderClip readCreateRegionFromBorderClip(X11Input in) throws IOException {
     CreateRegionFromBorderClip.CreateRegionFromBorderClipBuilder javaBuilder = CreateRegionFromBorderClip.builder();
     byte majorOpcode = in.readCard8();
@@ -40,6 +52,11 @@ public final class CreateRegionFromBorderClip implements OneWayRequest {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -51,10 +68,18 @@ public final class CreateRegionFromBorderClip implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int window;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造CreateRegionFromBorderClipBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     CreateRegionFromBorderClipBuilder() {
     }
@@ -77,6 +102,11 @@ public final class CreateRegionFromBorderClip implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public CreateRegionFromBorderClip build() {
       return new CreateRegionFromBorderClip(this.region, this.window);
@@ -89,22 +119,43 @@ public final class CreateRegionFromBorderClip implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造CreateRegionFromBorderClip实例
+   *
+   * @param region region
+   * @param window 窗口
+   */
   @java.lang.SuppressWarnings("all")
   CreateRegionFromBorderClip(final int region, final int window) {
     this.region = region;
     this.window = window;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static CreateRegionFromBorderClip.CreateRegionFromBorderClipBuilder builder() {
     return new CreateRegionFromBorderClip.CreateRegionFromBorderClipBuilder();
   }
 
+  /**
+   * 获取Region
+   *
+   * @return 获取到的Region
+   */
   @java.lang.SuppressWarnings("all")
   public int getRegion() {
     return this.region;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;

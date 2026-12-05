@@ -77,6 +77,14 @@ public final class StatefulAnsiRenderer {
         initialized = false;
     }
 
+    /**
+     * 获取快照Rows
+     *
+     * @param framebuffer framebuffer
+     * @param width 宽度
+     * @param height 高度
+     * @return 结果字符串
+     */
     private static String[] snapshotRows(Framebuffer framebuffer, int width, int height) {
         String[] rows = new String[height];
         for (int row = 0; row < height; row++) {
@@ -109,6 +117,13 @@ public final class StatefulAnsiRenderer {
         return rows;
     }
 
+    /**
+     * 追加单元格
+     *
+     * @param line 行
+     * @param cps cps
+     * @return 处理结果
+     */
     private static int appendCell(StringBuilder line, int[] cps) {
         int before = line.length();
         for (int cp : cps) {

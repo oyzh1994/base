@@ -13,6 +13,13 @@ public final class OverlayRow implements XStruct {
   private final byte rowUnder;
   private final List<OverlayKey> keys;
 
+  /**
+   * 读取Overlay行
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static OverlayRow readOverlayRow(X11Input in) throws IOException {
     OverlayRow.OverlayRowBuilder javaBuilder = OverlayRow.builder();
     byte rowUnder = in.readCard8();
@@ -43,6 +50,11 @@ public final class OverlayRow implements XStruct {
     return 4 + XObject.sizeOf(keys);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -54,10 +66,18 @@ public final class OverlayRow implements XStruct {
     @java.lang.SuppressWarnings("all")
     private List<OverlayKey> keys;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 4 + XObject.sizeOf(keys);
     }
 
+    /**
+     * 构造OverlayRowBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     OverlayRowBuilder() {
     }
@@ -83,6 +103,11 @@ public final class OverlayRow implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public OverlayRow build() {
       return new OverlayRow(this.rowUnder, this.keys);
@@ -95,6 +120,12 @@ public final class OverlayRow implements XStruct {
     }
   }
 
+  /**
+   * 构造OverlayRow实例
+   *
+   * @param rowUnder 行Under
+   * @param keys keys
+   */
   @java.lang.SuppressWarnings("all")
   OverlayRow(final byte rowUnder, final List<OverlayKey> keys) {
     if (keys == null) {
@@ -104,16 +135,31 @@ public final class OverlayRow implements XStruct {
     this.keys = keys;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static OverlayRow.OverlayRowBuilder builder() {
     return new OverlayRow.OverlayRowBuilder();
   }
 
+  /**
+   * 获取行Under
+   *
+   * @return 获取到的行Under
+   */
   @java.lang.SuppressWarnings("all")
   public byte getRowUnder() {
     return this.rowUnder;
   }
 
+  /**
+   * 获取Keys
+   *
+   * @return 获取到的Keys
+   */
   @java.lang.SuppressWarnings("all")
   public List<OverlayKey> getKeys() {
     return this.keys;

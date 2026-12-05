@@ -34,6 +34,15 @@ public final class GetNamesReply implements XReply {
   private final List<KeyAlias> keyAliases;
   private final int[] radioGroupNames;
 
+  /**
+   * 读取GetNamesReply
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetNamesReply readGetNamesReply(byte deviceID, short sequenceNumber, X11Input in) throws IOException {
     GetNamesReply.GetNamesReplyBuilder javaBuilder = GetNamesReply.builder();
     int length = in.readCard32();
@@ -219,6 +228,11 @@ public final class GetNamesReply implements XReply {
     out.writePadAlign(getSize());
   }
 
+  /**
+   * 判断是否为WhichEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isWhichEnabled(NameDetail... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -236,6 +250,11 @@ public final class GetNamesReply implements XReply {
     return 32 + (NameDetail.KEYCODES.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 : 0) + (NameDetail.GEOMETRY.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 : 0) + (NameDetail.SYMBOLS.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 : 0) + (NameDetail.PHYS_SYMBOLS.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 : 0) + (NameDetail.TYPES.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 : 0) + (NameDetail.COMPAT.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 : 0) + (NameDetail.KEY_TYPE_NAMES.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 * typeNames.length : 0) + (NameDetail.K_T_LEVEL_NAMES.isEnabled((int) (Integer.toUnsignedLong(which))) ? 1 * nLevelsPerType.length : 0) + XObject.getSizeForPadAlign(4, (NameDetail.K_T_LEVEL_NAMES.isEnabled((int) (Integer.toUnsignedLong(which))) ? 1 * nLevelsPerType.length : 0)) + (NameDetail.K_T_LEVEL_NAMES.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 * ktLevelNames.length : 0) + (NameDetail.INDICATOR_NAMES.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 * indicatorNames.length : 0) + (NameDetail.VIRTUAL_MOD_NAMES.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 * virtualModNames.length : 0) + (NameDetail.GROUP_NAMES.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 * groups.length : 0) + (NameDetail.KEY_NAMES.isEnabled((int) (Integer.toUnsignedLong(which))) ? XObject.sizeOf(keyNames) : 0) + (NameDetail.KEY_ALIASES.isEnabled((int) (Integer.toUnsignedLong(which))) ? XObject.sizeOf(keyAliases) : 0) + (NameDetail.R_G_NAMES.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 * radioGroupNames.length : 0);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -287,6 +306,11 @@ public final class GetNamesReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int[] radioGroupNames;
 
+    /**
+     * 判断是否为WhichEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isWhichEnabled(NameDetail... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -299,6 +323,11 @@ public final class GetNamesReply implements XReply {
       return true;
     }
 
+    /**
+     * 获取whichEnable
+     *
+     * @return 处理结果
+     */
     public GetNamesReply.GetNamesReplyBuilder whichEnable(NameDetail... maskEnums) {
       for (NameDetail m : maskEnums) {
         which((int) m.enableFor(which));
@@ -306,6 +335,11 @@ public final class GetNamesReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取whichDisable
+     *
+     * @return 处理结果
+     */
     public GetNamesReply.GetNamesReplyBuilder whichDisable(NameDetail... maskEnums) {
       for (NameDetail m : maskEnums) {
         which((int) m.disableFor(which));
@@ -313,100 +347,198 @@ public final class GetNamesReply implements XReply {
       return this;
     }
 
+    /**
+     * 获取keycodes名称
+     *
+     * @param keycodesName keycodes名称
+     * @return 处理结果
+     */
     public GetNamesReply.GetNamesReplyBuilder keycodesName(int keycodesName) {
       this.keycodesName = keycodesName;
       whichEnable(NameDetail.KEYCODES);
       return this;
     }
 
+    /**
+     * 获取geometry名称
+     *
+     * @param geometryName geometry名称
+     * @return 处理结果
+     */
     public GetNamesReply.GetNamesReplyBuilder geometryName(int geometryName) {
       this.geometryName = geometryName;
       whichEnable(NameDetail.GEOMETRY);
       return this;
     }
 
+    /**
+     * 获取symbols名称
+     *
+     * @param symbolsName symbols名称
+     * @return 处理结果
+     */
     public GetNamesReply.GetNamesReplyBuilder symbolsName(int symbolsName) {
       this.symbolsName = symbolsName;
       whichEnable(NameDetail.SYMBOLS);
       return this;
     }
 
+    /**
+     * 获取physSymbols名称
+     *
+     * @param physSymbolsName physSymbols名称
+     * @return 处理结果
+     */
     public GetNamesReply.GetNamesReplyBuilder physSymbolsName(int physSymbolsName) {
       this.physSymbolsName = physSymbolsName;
       whichEnable(NameDetail.PHYS_SYMBOLS);
       return this;
     }
 
+    /**
+     * 获取types名称
+     *
+     * @param typesName types名称
+     * @return 处理结果
+     */
     public GetNamesReply.GetNamesReplyBuilder typesName(int typesName) {
       this.typesName = typesName;
       whichEnable(NameDetail.TYPES);
       return this;
     }
 
+    /**
+     * 获取compat名称
+     *
+     * @param compatName compat名称
+     * @return 处理结果
+     */
     public GetNamesReply.GetNamesReplyBuilder compatName(int compatName) {
       this.compatName = compatName;
       whichEnable(NameDetail.COMPAT);
       return this;
     }
 
+    /**
+     * 获取类型Names
+     *
+     * @param typeNames 类型Names
+     * @return 处理结果
+     */
     public GetNamesReply.GetNamesReplyBuilder typeNames(int[] typeNames) {
       this.typeNames = typeNames;
       whichEnable(NameDetail.KEY_TYPE_NAMES);
       return this;
     }
 
+    /**
+     * 获取nLevelsPer类型
+     *
+     * @param nLevelsPerType nLevelsPer类型
+     * @return 处理结果
+     */
     public GetNamesReply.GetNamesReplyBuilder nLevelsPerType(byte[] nLevelsPerType) {
       this.nLevelsPerType = nLevelsPerType;
       whichEnable(NameDetail.K_T_LEVEL_NAMES);
       return this;
     }
 
+    /**
+     * 获取kt级别Names
+     *
+     * @param ktLevelNames kt级别Names
+     * @return 处理结果
+     */
     public GetNamesReply.GetNamesReplyBuilder ktLevelNames(int[] ktLevelNames) {
       this.ktLevelNames = ktLevelNames;
       whichEnable(NameDetail.K_T_LEVEL_NAMES);
       return this;
     }
 
+    /**
+     * 获取indicatorNames
+     *
+     * @param indicatorNames indicatorNames
+     * @return 处理结果
+     */
     public GetNamesReply.GetNamesReplyBuilder indicatorNames(int[] indicatorNames) {
       this.indicatorNames = indicatorNames;
       whichEnable(NameDetail.INDICATOR_NAMES);
       return this;
     }
 
+    /**
+     * 获取virtualModNames
+     *
+     * @param virtualModNames virtualModNames
+     * @return 处理结果
+     */
     public GetNamesReply.GetNamesReplyBuilder virtualModNames(int[] virtualModNames) {
       this.virtualModNames = virtualModNames;
       whichEnable(NameDetail.VIRTUAL_MOD_NAMES);
       return this;
     }
 
+    /**
+     * 获取groups
+     *
+     * @param groups groups
+     * @return 处理结果
+     */
     public GetNamesReply.GetNamesReplyBuilder groups(int[] groups) {
       this.groups = groups;
       whichEnable(NameDetail.GROUP_NAMES);
       return this;
     }
 
+    /**
+     * 获取键Names
+     *
+     * @param keyNames 键Names
+     * @return 处理结果
+     */
     public GetNamesReply.GetNamesReplyBuilder keyNames(List<KeyName> keyNames) {
       this.keyNames = keyNames;
       whichEnable(NameDetail.KEY_NAMES);
       return this;
     }
 
+    /**
+     * 获取键Aliases
+     *
+     * @param keyAliases 键Aliases
+     * @return 处理结果
+     */
     public GetNamesReply.GetNamesReplyBuilder keyAliases(List<KeyAlias> keyAliases) {
       this.keyAliases = keyAliases;
       whichEnable(NameDetail.KEY_ALIASES);
       return this;
     }
 
+    /**
+     * 获取radio组Names
+     *
+     * @param radioGroupNames radio组Names
+     * @return 处理结果
+     */
     public GetNamesReply.GetNamesReplyBuilder radioGroupNames(int[] radioGroupNames) {
       this.radioGroupNames = radioGroupNames;
       whichEnable(NameDetail.R_G_NAMES);
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + (NameDetail.KEYCODES.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 : 0) + (NameDetail.GEOMETRY.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 : 0) + (NameDetail.SYMBOLS.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 : 0) + (NameDetail.PHYS_SYMBOLS.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 : 0) + (NameDetail.TYPES.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 : 0) + (NameDetail.COMPAT.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 : 0) + (NameDetail.KEY_TYPE_NAMES.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 * typeNames.length : 0) + (NameDetail.K_T_LEVEL_NAMES.isEnabled((int) (Integer.toUnsignedLong(which))) ? 1 * nLevelsPerType.length : 0) + XObject.getSizeForPadAlign(4, (NameDetail.K_T_LEVEL_NAMES.isEnabled((int) (Integer.toUnsignedLong(which))) ? 1 * nLevelsPerType.length : 0)) + (NameDetail.K_T_LEVEL_NAMES.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 * ktLevelNames.length : 0) + (NameDetail.INDICATOR_NAMES.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 * indicatorNames.length : 0) + (NameDetail.VIRTUAL_MOD_NAMES.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 * virtualModNames.length : 0) + (NameDetail.GROUP_NAMES.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 * groups.length : 0) + (NameDetail.KEY_NAMES.isEnabled((int) (Integer.toUnsignedLong(which))) ? XObject.sizeOf(keyNames) : 0) + (NameDetail.KEY_ALIASES.isEnabled((int) (Integer.toUnsignedLong(which))) ? XObject.sizeOf(keyAliases) : 0) + (NameDetail.R_G_NAMES.isEnabled((int) (Integer.toUnsignedLong(which))) ? 4 * radioGroupNames.length : 0);
     }
 
+    /**
+     * 构造GetNamesReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetNamesReplyBuilder() {
     }
@@ -474,6 +606,11 @@ public final class GetNamesReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetNamesReply build() {
       return new GetNamesReply(this.deviceID, this.sequenceNumber, this.which, this.minKeyCode, this.maxKeyCode, this.firstKey, this.nKTLevels, this.keycodesName, this.geometryName, this.symbolsName, this.physSymbolsName, this.typesName, this.compatName, this.typeNames, this.nLevelsPerType, this.ktLevelNames, this.indicatorNames, this.virtualModNames, this.groups, this.keyNames, this.keyAliases, this.radioGroupNames);
@@ -486,6 +623,32 @@ public final class GetNamesReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetNamesReply实例
+   *
+   * @param deviceID device标识
+   * @param sequenceNumber sequence数值
+   * @param which which
+   * @param minKeyCode 最小值键代码
+   * @param maxKeyCode 最大值键代码
+   * @param firstKey first键
+   * @param nKTLevels nKTLevels
+   * @param keycodesName keycodes名称
+   * @param geometryName geometry名称
+   * @param symbolsName symbols名称
+   * @param physSymbolsName physSymbols名称
+   * @param typesName types名称
+   * @param compatName compat名称
+   * @param typeNames 类型Names
+   * @param nLevelsPerType nLevelsPer类型
+   * @param ktLevelNames kt级别Names
+   * @param indicatorNames indicatorNames
+   * @param virtualModNames virtualModNames
+   * @param groups groups
+   * @param keyNames 键Names
+   * @param keyAliases 键Aliases
+   * @param radioGroupNames radio组Names
+   */
   @java.lang.SuppressWarnings("all")
   GetNamesReply(final byte deviceID, final short sequenceNumber, final int which, final byte minKeyCode, final byte maxKeyCode, final byte firstKey, final short nKTLevels, final int keycodesName, final int geometryName, final int symbolsName, final int physSymbolsName, final int typesName, final int compatName, final int[] typeNames, final byte[] nLevelsPerType, final int[] ktLevelNames, final int[] indicatorNames, final int[] virtualModNames, final int[] groups, final List<KeyName> keyNames, final List<KeyAlias> keyAliases, final int[] radioGroupNames) {
     if (typeNames == null) {
@@ -539,116 +702,231 @@ public final class GetNamesReply implements XReply {
     this.radioGroupNames = radioGroupNames;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetNamesReply.GetNamesReplyBuilder builder() {
     return new GetNamesReply.GetNamesReplyBuilder();
   }
 
+  /**
+   * 获取Device标识
+   *
+   * @return 获取到的Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceID() {
     return this.deviceID;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Which
+   *
+   * @return 获取到的Which
+   */
   @java.lang.SuppressWarnings("all")
   public int getWhich() {
     return this.which;
   }
 
+  /**
+   * 获取最小值键代码
+   *
+   * @return 获取到的最小值键代码
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMinKeyCode() {
     return this.minKeyCode;
   }
 
+  /**
+   * 获取最大值键代码
+   *
+   * @return 获取到的最大值键代码
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMaxKeyCode() {
     return this.maxKeyCode;
   }
 
+  /**
+   * 获取First键
+   *
+   * @return 获取到的First键
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstKey() {
     return this.firstKey;
   }
 
+  /**
+   * 获取NKTLevels
+   *
+   * @return 获取到的NKTLevels
+   */
   @java.lang.SuppressWarnings("all")
   public short getNKTLevels() {
     return this.nKTLevels;
   }
 
+  /**
+   * 获取Keycodes名称
+   *
+   * @return 获取到的Keycodes名称
+   */
   @java.lang.SuppressWarnings("all")
   public int getKeycodesName() {
     return this.keycodesName;
   }
 
+  /**
+   * 获取Geometry名称
+   *
+   * @return 获取到的Geometry名称
+   */
   @java.lang.SuppressWarnings("all")
   public int getGeometryName() {
     return this.geometryName;
   }
 
+  /**
+   * 获取Symbols名称
+   *
+   * @return 获取到的Symbols名称
+   */
   @java.lang.SuppressWarnings("all")
   public int getSymbolsName() {
     return this.symbolsName;
   }
 
+  /**
+   * 获取PhysSymbols名称
+   *
+   * @return 获取到的PhysSymbols名称
+   */
   @java.lang.SuppressWarnings("all")
   public int getPhysSymbolsName() {
     return this.physSymbolsName;
   }
 
+  /**
+   * 获取Types名称
+   *
+   * @return 获取到的Types名称
+   */
   @java.lang.SuppressWarnings("all")
   public int getTypesName() {
     return this.typesName;
   }
 
+  /**
+   * 获取Compat名称
+   *
+   * @return 获取到的Compat名称
+   */
   @java.lang.SuppressWarnings("all")
   public int getCompatName() {
     return this.compatName;
   }
 
+  /**
+   * 获取类型Names
+   *
+   * @return 获取到的类型Names
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getTypeNames() {
     return this.typeNames;
   }
 
+  /**
+   * 获取NLevelsPer类型
+   *
+   * @return 获取到的NLevelsPer类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getNLevelsPerType() {
     return this.nLevelsPerType;
   }
 
+  /**
+   * 获取Kt级别Names
+   *
+   * @return 获取到的Kt级别Names
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getKtLevelNames() {
     return this.ktLevelNames;
   }
 
+  /**
+   * 获取IndicatorNames
+   *
+   * @return 获取到的IndicatorNames
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getIndicatorNames() {
     return this.indicatorNames;
   }
 
+  /**
+   * 获取VirtualModNames
+   *
+   * @return 获取到的VirtualModNames
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getVirtualModNames() {
     return this.virtualModNames;
   }
 
+  /**
+   * 获取Groups
+   *
+   * @return 获取到的Groups
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getGroups() {
     return this.groups;
   }
 
+  /**
+   * 获取键Names
+   *
+   * @return 获取到的键Names
+   */
   @java.lang.SuppressWarnings("all")
   public List<KeyName> getKeyNames() {
     return this.keyNames;
   }
 
+  /**
+   * 获取键Aliases
+   *
+   * @return 获取到的键Aliases
+   */
   @java.lang.SuppressWarnings("all")
   public List<KeyAlias> getKeyAliases() {
     return this.keyAliases;
   }
 
+  /**
+   * 获取Radio组Names
+   *
+   * @return 获取到的Radio组Names
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getRadioGroupNames() {
     return this.radioGroupNames;

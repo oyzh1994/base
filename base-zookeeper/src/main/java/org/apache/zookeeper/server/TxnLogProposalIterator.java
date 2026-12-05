@@ -52,10 +52,6 @@ public class TxnLogProposalIterator implements Iterator<Proposal> {
         return hasNext;
     }
 
-    /**
-     * Proposal returned by this iterator has request part set to null, since
-     * it is not used for follower sync-up.
-     */
     @Override
     public Proposal next() {
 
@@ -106,9 +102,17 @@ public class TxnLogProposalIterator implements Iterator<Proposal> {
         }
     }
 
+    /**
+     * 构造TxnLogProposalIterator实例
+     */
     private TxnLogProposalIterator() {
     }
 
+    /**
+     * 构造TxnLogProposalIterator实例
+     *
+     * @param itr itr
+     */
     public TxnLogProposalIterator(TxnIterator itr) {
         if (itr != null) {
             this.itr = itr;

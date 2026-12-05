@@ -12,6 +12,13 @@ public final class ScreenSize implements XStruct {
   private final short mwidth;
   private final short mheight;
 
+  /**
+   * 读取Screen大小
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ScreenSize readScreenSize(X11Input in) throws IOException {
     ScreenSize.ScreenSizeBuilder javaBuilder = ScreenSize.builder();
     short width = in.readCard16();
@@ -38,6 +45,11 @@ public final class ScreenSize implements XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -53,10 +65,18 @@ public final class ScreenSize implements XStruct {
     @java.lang.SuppressWarnings("all")
     private short mheight;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造ScreenSizeBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ScreenSizeBuilder() {
     }
@@ -97,6 +117,11 @@ public final class ScreenSize implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ScreenSize build() {
       return new ScreenSize(this.width, this.height, this.mwidth, this.mheight);
@@ -109,6 +134,14 @@ public final class ScreenSize implements XStruct {
     }
   }
 
+  /**
+   * 构造ScreenSize实例
+   *
+   * @param width 宽度
+   * @param height 高度
+   * @param mwidth mwidth
+   * @param mheight mheight
+   */
   @java.lang.SuppressWarnings("all")
   ScreenSize(final short width, final short height, final short mwidth, final short mheight) {
     this.width = width;
@@ -117,26 +150,51 @@ public final class ScreenSize implements XStruct {
     this.mheight = mheight;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ScreenSize.ScreenSizeBuilder builder() {
     return new ScreenSize.ScreenSizeBuilder();
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;
   }
 
+  /**
+   * 获取Mwidth
+   *
+   * @return 获取到的Mwidth
+   */
   @java.lang.SuppressWarnings("all")
   public short getMwidth() {
     return this.mwidth;
   }
 
+  /**
+   * 获取Mheight
+   *
+   * @return 获取到的Mheight
+   */
   @java.lang.SuppressWarnings("all")
   public short getMheight() {
     return this.mheight;

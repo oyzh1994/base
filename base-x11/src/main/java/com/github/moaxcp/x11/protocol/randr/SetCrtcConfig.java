@@ -18,14 +18,31 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
   private final short rotation;
   private final int[] outputs;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<SetCrtcConfigReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> SetCrtcConfigReply.readSetCrtcConfigReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetCrtc配置
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetCrtcConfig readSetCrtcConfig(X11Input in) throws IOException {
     SetCrtcConfig.SetCrtcConfigBuilder javaBuilder = SetCrtcConfig.builder();
     int javaStart = 1;
@@ -79,6 +96,11 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
     out.writePadAlign(getSize());
   }
 
+  /**
+   * 判断是否为RotationEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isRotationEnabled(Rotation... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -96,6 +118,11 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
     return 28 + 4 * outputs.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -119,6 +146,11 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
     @java.lang.SuppressWarnings("all")
     private int[] outputs;
 
+    /**
+     * 判断是否为RotationEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isRotationEnabled(Rotation... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -131,6 +163,11 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
       return true;
     }
 
+    /**
+     * 获取rotationEnable
+     *
+     * @return 结果集合
+     */
     public SetCrtcConfig.SetCrtcConfigBuilder rotationEnable(Rotation... maskEnums) {
       for (Rotation m : maskEnums) {
         rotation((short) m.enableFor(rotation));
@@ -138,6 +175,11 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
       return this;
     }
 
+    /**
+     * 获取rotationDisable
+     *
+     * @return 结果集合
+     */
     public SetCrtcConfig.SetCrtcConfigBuilder rotationDisable(Rotation... maskEnums) {
       for (Rotation m : maskEnums) {
         rotation((short) m.disableFor(rotation));
@@ -145,10 +187,18 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 28 + 4 * outputs.length;
     }
 
+    /**
+     * 构造SetCrtcConfigBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetCrtcConfigBuilder() {
     }
@@ -228,6 +278,11 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetCrtcConfig build() {
       return new SetCrtcConfig(this.crtc, this.timestamp, this.configTimestamp, this.x, this.y, this.mode, this.rotation, this.outputs);
@@ -240,6 +295,18 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
     }
   }
 
+  /**
+   * 构造SetCrtcConfig实例
+   *
+   * @param crtc crtc
+   * @param timestamp timestamp
+   * @param configTimestamp 配置Timestamp
+   * @param x 参数
+   * @param y 参数
+   * @param mode 模式
+   * @param rotation rotation
+   * @param outputs outputs
+   */
   @java.lang.SuppressWarnings("all")
   SetCrtcConfig(final int crtc, final int timestamp, final int configTimestamp, final short x, final short y, final int mode, final short rotation, final int[] outputs) {
     if (outputs == null) {
@@ -255,46 +322,91 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
     this.outputs = outputs;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetCrtcConfig.SetCrtcConfigBuilder builder() {
     return new SetCrtcConfig.SetCrtcConfigBuilder();
   }
 
+  /**
+   * 获取Crtc
+   *
+   * @return 获取到的Crtc
+   */
   @java.lang.SuppressWarnings("all")
   public int getCrtc() {
     return this.crtc;
   }
 
+  /**
+   * 获取Timestamp
+   *
+   * @return 获取到的Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getTimestamp() {
     return this.timestamp;
   }
 
+  /**
+   * 获取配置Timestamp
+   *
+   * @return 获取到的配置Timestamp
+   */
   @java.lang.SuppressWarnings("all")
   public int getConfigTimestamp() {
     return this.configTimestamp;
   }
 
+  /**
+   * 获取X
+   *
+   * @return 获取到的X
+   */
   @java.lang.SuppressWarnings("all")
   public short getX() {
     return this.x;
   }
 
+  /**
+   * 获取Y
+   *
+   * @return 获取到的Y
+   */
   @java.lang.SuppressWarnings("all")
   public short getY() {
     return this.y;
   }
 
+  /**
+   * 获取模式
+   *
+   * @return 获取到的模式
+   */
   @java.lang.SuppressWarnings("all")
   public int getMode() {
     return this.mode;
   }
 
+  /**
+   * 获取Rotation
+   *
+   * @return 获取到的Rotation
+   */
   @java.lang.SuppressWarnings("all")
   public short getRotation() {
     return this.rotation;
   }
 
+  /**
+   * 获取Outputs
+   *
+   * @return 获取到的Outputs
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getOutputs() {
     return this.outputs;

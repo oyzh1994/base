@@ -37,11 +37,21 @@ public class JdbcDialectParityTest {
 
     private Path databaseDir;
 
+    /**
+     * 初始化测试环境
+     *
+     * @throws IOException 异常
+     */
     @Before
     public void setUp() throws IOException {
         this.databaseDir = Files.createTempDirectory("base-store-parity-");
     }
 
+    /**
+     * 清理测试环境
+     *
+     * @throws IOException 异常
+     */
     @After
     public void tearDown() throws IOException {
         JdbcManager.destroy();
@@ -50,6 +60,11 @@ public class JdbcDialectParityTest {
         }
     }
 
+    /**
+     * 执行dynamicSchemaCrudBehaveSame处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void dynamicSchemaAndCrudBehaveTheSame() throws Exception {
         List<String> h2Result = this.exerciseDialect(
@@ -59,6 +74,15 @@ public class JdbcDialectParityTest {
         assertEquals(h2Result, sqliteResult);
     }
 
+    /**
+     * 获取exerciseDialect
+     *
+     * @param dialect dialect
+     * @param database 数据库
+     * @param h2 h2
+     * @return 结果字符串
+     * @throws Exception 异常
+     */
     private List<String> exerciseDialect(JdbcDialect dialect, Path database, boolean h2) throws Exception {
         JdbcManager.destroy();
         this.createLegacyTable(database, h2);
@@ -95,6 +119,13 @@ public class JdbcDialectParityTest {
         return snapshot;
     }
 
+    /**
+     * 创建Legacy表
+     *
+     * @param database 数据库
+     * @param h2 h2
+     * @throws Exception 异常
+     */
     private void createLegacyTable(Path database, boolean h2) throws Exception {
         String url = h2
                 ? "jdbc:h2:file:" + database + ";DB_CLOSE_DELAY=0;DB_CLOSE_ON_EXIT=FALSE"
@@ -116,6 +147,11 @@ public class JdbcDialectParityTest {
         }
     }
 
+    /**
+     * 删除Quietly
+     *
+     * @param path 路径
+     */
     private void deleteQuietly(Path path) {
         try {
             Files.deleteIfExists(path);
@@ -138,9 +174,20 @@ public class JdbcDialectParityTest {
 
         private long count;
 
+        /**
+         * 构造ParityRecord实例
+         */
         public ParityRecord() {
         }
 
+        /**
+         * 构造ParityRecord实例
+         *
+         * @param id 标识
+         * @param name 名称
+         * @param code 代码
+         * @param count 数量
+         */
         public ParityRecord(long id, String name, String code, long count) {
             this.id = id;
             this.name = name;
@@ -173,6 +220,14 @@ public class JdbcDialectParityTest {
         }
     }
 
+    /**
+     * 获取列
+     *
+     * @param name 名称
+     * @param type 类型
+     * @param primaryKey primary键
+     * @return 处理结果
+     */
     private static ColumnDefinition column(String name, String type, boolean primaryKey) {
         ColumnDefinition definition = new ColumnDefinition();
         definition.setColumnName(name);

@@ -49,6 +49,12 @@ public class AtomicFileOutputStream extends FilterOutputStream {
     private final File origFile;
     private final File tmpFile;
 
+    /**
+     * 构造AtomicFileOutputStream实例
+     *
+     * @param f f
+     * @throws FileNotFoundException 异常
+     */
     public AtomicFileOutputStream(File f) throws FileNotFoundException {
         // Code unfortunately must be duplicated below since we can't assign
         // anything

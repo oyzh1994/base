@@ -15,6 +15,13 @@ public final class SASetMods implements ActionUnion, XStruct {
   private final byte vmodsHigh;
   private final byte vmodsLow;
 
+  /**
+   * 读取SASetMods
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SASetMods readSASetMods(X11Input in) throws IOException {
     SASetMods.SASetModsBuilder javaBuilder = SASetMods.builder();
     byte type = in.readCard8();
@@ -44,6 +51,11 @@ public final class SASetMods implements ActionUnion, XStruct {
     out.writePad(2);
   }
 
+  /**
+   * 判断是否为FlagsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isFlagsEnabled(Sa... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -56,6 +68,11 @@ public final class SASetMods implements ActionUnion, XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为MaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isMaskEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -68,6 +85,11 @@ public final class SASetMods implements ActionUnion, XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为RealModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isRealModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -80,6 +102,11 @@ public final class SASetMods implements ActionUnion, XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为VmodsHighEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isVmodsHighEnabled(VModsHigh... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -92,6 +119,11 @@ public final class SASetMods implements ActionUnion, XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为VmodsLowEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isVmodsLowEnabled(VModsLow... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -109,6 +141,11 @@ public final class SASetMods implements ActionUnion, XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -128,16 +165,33 @@ public final class SASetMods implements ActionUnion, XStruct {
     @java.lang.SuppressWarnings("all")
     private byte vmodsLow;
 
+    /**
+     * 获取类型
+     *
+     * @param type 类型
+     * @return 结果集合
+     */
     public SASetMods.SASetModsBuilder type(SAType type) {
       this.type = (byte) type.getValue();
       return this;
     }
 
+    /**
+     * 获取类型
+     *
+     * @param type 类型
+     * @return 结果集合
+     */
     public SASetMods.SASetModsBuilder type(byte type) {
       this.type = type;
       return this;
     }
 
+    /**
+     * 判断是否为FlagsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isFlagsEnabled(Sa... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -150,6 +204,11 @@ public final class SASetMods implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取flagsEnable
+     *
+     * @return 结果集合
+     */
     public SASetMods.SASetModsBuilder flagsEnable(Sa... maskEnums) {
       for (Sa m : maskEnums) {
         flags((byte) m.enableFor(flags));
@@ -157,6 +216,11 @@ public final class SASetMods implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取flagsDisable
+     *
+     * @return 结果集合
+     */
     public SASetMods.SASetModsBuilder flagsDisable(Sa... maskEnums) {
       for (Sa m : maskEnums) {
         flags((byte) m.disableFor(flags));
@@ -164,6 +228,11 @@ public final class SASetMods implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为MaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isMaskEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -176,6 +245,11 @@ public final class SASetMods implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取maskEnable
+     *
+     * @return 结果集合
+     */
     public SASetMods.SASetModsBuilder maskEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         mask((byte) m.enableFor(mask));
@@ -183,6 +257,11 @@ public final class SASetMods implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取maskDisable
+     *
+     * @return 结果集合
+     */
     public SASetMods.SASetModsBuilder maskDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         mask((byte) m.disableFor(mask));
@@ -190,6 +269,11 @@ public final class SASetMods implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为RealModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isRealModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -202,6 +286,11 @@ public final class SASetMods implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取realModsEnable
+     *
+     * @return 结果集合
+     */
     public SASetMods.SASetModsBuilder realModsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         realMods((byte) m.enableFor(realMods));
@@ -209,6 +298,11 @@ public final class SASetMods implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取realModsDisable
+     *
+     * @return 结果集合
+     */
     public SASetMods.SASetModsBuilder realModsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         realMods((byte) m.disableFor(realMods));
@@ -216,6 +310,11 @@ public final class SASetMods implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为VmodsHighEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isVmodsHighEnabled(VModsHigh... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -228,6 +327,11 @@ public final class SASetMods implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取vmodsHighEnable
+     *
+     * @return 结果集合
+     */
     public SASetMods.SASetModsBuilder vmodsHighEnable(VModsHigh... maskEnums) {
       for (VModsHigh m : maskEnums) {
         vmodsHigh((byte) m.enableFor(vmodsHigh));
@@ -235,6 +339,11 @@ public final class SASetMods implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取vmodsHighDisable
+     *
+     * @return 结果集合
+     */
     public SASetMods.SASetModsBuilder vmodsHighDisable(VModsHigh... maskEnums) {
       for (VModsHigh m : maskEnums) {
         vmodsHigh((byte) m.disableFor(vmodsHigh));
@@ -242,6 +351,11 @@ public final class SASetMods implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为VmodsLowEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isVmodsLowEnabled(VModsLow... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -254,6 +368,11 @@ public final class SASetMods implements ActionUnion, XStruct {
       return true;
     }
 
+    /**
+     * 获取vmodsLowEnable
+     *
+     * @return 结果集合
+     */
     public SASetMods.SASetModsBuilder vmodsLowEnable(VModsLow... maskEnums) {
       for (VModsLow m : maskEnums) {
         vmodsLow((byte) m.enableFor(vmodsLow));
@@ -261,6 +380,11 @@ public final class SASetMods implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取vmodsLowDisable
+     *
+     * @return 结果集合
+     */
     public SASetMods.SASetModsBuilder vmodsLowDisable(VModsLow... maskEnums) {
       for (VModsLow m : maskEnums) {
         vmodsLow((byte) m.disableFor(vmodsLow));
@@ -268,10 +392,18 @@ public final class SASetMods implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造SASetModsBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SASetModsBuilder() {
     }
@@ -321,6 +453,11 @@ public final class SASetMods implements ActionUnion, XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SASetMods build() {
       return new SASetMods(this.type, this.flags, this.mask, this.realMods, this.vmodsHigh, this.vmodsLow);
@@ -333,6 +470,16 @@ public final class SASetMods implements ActionUnion, XStruct {
     }
   }
 
+  /**
+   * 构造SASetMods实例
+   *
+   * @param type 类型
+   * @param flags flags
+   * @param mask mask
+   * @param realMods realMods
+   * @param vmodsHigh vmodsHigh
+   * @param vmodsLow vmodsLow
+   */
   @java.lang.SuppressWarnings("all")
   SASetMods(final byte type, final byte flags, final byte mask, final byte realMods, final byte vmodsHigh, final byte vmodsLow) {
     this.type = type;
@@ -343,36 +490,71 @@ public final class SASetMods implements ActionUnion, XStruct {
     this.vmodsLow = vmodsLow;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SASetMods.SASetModsBuilder builder() {
     return new SASetMods.SASetModsBuilder();
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getType() {
     return this.type;
   }
 
+  /**
+   * 获取Flags
+   *
+   * @return 获取到的Flags
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFlags() {
     return this.flags;
   }
 
+  /**
+   * 获取Mask
+   *
+   * @return 获取到的Mask
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMask() {
     return this.mask;
   }
 
+  /**
+   * 获取RealMods
+   *
+   * @return 获取到的RealMods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getRealMods() {
     return this.realMods;
   }
 
+  /**
+   * 获取VmodsHigh
+   *
+   * @return 获取到的VmodsHigh
+   */
   @java.lang.SuppressWarnings("all")
   public byte getVmodsHigh() {
     return this.vmodsHigh;
   }
 
+  /**
+   * 获取VmodsLow
+   *
+   * @return 获取到的VmodsLow
+   */
   @java.lang.SuppressWarnings("all")
   public byte getVmodsLow() {
     return this.vmodsLow;

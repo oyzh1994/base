@@ -21,10 +21,22 @@ public final class Rectangles implements OneWayRequest {
   private final short yOffset;
   private final List<Rectangle> rectangles;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Rectangles
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Rectangles readRectangles(X11Input in) throws IOException {
     Rectangles.RectanglesBuilder javaBuilder = Rectangles.builder();
     int javaStart = 1;
@@ -86,6 +98,11 @@ public final class Rectangles implements OneWayRequest {
     return 16 + XObject.sizeOf(rectangles);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -107,40 +124,84 @@ public final class Rectangles implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private List<Rectangle> rectangles;
 
+    /**
+     * 获取operation
+     *
+     * @param operation operation
+     * @return 处理结果
+     */
     public Rectangles.RectanglesBuilder operation(So operation) {
       this.operation = (byte) operation.getValue();
       return this;
     }
 
+    /**
+     * 获取operation
+     *
+     * @param operation operation
+     * @return 处理结果
+     */
     public Rectangles.RectanglesBuilder operation(byte operation) {
       this.operation = operation;
       return this;
     }
 
+    /**
+     * 获取destinationKind
+     *
+     * @param destinationKind destinationKind
+     * @return 处理结果
+     */
     public Rectangles.RectanglesBuilder destinationKind(Sk destinationKind) {
       this.destinationKind = (byte) destinationKind.getValue();
       return this;
     }
 
+    /**
+     * 获取destinationKind
+     *
+     * @param destinationKind destinationKind
+     * @return 处理结果
+     */
     public Rectangles.RectanglesBuilder destinationKind(byte destinationKind) {
       this.destinationKind = destinationKind;
       return this;
     }
 
+    /**
+     * 获取ordering
+     *
+     * @param ordering ordering
+     * @return 处理结果
+     */
     public Rectangles.RectanglesBuilder ordering(ClipOrdering ordering) {
       this.ordering = (byte) ordering.getValue();
       return this;
     }
 
+    /**
+     * 获取ordering
+     *
+     * @param ordering ordering
+     * @return 处理结果
+     */
     public Rectangles.RectanglesBuilder ordering(byte ordering) {
       this.ordering = ordering;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16 + XObject.sizeOf(rectangles);
     }
 
+    /**
+     * 构造RectanglesBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     RectanglesBuilder() {
     }
@@ -184,6 +245,11 @@ public final class Rectangles implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Rectangles build() {
       return new Rectangles(this.operation, this.destinationKind, this.ordering, this.destinationWindow, this.xOffset, this.yOffset, this.rectangles);
@@ -196,6 +262,17 @@ public final class Rectangles implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造Rectangles实例
+   *
+   * @param operation operation
+   * @param destinationKind destinationKind
+   * @param ordering ordering
+   * @param destinationWindow destination窗口
+   * @param xOffset x偏移量
+   * @param yOffset y偏移量
+   * @param rectangles rectangles
+   */
   @java.lang.SuppressWarnings("all")
   Rectangles(final byte operation, final byte destinationKind, final byte ordering, final int destinationWindow, final short xOffset, final short yOffset, final List<Rectangle> rectangles) {
     if (rectangles == null) {
@@ -210,41 +287,81 @@ public final class Rectangles implements OneWayRequest {
     this.rectangles = rectangles;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Rectangles.RectanglesBuilder builder() {
     return new Rectangles.RectanglesBuilder();
   }
 
+  /**
+   * 获取Operation
+   *
+   * @return 获取到的Operation
+   */
   @java.lang.SuppressWarnings("all")
   public byte getOperation() {
     return this.operation;
   }
 
+  /**
+   * 获取DestinationKind
+   *
+   * @return 获取到的DestinationKind
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDestinationKind() {
     return this.destinationKind;
   }
 
+  /**
+   * 获取Ordering
+   *
+   * @return 获取到的Ordering
+   */
   @java.lang.SuppressWarnings("all")
   public byte getOrdering() {
     return this.ordering;
   }
 
+  /**
+   * 获取Destination窗口
+   *
+   * @return 获取到的Destination窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getDestinationWindow() {
     return this.destinationWindow;
   }
 
+  /**
+   * 获取X偏移量
+   *
+   * @return 获取到的X偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public short getXOffset() {
     return this.xOffset;
   }
 
+  /**
+   * 获取Y偏移量
+   *
+   * @return 获取到的Y偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public short getYOffset() {
     return this.yOffset;
   }
 
+  /**
+   * 获取Rectangles
+   *
+   * @return 获取到的Rectangles
+   */
   @java.lang.SuppressWarnings("all")
   public List<Rectangle> getRectangles() {
     return this.rectangles;

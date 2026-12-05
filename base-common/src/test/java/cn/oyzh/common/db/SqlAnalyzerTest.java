@@ -14,6 +14,9 @@ import static org.junit.Assert.assertTrue;
  */
 public class SqlAnalyzerTest {
 
+    /**
+     * 执行detects查询Statements处理
+     */
     @Test
     public void detectsQueryStatements() {
         assertTrue(SqlUtil.isQuery("select * from t"));
@@ -28,6 +31,9 @@ public class SqlAnalyzerTest {
         assertTrue(SqlUtil.isQuery("show tables", "MySQL"));
     }
 
+    /**
+     * 执行rejectsNon查询MultiStatementSQL处理
+     */
     @Test
     public void rejectsNonQueryAndMultiStatementSql() {
         assertFalse(SqlUtil.isQuery("insert into t values (1)"));
@@ -41,6 +47,9 @@ public class SqlAnalyzerTest {
         assertFalse(SqlUtil.isQuery("-- comment only"));
     }
 
+    /**
+     * 执行detectsAll字段Queries处理
+     */
     @Test
     public void detectsAllFieldQueries() {
         assertTrue(SqlUtil.isAllFieldsQuery("select * from t"));
@@ -55,6 +64,9 @@ public class SqlAnalyzerTest {
         assertTrue(SqlUtil.isAllFieldsQuery("select * from t", "DM"));
     }
 
+    /**
+     * 执行rejectsPartialMixedProjections处理
+     */
     @Test
     public void rejectsPartialAndMixedProjections() {
         assertFalse(SqlUtil.isAllFieldsQuery("select id from t"));
@@ -67,6 +79,9 @@ public class SqlAnalyzerTest {
         assertFalse(SqlUtil.isAllFieldsQuery("select id from t"));
     }
 
+    /**
+     * 执行removesCommentsButPreservesLiteralComment文本处理
+     */
     @Test
     public void removesCommentsButPreservesLiteralCommentText() {
         String sql = """
@@ -85,6 +100,9 @@ public class SqlAnalyzerTest {
                 cleaned.replaceAll("\\s+", " ").strip());
     }
 
+    /**
+     * 执行removesNestedOracleQuotedComments处理
+     */
     @Test
     public void removesNestedAndOracleQuotedComments() {
         String nested = SqlUtil.removeComments(
@@ -97,6 +115,9 @@ public class SqlAnalyzerTest {
         assertTrue(oracle.contains("q'{-- literal; /* literal */}'"));
     }
 
+    /**
+     * 执行handlesNullEmpty输入处理
+     */
     @Test
     public void handlesNullAndEmptyInput() {
         assertEquals("", SqlUtil.removeComments(null));

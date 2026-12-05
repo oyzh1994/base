@@ -13,6 +13,15 @@ public final class ListSystemCountersReply implements XReply {
   private final short sequenceNumber;
   private final List<Systemcounter> counters;
 
+  /**
+   * 读取列表SystemCountersReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static ListSystemCountersReply readListSystemCountersReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     ListSystemCountersReply.ListSystemCountersReplyBuilder javaBuilder = ListSystemCountersReply.builder();
     int length = in.readCard32();
@@ -51,6 +60,11 @@ public final class ListSystemCountersReply implements XReply {
     return 32 + XObject.sizeOf(counters);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -62,10 +76,18 @@ public final class ListSystemCountersReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private List<Systemcounter> counters;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + XObject.sizeOf(counters);
     }
 
+    /**
+     * 构造ListSystemCountersReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ListSystemCountersReplyBuilder() {
     }
@@ -91,6 +113,11 @@ public final class ListSystemCountersReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public ListSystemCountersReply build() {
       return new ListSystemCountersReply(this.sequenceNumber, this.counters);
@@ -103,6 +130,12 @@ public final class ListSystemCountersReply implements XReply {
     }
   }
 
+  /**
+   * 构造ListSystemCountersReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param counters counters
+   */
   @java.lang.SuppressWarnings("all")
   ListSystemCountersReply(final short sequenceNumber, final List<Systemcounter> counters) {
     if (counters == null) {
@@ -112,16 +145,31 @@ public final class ListSystemCountersReply implements XReply {
     this.counters = counters;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static ListSystemCountersReply.ListSystemCountersReplyBuilder builder() {
     return new ListSystemCountersReply.ListSystemCountersReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Counters
+   *
+   * @return 获取到的Counters
+   */
   @java.lang.SuppressWarnings("all")
   public List<Systemcounter> getCounters() {
     return this.counters;

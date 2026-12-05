@@ -848,6 +848,14 @@ public final class H2SqliteMigrator {
 
         private final List<IndexSchema> indexes;
 
+        /**
+         * 构造TableSchema实例
+         *
+         * @param name 名称
+         * @param columns columns
+         * @param primaryKeys primaryKeys
+         * @param indexes indexes
+         */
         private TableSchema(String name, List<ColumnSchema> columns,
                             List<String> primaryKeys, List<IndexSchema> indexes) {
             this.name = name;
@@ -868,6 +876,13 @@ public final class H2SqliteMigrator {
 
         private final boolean notNull;
 
+        /**
+         * 构造ColumnSchema实例
+         *
+         * @param name 名称
+         * @param type 类型
+         * @param notNull notNull
+         */
         private ColumnSchema(String name, String type, boolean notNull) {
             this.name = name;
             this.type = type;
@@ -888,11 +903,23 @@ public final class H2SqliteMigrator {
 
         private Set<String> columns = new LinkedHashSet<>();
 
+        /**
+         * 构造IndexSchema实例
+         *
+         * @param name 名称
+         * @param nonUnique nonUnique
+         */
         private IndexSchema(String name, boolean nonUnique) {
             this.name = name;
             this.unique = !nonUnique;
         }
 
+        /**
+         * 添加列
+         *
+         * @param ordinal ordinal
+         * @param column 列
+         */
         private void addColumn(short ordinal, String column) {
             this.orderedColumns.put(ordinal, column);
             this.columns = new LinkedHashSet<>(this.orderedColumns.values());
@@ -904,6 +931,13 @@ public final class H2SqliteMigrator {
      */
     private record FileFingerprint(long size, long modifiedMillis, String sha256) {
 
+        /**
+         * 读取
+         *
+         * @param file 文件
+         * @return 处理结果
+         * @throws IOException 异常
+         */
         private static FileFingerprint read(Path file) throws IOException {
             MessageDigest digest;
             try {
@@ -938,20 +972,42 @@ public final class H2SqliteMigrator {
 
         private final String h2Version;
 
+        /**
+         * 构造MigrationStat实例
+         *
+         * @param tableCount 表数量
+         * @param rowCount 行数量
+         * @param h2Version h2版本
+         */
         private MigrationStat(int tableCount, long rowCount, String h2Version) {
             this.tableCount = tableCount;
             this.rowCount = rowCount;
             this.h2Version = h2Version;
         }
 
+        /**
+         * 获取表数量
+         *
+         * @return 获取到的表数量
+         */
         public int getTableCount() {
             return this.tableCount;
         }
 
+        /**
+         * 获取行数量
+         *
+         * @return 获取到的行数量
+         */
         public long getRowCount() {
             return this.rowCount;
         }
 
+        /**
+         * 获取H2版本
+         *
+         * @return 获取到的H2版本
+         */
         public String getH2Version() {
             return this.h2Version;
         }
@@ -972,6 +1028,15 @@ public final class H2SqliteMigrator {
 
         private final Exception error;
 
+        /**
+         * 构造Result实例
+         *
+         * @param status 状态
+         * @param source 来源
+         * @param target 目标
+         * @param stat stat
+         * @param error 异常
+         */
         private Result(Status status, Path source, Path target, MigrationStat stat, Exception error) {
             this.status = status;
             this.source = source;
@@ -980,34 +1045,82 @@ public final class H2SqliteMigrator {
             this.error = error;
         }
 
+        /**
+         * 获取notNeeded
+         *
+         * @param source 来源
+         * @param target 目标
+         * @return 处理结果
+         */
         private static Result notNeeded(Path source, Path target) {
             return new Result(Status.NOT_NEEDED, source, target, null, null);
         }
 
+        /**
+         * 获取migrated
+         *
+         * @param source 来源
+         * @param target 目标
+         * @param stat stat
+         * @return 处理结果
+         */
         private static Result migrated(Path source, Path target, MigrationStat stat) {
             return new Result(Status.MIGRATED, source, target, stat, null);
         }
 
+        /**
+         * 获取failed
+         *
+         * @param source 来源
+         * @param target 目标
+         * @param error 异常
+         * @return 处理结果
+         */
         private static Result failed(Path source, Path target, Exception error) {
             return new Result(Status.FAILED, source, target, null, error);
         }
 
+        /**
+         * 获取状态
+         *
+         * @return 获取到的状态
+         */
         public Status getStatus() {
             return this.status;
         }
 
+        /**
+         * 获取来源
+         *
+         * @return 获取到的来源
+         */
         public Path getSource() {
             return this.source;
         }
 
+        /**
+         * 获取目标
+         *
+         * @return 获取到的目标
+         */
         public Path getTarget() {
             return this.target;
         }
 
+        /**
+         * 获取Stat
+         *
+         * @return 获取到的Stat
+         */
         public MigrationStat getStat() {
             return this.stat;
         }
 
+        /**
+         * 获取错误
+         *
+         * @return 获取到的错误
+         */
         public Exception getError() {
             return this.error;
         }

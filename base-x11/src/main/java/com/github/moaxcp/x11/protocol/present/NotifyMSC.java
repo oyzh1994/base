@@ -14,10 +14,22 @@ public final class NotifyMSC implements OneWayRequest {
   private final long divisor;
   private final long remainder;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取NotifyMSC
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static NotifyMSC readNotifyMSC(X11Input in) throws IOException {
     NotifyMSC.NotifyMSCBuilder javaBuilder = NotifyMSC.builder();
     byte majorOpcode = in.readCard8();
@@ -54,6 +66,11 @@ public final class NotifyMSC implements OneWayRequest {
     return 40;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -71,10 +88,18 @@ public final class NotifyMSC implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private long remainder;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 40;
     }
 
+    /**
+     * 构造NotifyMSCBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     NotifyMSCBuilder() {
     }
@@ -124,6 +149,11 @@ public final class NotifyMSC implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public NotifyMSC build() {
       return new NotifyMSC(this.window, this.serial, this.targetMsc, this.divisor, this.remainder);
@@ -136,6 +166,15 @@ public final class NotifyMSC implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造NotifyMSC实例
+   *
+   * @param window 窗口
+   * @param serial serial
+   * @param targetMsc 目标Msc
+   * @param divisor divisor
+   * @param remainder remainder
+   */
   @java.lang.SuppressWarnings("all")
   NotifyMSC(final int window, final int serial, final long targetMsc, final long divisor, final long remainder) {
     this.window = window;
@@ -145,31 +184,61 @@ public final class NotifyMSC implements OneWayRequest {
     this.remainder = remainder;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static NotifyMSC.NotifyMSCBuilder builder() {
     return new NotifyMSC.NotifyMSCBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Serial
+   *
+   * @return 获取到的Serial
+   */
   @java.lang.SuppressWarnings("all")
   public int getSerial() {
     return this.serial;
   }
 
+  /**
+   * 获取目标Msc
+   *
+   * @return 获取到的目标Msc
+   */
   @java.lang.SuppressWarnings("all")
   public long getTargetMsc() {
     return this.targetMsc;
   }
 
+  /**
+   * 获取Divisor
+   *
+   * @return 获取到的Divisor
+   */
   @java.lang.SuppressWarnings("all")
   public long getDivisor() {
     return this.divisor;
   }
 
+  /**
+   * 获取Remainder
+   *
+   * @return 获取到的Remainder
+   */
   @java.lang.SuppressWarnings("all")
   public long getRemainder() {
     return this.remainder;

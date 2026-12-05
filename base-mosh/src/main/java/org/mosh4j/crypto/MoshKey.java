@@ -16,6 +16,11 @@ public final class MoshKey {
 
     private final byte[] keyBytes;
 
+    /**
+     * 构造MoshKey实例
+     *
+     * @param keyBytes 键字节数组
+     */
     private MoshKey(byte[] keyBytes) {
         this.keyBytes = Objects.requireNonNull(keyBytes, "keyBytes");
         if (keyBytes.length != KEY_BYTES) {

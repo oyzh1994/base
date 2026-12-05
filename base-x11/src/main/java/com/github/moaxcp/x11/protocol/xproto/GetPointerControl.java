@@ -10,14 +10,31 @@ public final class GetPointerControl implements TwoWayRequest<GetPointerControlR
   public static final String PLUGIN_NAME = "xproto";
   public static final byte OPCODE = 106;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetPointerControlReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetPointerControlReply.readGetPointerControlReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetPointer控件
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetPointerControl readGetPointerControl(X11Input in) throws IOException {
     GetPointerControl.GetPointerControlBuilder javaBuilder = GetPointerControl.builder();
     byte[] pad1 = in.readPad(1);
@@ -37,20 +54,38 @@ public final class GetPointerControl implements TwoWayRequest<GetPointerControlR
     return 4;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
 
 
   public static class GetPointerControlBuilder {
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 4;
     }
 
+    /**
+     * 构造GetPointerControlBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetPointerControlBuilder() {
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetPointerControl build() {
       return new GetPointerControl();
@@ -63,10 +98,18 @@ public final class GetPointerControl implements TwoWayRequest<GetPointerControlR
     }
   }
 
+  /**
+   * 构造GetPointerControl实例
+   */
   @java.lang.SuppressWarnings("all")
   GetPointerControl() {
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetPointerControl.GetPointerControlBuilder builder() {
     return new GetPointerControl.GetPointerControlBuilder();

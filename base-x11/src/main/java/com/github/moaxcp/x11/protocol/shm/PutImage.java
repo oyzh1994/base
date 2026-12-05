@@ -24,10 +24,22 @@ public final class PutImage implements OneWayRequest {
   private final int shmseg;
   private final int offset;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Put图片
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static PutImage readPutImage(X11Input in) throws IOException {
     PutImage.PutImageBuilder javaBuilder = PutImage.builder();
     byte majorOpcode = in.readCard8();
@@ -94,6 +106,11 @@ public final class PutImage implements OneWayRequest {
     return 40;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -131,10 +148,18 @@ public final class PutImage implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int offset;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 40;
     }
 
+    /**
+     * 构造PutImageBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     PutImageBuilder() {
     }
@@ -274,6 +299,11 @@ public final class PutImage implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public PutImage build() {
       return new PutImage(this.drawable, this.gc, this.totalWidth, this.totalHeight, this.srcX, this.srcY, this.srcWidth, this.srcHeight, this.dstX, this.dstY, this.depth, this.format, this.sendEvent, this.shmseg, this.offset);
@@ -286,6 +316,25 @@ public final class PutImage implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造PutImage实例
+   *
+   * @param drawable drawable
+   * @param gc gc
+   * @param totalWidth 总数宽度
+   * @param totalHeight 总数高度
+   * @param srcX srcX
+   * @param srcY srcY
+   * @param srcWidth src宽度
+   * @param srcHeight src高度
+   * @param dstX dstX
+   * @param dstY dstY
+   * @param depth depth
+   * @param format 格式
+   * @param sendEvent send事件
+   * @param shmseg shmseg
+   * @param offset 偏移量
+   */
   @java.lang.SuppressWarnings("all")
   PutImage(final int drawable, final int gc, final short totalWidth, final short totalHeight, final short srcX, final short srcY, final short srcWidth, final short srcHeight, final short dstX, final short dstY, final byte depth, final byte format, final boolean sendEvent, final int shmseg, final int offset) {
     this.drawable = drawable;
@@ -305,81 +354,161 @@ public final class PutImage implements OneWayRequest {
     this.offset = offset;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static PutImage.PutImageBuilder builder() {
     return new PutImage.PutImageBuilder();
   }
 
+  /**
+   * 获取Drawable
+   *
+   * @return 获取到的Drawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDrawable() {
     return this.drawable;
   }
 
+  /**
+   * 获取Gc
+   *
+   * @return 获取到的Gc
+   */
   @java.lang.SuppressWarnings("all")
   public int getGc() {
     return this.gc;
   }
 
+  /**
+   * 获取总数宽度
+   *
+   * @return 获取到的总数宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getTotalWidth() {
     return this.totalWidth;
   }
 
+  /**
+   * 获取总数高度
+   *
+   * @return 获取到的总数高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getTotalHeight() {
     return this.totalHeight;
   }
 
+  /**
+   * 获取SrcX
+   *
+   * @return 获取到的SrcX
+   */
   @java.lang.SuppressWarnings("all")
   public short getSrcX() {
     return this.srcX;
   }
 
+  /**
+   * 获取SrcY
+   *
+   * @return 获取到的SrcY
+   */
   @java.lang.SuppressWarnings("all")
   public short getSrcY() {
     return this.srcY;
   }
 
+  /**
+   * 获取Src宽度
+   *
+   * @return 获取到的Src宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getSrcWidth() {
     return this.srcWidth;
   }
 
+  /**
+   * 获取Src高度
+   *
+   * @return 获取到的Src高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getSrcHeight() {
     return this.srcHeight;
   }
 
+  /**
+   * 获取DstX
+   *
+   * @return 获取到的DstX
+   */
   @java.lang.SuppressWarnings("all")
   public short getDstX() {
     return this.dstX;
   }
 
+  /**
+   * 获取DstY
+   *
+   * @return 获取到的DstY
+   */
   @java.lang.SuppressWarnings("all")
   public short getDstY() {
     return this.dstY;
   }
 
+  /**
+   * 获取Depth
+   *
+   * @return 获取到的Depth
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDepth() {
     return this.depth;
   }
 
+  /**
+   * 获取格式
+   *
+   * @return 获取到的格式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFormat() {
     return this.format;
   }
 
+  /**
+   * 判断是否为Send事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSendEvent() {
     return this.sendEvent;
   }
 
+  /**
+   * 获取Shmseg
+   *
+   * @return 获取到的Shmseg
+   */
   @java.lang.SuppressWarnings("all")
   public int getShmseg() {
     return this.shmseg;
   }
 
+  /**
+   * 获取偏移量
+   *
+   * @return 获取到的偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public int getOffset() {
     return this.offset;

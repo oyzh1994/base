@@ -46,11 +46,25 @@ import java.util.Properties;
  * low level I/O file operations and marshalling/unmarshalling.
  */
 public class Util {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private Util() {
+    }
+
     private static final String SNAP_DIR="snapDir";
     private static final String LOG_DIR="logDir";
     private static final String DB_FORMAT_CONV="dbFormatConversion";
     private static final ByteBuffer fill = ByteBuffer.allocateDirect(1);
 
+    /**
+     * 构造URI字符串
+     *
+     * @param dataDir 数据目录
+     * @param dataLogDir 数据日志目录
+     * @param convPolicy convPolicy
+     * @return 结果字符串
+     */
     public static String makeURIString(String dataDir, String dataLogDir,
             String convPolicy){
         String uri="file:"+SNAP_DIR+"="+dataDir+";"+LOG_DIR+"="+dataLogDir;
@@ -72,6 +86,14 @@ public class Util {
         return URI.create(makeURIString(dataDir.getPath(),dataLogDir.getPath(),null));
     }
 
+    /**
+     * 构造文件日志器URL
+     *
+     * @param dataDir 数据目录
+     * @param dataLogDir 数据日志目录
+     * @param convPolicy convPolicy
+     * @return 处理结果
+     */
     public static URI makeFileLoggerURL(File dataDir, File dataLogDir,String convPolicy){
         return URI.create(makeURIString(dataDir.getPath(),dataLogDir.getPath(),convPolicy));
     }
@@ -288,11 +310,24 @@ public class Util {
 
         private String prefix;
         private boolean ascending;
+        /**
+         * 构造DataDirFileComparator实例
+         *
+         * @param prefix 前缀
+         * @param ascending ascending
+         */
         public DataDirFileComparator(String prefix, boolean ascending) {
             this.prefix = prefix;
             this.ascending = ascending;
         }
 
+        /**
+         * 比较大小
+         *
+         * @param o1 o1
+         * @param o2 o2
+         * @return 处理结果
+         */
         public int compare(File o1, File o2) {
             long z1 = Util.getZxidFromName(o1.getName(), prefix);
             long z2 = Util.getZxidFromName(o2.getName(), prefix);

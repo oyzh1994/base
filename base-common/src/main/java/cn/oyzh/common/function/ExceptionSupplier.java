@@ -5,7 +5,7 @@ package cn.oyzh.common.function;
  *
  * @param <T> 形参
  * @author oyzh
- * @since 2025-05-16
+ * @since 2026-10-24
  */
 public interface ExceptionSupplier<T> {
 

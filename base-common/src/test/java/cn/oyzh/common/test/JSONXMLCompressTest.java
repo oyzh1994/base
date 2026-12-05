@@ -32,9 +32,18 @@ public class JSONXMLCompressTest {
 
     @FunctionalInterface
     private interface TextOp {
+        /**
+         * 应用
+         *
+         * @param input 输入
+         * @return 结果字符串
+         */
         String apply(String input);
     }
 
+    /**
+     * 压缩JSON
+     */
     @Test
     public void compressJson() {
         String json = "{\n" +
@@ -59,6 +68,11 @@ public class JSONXMLCompressTest {
         assertEquals(compressed, JSONUtil.toCompress(compressed));
     }
 
+    /**
+     * 压缩XML
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void compressXml() throws Exception {
         String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
@@ -96,6 +110,9 @@ public class JSONXMLCompressTest {
         assertEquals(compressed, XmlUtil.compress(compressed));
     }
 
+    /**
+     * 基准测试JSON
+     */
     @Test
     public void benchmarkJson() {
         String json = buildLargeJson();
@@ -104,6 +121,9 @@ public class JSONXMLCompressTest {
         assertEquals(JSON.parse(json), JSON.parse(compressed));
     }
 
+    /**
+     * 基准测试XML
+     */
     @Test
     public void benchmarkXml() {
         String xml = buildLargeXml();
@@ -115,6 +135,13 @@ public class JSONXMLCompressTest {
         }
     }
 
+    /**
+     * 执行基准测试
+     *
+     * @param name 名称
+     * @param input 输入
+     * @param op 操作
+     */
     private static void bench(String name, String input, TextOp op) {
         // 预热
         for (int i = 0; i < 3; i++) {
@@ -136,6 +163,11 @@ public class JSONXMLCompressTest {
                 name, bytes / 1024.0, outputBytes / 1024.0, ratio * 100, iterations, mbps);
     }
 
+    /**
+     * 构建大型JSON
+     *
+     * @return 结果字符串
+     */
     private static String buildLargeJson() {
         StringBuilder builder = new StringBuilder(512 * 1024);
         builder.append("{\n  \"name\": \"benchmark\",\n  \"items\": [\n");
@@ -155,6 +187,11 @@ public class JSONXMLCompressTest {
         return builder.toString();
     }
 
+    /**
+     * 构建大型XML
+     *
+     * @return 结果字符串
+     */
     private static String buildLargeXml() {
         StringBuilder builder = new StringBuilder(512 * 1024);
         builder.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
@@ -175,6 +212,13 @@ public class JSONXMLCompressTest {
         return builder.toString();
     }
 
+    /**
+     * 解析
+     *
+     * @param xml XML
+     * @return 处理结果
+     * @throws Exception 异常
+     */
     private static Document parse(String xml) throws Exception {
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
         factory.setNamespaceAware(false);
@@ -183,12 +227,25 @@ public class JSONXMLCompressTest {
                 .parse(new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)));
     }
 
+    /**
+     * 获取叶子节点值列表
+     *
+     * @param xml XML
+     * @return 结果字符串
+     * @throws Exception 异常
+     */
     private static List<String> leafValues(String xml) throws Exception {
         List<String> values = new ArrayList<>();
         collect(parse(xml).getDocumentElement(), values);
         return values;
     }
 
+    /**
+     * 收集
+     *
+     * @param element 元素
+     * @param values 值列表
+     */
     private static void collect(Element element, List<String> values) {
         NamedNodeMap attributes = element.getAttributes();
         for (int i = 0; i < attributes.getLength(); i++) {
@@ -214,6 +271,13 @@ public class JSONXMLCompressTest {
         }
     }
 
+    /**
+     * 获取comments
+     *
+     * @param xml XML
+     * @return 结果字符串
+     * @throws Exception 异常
+     */
     private static List<String> comments(String xml) throws Exception {
         List<String> comments = new ArrayList<>();
         NodeList nodes = parse(xml).getDocumentElement().getElementsByTagName("*");

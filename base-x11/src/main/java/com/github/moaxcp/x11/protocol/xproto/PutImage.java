@@ -19,10 +19,22 @@ public final class PutImage implements OneWayRequest {
   private final byte depth;
   private final byte[] data;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Put图片
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static PutImage readPutImage(X11Input in) throws IOException {
     PutImage.PutImageBuilder javaBuilder = PutImage.builder();
     int javaStart = 1;
@@ -86,6 +98,11 @@ public final class PutImage implements OneWayRequest {
     return 24 + 1 * data.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -113,20 +130,40 @@ public final class PutImage implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte[] data;
 
+    /**
+     * 格式化
+     *
+     * @param format 格式
+     * @return 处理结果
+     */
     public PutImage.PutImageBuilder format(ImageFormat format) {
       this.format = (byte) format.getValue();
       return this;
     }
 
+    /**
+     * 格式化
+     *
+     * @param format 格式
+     * @return 处理结果
+     */
     public PutImage.PutImageBuilder format(byte format) {
       this.format = format;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 24 + 1 * data.length;
     }
 
+    /**
+     * 构造PutImageBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     PutImageBuilder() {
     }
@@ -215,6 +252,11 @@ public final class PutImage implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public PutImage build() {
       return new PutImage(this.format, this.drawable, this.gc, this.width, this.height, this.dstX, this.dstY, this.leftPad, this.depth, this.data);
@@ -227,6 +269,20 @@ public final class PutImage implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造PutImage实例
+   *
+   * @param format 格式
+   * @param drawable drawable
+   * @param gc gc
+   * @param width 宽度
+   * @param height 高度
+   * @param dstX dstX
+   * @param dstY dstY
+   * @param leftPad leftPad
+   * @param depth depth
+   * @param data 数据
+   */
   @java.lang.SuppressWarnings("all")
   PutImage(final byte format, final int drawable, final int gc, final short width, final short height, final short dstX, final short dstY, final byte leftPad, final byte depth, final byte[] data) {
     if (data == null) {
@@ -244,56 +300,111 @@ public final class PutImage implements OneWayRequest {
     this.data = data;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static PutImage.PutImageBuilder builder() {
     return new PutImage.PutImageBuilder();
   }
 
+  /**
+   * 获取格式
+   *
+   * @return 获取到的格式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFormat() {
     return this.format;
   }
 
+  /**
+   * 获取Drawable
+   *
+   * @return 获取到的Drawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDrawable() {
     return this.drawable;
   }
 
+  /**
+   * 获取Gc
+   *
+   * @return 获取到的Gc
+   */
   @java.lang.SuppressWarnings("all")
   public int getGc() {
     return this.gc;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;
   }
 
+  /**
+   * 获取DstX
+   *
+   * @return 获取到的DstX
+   */
   @java.lang.SuppressWarnings("all")
   public short getDstX() {
     return this.dstX;
   }
 
+  /**
+   * 获取DstY
+   *
+   * @return 获取到的DstY
+   */
   @java.lang.SuppressWarnings("all")
   public short getDstY() {
     return this.dstY;
   }
 
+  /**
+   * 获取LeftPad
+   *
+   * @return 获取到的LeftPad
+   */
   @java.lang.SuppressWarnings("all")
   public byte getLeftPad() {
     return this.leftPad;
   }
 
+  /**
+   * 获取Depth
+   *
+   * @return 获取到的Depth
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDepth() {
     return this.depth;
   }
 
+  /**
+   * 获取数据
+   *
+   * @return 获取到的数据
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getData() {
     return this.data;

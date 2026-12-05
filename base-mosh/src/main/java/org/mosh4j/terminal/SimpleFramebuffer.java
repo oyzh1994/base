@@ -16,6 +16,12 @@ public class SimpleFramebuffer implements Framebuffer {
     private String title = "";
     private final MinimalAnsiParser ansiParser;
 
+    /**
+     * 构造SimpleFramebuffer实例
+     *
+     * @param width 宽度
+     * @param height 高度
+     */
     public SimpleFramebuffer(int width, int height) {
         this.width = Math.max(1, width);
         this.height = Math.max(1, height);
@@ -48,6 +54,13 @@ public class SimpleFramebuffer implements Framebuffer {
         return Cell.blank();
     }
 
+    /**
+     * 设置单元格
+     *
+     * @param row 行
+     * @param col col
+     * @param cell 单元格
+     */
     synchronized void setCell(int row, int col, Cell cell) {
         if (row >= 0 && row < height && col >= 0 && col < width) {
             cells[row][col] = cell;
@@ -74,23 +87,53 @@ public class SimpleFramebuffer implements Framebuffer {
         return title;
     }
 
+    /**
+     * 设置Cursor
+     *
+     * @param row 行
+     * @param col col
+     */
     void setCursor(int row, int col) {
         this.cursorRow = clamp(row, 0, height - 1);
         this.cursorCol = clamp(col, 0, width - 1);
     }
 
+    /**
+     * 设置CursorVisible
+     *
+     * @param visible visible
+     */
     void setCursorVisible(boolean visible) {
         this.cursorVisible = visible;
     }
 
+    /**
+     * 设置Title
+     *
+     * @param title title
+     */
     void setTitle(String title) {
         this.title = title != null ? title : "";
     }
 
+    /**
+     * 获取clamp
+     *
+     * @param v v
+     * @param lo lo
+     * @param hi hi
+     * @return 处理结果
+     */
     private static int clamp(int v, int lo, int hi) {
         return Math.max(lo, Math.min(hi, v));
     }
 
+    /**
+     * 执行resize处理
+     *
+     * @param newWidth new宽度
+     * @param newHeight new高度
+     */
     public synchronized void resize(int newWidth, int newHeight) {
         newWidth = Math.max(1, newWidth);
         newHeight = Math.max(1, newHeight);

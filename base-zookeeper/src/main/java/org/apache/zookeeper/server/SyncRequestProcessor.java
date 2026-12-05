@@ -67,6 +67,12 @@ public class SyncRequestProcessor extends ZooKeeperCriticalThread implements
 
     private final Request requestOfDeath = Request.requestOfDeath;
 
+    /**
+     * 构造SyncRequestProcessor实例
+     *
+     * @param zks zks
+     * @param nextProcessor 下一个Processor
+     */
     public SyncRequestProcessor(ZooKeeperServer zks,
             RequestProcessor nextProcessor) {
         super("SyncThread:" + zks.getServerId(), zks
@@ -128,6 +134,9 @@ public class SyncRequestProcessor extends ZooKeeperCriticalThread implements
                                 JulLog.warn("Too busy to snap, skipping");
                             } else {
                                 snapInProcess = new ZooKeeperThread("Snapshot Thread") {
+                                        /**
+                                         * 执行运行逻辑
+                                         */
                                         public void run() {
                                             try {
                                                 zks.takeSnapshot();
@@ -167,6 +176,13 @@ public class SyncRequestProcessor extends ZooKeeperCriticalThread implements
         JulLog.info("SyncRequestProcessor exited!");
     }
 
+    /**
+     * 执行flush处理
+     *
+     * @param toFlush toFlush
+     * @throws IOException 异常
+     * @throws RequestProcessorException 异常
+     */
     private void flush(LinkedList<Request> toFlush)
         throws IOException, RequestProcessorException
     {
@@ -185,6 +201,9 @@ public class SyncRequestProcessor extends ZooKeeperCriticalThread implements
         }
     }
 
+    /**
+     * 关闭
+     */
     public void shutdown() {
         JulLog.info("Shutting down");
         queuedRequests.add(requestOfDeath);
@@ -207,6 +226,11 @@ public class SyncRequestProcessor extends ZooKeeperCriticalThread implements
         }
     }
 
+    /**
+     * 处理请求
+     *
+     * @param request 请求
+     */
     public void processRequest(Request request) {
         // request.addRQRec(">sync");
         queuedRequests.add(request);

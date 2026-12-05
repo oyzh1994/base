@@ -42,6 +42,9 @@ public class DelQuotaCommand extends CliCommand {
     private String[] args;
     private CommandLine cl;
 
+    /**
+     * 构造DelQuotaCommand实例
+     */
     public DelQuotaCommand() {
         super("delquota", "[-n|-b] path");
 

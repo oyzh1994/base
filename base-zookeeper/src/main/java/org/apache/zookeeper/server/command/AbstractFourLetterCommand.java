@@ -38,15 +38,27 @@ public abstract class AbstractFourLetterCommand {
     protected ZooKeeperServer zkServer;
     protected ServerCnxnFactory factory;
 
+    /**
+     * 构造AbstractFourLetterCommand实例
+     *
+     * @param pw pw
+     * @param serverCnxn 服务端连接
+     */
     public AbstractFourLetterCommand(PrintWriter pw, ServerCnxn serverCnxn) {
         this.pw = pw;
         this.serverCnxn = serverCnxn;
     }
 
+    /**
+     * 启动
+     */
     public void start() {
         run();
     }
 
+    /**
+     * 执行运行逻辑
+     */
     public void run() {
         try {
             commandRun();
@@ -57,13 +69,28 @@ public abstract class AbstractFourLetterCommand {
         }
     }
 
+    /**
+     * 设置Zk服务端
+     *
+     * @param zkServer zk服务端
+     */
     public void setZkServer(ZooKeeperServer zkServer) {
         this.zkServer = zkServer;
     }
 
+    /**
+     * 设置工厂
+     *
+     * @param factory 工厂
+     */
     public void setFactory(ServerCnxnFactory factory) {
         this.factory = factory;
     }
 
+    /**
+     * 执行命令Run处理
+     *
+     * @throws IOException 异常
+     */
     public abstract void commandRun() throws IOException;
 }

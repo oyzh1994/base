@@ -29,6 +29,15 @@ public final class AccessXNotifyEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取AccessXNotify事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static AccessXNotifyEvent readAccessXNotifyEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     AccessXNotifyEvent.AccessXNotifyEventBuilder javaBuilder = AccessXNotifyEvent.builder();
     byte xkbType = in.readCard8();
@@ -67,6 +76,11 @@ public final class AccessXNotifyEvent implements XEvent {
     out.writePad(16);
   }
 
+  /**
+   * 判断是否为DetailtEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isDetailtEnabled(AXNDetail... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -84,6 +98,11 @@ public final class AccessXNotifyEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -111,6 +130,11 @@ public final class AccessXNotifyEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private short debounceDelay;
 
+    /**
+     * 判断是否为DetailtEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isDetailtEnabled(AXNDetail... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -123,6 +147,11 @@ public final class AccessXNotifyEvent implements XEvent {
       return true;
     }
 
+    /**
+     * 获取detailtEnable
+     *
+     * @return 处理结果
+     */
     public AccessXNotifyEvent.AccessXNotifyEventBuilder detailtEnable(AXNDetail... maskEnums) {
       for (AXNDetail m : maskEnums) {
         detailt((short) m.enableFor(detailt));
@@ -130,6 +159,11 @@ public final class AccessXNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取detailtDisable
+     *
+     * @return 处理结果
+     */
     public AccessXNotifyEvent.AccessXNotifyEventBuilder detailtDisable(AXNDetail... maskEnums) {
       for (AXNDetail m : maskEnums) {
         detailt((short) m.disableFor(detailt));
@@ -137,10 +171,18 @@ public final class AccessXNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造AccessXNotifyEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     AccessXNotifyEventBuilder() {
     }
@@ -235,6 +277,11 @@ public final class AccessXNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public AccessXNotifyEvent build() {
       return new AccessXNotifyEvent(this.firstEventOffset, this.sentEvent, this.xkbType, this.sequenceNumber, this.time, this.deviceID, this.keycode, this.detailt, this.slowKeysDelay, this.debounceDelay);
@@ -247,6 +294,20 @@ public final class AccessXNotifyEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造AccessXNotifyEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param xkbType xkb类型
+   * @param sequenceNumber sequence数值
+   * @param time 时间
+   * @param deviceID device标识
+   * @param keycode keycode
+   * @param detailt detailt
+   * @param slowKeysDelay slowKeys延迟
+   * @param debounceDelay debounce延迟
+   */
   @java.lang.SuppressWarnings("all")
   AccessXNotifyEvent(final byte firstEventOffset, final boolean sentEvent, final byte xkbType, final short sequenceNumber, final int time, final byte deviceID, final byte keycode, final short detailt, final short slowKeysDelay, final short debounceDelay) {
     this.firstEventOffset = firstEventOffset;
@@ -261,56 +322,111 @@ public final class AccessXNotifyEvent implements XEvent {
     this.debounceDelay = debounceDelay;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static AccessXNotifyEvent.AccessXNotifyEventBuilder builder() {
     return new AccessXNotifyEvent.AccessXNotifyEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Xkb类型
+   *
+   * @return 获取到的Xkb类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getXkbType() {
     return this.xkbType;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取时间
+   *
+   * @return 获取到的时间
+   */
   @java.lang.SuppressWarnings("all")
   public int getTime() {
     return this.time;
   }
 
+  /**
+   * 获取Device标识
+   *
+   * @return 获取到的Device标识
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDeviceID() {
     return this.deviceID;
   }
 
+  /**
+   * 获取Keycode
+   *
+   * @return 获取到的Keycode
+   */
   @java.lang.SuppressWarnings("all")
   public byte getKeycode() {
     return this.keycode;
   }
 
+  /**
+   * 获取Detailt
+   *
+   * @return 获取到的Detailt
+   */
   @java.lang.SuppressWarnings("all")
   public short getDetailt() {
     return this.detailt;
   }
 
+  /**
+   * 获取SlowKeys延迟
+   *
+   * @return 获取到的SlowKeys延迟
+   */
   @java.lang.SuppressWarnings("all")
   public short getSlowKeysDelay() {
     return this.slowKeysDelay;
   }
 
+  /**
+   * 获取Debounce延迟
+   *
+   * @return 获取到的Debounce延迟
+   */
   @java.lang.SuppressWarnings("all")
   public short getDebounceDelay() {
     return this.debounceDelay;

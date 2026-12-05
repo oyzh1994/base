@@ -14,6 +14,9 @@ public final class JSchKeyType {
 
     public static final String ECDSA_SHA2_NISTP521 = "ecdsa-sha2-nistp521";
 
+    /**
+     * 构造JSchKeyType实例
+     */
     private JSchKeyType() {
     }
 }

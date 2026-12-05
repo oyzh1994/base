@@ -11,6 +11,11 @@ import java.util.Locale;
  * @since 2024-10-18
  */
 public class OSUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private OSUtil() {
+    }
 
     /**
      * 获取系统类型

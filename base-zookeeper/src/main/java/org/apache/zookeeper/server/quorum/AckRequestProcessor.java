@@ -31,6 +31,11 @@ import org.apache.zookeeper.server.RequestProcessor;
 class AckRequestProcessor implements RequestProcessor {
     Leader leader;
 
+    /**
+     * 构造AckRequestProcessor实例
+     *
+     * @param leader leader
+     */
     AckRequestProcessor(Leader leader) {
         this.leader = leader;
     }
@@ -46,6 +51,9 @@ class AckRequestProcessor implements RequestProcessor {
             JulLog.error("Null QuorumPeer");
     }
 
+    /**
+     * 关闭
+     */
     public void shutdown() {
         // XXX No need to do anything
     }

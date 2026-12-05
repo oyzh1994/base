@@ -27,6 +27,9 @@ import java.io.IOException;
  */
 public class CloseCommand extends CliCommand {
 
+    /**
+     * 构造CloseCommand实例
+     */
     public CloseCommand() {
         super("close", "");
     }

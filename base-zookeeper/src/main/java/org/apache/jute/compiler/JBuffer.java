@@ -28,6 +28,13 @@ public class JBuffer extends JCompType {
         super("struct buffer", " ::std::string", "byte[]", "byte[]", "Buffer", "byte[]", "byte[]");
     }
     
+    /**
+     * 获取genCppGetSet
+     *
+     * @param fname fname
+     * @param fIdx fIdx
+     * @return 结果字符串
+     */
     public String genCppGetSet(String fname, int fIdx) {
         String cgetFunc = "  virtual const "+getCppType()+"& get"+fname+"() const {\n";
         cgetFunc += "    return m"+fname+";\n";
@@ -38,10 +45,23 @@ public class JBuffer extends JCompType {
         return cgetFunc + getFunc;
     }
     
+    /**
+     * 获取Signature
+     *
+     * @return 获取到的Signature
+     */
     public String getSignature() {
         return "B";
     }
     
+    /**
+     * 获取genJava读取包装器
+     *
+     * @param fname fname
+     * @param tag tag
+     * @param decl decl
+     * @return 结果字符串
+     */
     public String genJavaReadWrapper(String fname, String tag, boolean decl) {
         String ret = "";
         if (decl) {
@@ -50,10 +70,24 @@ public class JBuffer extends JCompType {
         return ret + "        "+fname+"=a_.readBuffer(\""+tag+"\");\n";
     }
     
+    /**
+     * 获取genJava写入包装器
+     *
+     * @param fname fname
+     * @param tag tag
+     * @return 结果字符串
+     */
     public String genJavaWriteWrapper(String fname, String tag) {
         return "        a_.writeBuffer("+fname+",\""+tag+"\");\n";
     }
     
+    /**
+     * 获取genJavaCompareTo
+     *
+     * @param fname fname
+     * @param other other
+     * @return 结果字符串
+     */
     public String genJavaCompareTo(String fname, String other) {
       StringBuilder sb = new StringBuilder();
       sb.append("    {\n");
@@ -64,21 +98,55 @@ public class JBuffer extends JCompType {
       return sb.toString();
     }
     
+    /**
+     * 获取genJavaCompareTo
+     *
+     * @param fname fname
+     * @return 结果字符串
+     */
     public String genJavaCompareTo(String fname) {
         return genJavaCompareTo(fname, "peer."+fname);
     }
+    /**
+     * 将genJavaCompare转换为包装器
+     *
+     * @param fname fname
+     * @param other other
+     * @return 结果字符串
+     */
     public String genJavaCompareToWrapper(String fname, String other) {
       return "    "+genJavaCompareTo(fname, other);
     }
     
+    /**
+     * 获取genJavaEquals
+     *
+     * @param fname fname
+     * @param peer peer
+     * @return 结果字符串
+     */
     public String genJavaEquals(String fname, String peer) {
         return "    ret = org.apache.jute.Utils.bufEquals("+fname+","+peer+");\n";
     }
     
+    /**
+     * 获取genJavaHash代码
+     *
+     * @param fname fname
+     * @return 结果字符串
+     */
     public String genJavaHashCode(String fname) {
         return "    ret = java.util.Arrays.toString("+fname+").hashCode();\n";
     }
     
+    /**
+     * 获取genJavaSlurp字节数组
+     *
+     * @param b 参数
+     * @param s 参数
+     * @param l l
+     * @return 结果字符串
+     */
     public String genJavaSlurpBytes(String b, String s, String l) {
       StringBuilder sb = new StringBuilder();
       sb.append("        {\n");
@@ -89,6 +157,11 @@ public class JBuffer extends JCompType {
       return sb.toString();
     }
     
+    /**
+     * 获取genJavaCompare字节数组
+     *
+     * @return 结果字符串
+     */
     public String genJavaCompareBytes() {
       StringBuilder sb = new StringBuilder();
       sb.append("        {\n");

@@ -53,6 +53,12 @@ public class SessionTrackerImpl extends ZooKeeperCriticalThread implements
     private final AtomicLong nextSessionId = new AtomicLong();
 
     public static class SessionImpl implements Session {
+        /**
+         * 构造SessionImpl实例
+         *
+         * @param sessionId 会话标识
+         * @param timeout 超时时间
+         */
         SessionImpl(long sessionId, int timeout) {
             this.sessionId = sessionId;
             this.timeout = timeout;
@@ -65,10 +71,30 @@ public class SessionTrackerImpl extends ZooKeeperCriticalThread implements
 
         Object owner;
 
+        /**
+         * 获取会话标识
+         *
+         * @return 获取到的会话标识
+         */
         public long getSessionId() { return sessionId; }
+        /**
+         * 获取超时时间
+         *
+         * @return 获取到的超时时间
+         */
         public int getTimeout() { return timeout; }
+        /**
+         * 判断是否为Closing
+         *
+         * @return 是否满足条件
+         */
         public boolean isClosing() { return isClosing; }
 
+        /**
+         * 转换为字符串
+         *
+         * @return 结果字符串
+         */
         public String toString() {
             return "0x" + Long.toHexString(sessionId);
         }
@@ -87,6 +113,15 @@ public class SessionTrackerImpl extends ZooKeeperCriticalThread implements
 
     private final SessionExpirer expirer;
 
+    /**
+     * 构造SessionTrackerImpl实例
+     *
+     * @param expirer expirer
+     * @param sessionsWithTimeout sessions超时时间
+     * @param tickTime tick时间
+     * @param serverId 服务端标识
+     * @param listener 监听器
+     */
     public SessionTrackerImpl(SessionExpirer expirer,
             ConcurrentMap<Long, Integer> sessionsWithTimeout, int tickTime,
             long serverId, ZooKeeperServerListener listener)
@@ -103,6 +138,11 @@ public class SessionTrackerImpl extends ZooKeeperCriticalThread implements
 
     volatile boolean running = true;
 
+    /**
+     * 输出Sessions
+     *
+     * @param pwriter 打印写入器
+     */
     public void dumpSessions(PrintWriter pwriter) {
         pwriter.print("Session ");
         sessionExpiryQueue.dump(pwriter);
@@ -156,6 +196,13 @@ public class SessionTrackerImpl extends ZooKeeperCriticalThread implements
         JulLog.info("SessionTrackerImpl exited loop!");
     }
 
+    /**
+     * 判断是否touch会话
+     *
+     * @param sessionId 会话标识
+     * @param timeout 超时时间
+     * @return 是否满足条件
+     */
     synchronized public boolean touchSession(long sessionId, int timeout) {
         SessionImpl s = sessionsById.get(sessionId);
 
@@ -173,11 +220,24 @@ public class SessionTrackerImpl extends ZooKeeperCriticalThread implements
         return true;
     }
 
+    /**
+     * 更新会话Expiry
+     *
+     * @param s 参数
+     * @param timeout 超时时间
+     */
     private void updateSessionExpiry(SessionImpl s, int timeout) {
         logTraceTouchSession(s.sessionId, timeout, "");
         sessionExpiryQueue.update(s, timeout);
     }
 
+    /**
+     * 记录跟踪信息Touch会话
+     *
+     * @param sessionId 会话标识
+     * @param timeout 超时时间
+     * @param sessionStatus 会话状态
+     */
     private void logTraceTouchSession(long sessionId, int timeout, String sessionStatus){
         if (!JulLog.isTraceEnabled())
             return;
@@ -189,18 +249,41 @@ public class SessionTrackerImpl extends ZooKeeperCriticalThread implements
         ZooTrace.logTraceMessage(JulLog.getLogger(), ZooTrace.CLIENT_PING_TRACE_MASK, msg);
     }
 
+    /**
+     * 记录跟踪信息TouchInvalid会话
+     *
+     * @param sessionId 会话标识
+     * @param timeout 超时时间
+     */
     private void logTraceTouchInvalidSession(long sessionId, int timeout) {
         logTraceTouchSession(sessionId, timeout, "invalid ");
     }
 
+    /**
+     * 记录跟踪信息TouchClosing会话
+     *
+     * @param sessionId 会话标识
+     * @param timeout 超时时间
+     */
     private void logTraceTouchClosingSession(long sessionId, int timeout) {
         logTraceTouchSession(sessionId, timeout, "closing ");
     }
 
+    /**
+     * 获取会话超时时间
+     *
+     * @param sessionId 会话标识
+     * @return 获取到的会话超时时间
+     */
     public int getSessionTimeout(long sessionId) {
         return sessionsWithTimeout.get(sessionId);
     }
 
+    /**
+     * 设置会话Closing
+     *
+     * @param sessionId 会话标识
+     */
     synchronized public void setSessionClosing(long sessionId) {
         if (JulLog.isTraceEnabled()) {
             JulLog.trace("Session closing: 0x" + Long.toHexString(sessionId));
@@ -212,6 +295,11 @@ public class SessionTrackerImpl extends ZooKeeperCriticalThread implements
         s.isClosing = true;
     }
 
+    /**
+     * 删除会话
+     *
+     * @param sessionId 会话标识
+     */
     synchronized public void removeSession(long sessionId) {
         JulLog.debug("Removing session 0x" + Long.toHexString(sessionId));
         SessionImpl s = sessionsById.remove(sessionId);
@@ -226,6 +314,9 @@ public class SessionTrackerImpl extends ZooKeeperCriticalThread implements
         }
     }
 
+    /**
+     * 关闭
+     */
     public void shutdown() {
         JulLog.info("Shutting down");
 
@@ -236,16 +327,36 @@ public class SessionTrackerImpl extends ZooKeeperCriticalThread implements
         }
     }
 
+    /**
+     * 创建会话
+     *
+     * @param sessionTimeout 会话超时时间
+     * @return 处理结果
+     */
     public long createSession(int sessionTimeout) {
         long sessionId = nextSessionId.getAndIncrement();
         addSession(sessionId, sessionTimeout);
         return sessionId;
     }
 
+    /**
+     * 添加Global会话
+     *
+     * @param id 标识
+     * @param sessionTimeout 会话超时时间
+     * @return 是否满足条件
+     */
     public boolean addGlobalSession(long id, int sessionTimeout) {
         return addSession(id, sessionTimeout);
     }
 
+    /**
+     * 添加会话
+     *
+     * @param id 标识
+     * @param sessionTimeout 会话超时时间
+     * @return 是否满足条件
+     */
     public synchronized boolean addSession(long id, int sessionTimeout) {
         sessionsWithTimeout.put(id, sessionTimeout);
 
@@ -278,10 +389,25 @@ public class SessionTrackerImpl extends ZooKeeperCriticalThread implements
         return added;
     }
 
+    /**
+     * 判断是否为Tracking会话
+     *
+     * @param sessionId 会话标识
+     * @return 是否满足条件
+     */
     public boolean isTrackingSession(long sessionId) {
         return sessionsById.containsKey(sessionId);
     }
 
+    /**
+     * 检查会话
+     *
+     * @param sessionId 会话标识
+     * @param owner owner
+     * @throws SessionExpiredException 异常
+     * @throws KeeperException.SessionMovedException 异常
+     * @throws KeeperException.UnknownSessionException 异常
+     */
     public synchronized void checkSession(long sessionId, Object owner)
             throws SessionExpiredException,
             KeeperException.SessionMovedException,
@@ -304,6 +430,13 @@ public class SessionTrackerImpl extends ZooKeeperCriticalThread implements
         }
     }
 
+    /**
+     * 设置Owner
+     *
+     * @param id 标识
+     * @param owner owner
+     * @throws SessionExpiredException 异常
+     */
     synchronized public void setOwner(long id, Object owner) throws SessionExpiredException {
         SessionImpl session = sessionsById.get(id);
         if (session == null || session.isClosing()) {
@@ -312,6 +445,14 @@ public class SessionTrackerImpl extends ZooKeeperCriticalThread implements
         session.owner = owner;
     }
 
+    /**
+     * 检查Global会话
+     *
+     * @param sessionId 会话标识
+     * @param owner owner
+     * @throws SessionExpiredException 异常
+     * @throws KeeperException.SessionMovedException 异常
+     */
     public void checkGlobalSession(long sessionId, Object owner)
             throws SessionExpiredException,
             KeeperException.SessionMovedException {

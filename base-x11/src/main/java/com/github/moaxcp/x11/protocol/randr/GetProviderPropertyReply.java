@@ -14,6 +14,15 @@ public final class GetProviderPropertyReply implements XReply {
   private final int numItems;
   private final byte[] data;
 
+  /**
+   * 读取GetProvider属性Reply
+   *
+   * @param format 格式
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetProviderPropertyReply readGetProviderPropertyReply(byte format, short sequenceNumber, X11Input in) throws IOException {
     GetProviderPropertyReply.GetProviderPropertyReplyBuilder javaBuilder = GetProviderPropertyReply.builder();
     int length = in.readCard32();
@@ -54,6 +63,11 @@ public final class GetProviderPropertyReply implements XReply {
     return 32 + 1 * data.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -73,10 +87,18 @@ public final class GetProviderPropertyReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private byte[] data;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + 1 * data.length;
     }
 
+    /**
+     * 构造GetProviderPropertyReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetProviderPropertyReplyBuilder() {
     }
@@ -138,6 +160,11 @@ public final class GetProviderPropertyReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetProviderPropertyReply build() {
       return new GetProviderPropertyReply(this.format, this.sequenceNumber, this.type, this.bytesAfter, this.numItems, this.data);
@@ -150,6 +177,16 @@ public final class GetProviderPropertyReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetProviderPropertyReply实例
+   *
+   * @param format 格式
+   * @param sequenceNumber sequence数值
+   * @param type 类型
+   * @param bytesAfter 字节数组After
+   * @param numItems 数值Items
+   * @param data 数据
+   */
   @java.lang.SuppressWarnings("all")
   GetProviderPropertyReply(final byte format, final short sequenceNumber, final int type, final int bytesAfter, final int numItems, final byte[] data) {
     if (data == null) {
@@ -163,36 +200,71 @@ public final class GetProviderPropertyReply implements XReply {
     this.data = data;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetProviderPropertyReply.GetProviderPropertyReplyBuilder builder() {
     return new GetProviderPropertyReply.GetProviderPropertyReplyBuilder();
   }
 
+  /**
+   * 获取格式
+   *
+   * @return 获取到的格式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFormat() {
     return this.format;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public int getType() {
     return this.type;
   }
 
+  /**
+   * 获取字节数组After
+   *
+   * @return 获取到的字节数组After
+   */
   @java.lang.SuppressWarnings("all")
   public int getBytesAfter() {
     return this.bytesAfter;
   }
 
+  /**
+   * 获取数值Items
+   *
+   * @return 获取到的数值Items
+   */
   @java.lang.SuppressWarnings("all")
   public int getNumItems() {
     return this.numItems;
   }
 
+  /**
+   * 获取数据
+   *
+   * @return 获取到的数据
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getData() {
     return this.data;

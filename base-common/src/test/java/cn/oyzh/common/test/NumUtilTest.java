@@ -11,6 +11,9 @@ import org.junit.Test;
  */
 public class NumUtilTest {
 
+    /**
+     * 执行test1处理
+     */
     @Test
     public void test1() {
         System.out.println(NumberUtil.checkBound(5, 10, 5, 10));
@@ -21,16 +24,25 @@ public class NumUtilTest {
         System.out.println(NumberUtil.checkBound(5, 10, 0, 4));
     }
 
+    /**
+     * 执行test2处理
+     */
     @Test
     public void test2() {
         System.out.println(NumberUtil.checkBound(168, 184, 159, 194));
     }
 
+    /**
+     * 执行test3处理
+     */
     @Test
     public void test3() {
         System.out.println(NumberUtil.checkBound(5, 10, 0, 4));
     }
 
+    /**
+     * 执行test4处理
+     */
     @Test
     public void test4() {
         System.out.println(NumberUtil.checkBound(5, 10, 11, 15));

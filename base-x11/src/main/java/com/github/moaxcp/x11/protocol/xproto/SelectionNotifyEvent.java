@@ -27,6 +27,15 @@ public final class SelectionNotifyEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取SelectionNotify事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static SelectionNotifyEvent readSelectionNotifyEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     SelectionNotifyEvent.SelectionNotifyEventBuilder javaBuilder = SelectionNotifyEvent.builder();
     byte[] pad1 = in.readPad(1);
@@ -66,6 +75,11 @@ public final class SelectionNotifyEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -89,10 +103,18 @@ public final class SelectionNotifyEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private int property;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造SelectionNotifyEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SelectionNotifyEventBuilder() {
     }
@@ -169,6 +191,11 @@ public final class SelectionNotifyEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public SelectionNotifyEvent build() {
       return new SelectionNotifyEvent(this.firstEventOffset, this.sentEvent, this.sequenceNumber, this.time, this.requestor, this.selection, this.target, this.property);
@@ -181,6 +208,18 @@ public final class SelectionNotifyEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造SelectionNotifyEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param sequenceNumber sequence数值
+   * @param time 时间
+   * @param requestor requestor
+   * @param selection selection
+   * @param target 目标
+   * @param property 属性
+   */
   @java.lang.SuppressWarnings("all")
   SelectionNotifyEvent(final byte firstEventOffset, final boolean sentEvent, final short sequenceNumber, final int time, final int requestor, final int selection, final int target, final int property) {
     this.firstEventOffset = firstEventOffset;
@@ -193,46 +232,91 @@ public final class SelectionNotifyEvent implements XEvent {
     this.property = property;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static SelectionNotifyEvent.SelectionNotifyEventBuilder builder() {
     return new SelectionNotifyEvent.SelectionNotifyEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取时间
+   *
+   * @return 获取到的时间
+   */
   @java.lang.SuppressWarnings("all")
   public int getTime() {
     return this.time;
   }
 
+  /**
+   * 获取Requestor
+   *
+   * @return 获取到的Requestor
+   */
   @java.lang.SuppressWarnings("all")
   public int getRequestor() {
     return this.requestor;
   }
 
+  /**
+   * 获取Selection
+   *
+   * @return 获取到的Selection
+   */
   @java.lang.SuppressWarnings("all")
   public int getSelection() {
     return this.selection;
   }
 
+  /**
+   * 获取目标
+   *
+   * @return 获取到的目标
+   */
   @java.lang.SuppressWarnings("all")
   public int getTarget() {
     return this.target;
   }
 
+  /**
+   * 获取属性
+   *
+   * @return 获取到的属性
+   */
   @java.lang.SuppressWarnings("all")
   public int getProperty() {
     return this.property;

@@ -22,7 +22,7 @@ import java.util.List;
  * 用以验证 CSV 引擎上提到 base-store 后行为正确。</p>
  *
  * @author oyzh
- * @since 2026-10-19
+ * @since 2026-10-20
  */
 public class CsvTypeFileReadWriteTest {
 
@@ -61,6 +61,11 @@ public class CsvTypeFileReadWriteTest {
         return records;
     }
 
+    /**
+     * 测试读取UnquotedFixture
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void testReadUnquotedFixture() throws Exception {
         FileReadConfig config = new FileReadConfig();
@@ -78,6 +83,11 @@ public class CsvTypeFileReadWriteTest {
         Assert.assertEquals("22", first.get(2));
     }
 
+    /**
+     * 测试读取QuotedFixture
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void testReadQuotedFixture() throws Exception {
         FileReadConfig config = new FileReadConfig();
@@ -94,6 +104,11 @@ public class CsvTypeFileReadWriteTest {
         Assert.assertEquals("world:anyone:adcwr", first.get(2));
     }
 
+    /**
+     * 测试读取SpaceDelimitedFixture
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void testReadSpaceDelimitedFixture() throws Exception {
         FileReadConfig config = new FileReadConfig();
@@ -111,6 +126,11 @@ public class CsvTypeFileReadWriteTest {
         Assert.assertEquals("15", records.get(2).get(1));
     }
 
+    /**
+     * 测试数据行StartsPositioning
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void testDataRowStartsPositioning() throws Exception {
         File file = Files.createTempFile("dataRowStarts", ".csv").toFile();
@@ -137,6 +157,11 @@ public class CsvTypeFileReadWriteTest {
         Assert.assertEquals("keep2", records.get(1).get(0));
     }
 
+    /**
+     * 测试Quoted字段分隔符Inside
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void testQuotedFieldWithDelimiterInside() throws Exception {
         File file = Files.createTempFile("quoted", ".csv").toFile();
@@ -158,6 +183,11 @@ public class CsvTypeFileReadWriteTest {
         Assert.assertEquals("x,1", records.get(0).get(0));
     }
 
+    /**
+     * 测试RoundTrip
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void testRoundTrip() throws Exception {
         File file = Files.createTempFile("roundTrip", ".csv").toFile();
@@ -196,6 +226,11 @@ public class CsvTypeFileReadWriteTest {
         }
     }
 
+    /**
+     * 测试RoundTripWithoutTitle
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void testRoundTripWithoutTitle() throws Exception {
         File file = Files.createTempFile("roundTripNoTitle", ".csv").toFile();
@@ -226,6 +261,11 @@ public class CsvTypeFileReadWriteTest {
         Assert.assertEquals("1", records.get(0).get(1));
     }
 
+    /**
+     * 测试Txt分隔符From配置
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void testTxtDelimiterFromConfig() throws Exception {
         File out = Files.createTempFile("txtOut", ".txt").toFile();

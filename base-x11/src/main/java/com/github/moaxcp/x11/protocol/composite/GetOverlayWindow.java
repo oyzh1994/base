@@ -11,14 +11,31 @@ public final class GetOverlayWindow implements TwoWayRequest<GetOverlayWindowRep
   public static final byte OPCODE = 7;
   private final int window;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetOverlayWindowReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetOverlayWindowReply.readGetOverlayWindowReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetOverlay窗口
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetOverlayWindow readGetOverlayWindow(X11Input in) throws IOException {
     GetOverlayWindow.GetOverlayWindowBuilder javaBuilder = GetOverlayWindow.builder();
     byte majorOpcode = in.readCard8();
@@ -41,6 +58,11 @@ public final class GetOverlayWindow implements TwoWayRequest<GetOverlayWindowRep
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -50,10 +72,18 @@ public final class GetOverlayWindow implements TwoWayRequest<GetOverlayWindowRep
     @java.lang.SuppressWarnings("all")
     private int window;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造GetOverlayWindowBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetOverlayWindowBuilder() {
     }
@@ -67,6 +97,11 @@ public final class GetOverlayWindow implements TwoWayRequest<GetOverlayWindowRep
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetOverlayWindow build() {
       return new GetOverlayWindow(this.window);
@@ -79,16 +114,31 @@ public final class GetOverlayWindow implements TwoWayRequest<GetOverlayWindowRep
     }
   }
 
+  /**
+   * 构造GetOverlayWindow实例
+   *
+   * @param window 窗口
+   */
   @java.lang.SuppressWarnings("all")
   GetOverlayWindow(final int window) {
     this.window = window;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetOverlayWindow.GetOverlayWindowBuilder builder() {
     return new GetOverlayWindow.GetOverlayWindowBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;

@@ -7,6 +7,11 @@ import java.io.OutputStream;
 public class X11BigEndianOutputStream implements X11OutputStream {
   private final DataOutputStream out;
 
+  /**
+   * 构造X11BigEndianOutputStream实例
+   *
+   * @param outputStream 输出流
+   */
   public X11BigEndianOutputStream(OutputStream outputStream) {
     out = new DataOutputStream(outputStream);
   }
@@ -81,6 +86,12 @@ public class X11BigEndianOutputStream implements X11OutputStream {
     out.writeDouble(d);
   }
 
+  /**
+   * 写入String8
+   *
+   * @param string8 string8
+   * @throws IOException 异常
+   */
   public void writeString8(byte[] string8) throws IOException {
     out.write(string8);
   }

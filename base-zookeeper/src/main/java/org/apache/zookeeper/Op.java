@@ -182,6 +182,14 @@ public abstract class Op {
         private List<ACL> acl;
         private int flags;
 
+        /**
+         * 构造Create实例
+         *
+         * @param path 路径
+         * @param data 数据
+         * @param acl acl
+         * @param flags flags
+         */
         private Create(String path, byte[] data, List<ACL> acl, int flags) {
             super(getOpcode(CreateMode.fromFlag(flags, CreateMode.PERSISTENT)), path);
             this.data = data;
@@ -189,10 +197,24 @@ public abstract class Op {
             this.flags = flags;
         }
 
+        /**
+         * 获取Opcode
+         *
+         * @param createMode 创建模式
+         * @return 获取到的Opcode
+         */
         private static int getOpcode(CreateMode createMode) {
             return createMode.isContainer() ? ZooDefs.OpCode.createContainer : ZooDefs.OpCode.create;
         }
 
+        /**
+         * 构造Create实例
+         *
+         * @param path 路径
+         * @param data 数据
+         * @param acl acl
+         * @param createMode 创建模式
+         */
         private Create(String path, byte[] data, List<ACL> acl, CreateMode createMode) {
             super(getOpcode(createMode), path);
             this.data = data;
@@ -249,6 +271,12 @@ public abstract class Op {
     public static class Delete extends Op {
         private int version;
 
+        /**
+         * 构造Delete实例
+         *
+         * @param path 路径
+         * @param version 版本
+         */
         private Delete(String path, int version) {
             super(ZooDefs.OpCode.delete, path);
             this.version = version;
@@ -285,6 +313,13 @@ public abstract class Op {
         private byte[] data;
         private int version;
 
+        /**
+         * 构造SetData实例
+         *
+         * @param path 路径
+         * @param data 数据
+         * @param version 版本
+         */
         private SetData(String path, byte[] data, int version) {
             super(ZooDefs.OpCode.setData, path);
             this.data = data;
@@ -321,6 +356,12 @@ public abstract class Op {
     public static class Check extends Op {
         private int version;
 
+        /**
+         * 构造Check实例
+         *
+         * @param path 路径
+         * @param version 版本
+         */
         private Check(String path, int version) {
             super(ZooDefs.OpCode.check, path);
             this.version = version;

@@ -10,14 +10,31 @@ public final class ListSystemCounters implements TwoWayRequest<ListSystemCounter
   public static final String PLUGIN_NAME = "sync";
   public static final byte OPCODE = 1;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<ListSystemCountersReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> ListSystemCountersReply.readListSystemCountersReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取列表SystemCounters
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static ListSystemCounters readListSystemCounters(X11Input in) throws IOException {
     ListSystemCounters.ListSystemCountersBuilder javaBuilder = ListSystemCounters.builder();
     byte majorOpcode = in.readCard8();
@@ -37,20 +54,38 @@ public final class ListSystemCounters implements TwoWayRequest<ListSystemCounter
     return 4;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
 
 
   public static class ListSystemCountersBuilder {
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 4;
     }
 
+    /**
+     * 构造ListSystemCountersBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ListSystemCountersBuilder() {
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public ListSystemCounters build() {
       return new ListSystemCounters();
@@ -63,10 +98,18 @@ public final class ListSystemCounters implements TwoWayRequest<ListSystemCounter
     }
   }
 
+  /**
+   * 构造ListSystemCounters实例
+   */
   @java.lang.SuppressWarnings("all")
   ListSystemCounters() {
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static ListSystemCounters.ListSystemCountersBuilder builder() {
     return new ListSystemCounters.ListSystemCountersBuilder();

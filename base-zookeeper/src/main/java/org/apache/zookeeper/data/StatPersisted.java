@@ -35,8 +35,24 @@ public class StatPersisted implements Record {
   private int aversion;
   private long ephemeralOwner;
   private long pzxid;
+  /**
+   * 构造StatPersisted实例
+   */
   public StatPersisted() {
   }
+  /**
+   * 构造StatPersisted实例
+   *
+   * @param czxid czxid
+   * @param mzxid mzxid
+   * @param ctime ctime
+   * @param mtime mtime
+   * @param version 版本
+   * @param cversion cversion
+   * @param aversion aversion
+   * @param ephemeralOwner ephemeralOwner
+   * @param pzxid pzxid
+   */
   public StatPersisted(
         long czxid,
         long mzxid,
@@ -57,60 +73,157 @@ public class StatPersisted implements Record {
     this.ephemeralOwner=ephemeralOwner;
     this.pzxid=pzxid;
   }
+  /**
+   * 获取Czxid
+   *
+   * @return 获取到的Czxid
+   */
   public long getCzxid() {
     return czxid;
   }
+  /**
+   * 设置Czxid
+   *
+   * @param m_ m
+   */
   public void setCzxid(long m_) {
     czxid=m_;
   }
+  /**
+   * 获取Mzxid
+   *
+   * @return 获取到的Mzxid
+   */
   public long getMzxid() {
     return mzxid;
   }
+  /**
+   * 设置Mzxid
+   *
+   * @param m_ m
+   */
   public void setMzxid(long m_) {
     mzxid=m_;
   }
+  /**
+   * 获取Ctime
+   *
+   * @return 获取到的Ctime
+   */
   public long getCtime() {
     return ctime;
   }
+  /**
+   * 设置Ctime
+   *
+   * @param m_ m
+   */
   public void setCtime(long m_) {
     ctime=m_;
   }
+  /**
+   * 获取Mtime
+   *
+   * @return 获取到的Mtime
+   */
   public long getMtime() {
     return mtime;
   }
+  /**
+   * 设置Mtime
+   *
+   * @param m_ m
+   */
   public void setMtime(long m_) {
     mtime=m_;
   }
+  /**
+   * 获取版本
+   *
+   * @return 获取到的版本
+   */
   public int getVersion() {
     return version;
   }
+  /**
+   * 设置版本
+   *
+   * @param m_ m
+   */
   public void setVersion(int m_) {
     version=m_;
   }
+  /**
+   * 获取Cversion
+   *
+   * @return 获取到的Cversion
+   */
   public int getCversion() {
     return cversion;
   }
+  /**
+   * 设置Cversion
+   *
+   * @param m_ m
+   */
   public void setCversion(int m_) {
     cversion=m_;
   }
+  /**
+   * 获取Aversion
+   *
+   * @return 获取到的Aversion
+   */
   public int getAversion() {
     return aversion;
   }
+  /**
+   * 设置Aversion
+   *
+   * @param m_ m
+   */
   public void setAversion(int m_) {
     aversion=m_;
   }
+  /**
+   * 获取EphemeralOwner
+   *
+   * @return 获取到的EphemeralOwner
+   */
   public long getEphemeralOwner() {
     return ephemeralOwner;
   }
+  /**
+   * 设置EphemeralOwner
+   *
+   * @param m_ m
+   */
   public void setEphemeralOwner(long m_) {
     ephemeralOwner=m_;
   }
+  /**
+   * 获取Pzxid
+   *
+   * @return 获取到的Pzxid
+   */
   public long getPzxid() {
     return pzxid;
   }
+  /**
+   * 设置Pzxid
+   *
+   * @param m_ m
+   */
   public void setPzxid(long m_) {
     pzxid=m_;
   }
+  /**
+   * 序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void serialize(OutputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(this,tag);
     a_.writeLong(czxid,"czxid");
@@ -124,6 +237,13 @@ public class StatPersisted implements Record {
     a_.writeLong(pzxid,"pzxid");
     a_.endRecord(this,tag);
   }
+  /**
+   * 反序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void deserialize(InputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(tag);
     czxid=a_.readLong("czxid");
@@ -137,6 +257,11 @@ public class StatPersisted implements Record {
     pzxid=a_.readLong("pzxid");
     a_.endRecord(tag);
 }
+  /**
+   * 转换为字符串
+   *
+   * @return 结果字符串
+   */
   public String toString() {
     try {
       java.io.ByteArrayOutputStream s =
@@ -160,14 +285,33 @@ public class StatPersisted implements Record {
     }
     return "ERROR";
   }
+  /**
+   * 写入
+   *
+   * @param out out
+   * @throws java.io.IOException 异常
+   */
   public void write(java.io.DataOutput out) throws java.io.IOException {
     BinaryOutputArchive archive = new BinaryOutputArchive(out);
     serialize(archive, "");
   }
+  /**
+   * 读取Fields
+   *
+   * @param in in
+   * @throws java.io.IOException 异常
+   */
   public void readFields(java.io.DataInput in) throws java.io.IOException {
     BinaryInputArchive archive = new BinaryInputArchive(in);
     deserialize(archive, "");
   }
+  /**
+   * 比较大小
+   *
+   * @param peer_ peer
+   * @return 处理结果
+   * @throws ClassCastException 异常
+   */
   public int compareTo (Object peer_) throws ClassCastException {
     if (!(peer_ instanceof StatPersisted)) {
       throw new ClassCastException("Comparing different types of records.");
@@ -194,6 +338,12 @@ public class StatPersisted implements Record {
     if (ret != 0) return ret;
      return ret;
   }
+  /**
+   * 比较对象是否相等
+   *
+   * @param peer_ peer
+   * @return 是否满足条件
+   */
   public boolean equals(Object peer_) {
     if (!(peer_ instanceof StatPersisted)) {
       return false;
@@ -223,6 +373,11 @@ public class StatPersisted implements Record {
     if (!ret) return ret;
      return ret;
   }
+  /**
+   * 获取哈希码
+   *
+   * @return 判断是否成立
+   */
   public int hashCode() {
     int result = 17;
     int ret;
@@ -246,6 +401,11 @@ public class StatPersisted implements Record {
     result = 37*result + ret;
     return result;
   }
+  /**
+   * 获取signature
+   *
+   * @return 结果字符串
+   */
   public static String signature() {
     return "LStatPersisted(lllliiill)";
   }

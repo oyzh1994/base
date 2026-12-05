@@ -31,8 +31,19 @@ public class SetWatches implements Record {
   private java.util.List<String> dataWatches;
   private java.util.List<String> existWatches;
   private java.util.List<String> childWatches;
+  /**
+   * 构造SetWatches实例
+   */
   public SetWatches() {
   }
+  /**
+   * 构造SetWatches实例
+   *
+   * @param relativeZxid relativeZXID
+   * @param dataWatches 数据Watches
+   * @param existWatches existWatches
+   * @param childWatches 子级Watches
+   */
   public SetWatches(
         long relativeZxid,
         java.util.List<String> dataWatches,
@@ -43,30 +54,77 @@ public class SetWatches implements Record {
     this.existWatches=existWatches;
     this.childWatches=childWatches;
   }
+  /**
+   * 获取RelativeZXID
+   *
+   * @return 获取到的RelativeZXID
+   */
   public long getRelativeZxid() {
     return relativeZxid;
   }
+  /**
+   * 设置RelativeZXID
+   *
+   * @param m_ m
+   */
   public void setRelativeZxid(long m_) {
     relativeZxid=m_;
   }
+  /**
+   * 获取数据Watches
+   *
+   * @return 获取到的数据Watches
+   */
   public java.util.List<String> getDataWatches() {
     return dataWatches;
   }
+  /**
+   * 设置数据Watches
+   *
+   * @param m_ m
+   */
   public void setDataWatches(java.util.List<String> m_) {
     dataWatches=m_;
   }
+  /**
+   * 获取ExistWatches
+   *
+   * @return 获取到的ExistWatches
+   */
   public java.util.List<String> getExistWatches() {
     return existWatches;
   }
+  /**
+   * 设置ExistWatches
+   *
+   * @param m_ m
+   */
   public void setExistWatches(java.util.List<String> m_) {
     existWatches=m_;
   }
+  /**
+   * 获取子级Watches
+   *
+   * @return 获取到的子级Watches
+   */
   public java.util.List<String> getChildWatches() {
     return childWatches;
   }
+  /**
+   * 设置子级Watches
+   *
+   * @param m_ m
+   */
   public void setChildWatches(java.util.List<String> m_) {
     childWatches=m_;
   }
+  /**
+   * 序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void serialize(OutputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(this,tag);
     a_.writeLong(relativeZxid,"relativeZxid");
@@ -102,6 +160,13 @@ public class SetWatches implements Record {
     }
     a_.endRecord(this,tag);
   }
+  /**
+   * 反序列化
+   *
+   * @param a_ 
+   * @param tag tag
+   * @throws java.io.IOException 异常
+   */
   public void deserialize(InputArchive a_, String tag) throws java.io.IOException {
     a_.startRecord(tag);
     relativeZxid=a_.readLong("relativeZxid");
@@ -140,6 +205,11 @@ public class SetWatches implements Record {
     }
     a_.endRecord(tag);
 }
+  /**
+   * 转换为字符串
+   *
+   * @return 结果字符串
+   */
   public String toString() {
     try {
       java.io.ByteArrayOutputStream s =
@@ -185,17 +255,42 @@ public class SetWatches implements Record {
     }
     return "ERROR";
   }
+  /**
+   * 写入
+   *
+   * @param out out
+   * @throws java.io.IOException 异常
+   */
   public void write(java.io.DataOutput out) throws java.io.IOException {
     BinaryOutputArchive archive = new BinaryOutputArchive(out);
     serialize(archive, "");
   }
+  /**
+   * 读取Fields
+   *
+   * @param in in
+   * @throws java.io.IOException 异常
+   */
   public void readFields(java.io.DataInput in) throws java.io.IOException {
     BinaryInputArchive archive = new BinaryInputArchive(in);
     deserialize(archive, "");
   }
+  /**
+   * 比较大小
+   *
+   * @param peer_ peer
+   * @return 处理结果
+   * @throws ClassCastException 异常
+   */
   public int compareTo (Object peer_) throws ClassCastException {
     throw new UnsupportedOperationException("comparing SetWatches is unimplemented");
   }
+  /**
+   * 比较对象是否相等
+   *
+   * @param peer_ peer
+   * @return 是否满足条件
+   */
   public boolean equals(Object peer_) {
     if (!(peer_ instanceof SetWatches)) {
       return false;
@@ -215,6 +310,11 @@ public class SetWatches implements Record {
     if (!ret) return ret;
      return ret;
   }
+  /**
+   * 获取哈希码
+   *
+   * @return 判断是否成立
+   */
   public int hashCode() {
     int result = 17;
     int ret;
@@ -228,6 +328,11 @@ public class SetWatches implements Record {
     result = 37*result + ret;
     return result;
   }
+  /**
+   * 获取signature
+   *
+   * @return 结果字符串
+   */
   public static String signature() {
     return "LSetWatches(l[s][s][s])";
   }

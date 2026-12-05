@@ -31,6 +31,11 @@ public enum GBNDetail implements IntValue {
 
   private int value;
 
+  /**
+   * 构造GBNDetail实例
+   *
+   * @param value 值
+   */
   GBNDetail(int value) {
     this.value = value;
   }
@@ -40,6 +45,12 @@ public enum GBNDetail implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static GBNDetail getByCode(int code) {
     return byCode.get(code);
   }

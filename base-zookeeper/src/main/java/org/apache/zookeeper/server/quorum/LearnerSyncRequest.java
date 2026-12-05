@@ -26,6 +26,16 @@ import java.util.List;
 
 public class LearnerSyncRequest extends Request {
 	LearnerHandler fh;
+	/**
+	 * 构造LearnerSyncRequest实例
+	 *
+	 * @param fh fh
+	 * @param sessionId 会话标识
+	 * @param xid xid
+	 * @param type 类型
+	 * @param bb bb
+	 * @param authInfo auth信息
+	 */
 	public LearnerSyncRequest(LearnerHandler fh, long sessionId, int xid, int type,
 			ByteBuffer bb, List<Id> authInfo) {
 		super(null, sessionId, xid, type, bb, authInfo);

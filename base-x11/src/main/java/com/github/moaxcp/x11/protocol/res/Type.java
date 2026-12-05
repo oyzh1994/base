@@ -10,6 +10,13 @@ public final class Type implements XStruct {
   private final int resourceType;
   private final int count;
 
+  /**
+   * 读取类型
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Type readType(X11Input in) throws IOException {
     Type.TypeBuilder javaBuilder = Type.builder();
     int resourceType = in.readCard32();
@@ -30,6 +37,11 @@ public final class Type implements XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -41,10 +53,18 @@ public final class Type implements XStruct {
     @java.lang.SuppressWarnings("all")
     private int count;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造TypeBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     TypeBuilder() {
     }
@@ -67,6 +87,11 @@ public final class Type implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Type build() {
       return new Type(this.resourceType, this.count);
@@ -79,22 +104,43 @@ public final class Type implements XStruct {
     }
   }
 
+  /**
+   * 构造Type实例
+   *
+   * @param resourceType resource类型
+   * @param count 数量
+   */
   @java.lang.SuppressWarnings("all")
   Type(final int resourceType, final int count) {
     this.resourceType = resourceType;
     this.count = count;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Type.TypeBuilder builder() {
     return new Type.TypeBuilder();
   }
 
+  /**
+   * 获取Resource类型
+   *
+   * @return 获取到的Resource类型
+   */
   @java.lang.SuppressWarnings("all")
   public int getResourceType() {
     return this.resourceType;
   }
 
+  /**
+   * 获取数量
+   *
+   * @return 获取到的数量
+   */
   @java.lang.SuppressWarnings("all")
   public int getCount() {
     return this.count;

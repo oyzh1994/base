@@ -13,6 +13,13 @@ public final class Pictforminfo implements XStruct {
   private final Directformat direct;
   private final int colormap;
 
+  /**
+   * 读取Pictforminfo
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Pictforminfo readPictforminfo(X11Input in) throws IOException {
     Pictforminfo.PictforminfoBuilder javaBuilder = Pictforminfo.builder();
     int id = in.readCard32();
@@ -44,6 +51,11 @@ public final class Pictforminfo implements XStruct {
     return 28;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -61,20 +73,40 @@ public final class Pictforminfo implements XStruct {
     @java.lang.SuppressWarnings("all")
     private int colormap;
 
+    /**
+     * 获取类型
+     *
+     * @param type 类型
+     * @return 处理结果
+     */
     public Pictforminfo.PictforminfoBuilder type(PictType type) {
       this.type = (byte) type.getValue();
       return this;
     }
 
+    /**
+     * 获取类型
+     *
+     * @param type 类型
+     * @return 处理结果
+     */
     public Pictforminfo.PictforminfoBuilder type(byte type) {
       this.type = type;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 28;
     }
 
+    /**
+     * 构造PictforminfoBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     PictforminfoBuilder() {
     }
@@ -118,6 +150,11 @@ public final class Pictforminfo implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Pictforminfo build() {
       return new Pictforminfo(this.id, this.type, this.depth, this.direct, this.colormap);
@@ -130,6 +167,15 @@ public final class Pictforminfo implements XStruct {
     }
   }
 
+  /**
+   * 构造Pictforminfo实例
+   *
+   * @param id 标识
+   * @param type 类型
+   * @param depth depth
+   * @param direct direct
+   * @param colormap colormap
+   */
   @java.lang.SuppressWarnings("all")
   Pictforminfo(final int id, final byte type, final byte depth, final Directformat direct, final int colormap) {
     if (direct == null) {
@@ -142,31 +188,61 @@ public final class Pictforminfo implements XStruct {
     this.colormap = colormap;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Pictforminfo.PictforminfoBuilder builder() {
     return new Pictforminfo.PictforminfoBuilder();
   }
 
+  /**
+   * 获取标识
+   *
+   * @return 获取到的标识
+   */
   @java.lang.SuppressWarnings("all")
   public int getId() {
     return this.id;
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public byte getType() {
     return this.type;
   }
 
+  /**
+   * 获取Depth
+   *
+   * @return 获取到的Depth
+   */
   @java.lang.SuppressWarnings("all")
   public byte getDepth() {
     return this.depth;
   }
 
+  /**
+   * 获取Direct
+   *
+   * @return 获取到的Direct
+   */
   @java.lang.SuppressWarnings("all")
   public Directformat getDirect() {
     return this.direct;
   }
 
+  /**
+   * 获取Colormap
+   *
+   * @return 获取到的Colormap
+   */
   @java.lang.SuppressWarnings("all")
   public int getColormap() {
     return this.colormap;

@@ -14,10 +14,22 @@ public final class PolyText8 implements OneWayRequest {
   private final short y;
   private final byte[] items;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取PolyText8
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static PolyText8 readPolyText8(X11Input in) throws IOException {
     PolyText8.PolyText8Builder javaBuilder = PolyText8.builder();
     int javaStart = 1;
@@ -61,6 +73,11 @@ public final class PolyText8 implements OneWayRequest {
     return 16 + 1 * items.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -78,10 +95,18 @@ public final class PolyText8 implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private byte[] items;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 16 + 1 * items.length;
     }
 
+    /**
+     * 构造PolyText8Builder实例
+     */
     @java.lang.SuppressWarnings("all")
     PolyText8Builder() {
     }
@@ -134,6 +159,11 @@ public final class PolyText8 implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public PolyText8 build() {
       return new PolyText8(this.drawable, this.gc, this.x, this.y, this.items);
@@ -146,6 +176,15 @@ public final class PolyText8 implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造PolyText8实例
+   *
+   * @param drawable drawable
+   * @param gc gc
+   * @param x 参数
+   * @param y 参数
+   * @param items items
+   */
   @java.lang.SuppressWarnings("all")
   PolyText8(final int drawable, final int gc, final short x, final short y, final byte[] items) {
     if (items == null) {
@@ -158,31 +197,61 @@ public final class PolyText8 implements OneWayRequest {
     this.items = items;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static PolyText8.PolyText8Builder builder() {
     return new PolyText8.PolyText8Builder();
   }
 
+  /**
+   * 获取Drawable
+   *
+   * @return 获取到的Drawable
+   */
   @java.lang.SuppressWarnings("all")
   public int getDrawable() {
     return this.drawable;
   }
 
+  /**
+   * 获取Gc
+   *
+   * @return 获取到的Gc
+   */
   @java.lang.SuppressWarnings("all")
   public int getGc() {
     return this.gc;
   }
 
+  /**
+   * 获取X
+   *
+   * @return 获取到的X
+   */
   @java.lang.SuppressWarnings("all")
   public short getX() {
     return this.x;
   }
 
+  /**
+   * 获取Y
+   *
+   * @return 获取到的Y
+   */
   @java.lang.SuppressWarnings("all")
   public short getY() {
     return this.y;
   }
 
+  /**
+   * 获取Items
+   *
+   * @return 获取到的Items
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getItems() {
     return this.items;

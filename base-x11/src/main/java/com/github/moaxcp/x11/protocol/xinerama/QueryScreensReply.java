@@ -13,6 +13,15 @@ public final class QueryScreensReply implements XReply {
   private final short sequenceNumber;
   private final List<ScreenInfo> screenInfo;
 
+  /**
+   * 读取查询ScreensReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static QueryScreensReply readQueryScreensReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     QueryScreensReply.QueryScreensReplyBuilder javaBuilder = QueryScreensReply.builder();
     int length = in.readCard32();
@@ -51,6 +60,11 @@ public final class QueryScreensReply implements XReply {
     return 32 + XObject.sizeOf(screenInfo);
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -62,10 +76,18 @@ public final class QueryScreensReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private List<ScreenInfo> screenInfo;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + XObject.sizeOf(screenInfo);
     }
 
+    /**
+     * 构造QueryScreensReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     QueryScreensReplyBuilder() {
     }
@@ -91,6 +113,11 @@ public final class QueryScreensReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public QueryScreensReply build() {
       return new QueryScreensReply(this.sequenceNumber, this.screenInfo);
@@ -103,6 +130,12 @@ public final class QueryScreensReply implements XReply {
     }
   }
 
+  /**
+   * 构造QueryScreensReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param screenInfo screen信息
+   */
   @java.lang.SuppressWarnings("all")
   QueryScreensReply(final short sequenceNumber, final List<ScreenInfo> screenInfo) {
     if (screenInfo == null) {
@@ -112,16 +145,31 @@ public final class QueryScreensReply implements XReply {
     this.screenInfo = screenInfo;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static QueryScreensReply.QueryScreensReplyBuilder builder() {
     return new QueryScreensReply.QueryScreensReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Screen信息
+   *
+   * @return 获取到的Screen信息
+   */
   @java.lang.SuppressWarnings("all")
   public List<ScreenInfo> getScreenInfo() {
     return this.screenInfo;

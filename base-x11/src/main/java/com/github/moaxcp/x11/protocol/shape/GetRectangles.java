@@ -12,14 +12,31 @@ public final class GetRectangles implements TwoWayRequest<GetRectanglesReply> {
   private final int window;
   private final byte sourceKind;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<GetRectanglesReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> GetRectanglesReply.readGetRectanglesReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取GetRectangles
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetRectangles readGetRectangles(X11Input in) throws IOException {
     GetRectangles.GetRectanglesBuilder javaBuilder = GetRectangles.builder();
     byte majorOpcode = in.readCard8();
@@ -47,6 +64,11 @@ public final class GetRectangles implements TwoWayRequest<GetRectanglesReply> {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -58,20 +80,40 @@ public final class GetRectangles implements TwoWayRequest<GetRectanglesReply> {
     @java.lang.SuppressWarnings("all")
     private byte sourceKind;
 
+    /**
+     * 获取来源Kind
+     *
+     * @param sourceKind 来源Kind
+     * @return 处理结果
+     */
     public GetRectangles.GetRectanglesBuilder sourceKind(Sk sourceKind) {
       this.sourceKind = (byte) sourceKind.getValue();
       return this;
     }
 
+    /**
+     * 获取来源Kind
+     *
+     * @param sourceKind 来源Kind
+     * @return 处理结果
+     */
     public GetRectangles.GetRectanglesBuilder sourceKind(byte sourceKind) {
       this.sourceKind = sourceKind;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造GetRectanglesBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetRectanglesBuilder() {
     }
@@ -85,6 +127,11 @@ public final class GetRectangles implements TwoWayRequest<GetRectanglesReply> {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetRectangles build() {
       return new GetRectangles(this.window, this.sourceKind);
@@ -97,22 +144,43 @@ public final class GetRectangles implements TwoWayRequest<GetRectanglesReply> {
     }
   }
 
+  /**
+   * 构造GetRectangles实例
+   *
+   * @param window 窗口
+   * @param sourceKind 来源Kind
+   */
   @java.lang.SuppressWarnings("all")
   GetRectangles(final int window, final byte sourceKind) {
     this.window = window;
     this.sourceKind = sourceKind;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetRectangles.GetRectanglesBuilder builder() {
     return new GetRectangles.GetRectanglesBuilder();
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取来源Kind
+   *
+   * @return 获取到的来源Kind
+   */
   @java.lang.SuppressWarnings("all")
   public byte getSourceKind() {
     return this.sourceKind;

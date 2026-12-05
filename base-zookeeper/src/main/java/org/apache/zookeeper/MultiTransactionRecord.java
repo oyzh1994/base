@@ -41,9 +41,17 @@ import java.util.List;
 public class MultiTransactionRecord implements Record, Iterable<Op> {
     private List<Op> ops = new ArrayList<Op>();
 
+    /**
+     * 构造MultiTransactionRecord实例
+     */
     public MultiTransactionRecord() {
     }
 
+    /**
+     * 构造MultiTransactionRecord实例
+     *
+     * @param ops ops
+     */
     public MultiTransactionRecord(Iterable<Op> ops) {
         for (Op op : ops) {
             add(op);
@@ -55,10 +63,20 @@ public class MultiTransactionRecord implements Record, Iterable<Op> {
         return ops.iterator() ;
     }
 
+    /**
+     * 添加
+     *
+     * @param op 操作
+     */
     public void add(Op op) {
         ops.add(op);
     }
 
+    /**
+     * 获取元素数量
+     *
+     * @return 处理结果
+     */
     public int size() {
         return ops.size();
     }

@@ -11,6 +11,15 @@ public final class GetVersionReply implements XReply {
   private final short serverMajorVersion;
   private final short serverMinorVersion;
 
+  /**
+   * 读取Get版本Reply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static GetVersionReply readGetVersionReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     GetVersionReply.GetVersionReplyBuilder javaBuilder = GetVersionReply.builder();
     int length = in.readCard32();
@@ -38,6 +47,11 @@ public final class GetVersionReply implements XReply {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -51,10 +65,18 @@ public final class GetVersionReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private short serverMinorVersion;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造GetVersionReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     GetVersionReplyBuilder() {
     }
@@ -86,6 +108,11 @@ public final class GetVersionReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public GetVersionReply build() {
       return new GetVersionReply(this.sequenceNumber, this.serverMajorVersion, this.serverMinorVersion);
@@ -98,6 +125,13 @@ public final class GetVersionReply implements XReply {
     }
   }
 
+  /**
+   * 构造GetVersionReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param serverMajorVersion 服务端Major版本
+   * @param serverMinorVersion 服务端Minor版本
+   */
   @java.lang.SuppressWarnings("all")
   GetVersionReply(final short sequenceNumber, final short serverMajorVersion, final short serverMinorVersion) {
     this.sequenceNumber = sequenceNumber;
@@ -105,21 +139,41 @@ public final class GetVersionReply implements XReply {
     this.serverMinorVersion = serverMinorVersion;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static GetVersionReply.GetVersionReplyBuilder builder() {
     return new GetVersionReply.GetVersionReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取服务端Major版本
+   *
+   * @return 获取到的服务端Major版本
+   */
   @java.lang.SuppressWarnings("all")
   public short getServerMajorVersion() {
     return this.serverMajorVersion;
   }
 
+  /**
+   * 获取服务端Minor版本
+   *
+   * @return 获取到的服务端Minor版本
+   */
   @java.lang.SuppressWarnings("all")
   public short getServerMinorVersion() {
     return this.serverMinorVersion;

@@ -45,6 +45,9 @@ public class CreateCommand extends CliCommand {
         options.addOption(new Option("c", false, "container"));
     }
 
+    /**
+     * 构造CreateCommand实例
+     */
     public CreateCommand() {
         super("create", "[-s] [-e] [-c] path [data] [acl]");
     }

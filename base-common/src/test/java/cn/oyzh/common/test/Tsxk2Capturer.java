@@ -25,6 +25,12 @@ public class Tsxk2Capturer {
 
     private final String fileDir = "/Users/oyzh/Desktop/tsxk";
 
+    /**
+     * 获取Urls
+     *
+     * @return 获取到的Urls
+     * @throws IOException 异常
+     */
     private List<String> getUrls() throws IOException {
         Connection c = Jsoup.connect(baseUrl + "/txt/131043.html");
         Document document = c.get();
@@ -49,6 +55,12 @@ public class Tsxk2Capturer {
         return urls;
     }
 
+    /**
+     * 下载Html
+     *
+     * @param url URL
+     * @throws IOException 异常
+     */
     private void downloadHtml(String url) throws IOException {
         int index = 0;
         do {
@@ -111,6 +123,11 @@ public class Tsxk2Capturer {
         } while (true);
     }
 
+    /**
+     * 执行Merge
+     *
+     * @throws Exception 异常
+     */
     private void doMerge() throws Exception {
 
         String fileName = "/Users/oyzh/Desktop/吞噬星空2起源大陆.txt";
@@ -142,6 +159,11 @@ public class Tsxk2Capturer {
         System.out.println("文件合并完成");
     }
 
+    /**
+     * 执行capture处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void capture() throws Exception {
         List<String> urls = getUrls();

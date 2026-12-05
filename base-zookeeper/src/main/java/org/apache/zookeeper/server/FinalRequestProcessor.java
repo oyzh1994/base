@@ -80,10 +80,20 @@ public class FinalRequestProcessor implements RequestProcessor {
 
     ZooKeeperServer zks;
 
+    /**
+     * 构造FinalRequestProcessor实例
+     *
+     * @param zks zks
+     */
     public FinalRequestProcessor(ZooKeeperServer zks) {
         this.zks = zks;
     }
 
+    /**
+     * 处理请求
+     *
+     * @param request 请求
+     */
     public void processRequest(Request request) {
         if (JulLog.isDebugEnabled()) {
             JulLog.debug("Processing request:: " + request);
@@ -461,6 +471,13 @@ public class FinalRequestProcessor implements RequestProcessor {
         }
     }
 
+    /**
+     * 关闭会话
+     *
+     * @param serverCnxnFactory 服务端连接工厂
+     * @param sessionId 会话标识
+     * @return 是否满足条件
+     */
     private boolean closeSession(ServerCnxnFactory serverCnxnFactory, long sessionId) {
         if (serverCnxnFactory == null) {
             return false;
@@ -468,10 +485,19 @@ public class FinalRequestProcessor implements RequestProcessor {
         return serverCnxnFactory.closeSession(sessionId);
     }
 
+    /**
+     * 判断是否连接ClosedBy客户端
+     *
+     * @param request 请求
+     * @return 是否满足条件
+     */
     private boolean connClosedByClient(Request request) {
         return request.cnxn == null;
     }
 
+    /**
+     * 关闭
+     */
     public void shutdown() {
         // we are the final link in the chain
         JulLog.info("shutdown of request processor complete");

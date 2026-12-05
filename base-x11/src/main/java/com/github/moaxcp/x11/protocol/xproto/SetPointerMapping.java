@@ -11,14 +11,31 @@ public final class SetPointerMapping implements TwoWayRequest<SetPointerMappingR
   public static final byte OPCODE = 116;
   private final byte[] map;
 
+  /**
+   * 获取ReplyFunction
+   *
+   * @return 获取到的ReplyFunction
+   */
   public XReplyFunction<SetPointerMappingReply> getReplyFunction() {
     return (field, sequenceNumber, in) -> SetPointerMappingReply.readSetPointerMappingReply(field, sequenceNumber, in);
   }
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取SetPointerMapping
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static SetPointerMapping readSetPointerMapping(X11Input in) throws IOException {
     SetPointerMapping.SetPointerMappingBuilder javaBuilder = SetPointerMapping.builder();
     byte mapLen = in.readCard8();
@@ -44,6 +61,11 @@ public final class SetPointerMapping implements TwoWayRequest<SetPointerMappingR
     return 4 + 1 * map.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -53,10 +75,18 @@ public final class SetPointerMapping implements TwoWayRequest<SetPointerMappingR
     @java.lang.SuppressWarnings("all")
     private byte[] map;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 4 + 1 * map.length;
     }
 
+    /**
+     * 构造SetPointerMappingBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     SetPointerMappingBuilder() {
     }
@@ -73,6 +103,11 @@ public final class SetPointerMapping implements TwoWayRequest<SetPointerMappingR
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public SetPointerMapping build() {
       return new SetPointerMapping(this.map);
@@ -85,6 +120,11 @@ public final class SetPointerMapping implements TwoWayRequest<SetPointerMappingR
     }
   }
 
+  /**
+   * 构造SetPointerMapping实例
+   *
+   * @param map 映射
+   */
   @java.lang.SuppressWarnings("all")
   SetPointerMapping(final byte[] map) {
     if (map == null) {
@@ -93,11 +133,21 @@ public final class SetPointerMapping implements TwoWayRequest<SetPointerMappingR
     this.map = map;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static SetPointerMapping.SetPointerMappingBuilder builder() {
     return new SetPointerMapping.SetPointerMappingBuilder();
   }
 
+  /**
+   * 获取映射
+   *
+   * @return 获取到的映射
+   */
   @java.lang.SuppressWarnings("all")
   public byte[] getMap() {
     return this.map;

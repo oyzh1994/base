@@ -15,6 +15,11 @@ import org.junit.Test;
  */
 public class CsvTypeFileReaderTest {
 
+    /**
+     * 执行test1处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void test1() throws Exception {
         String file = "/1.csv.csv";
@@ -37,6 +42,11 @@ public class CsvTypeFileReaderTest {
         reader.close();
     }
 
+    /**
+     * 执行test2处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void test2() throws Exception {
         String file = "/2.csv.csv";
@@ -58,6 +68,11 @@ public class CsvTypeFileReaderTest {
         reader.close();
     }
 
+    /**
+     * 执行test3处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void test3() throws Exception {
         String file = "/3.csv.csv";

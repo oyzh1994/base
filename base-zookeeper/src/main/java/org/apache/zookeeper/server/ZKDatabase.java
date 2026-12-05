@@ -166,6 +166,11 @@ public class ZKDatabase {
     }
 
 
+    /**
+     * 获取Committed日志
+     *
+     * @return 获取到的Committed日志
+     */
     public synchronized List<Proposal> getCommittedLog() {
         ReadLock rl = logLock.readLock();
         // only make a copy if this thread isn't already holding a lock
@@ -213,6 +218,12 @@ public class ZKDatabase {
      */
     public long loadDataBase() throws IOException {
         PlayBackListener listener=new PlayBackListener(){
+            /**
+             * 执行onTxnLoaded处理
+             *
+             * @param hdr hdr
+             * @param txn txn
+             */
             public void onTxnLoaded(TxnHeader hdr,Record txn){
                 Request r = new Request(0, hdr.getCxid(),hdr.getType(), hdr, txn, hdr.getZxid());
                 addCommittedProposal(r);
@@ -266,10 +277,20 @@ public class ZKDatabase {
         }
     }
 
+    /**
+     * 获取快照大小因子
+     *
+     * @return 获取到的快照大小因子
+     */
     public double getSnapshotSizeFactor() {
         return snapshotSizeFactor;
     }
 
+    /**
+     * 计算Txn日志大小限制
+     *
+     * @return 处理结果
+     */
     public long calculateTxnLogSizeLimit() {
         long snapSize = 0;
         try {
@@ -333,6 +354,12 @@ public class ZKDatabase {
         return new TxnLogProposalIterator(itr);
     }
 
+    /**
+     * 获取aclFor节点
+     *
+     * @param n 参数
+     * @return 结果集合
+     */
     public List<ACL> aclForNode(DataNode n) {
         return dataTree.getACL(n);
     }
@@ -361,6 +388,11 @@ public class ZKDatabase {
         dataTree.dumpEphemerals(pwriter);
     }
 
+    /**
+     * 获取Ephemerals
+     *
+     * @return 获取到的Ephemerals
+     */
     public Map<Long, Set<String>> getEphemerals() {
         return dataTree.getEphemerals();
     }
@@ -562,6 +594,11 @@ public class ZKDatabase {
         this.snapLog.close();
     }
 
+    /**
+     * 初始化配置InZK数据库
+     *
+     * @param qv qv
+     */
     public synchronized void initConfigInZKDatabase(QuorumVerifier qv) {
         if (qv == null) return; // only happens during tests
         try {

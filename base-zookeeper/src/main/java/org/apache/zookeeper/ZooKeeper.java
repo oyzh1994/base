@@ -212,6 +212,11 @@ public class ZooKeeper {
         if (reconfigMode) clientCnxnSocket.testableCloseSocket();
     }
 
+    /**
+     * 获取Sasl客户端
+     *
+     * @return 获取到的Sasl客户端
+     */
     public ZooKeeperSaslClient getSaslClient() {
         return cnxn.zooKeeperSaslClient;
     }
@@ -220,22 +225,42 @@ public class ZooKeeper {
 
     private final ZKClientConfig clientConfig;
 
+    /**
+     * 获取客户端配置
+     *
+     * @return 获取到的客户端配置
+     */
     public ZKClientConfig getClientConfig() {
         return clientConfig;
     }
 
+    /**
+     * 获取数据Watches
+     *
+     * @return 获取到的数据Watches
+     */
     List<String> getDataWatches() {
         synchronized(watchManager.dataWatches) {
             List<String> rc = new ArrayList<String>(watchManager.dataWatches.keySet());
             return rc;
         }
     }
+    /**
+     * 获取ExistWatches
+     *
+     * @return 获取到的ExistWatches
+     */
     List<String> getExistWatches() {
         synchronized(watchManager.existWatches) {
             List<String> rc =  new ArrayList<String>(watchManager.existWatches.keySet());
             return rc;
         }
     }
+    /**
+     * 获取子级Watches
+     *
+     * @return 获取到的子级Watches
+     */
     List<String> getChildWatches() {
         synchronized(watchManager.childWatches) {
             List<String> rc = new ArrayList<String>(watchManager.childWatches.keySet());
@@ -259,18 +284,40 @@ public class ZooKeeper {
             new HashMap<String, Set<Watcher>>();
         private boolean disableAutoWatchReset;
 
+        /**
+         * 构造ZKWatchManager实例
+         *
+         * @param disableAutoWatchReset disableAutoWatchReset
+         */
         ZKWatchManager(boolean disableAutoWatchReset) {
             this.disableAutoWatchReset = disableAutoWatchReset;
         }
 
         private volatile Watcher defaultWatcher;
 
+        /**
+         * 添加To
+         *
+         * @param from from
+         * @param to to
+         */
         final private void addTo(Set<Watcher> from, Set<Watcher> to) {
             if (from != null) {
                 to.addAll(from);
             }
         }
 
+        /**
+         * 删除Watcher
+         *
+         * @param clientPath 客户端路径
+         * @param watcher watcher
+         * @param watcherType watcher类型
+         * @param local local
+         * @param rc rc
+         * @return 结果集合
+         * @throws KeeperException 异常
+         */
         public Map<EventType, Set<Watcher>> removeWatcher(String clientPath,
                 Watcher watcher, WatcherType watcherType, boolean local, int rc)
                 throws KeeperException {
@@ -331,6 +378,14 @@ public class ZooKeeper {
             return removedWatchers;
         }
 
+        /**
+         * 判断是否操作
+         *
+         * @param path 路径
+         * @param watcherObj watcher对象
+         * @param pathVsWatchers 路径VsWatchers
+         * @return 是否满足条件
+         */
         private boolean contains(String path, Watcher watcherObj,
                 Map<String, Set<Watcher>> pathVsWatchers) {
             boolean watcherExists = true;
@@ -405,6 +460,18 @@ public class ZooKeeper {
             }
         }
 
+        /**
+         * 删除Watches
+         *
+         * @param pathVsWatcher 路径VsWatcher
+         * @param watcher watcher
+         * @param path 路径
+         * @param local local
+         * @param rc rc
+         * @param removedWatchers removedWatchers
+         * @return 是否满足条件
+         * @throws KeeperException 异常
+         */
         protected boolean removeWatches(Map<String, Set<Watcher>> pathVsWatcher,
                 Watcher watcher, String path, boolean local, int rc,
                 Set<Watcher> removedWatchers) throws KeeperException {
@@ -443,10 +510,6 @@ public class ZooKeeper {
             return success;
         }
 
-        /* (non-Javadoc)
-         * @see org.apache.zookeeper.ClientWatchManager#materialize(Event.KeeperState,
-         *                                                        Event.EventType, java.lang.String)
-         */
         @Override
         public Set<Watcher> materialize(Watcher.Event.KeeperState state,
                                         EventType type,
@@ -533,12 +596,24 @@ public class ZooKeeper {
     abstract class WatchRegistration {
         private Watcher watcher;
         private String clientPath;
+        /**
+         * 构造WatchRegistration实例
+         *
+         * @param watcher watcher
+         * @param clientPath 客户端路径
+         */
         public WatchRegistration(Watcher watcher, String clientPath)
         {
             this.watcher = watcher;
             this.clientPath = clientPath;
         }
 
+        /**
+         * 获取Watches
+         *
+         * @param rc rc
+         * @return 获取到的Watches
+         */
         abstract protected Map<String, Set<Watcher>> getWatches(int rc);
 
         /**
@@ -574,6 +649,12 @@ public class ZooKeeper {
      * even in the case where NONODE result code is returned.
      */
     class ExistsWatchRegistration extends WatchRegistration {
+        /**
+         * 构造ExistsWatchRegistration实例
+         *
+         * @param watcher watcher
+         * @param clientPath 客户端路径
+         */
         public ExistsWatchRegistration(Watcher watcher, String clientPath) {
             super(watcher, clientPath);
         }
@@ -590,6 +671,12 @@ public class ZooKeeper {
     }
 
     class DataWatchRegistration extends WatchRegistration {
+        /**
+         * 构造DataWatchRegistration实例
+         *
+         * @param watcher watcher
+         * @param clientPath 客户端路径
+         */
         public DataWatchRegistration(Watcher watcher, String clientPath) {
             super(watcher, clientPath);
         }
@@ -601,6 +688,12 @@ public class ZooKeeper {
     }
 
     class ChildWatchRegistration extends WatchRegistration {
+        /**
+         * 构造ChildWatchRegistration实例
+         *
+         * @param watcher watcher
+         * @param clientPath 客户端路径
+         */
         public ChildWatchRegistration(Watcher watcher, String clientPath) {
             super(watcher, clientPath);
         }
@@ -615,6 +708,11 @@ public class ZooKeeper {
         CONNECTING, ASSOCIATING, CONNECTED, CONNECTEDREADONLY,
         CLOSED, AUTH_FAILED, NOT_CONNECTED;
 
+        /**
+         * 判断是否为Alive
+         *
+         * @return 是否满足条件
+         */
         public boolean isAlive() {
             return this != CLOSED && this != AUTH_FAILED;
         }
@@ -1673,6 +1771,12 @@ public class ZooKeeper {
         multiInternal(generateMultiTransaction(ops), cb, ctx);
     }
 
+    /**
+     * 校验路径
+     *
+     * @param ops ops
+     * @return 结果集合
+     */
     private List<OpResult> validatePath(Iterable<Op> ops) {
         List<OpResult> results = new ArrayList<OpResult>();
         boolean error = false;
@@ -1703,6 +1807,12 @@ public class ZooKeeper {
         return results;
     }
 
+    /**
+     * 获取generateMultiTransaction
+     *
+     * @param ops ops
+     * @return 处理结果
+     */
     private MultiTransactionRecord generateMultiTransaction(Iterable<Op> ops) {
         // reconstructing transaction with the chroot prefix
         List<Op> transaction = new ArrayList<Op>();
@@ -1712,6 +1822,12 @@ public class ZooKeeper {
         return new MultiTransactionRecord(transaction);
     }
 
+    /**
+     * 获取根前缀
+     *
+     * @param op 操作
+     * @return 处理结果
+     */
     private Op withRootPrefix(Op op) {
         if (null != op.getPath()) {
             final String serverPath = prependChroot(op.getPath());
@@ -1722,6 +1838,13 @@ public class ZooKeeper {
         return op;
     }
 
+    /**
+     * 执行multiInternal处理
+     *
+     * @param request 请求
+     * @param cb cb
+     * @param ctx ctx
+     */
     protected void multiInternal(MultiTransactionRecord request, MultiCallback cb, Object ctx) {
         RequestHeader h = new RequestHeader();
         h.setType(ZooDefs.OpCode.multi);
@@ -1729,6 +1852,14 @@ public class ZooKeeper {
         cnxn.queuePacket(h, new ReplyHeader(), request, response, cb, null, null, ctx, null);
     }
 
+    /**
+     * 获取multiInternal
+     *
+     * @param request 请求
+     * @return 结果集合
+     * @throws InterruptedException 异常
+     * @throws KeeperException 异常
+     */
     protected List<OpResult> multiInternal(MultiTransactionRecord request)
         throws InterruptedException, KeeperException {
         RequestHeader h = new RequestHeader();
@@ -2888,6 +3019,11 @@ public class ZooKeeper {
                 watcherType, local, cb, ctx);
     }
 
+    /**
+     * 校验Watcher
+     *
+     * @param watcher watcher
+     */
     private void validateWatcher(Watcher watcher) {
         if (watcher == null) {
             throw new IllegalArgumentException(
@@ -2895,6 +3031,17 @@ public class ZooKeeper {
         }
     }
 
+    /**
+     * 删除Watches
+     *
+     * @param opCode 操作代码
+     * @param path 路径
+     * @param watcher watcher
+     * @param watcherType watcher类型
+     * @param local local
+     * @throws InterruptedException 异常
+     * @throws KeeperException 异常
+     */
     private void removeWatches(int opCode, String path, Watcher watcher,
             WatcherType watcherType, boolean local)
             throws InterruptedException, KeeperException {
@@ -2916,6 +3063,17 @@ public class ZooKeeper {
         }
     }
 
+    /**
+     * 删除Watches
+     *
+     * @param opCode 操作代码
+     * @param path 路径
+     * @param watcher watcher
+     * @param watcherType watcher类型
+     * @param local local
+     * @param cb cb
+     * @param ctx ctx
+     */
     private void removeWatches(int opCode, String path, Watcher watcher,
             WatcherType watcherType, boolean local, VoidCallback cb, Object ctx) {
         PathUtils.validatePath(path);
@@ -2933,6 +3091,14 @@ public class ZooKeeper {
                 serverPath, ctx, null, wcb);
     }
 
+    /**
+     * 获取移除Watches请求
+     *
+     * @param opCode 操作代码
+     * @param watcherType watcher类型
+     * @param serverPath 服务端路径
+     * @return 获取到的移除Watches请求
+     */
     private Record getRemoveWatchesRequest(int opCode, WatcherType watcherType,
             final String serverPath) {
         Record request = null;
@@ -2956,19 +3122,15 @@ public class ZooKeeper {
         return request;
     }
 
+    /**
+     * 获取状态
+     *
+     * @return 获取到的状态
+     */
     public States getState() {
         return cnxn.getState();
     }
 
-    /**
-     * String representation of this ZooKeeper client. Suitable for things
-     * like logging.
-     *
-     * Do NOT count on the format of this string, it may change without
-     * warning.
-     *
-     * @since 3.3.0
-     */
     @Override
     public String toString() {
         States state = getState();
@@ -3033,6 +3195,12 @@ public class ZooKeeper {
         return cnxn.sendThread.getClientCnxnSocket().getLocalSocketAddress();
     }
 
+    /**
+     * 获取客户端连接Socket
+     *
+     * @return 获取到的客户端连接Socket
+     * @throws IOException 异常
+     */
     private ClientCnxnSocket getClientCnxnSocket() throws IOException {
         String clientCnxnSocketName = getClientConfig().getProperty(
                 ZKClientConfig.ZOOKEEPER_CLIENT_CNXN_SOCKET);

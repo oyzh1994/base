@@ -19,10 +19,20 @@ public final class MinimalAnsiParser {
     private static final int CSI = 2;
     private static final int CSI_PARAM = 3;
 
+    /**
+     * 构造MinimalAnsiParser实例
+     *
+     * @param buffer 缓冲区
+     */
     public MinimalAnsiParser(SimpleFramebuffer buffer) {
         this.buffer = buffer;
     }
 
+    /**
+     * 执行feed处理
+     *
+     * @param bytes 字节数组
+     */
     public void feed(byte[] bytes) {
         if (bytes == null) return;
         for (byte b : bytes) {
@@ -30,6 +40,11 @@ public final class MinimalAnsiParser {
         }
     }
 
+    /**
+     * 执行feed字节处理
+     *
+     * @param b 参数
+     */
     private void feedByte(int b) {
         char c = (char) b;
         switch (state) {
@@ -113,6 +128,11 @@ public final class MinimalAnsiParser {
         }
     }
 
+    /**
+     * 放入字符
+     *
+     * @param c 参数
+     */
     private void putChar(char c) {
         int row = buffer.getCursorRow();
         int col = buffer.getCursorCol();
@@ -126,18 +146,31 @@ public final class MinimalAnsiParser {
         }
     }
 
+    /**
+     * 获取参数
+     *
+     * @param index 索引
+     * @param defaultVal 默认值值
+     * @return 获取到的参数
+     */
     private int getParam(int index, int defaultVal) {
         if (index >= csiParams.size()) return defaultVal;
         int v = csiParams.get(index);
         return v == 0 ? defaultVal : v;
     }
 
+    /**
+     * 处理Cup
+     */
     private void handleCup() {
         int row = getParam(0, 1) - 1;
         int col = getParam(1, 1) - 1;
         buffer.setCursor(Math.max(0, row), Math.max(0, col));
     }
 
+    /**
+     * 处理Ed
+     */
     private void handleEd() {
         int mode = getParam(0, 0);
         if (mode == 0) {
@@ -163,6 +196,9 @@ public final class MinimalAnsiParser {
         }
     }
 
+    /**
+     * 处理El
+     */
     private void handleEl() {
         int mode = getParam(0, 0);
         int row = buffer.getCursorRow();
@@ -181,26 +217,41 @@ public final class MinimalAnsiParser {
         }
     }
 
+    /**
+     * 处理Cuu
+     */
     private void handleCuu() {
         int n = getParam(0, 1);
         buffer.setCursor(buffer.getCursorRow() - n, buffer.getCursorCol());
     }
 
+    /**
+     * 处理Cud
+     */
     private void handleCud() {
         int n = getParam(0, 1);
         buffer.setCursor(buffer.getCursorRow() + n, buffer.getCursorCol());
     }
 
+    /**
+     * 处理Cuf
+     */
     private void handleCuf() {
         int n = getParam(0, 1);
         buffer.setCursor(buffer.getCursorRow(), buffer.getCursorCol() + n);
     }
 
+    /**
+     * 处理Cub
+     */
     private void handleCub() {
         int n = getParam(0, 1);
         buffer.setCursor(buffer.getCursorRow(), buffer.getCursorCol() - n);
     }
 
+    /**
+     * 处理Sgr
+     */
     private void handleSgr() {
         for (int i = 0; i < csiParams.size(); i++) {
             int p = csiParams.get(i);

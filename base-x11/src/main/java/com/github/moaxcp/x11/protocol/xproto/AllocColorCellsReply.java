@@ -11,6 +11,15 @@ public final class AllocColorCellsReply implements XReply {
   private final int[] pixels;
   private final int[] masks;
 
+  /**
+   * 读取Alloc颜色CellsReply
+   *
+   * @param pad1 pad1
+   * @param sequenceNumber sequence数值
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static AllocColorCellsReply readAllocColorCellsReply(byte pad1, short sequenceNumber, X11Input in) throws IOException {
     AllocColorCellsReply.AllocColorCellsReplyBuilder javaBuilder = AllocColorCellsReply.builder();
     int length = in.readCard32();
@@ -50,6 +59,11 @@ public final class AllocColorCellsReply implements XReply {
     return 32 + 4 * pixels.length + 4 * masks.length;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -63,10 +77,18 @@ public final class AllocColorCellsReply implements XReply {
     @java.lang.SuppressWarnings("all")
     private int[] masks;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32 + 4 * pixels.length + 4 * masks.length;
     }
 
+    /**
+     * 构造AllocColorCellsReplyBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     AllocColorCellsReplyBuilder() {
     }
@@ -104,6 +126,11 @@ public final class AllocColorCellsReply implements XReply {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public AllocColorCellsReply build() {
       return new AllocColorCellsReply(this.sequenceNumber, this.pixels, this.masks);
@@ -116,6 +143,13 @@ public final class AllocColorCellsReply implements XReply {
     }
   }
 
+  /**
+   * 构造AllocColorCellsReply实例
+   *
+   * @param sequenceNumber sequence数值
+   * @param pixels pixels
+   * @param masks masks
+   */
   @java.lang.SuppressWarnings("all")
   AllocColorCellsReply(final short sequenceNumber, final int[] pixels, final int[] masks) {
     if (pixels == null) {
@@ -129,21 +163,41 @@ public final class AllocColorCellsReply implements XReply {
     this.masks = masks;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static AllocColorCellsReply.AllocColorCellsReplyBuilder builder() {
     return new AllocColorCellsReply.AllocColorCellsReplyBuilder();
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取Pixels
+   *
+   * @return 获取到的Pixels
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getPixels() {
     return this.pixels;
   }
 
+  /**
+   * 获取Masks
+   *
+   * @return 获取到的Masks
+   */
   @java.lang.SuppressWarnings("all")
   public int[] getMasks() {
     return this.masks;

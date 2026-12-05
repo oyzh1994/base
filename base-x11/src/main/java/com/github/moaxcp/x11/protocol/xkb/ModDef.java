@@ -12,6 +12,13 @@ public final class ModDef implements XStruct {
   private final byte realMods;
   private final short vmods;
 
+  /**
+   * 读取ModDef
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ModDef readModDef(X11Input in) throws IOException {
     ModDef.ModDefBuilder javaBuilder = ModDef.builder();
     byte mask = in.readCard8();
@@ -30,6 +37,11 @@ public final class ModDef implements XStruct {
     out.writeCard16(vmods);
   }
 
+  /**
+   * 判断是否为MaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isMaskEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -42,6 +54,11 @@ public final class ModDef implements XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为RealModsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isRealModsEnabled(ModMask... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -54,6 +71,11 @@ public final class ModDef implements XStruct {
     return true;
   }
 
+  /**
+   * 判断是否为VmodsEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isVmodsEnabled(VMod... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -71,6 +93,11 @@ public final class ModDef implements XStruct {
     return 4;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -84,6 +111,11 @@ public final class ModDef implements XStruct {
     @java.lang.SuppressWarnings("all")
     private short vmods;
 
+    /**
+     * 判断是否为MaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isMaskEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -96,6 +128,11 @@ public final class ModDef implements XStruct {
       return true;
     }
 
+    /**
+     * 获取maskEnable
+     *
+     * @return 处理结果
+     */
     public ModDef.ModDefBuilder maskEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         mask((byte) m.enableFor(mask));
@@ -103,6 +140,11 @@ public final class ModDef implements XStruct {
       return this;
     }
 
+    /**
+     * 获取maskDisable
+     *
+     * @return 处理结果
+     */
     public ModDef.ModDefBuilder maskDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         mask((byte) m.disableFor(mask));
@@ -110,6 +152,11 @@ public final class ModDef implements XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为RealModsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isRealModsEnabled(ModMask... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -122,6 +169,11 @@ public final class ModDef implements XStruct {
       return true;
     }
 
+    /**
+     * 获取realModsEnable
+     *
+     * @return 处理结果
+     */
     public ModDef.ModDefBuilder realModsEnable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         realMods((byte) m.enableFor(realMods));
@@ -129,6 +181,11 @@ public final class ModDef implements XStruct {
       return this;
     }
 
+    /**
+     * 获取realModsDisable
+     *
+     * @return 处理结果
+     */
     public ModDef.ModDefBuilder realModsDisable(ModMask... maskEnums) {
       for (ModMask m : maskEnums) {
         realMods((byte) m.disableFor(realMods));
@@ -136,6 +193,11 @@ public final class ModDef implements XStruct {
       return this;
     }
 
+    /**
+     * 判断是否为VmodsEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isVmodsEnabled(VMod... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -148,6 +210,11 @@ public final class ModDef implements XStruct {
       return true;
     }
 
+    /**
+     * 获取vmodsEnable
+     *
+     * @return 处理结果
+     */
     public ModDef.ModDefBuilder vmodsEnable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         vmods((short) m.enableFor(vmods));
@@ -155,6 +222,11 @@ public final class ModDef implements XStruct {
       return this;
     }
 
+    /**
+     * 获取vmodsDisable
+     *
+     * @return 处理结果
+     */
     public ModDef.ModDefBuilder vmodsDisable(VMod... maskEnums) {
       for (VMod m : maskEnums) {
         vmods((short) m.disableFor(vmods));
@@ -162,10 +234,18 @@ public final class ModDef implements XStruct {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 4;
     }
 
+    /**
+     * 构造ModDefBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ModDefBuilder() {
     }
@@ -197,6 +277,11 @@ public final class ModDef implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ModDef build() {
       return new ModDef(this.mask, this.realMods, this.vmods);
@@ -209,6 +294,13 @@ public final class ModDef implements XStruct {
     }
   }
 
+  /**
+   * 构造ModDef实例
+   *
+   * @param mask mask
+   * @param realMods realMods
+   * @param vmods vmods
+   */
   @java.lang.SuppressWarnings("all")
   ModDef(final byte mask, final byte realMods, final short vmods) {
     this.mask = mask;
@@ -216,21 +308,41 @@ public final class ModDef implements XStruct {
     this.vmods = vmods;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ModDef.ModDefBuilder builder() {
     return new ModDef.ModDefBuilder();
   }
 
+  /**
+   * 获取Mask
+   *
+   * @return 获取到的Mask
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMask() {
     return this.mask;
   }
 
+  /**
+   * 获取RealMods
+   *
+   * @return 获取到的RealMods
+   */
   @java.lang.SuppressWarnings("all")
   public byte getRealMods() {
     return this.realMods;
   }
 
+  /**
+   * 获取Vmods
+   *
+   * @return 获取到的Vmods
+   */
   @java.lang.SuppressWarnings("all")
   public short getVmods() {
     return this.vmods;

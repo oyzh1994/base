@@ -14,6 +14,11 @@ import java.util.Date;
  * @since 2024-10-18
  */
 public class DateUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private DateUtil() {
+    }
 
     /**
      * 从Number转为date对象

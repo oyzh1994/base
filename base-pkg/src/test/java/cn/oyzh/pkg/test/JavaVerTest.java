@@ -12,6 +12,9 @@ import org.junit.Test;
  */
 public class JavaVerTest {
 
+    /**
+     * 测试
+     */
     @Test
     public void test() {
         Runtime.Version version = Runtime.version();
@@ -22,6 +25,9 @@ public class JavaVerTest {
         System.out.println("补丁版本: " + version.patch());    // 0
     }
 
+    /**
+     * 执行test1处理
+     */
     @Test
     public void test1() {
         // 获取完整的版本号，如 "17.0.8" 或 "1.8.0_381"
@@ -45,6 +51,9 @@ public class JavaVerTest {
         System.out.println("JVM 版本: " + vmVersion);
     }
 
+    /**
+     * 执行test2处理
+     */
     @Test
     public void test2() {
         System.out.println("Java 版本: " + SystemUtil.getJdkVersion());

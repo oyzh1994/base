@@ -36,6 +36,12 @@ public class ProposalRequestProcessor implements RequestProcessor {
 
     SyncRequestProcessor syncProcessor;
 
+    /**
+     * 构造ProposalRequestProcessor实例
+     *
+     * @param zks zks
+     * @param nextProcessor 下一个Processor
+     */
     public ProposalRequestProcessor(LeaderZooKeeperServer zks,
             RequestProcessor nextProcessor) {
         this.zks = zks;
@@ -51,6 +57,12 @@ public class ProposalRequestProcessor implements RequestProcessor {
         syncProcessor.start();
     }
 
+    /**
+     * 处理请求
+     *
+     * @param request 请求
+     * @throws RequestProcessorException 异常
+     */
     public void processRequest(Request request) throws RequestProcessorException {
         // JulLog.warn("Ack>>> cxid = " + request.cxid + " type = " +
         // request.type + " id = " + request.sessionId);
@@ -81,6 +93,9 @@ public class ProposalRequestProcessor implements RequestProcessor {
         }
     }
 
+    /**
+     * 关闭
+     */
     public void shutdown() {
         JulLog.info("Shutting down");
         nextProcessor.shutdown();

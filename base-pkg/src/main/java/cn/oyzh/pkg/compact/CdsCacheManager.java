@@ -64,9 +64,19 @@ final class CdsCacheManager {
     private static final List<String> JVM_OPTION_ENVIRONMENTS =
             List.of("JAVA_TOOL_OPTIONS", "JDK_JAVA_OPTIONS", "_JAVA_OPTIONS");
 
+    /**
+     * 构造CdsCacheManager实例
+     */
     private CdsCacheManager() {
     }
 
+    /**
+     * 打开
+     *
+     * @param runtimeCache runtime缓存
+     * @param applicationIdentity applicationIdentity
+     * @return 处理结果
+     */
     static Session open(Path runtimeCache, String applicationIdentity) {
         List<String> inputArguments;
         try {
@@ -135,6 +145,11 @@ final class CdsCacheManager {
         }
     }
 
+    /**
+     * 判断是否为Enabled
+     *
+     * @return 是否满足条件
+     */
     static boolean isEnabled() {
         if (Runtime.version().feature() < MINIMUM_JAVA_FEATURE
                 || !isSupportedVm(System.getProperty("java.vm.name", ""))) {
@@ -144,6 +159,12 @@ final class CdsCacheManager {
         return value != null && Boolean.parseBoolean(value.trim());
     }
 
+    /**
+     * 判断是否为SupportedVm
+     *
+     * @param vmName vm名称
+     * @return 是否满足条件
+     */
     static boolean isSupportedVm(String vmName) {
         String normalized = vmName.toLowerCase(Locale.ROOT);
         return !normalized.isBlank()
@@ -161,6 +182,12 @@ final class CdsCacheManager {
                 isUnsupportedSharedArchiveArgument(argument.toLowerCase(Locale.ROOT)));
     }
 
+    /**
+     * 判断是否包含ConflictingEnvironment
+     *
+     * @param environment environment
+     * @return 是否满足条件
+     */
     static boolean hasConflictingEnvironment(Map<String, String> environment) {
         for (Map.Entry<String, String> entry : environment.entrySet()) {
             if (JVM_OPTION_ENVIRONMENTS.stream().noneMatch(name -> name.equalsIgnoreCase(entry.getKey()))) {
@@ -178,6 +205,12 @@ final class CdsCacheManager {
         return false;
     }
 
+    /**
+     * 去除引号
+     *
+     * @param value 值
+     * @return 结果字符串
+     */
     private static String unquote(String value) {
         if (value.length() >= 2) {
             char first = value.charAt(0);
@@ -189,6 +222,14 @@ final class CdsCacheManager {
         return value;
     }
 
+    /**
+     * 获取signature
+     *
+     * @param runtimeCache runtime缓存
+     * @param applicationIdentity applicationIdentity
+     * @param inputArguments 输入Arguments
+     * @return 结果字符串
+     */
     private static String signature(Path runtimeCache, String applicationIdentity, List<String> inputArguments) {
         List<String> compatibleArguments = compatibleArguments(inputArguments);
         StringBuilder identity = new StringBuilder("cds format=1\n");
@@ -207,17 +248,39 @@ final class CdsCacheManager {
         return sha256(identity.toString());
     }
 
+    /**
+     * 获取compatibleArguments
+     *
+     * @param inputArguments 输入Arguments
+     * @return 结果字符串
+     */
     private static List<String> compatibleArguments(List<String> inputArguments) {
         return inputArguments.stream()
                 .filter(argument -> !isManagedArgument(argument))
                 .toList();
     }
 
+    /**
+     * 追加字段
+     *
+     * @param identity identity
+     * @param name 名称
+     * @param value 值
+     */
     private static void appendField(StringBuilder identity, String name, Object value) {
         String text = String.valueOf(value);
         identity.append(name).append('=').append(text.length()).append(':').append(text).append('\n');
     }
 
+    /**
+     * 判断是否为Valid
+     *
+     * @param archive archive
+     * @param marker marker
+     * @param signature signature
+     * @return 是否满足条件
+     * @throws IOException 异常
+     */
     static boolean isValid(Path archive, Path marker, String signature) throws IOException {
         if (!Files.isRegularFile(archive) || !Files.isRegularFile(marker)) {
             return false;
@@ -255,6 +318,12 @@ final class CdsCacheManager {
                 || normalized.equals("-xx:+requiresharedspaces");
     }
 
+    /**
+     * 判断是否为XShareArgument
+     *
+     * @param argument argument
+     * @return 是否满足条件
+     */
     private static boolean isXShareArgument(String argument) {
         String normalized = argument.toLowerCase(Locale.ROOT);
         return normalized.startsWith("-xshare:") || normalized.startsWith("-xshare=");
@@ -289,6 +358,11 @@ final class CdsCacheManager {
         return List.copyOf(result);
     }
 
+    /**
+     * 通知Console
+     *
+     * @param message 消息
+     */
     private static void notifyConsole(String message) {
         try {
             System.out.println("[compact-jar] " + message);
@@ -296,6 +370,12 @@ final class CdsCacheManager {
         }
     }
 
+    /**
+     * 判断是否为UnsupportedSharedArchiveArgument
+     *
+     * @param normalized normalized
+     * @return 是否满足条件
+     */
     private static boolean isUnsupportedSharedArchiveArgument(String normalized) {
         return normalized.startsWith("-xx:dumploadedclasslist=")
                 || normalized.startsWith("-xx:sharedclasslistfile=")
@@ -309,6 +389,12 @@ final class CdsCacheManager {
                 || normalized.equals("-xx:+requiresharedspaces");
     }
 
+    /**
+     * 创建Private目录
+     *
+     * @param directory 目录
+     * @throws IOException 异常
+     */
     private static void createPrivateDirectory(Path directory) throws IOException {
         Files.createDirectories(directory);
         if (Files.getFileAttributeView(directory, PosixFileAttributeView.class) == null) {
@@ -320,6 +406,12 @@ final class CdsCacheManager {
                 PosixFilePermission.OWNER_EXECUTE));
     }
 
+    /**
+     * 获取sha256
+     *
+     * @param value 值
+     * @return 结果字符串
+     */
     private static String sha256(String value) {
         try {
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
@@ -329,6 +421,12 @@ final class CdsCacheManager {
         }
     }
 
+    /**
+     * 转换为Hex
+     *
+     * @param value 值
+     * @return 结果字符串
+     */
     private static String toHex(byte[] value) {
         StringBuilder text = new StringBuilder(value.length * 2);
         for (byte item : value) {
@@ -337,6 +435,12 @@ final class CdsCacheManager {
         return text.toString();
     }
 
+    /**
+     * 关闭Quietly
+     *
+     * @param lock 锁
+     * @param channel 通道
+     */
     private static void closeQuietly(FileLock lock, FileChannel channel) {
         try {
             if (lock != null && lock.isValid()) {
@@ -352,6 +456,11 @@ final class CdsCacheManager {
         }
     }
 
+    /**
+     * 删除Quietly
+     *
+     * @param path 路径
+     */
     private static void deleteQuietly(Path path) {
         if (path == null) {
             return;
@@ -362,14 +471,32 @@ final class CdsCacheManager {
         }
     }
 
+    /**
+     * 获取状态
+     *
+     * @param archive archive
+     * @return 处理结果
+     */
     private static Path state(Path archive) {
         return archive.resolveSibling(archive.getFileName() + STATE_SUFFIX);
     }
 
+    /**
+     * 获取状态日志
+     *
+     * @param archive archive
+     * @return 处理结果
+     */
     private static Path stateLog(Path archive) {
         return archive.resolveSibling(archive.getFileName() + STATE_LOG_SUFFIX);
     }
 
+    /**
+     * 获取temporaryArchive
+     *
+     * @param archive archive
+     * @return 处理结果
+     */
     private static Path temporaryArchive(Path archive) {
         String name = archive.getFileName().toString();
         String signature = name.substring(0, name.length() - CACHE_SUFFIX.length());
@@ -389,6 +516,16 @@ final class CdsCacheManager {
         };
     }
 
+    /**
+     * 写入状态
+     *
+     * @param state 状态
+     * @param classlist classlist
+     * @param runtimeCache runtime缓存
+     * @param signature signature
+     * @param inputArguments 输入Arguments
+     * @return 是否满足条件
+     */
     private static boolean writeState(Path state, Path classlist, Path runtimeCache,
                                       String signature, List<String> inputArguments) {
         Path temporary = state.resolveSibling(state.getFileName() + ".tmp");
@@ -414,6 +551,13 @@ final class CdsCacheManager {
         }
     }
 
+    /**
+     * 移动Atomically
+     *
+     * @param source 来源
+     * @param target 目标
+     * @throws IOException 异常
+     */
     private static void moveAtomically(Path source, Path target) throws IOException {
         try {
             Files.move(source, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
@@ -422,6 +566,12 @@ final class CdsCacheManager {
         }
     }
 
+    /**
+     * 追加日志
+     *
+     * @param log 日志
+     * @param message 消息
+     */
     private static void appendLog(Path log, String message) {
         if (log == null) {
             return;
@@ -434,6 +584,14 @@ final class CdsCacheManager {
         }
     }
 
+    /**
+     * 写入Marker
+     *
+     * @param archive archive
+     * @param marker marker
+     * @param signature signature
+     * @return 是否满足条件
+     */
     private static boolean writeMarker(Path archive, Path marker, String signature) {
         if (!Files.isRegularFile(archive)) {
             return false;
@@ -458,12 +616,23 @@ final class CdsCacheManager {
         }
     }
 
+    /**
+     * 执行cleanupOperationFiles处理
+     *
+     * @param archive archive
+     */
     private static void cleanupOperationFiles(Path archive) {
         deleteQuietly(classlistOf(archive));
         deleteQuietly(state(archive));
         deleteQuietly(temporaryArchive(archive));
     }
 
+    /**
+     * 执行cleanupTraining处理
+     *
+     * @param archive archive
+     * @param marker marker
+     */
     private static void cleanupTraining(Path archive, Path marker) {
         deleteQuietly(marker);
         deleteQuietly(marker.resolveSibling(marker.getFileName() + ".tmp"));
@@ -473,12 +642,25 @@ final class CdsCacheManager {
         deleteQuietly(state(archive));
     }
 
+    /**
+     * 获取classlist
+     *
+     * @param archive archive
+     * @return 处理结果
+     */
     private static Path classlistOf(Path archive) {
         String name = archive.getFileName().toString();
         String signature = name.substring(0, name.length() - CACHE_SUFFIX.length());
         return archive.resolveSibling(signature + CLASSLIST_SUFFIX);
     }
 
+    /**
+     * 启动Assembly辅助类
+     *
+     * @param archive archive
+     * @param signature signature
+     * @return 是否满足条件
+     */
     private static boolean startAssemblyHelper(Path archive, String signature) {
         Path log = stateLog(archive);
         try {
@@ -501,10 +683,20 @@ final class CdsCacheManager {
         }
     }
 
+    /**
+     * 判断是否为Windows
+     *
+     * @return 是否满足条件
+     */
     private static boolean isWindows() {
         return System.getProperty("os.name", "").toLowerCase(Locale.ROOT).startsWith("windows");
     }
 
+    /**
+     * 获取辅助类JavaExecutable
+     *
+     * @return 结果字符串
+     */
     private static String helperJavaExecutable() {
         String executable = isWindows() ? "javaw.exe" : "java";
         Path path = Path.of(System.getProperty("java.home"), "bin", executable);
@@ -514,6 +706,12 @@ final class CdsCacheManager {
         return path.toString();
     }
 
+    /**
+     * 获取辅助类类路径
+     *
+     * @return 结果字符串
+     * @throws URISyntaxException 异常
+     */
     private static String helperClassPath() throws URISyntaxException {
         var source = CdsAssemblyMain.class.getProtectionDomain().getCodeSource();
         if (source != null) {
@@ -600,6 +798,13 @@ final class CdsCacheManager {
         }
     }
 
+    /**
+     * 读取状态
+     *
+     * @param state 状态
+     * @param signature signature
+     * @return 处理结果
+     */
     private static Properties readState(Path state, String signature) {
         Properties properties = new Properties();
         try (InputStream input = Files.newInputStream(state)) {
@@ -618,6 +823,12 @@ final class CdsCacheManager {
         }
     }
 
+    /**
+     * 获取assemblyArguments
+     *
+     * @param properties properties
+     * @return 结果字符串
+     */
     private static List<String> assemblyArguments(Properties properties) {
         int count = Integer.parseInt(properties.getProperty("argument.count", "0"));
         List<String> arguments = new ArrayList<>(count);
@@ -683,6 +894,12 @@ final class CdsCacheManager {
         }
     }
 
+    /**
+     * 判断是否为Signature
+     *
+     * @param value 值
+     * @return 是否满足条件
+     */
     private static boolean isSignature(String value) {
         if (value == null || value.length() != 64) {
             return false;
@@ -711,6 +928,21 @@ final class CdsCacheManager {
         private final FileLock lock;
         private boolean completed;
 
+        /**
+         * 构造Session实例
+         *
+         * @param mode 模式
+         * @param archive archive
+         * @param marker marker
+         * @param classlist classlist
+         * @param state 状态
+         * @param assemblyLog assembly日志
+         * @param inputArguments 输入Arguments
+         * @param signature signature
+         * @param assemblyMode assembly模式
+         * @param channel 通道
+         * @param lock 锁
+         */
         private Session(Mode mode, Path archive, Path marker, Path classlist, Path state,
                         Path assemblyLog, List<String> inputArguments, String signature,
                         AssemblyMode assemblyMode, FileChannel channel, FileLock lock) {
@@ -727,16 +959,45 @@ final class CdsCacheManager {
             this.lock = lock;
         }
 
+        /**
+         * 获取disabled
+         *
+         * @param inputArguments 输入Arguments
+         * @return 处理结果
+         */
         static Session disabled(List<String> inputArguments) {
             return new Session(Mode.DISABLED, null, null, null, null, null,
                     inputArguments, null, null, null, null);
         }
 
+        /**
+         * 获取use
+         *
+         * @param archive archive
+         * @param inputArguments 输入Arguments
+         * @param signature signature
+         * @return 处理结果
+         */
         private static Session use(Path archive, List<String> inputArguments, String signature) {
             return new Session(Mode.USE, archive, null, null, null, null,
                     inputArguments, signature, null, null, null);
         }
 
+        /**
+         * 获取training
+         *
+         * @param archive archive
+         * @param marker marker
+         * @param classlist classlist
+         * @param state 状态
+         * @param assemblyLog assembly日志
+         * @param inputArguments 输入Arguments
+         * @param signature signature
+         * @param assemblyMode assembly模式
+         * @param channel 通道
+         * @param lock 锁
+         * @return 处理结果
+         */
         private static Session training(Path archive, Path marker, Path classlist, Path state,
                                         Path assemblyLog, List<String> inputArguments, String signature,
                                         AssemblyMode assemblyMode, FileChannel channel, FileLock lock) {
@@ -744,10 +1005,20 @@ final class CdsCacheManager {
                     inputArguments, signature, assemblyMode, channel, lock);
         }
 
+        /**
+         * 判断是否requires子级Process
+         *
+         * @return 是否满足条件
+         */
         boolean requiresChildProcess() {
             return mode != Mode.DISABLED;
         }
 
+        /**
+         * 获取jvmArguments
+         *
+         * @return 结果字符串
+         */
         List<String> jvmArguments() {
             if (mode == Mode.DISABLED) {
                 List<String> result = new ArrayList<>(inputArguments);
@@ -768,6 +1039,9 @@ final class CdsCacheManager {
             return List.copyOf(result);
         }
 
+        /**
+         * 执行complete处理
+         */
         void complete() {
             if (mode != Mode.TRAINING || completed) {
                 return;

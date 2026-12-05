@@ -16,6 +16,11 @@ import java.util.concurrent.TimeUnit;
  * @since 2024-10-18
  */
 public class ExecutorUtil {
+    /**
+     * 私有构造，禁止实例化
+     */
+    private ExecutorUtil() {
+    }
 
     /**
      * 定时业务执行器

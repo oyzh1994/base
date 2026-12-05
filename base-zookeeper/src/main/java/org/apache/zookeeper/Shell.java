@@ -118,6 +118,9 @@ abstract public class Shell {
   /**If or not script finished executing*/
   private volatile AtomicBoolean completed;
 
+  /**
+   * 构造Shell实例
+   */
   public Shell() {
     this(0L);
   }
@@ -278,11 +281,22 @@ abstract public class Shell {
   public static class ExitCodeException extends IOException {
     int exitCode;
 
+    /**
+     * 构造ExitCodeException实例
+     *
+     * @param exitCode exit代码
+     * @param message 消息
+     */
     public ExitCodeException(int exitCode, String message) {
       super(message);
       this.exitCode = exitCode;
     }
 
+    /**
+     * 获取Exit代码
+     *
+     * @return 获取到的Exit代码
+     */
     public int getExitCode() {
       return exitCode;
     }
@@ -302,14 +316,32 @@ abstract public class Shell {
     private StringBuffer output;
 
 
+    /**
+     * 构造ShellCommandExecutor实例
+     *
+     * @param execString exec字符串
+     */
     public ShellCommandExecutor(String[] execString) {
       this(execString, null);
     }
 
+    /**
+     * 构造ShellCommandExecutor实例
+     *
+     * @param execString exec字符串
+     * @param dir 目录
+     */
     public ShellCommandExecutor(String[] execString, File dir) {
       this(execString, dir, null);
     }
 
+    /**
+     * 构造ShellCommandExecutor实例
+     *
+     * @param execString exec字符串
+     * @param dir 目录
+     * @param env env
+     */
     public ShellCommandExecutor(String[] execString, File dir,
                                  Map<String, String> env) {
       this(execString, dir, env , 0L);
@@ -347,10 +379,21 @@ abstract public class Shell {
       this.run();
     }
 
+    /**
+     * 获取Exec字符串
+     *
+     * @return 获取到的Exec字符串
+     */
     protected String[] getExecString() {
       return command;
     }
 
+    /**
+     * 解析Exec结果
+     *
+     * @param lines lines
+     * @throws IOException 异常
+     */
     protected void parseExecResult(BufferedReader lines) throws IOException {
       output = new StringBuffer();
       char[] buf = new char[512];
@@ -454,6 +497,11 @@ abstract public class Shell {
 
     private Shell shell;
 
+    /**
+     * 构造ShellTimeoutTimerTask实例
+     *
+     * @param shell Shell
+     */
     public ShellTimeoutTimerTask(Shell shell) {
       this.shell = shell;
     }

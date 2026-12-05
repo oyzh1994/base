@@ -25,7 +25,7 @@ import java.util.List;
  * <p>不引入 JMH，采用 {@link System#nanoTime()} 多轮取最小值，避免 JIT 预热抖动。</p>
  *
  * @author oyzh
- * @since 2026-10-19
+ * @since 2026-10-20
  */
 public class CsvParseBenchmarkTest {
 
@@ -189,9 +189,19 @@ public class CsvParseBenchmarkTest {
      */
     @FunctionalInterface
     private interface IntTask {
+        /**
+         * 执行运行逻辑
+         *
+         * @throws Exception 异常
+         */
         void run() throws Exception;
     }
 
+    /**
+     * 基准测试Parse
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void benchmarkParse() throws Exception {
         List<String> rows = this.generateRows();
@@ -256,6 +266,11 @@ public class CsvParseBenchmarkTest {
         return all;
     }
 
+    /**
+     * 基准测试写入
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void benchmarkWrite() throws Exception {
         List<String> rows = this.generateRows();

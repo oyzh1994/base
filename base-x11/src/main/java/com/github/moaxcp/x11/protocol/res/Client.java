@@ -10,6 +10,13 @@ public final class Client implements XStruct {
   private final int resourceBase;
   private final int resourceMask;
 
+  /**
+   * 读取客户端
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static Client readClient(X11Input in) throws IOException {
     Client.ClientBuilder javaBuilder = Client.builder();
     int resourceBase = in.readCard32();
@@ -30,6 +37,11 @@ public final class Client implements XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -41,10 +53,18 @@ public final class Client implements XStruct {
     @java.lang.SuppressWarnings("all")
     private int resourceMask;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造ClientBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ClientBuilder() {
     }
@@ -67,6 +87,11 @@ public final class Client implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public Client build() {
       return new Client(this.resourceBase, this.resourceMask);
@@ -79,22 +104,43 @@ public final class Client implements XStruct {
     }
   }
 
+  /**
+   * 构造Client实例
+   *
+   * @param resourceBase resourceBase
+   * @param resourceMask resourceMask
+   */
   @java.lang.SuppressWarnings("all")
   Client(final int resourceBase, final int resourceMask) {
     this.resourceBase = resourceBase;
     this.resourceMask = resourceMask;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static Client.ClientBuilder builder() {
     return new Client.ClientBuilder();
   }
 
+  /**
+   * 获取ResourceBase
+   *
+   * @return 获取到的ResourceBase
+   */
   @java.lang.SuppressWarnings("all")
   public int getResourceBase() {
     return this.resourceBase;
   }
 
+  /**
+   * 获取ResourceMask
+   *
+   * @return 获取到的ResourceMask
+   */
   @java.lang.SuppressWarnings("all")
   public int getResourceMask() {
     return this.resourceMask;

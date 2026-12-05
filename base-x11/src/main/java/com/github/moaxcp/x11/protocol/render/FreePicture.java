@@ -10,10 +10,22 @@ public final class FreePicture implements OneWayRequest {
   public static final byte OPCODE = 7;
   private final int picture;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取FreePicture
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static FreePicture readFreePicture(X11Input in) throws IOException {
     FreePicture.FreePictureBuilder javaBuilder = FreePicture.builder();
     byte majorOpcode = in.readCard8();
@@ -36,6 +48,11 @@ public final class FreePicture implements OneWayRequest {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -45,10 +62,18 @@ public final class FreePicture implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int picture;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造FreePictureBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     FreePictureBuilder() {
     }
@@ -62,6 +87,11 @@ public final class FreePicture implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public FreePicture build() {
       return new FreePicture(this.picture);
@@ -74,16 +104,31 @@ public final class FreePicture implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造FreePicture实例
+   *
+   * @param picture picture
+   */
   @java.lang.SuppressWarnings("all")
   FreePicture(final int picture) {
     this.picture = picture;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static FreePicture.FreePictureBuilder builder() {
     return new FreePicture.FreePictureBuilder();
   }
 
+  /**
+   * 获取Picture
+   *
+   * @return 获取到的Picture
+   */
   @java.lang.SuppressWarnings("all")
   public int getPicture() {
     return this.picture;

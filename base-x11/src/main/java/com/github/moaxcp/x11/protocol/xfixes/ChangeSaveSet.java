@@ -13,10 +13,22 @@ public final class ChangeSaveSet implements OneWayRequest {
   private final byte map;
   private final int window;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取Change保存Set
+   *
+   * @param in in
+   * @return 结果集合
+   * @throws IOException 异常
+   */
   public static ChangeSaveSet readChangeSaveSet(X11Input in) throws IOException {
     ChangeSaveSet.ChangeSaveSetBuilder javaBuilder = ChangeSaveSet.builder();
     byte majorOpcode = in.readCard8();
@@ -50,6 +62,11 @@ public final class ChangeSaveSet implements OneWayRequest {
     return 12;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -65,40 +82,84 @@ public final class ChangeSaveSet implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int window;
 
+    /**
+     * 获取模式
+     *
+     * @param mode 模式
+     * @return 结果集合
+     */
     public ChangeSaveSet.ChangeSaveSetBuilder mode(SaveSetMode mode) {
       this.mode = (byte) mode.getValue();
       return this;
     }
 
+    /**
+     * 获取模式
+     *
+     * @param mode 模式
+     * @return 结果集合
+     */
     public ChangeSaveSet.ChangeSaveSetBuilder mode(byte mode) {
       this.mode = mode;
       return this;
     }
 
+    /**
+     * 获取目标
+     *
+     * @param target 目标
+     * @return 结果集合
+     */
     public ChangeSaveSet.ChangeSaveSetBuilder target(SaveSetTarget target) {
       this.target = (byte) target.getValue();
       return this;
     }
 
+    /**
+     * 获取目标
+     *
+     * @param target 目标
+     * @return 结果集合
+     */
     public ChangeSaveSet.ChangeSaveSetBuilder target(byte target) {
       this.target = target;
       return this;
     }
 
+    /**
+     * 获取映射
+     *
+     * @param map 映射
+     * @return 结果集合
+     */
     public ChangeSaveSet.ChangeSaveSetBuilder map(SaveSetMapping map) {
       this.map = (byte) map.getValue();
       return this;
     }
 
+    /**
+     * 获取映射
+     *
+     * @param map 映射
+     * @return 结果集合
+     */
     public ChangeSaveSet.ChangeSaveSetBuilder map(byte map) {
       this.map = map;
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 12;
     }
 
+    /**
+     * 构造ChangeSaveSetBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ChangeSaveSetBuilder() {
     }
@@ -112,6 +173,11 @@ public final class ChangeSaveSet implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 结果集合
+     */
     @java.lang.SuppressWarnings("all")
     public ChangeSaveSet build() {
       return new ChangeSaveSet(this.mode, this.target, this.map, this.window);
@@ -124,6 +190,14 @@ public final class ChangeSaveSet implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造ChangeSaveSet实例
+   *
+   * @param mode 模式
+   * @param target 目标
+   * @param map 映射
+   * @param window 窗口
+   */
   @java.lang.SuppressWarnings("all")
   ChangeSaveSet(final byte mode, final byte target, final byte map, final int window) {
     this.mode = mode;
@@ -132,26 +206,51 @@ public final class ChangeSaveSet implements OneWayRequest {
     this.window = window;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 结果集合
+   */
   @java.lang.SuppressWarnings("all")
   public static ChangeSaveSet.ChangeSaveSetBuilder builder() {
     return new ChangeSaveSet.ChangeSaveSetBuilder();
   }
 
+  /**
+   * 获取模式
+   *
+   * @return 获取到的模式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMode() {
     return this.mode;
   }
 
+  /**
+   * 获取目标
+   *
+   * @return 获取到的目标
+   */
   @java.lang.SuppressWarnings("all")
   public byte getTarget() {
     return this.target;
   }
 
+  /**
+   * 获取映射
+   *
+   * @return 获取到的映射
+   */
   @java.lang.SuppressWarnings("all")
   public byte getMap() {
     return this.map;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;

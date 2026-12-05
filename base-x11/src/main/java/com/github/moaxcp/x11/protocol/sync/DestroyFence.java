@@ -10,10 +10,22 @@ public final class DestroyFence implements OneWayRequest {
   public static final byte OPCODE = 17;
   private final int fence;
 
+  /**
+   * 获取操作代码
+   *
+   * @return 获取到的操作代码
+   */
   public byte getOpCode() {
     return OPCODE;
   }
 
+  /**
+   * 读取DestroyFence
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static DestroyFence readDestroyFence(X11Input in) throws IOException {
     DestroyFence.DestroyFenceBuilder javaBuilder = DestroyFence.builder();
     byte majorOpcode = in.readCard8();
@@ -36,6 +48,11 @@ public final class DestroyFence implements OneWayRequest {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -45,10 +62,18 @@ public final class DestroyFence implements OneWayRequest {
     @java.lang.SuppressWarnings("all")
     private int fence;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造DestroyFenceBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     DestroyFenceBuilder() {
     }
@@ -62,6 +87,11 @@ public final class DestroyFence implements OneWayRequest {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public DestroyFence build() {
       return new DestroyFence(this.fence);
@@ -74,16 +104,31 @@ public final class DestroyFence implements OneWayRequest {
     }
   }
 
+  /**
+   * 构造DestroyFence实例
+   *
+   * @param fence fence
+   */
   @java.lang.SuppressWarnings("all")
   DestroyFence(final int fence) {
     this.fence = fence;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static DestroyFence.DestroyFenceBuilder builder() {
     return new DestroyFence.DestroyFenceBuilder();
   }
 
+  /**
+   * 获取Fence
+   *
+   * @return 获取到的Fence
+   */
   @java.lang.SuppressWarnings("all")
   public int getFence() {
     return this.fence;

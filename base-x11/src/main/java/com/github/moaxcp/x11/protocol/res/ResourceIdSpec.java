@@ -10,6 +10,13 @@ public final class ResourceIdSpec implements XStruct {
   private final int resource;
   private final int type;
 
+  /**
+   * 读取Resource标识Spec
+   *
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ResourceIdSpec readResourceIdSpec(X11Input in) throws IOException {
     ResourceIdSpec.ResourceIdSpecBuilder javaBuilder = ResourceIdSpec.builder();
     int resource = in.readCard32();
@@ -30,6 +37,11 @@ public final class ResourceIdSpec implements XStruct {
     return 8;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -41,10 +53,18 @@ public final class ResourceIdSpec implements XStruct {
     @java.lang.SuppressWarnings("all")
     private int type;
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 8;
     }
 
+    /**
+     * 构造ResourceIdSpecBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ResourceIdSpecBuilder() {
     }
@@ -67,6 +87,11 @@ public final class ResourceIdSpec implements XStruct {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ResourceIdSpec build() {
       return new ResourceIdSpec(this.resource, this.type);
@@ -79,22 +104,43 @@ public final class ResourceIdSpec implements XStruct {
     }
   }
 
+  /**
+   * 构造ResourceIdSpec实例
+   *
+   * @param resource resource
+   * @param type 类型
+   */
   @java.lang.SuppressWarnings("all")
   ResourceIdSpec(final int resource, final int type) {
     this.resource = resource;
     this.type = type;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ResourceIdSpec.ResourceIdSpecBuilder builder() {
     return new ResourceIdSpec.ResourceIdSpecBuilder();
   }
 
+  /**
+   * 获取Resource
+   *
+   * @return 获取到的Resource
+   */
   @java.lang.SuppressWarnings("all")
   public int getResource() {
     return this.resource;
   }
 
+  /**
+   * 获取类型
+   *
+   * @return 获取到的类型
+   */
   @java.lang.SuppressWarnings("all")
   public int getType() {
     return this.type;

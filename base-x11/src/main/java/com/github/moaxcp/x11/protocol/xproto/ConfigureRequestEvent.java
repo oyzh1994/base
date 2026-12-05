@@ -32,6 +32,15 @@ public final class ConfigureRequestEvent implements XEvent {
     return NUMBER;
   }
 
+  /**
+   * 读取Configure请求事件
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param in in
+   * @return 处理结果
+   * @throws IOException 异常
+   */
   public static ConfigureRequestEvent readConfigureRequestEvent(byte firstEventOffset, boolean sentEvent, X11Input in) throws IOException {
     ConfigureRequestEvent.ConfigureRequestEventBuilder javaBuilder = ConfigureRequestEvent.builder();
     byte stackMode = in.readByte();
@@ -79,6 +88,11 @@ public final class ConfigureRequestEvent implements XEvent {
     out.writePad(4);
   }
 
+  /**
+   * 判断是否为值MaskEnabled
+   *
+   * @return 是否满足条件
+   */
   public boolean isValueMaskEnabled(ConfigWindow... maskEnums) {
     if (maskEnums == null) {
       throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -96,6 +110,11 @@ public final class ConfigureRequestEvent implements XEvent {
     return 32;
   }
 
+  /**
+   * 获取Plugin名称
+   *
+   * @return 获取到的Plugin名称
+   */
   public String getPluginName() {
     return PLUGIN_NAME;
   }
@@ -129,21 +148,44 @@ public final class ConfigureRequestEvent implements XEvent {
     @java.lang.SuppressWarnings("all")
     private short valueMask;
 
+    /**
+     * 获取stack模式
+     *
+     * @param stackMode stack模式
+     * @return 处理结果
+     */
     public ConfigureRequestEvent.ConfigureRequestEventBuilder stackMode(StackMode stackMode) {
       this.stackMode = (byte) stackMode.getValue();
       return this;
     }
 
+    /**
+     * 获取stack模式
+     *
+     * @param stackMode stack模式
+     * @return 处理结果
+     */
     public ConfigureRequestEvent.ConfigureRequestEventBuilder stackMode(byte stackMode) {
       this.stackMode = stackMode;
       return this;
     }
 
+    /**
+     * 获取值Mask
+     *
+     * @param valueMask 值Mask
+     * @return 处理结果
+     */
     private ConfigureRequestEvent.ConfigureRequestEventBuilder valueMask(short valueMask) {
       this.valueMask = valueMask;
       return this;
     }
 
+    /**
+     * 判断是否为值MaskEnabled
+     *
+     * @return 是否满足条件
+     */
     public boolean isValueMaskEnabled(ConfigWindow... maskEnums) {
       if (maskEnums == null) {
         throw new java.lang.NullPointerException("maskEnums is marked non-null but is null");
@@ -156,6 +198,11 @@ public final class ConfigureRequestEvent implements XEvent {
       return true;
     }
 
+    /**
+     * 获取值MaskEnable
+     *
+     * @return 处理结果
+     */
     private ConfigureRequestEvent.ConfigureRequestEventBuilder valueMaskEnable(ConfigWindow... maskEnums) {
       for (ConfigWindow m : maskEnums) {
         valueMask((short) m.enableFor(valueMask));
@@ -163,6 +210,11 @@ public final class ConfigureRequestEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取值MaskDisable
+     *
+     * @return 处理结果
+     */
     private ConfigureRequestEvent.ConfigureRequestEventBuilder valueMaskDisable(ConfigWindow... maskEnums) {
       for (ConfigWindow m : maskEnums) {
         valueMask((short) m.disableFor(valueMask));
@@ -170,10 +222,18 @@ public final class ConfigureRequestEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 获取大小
+     *
+     * @return 获取到的大小
+     */
     public int getSize() {
       return 32;
     }
 
+    /**
+     * 构造ConfigureRequestEventBuilder实例
+     */
     @java.lang.SuppressWarnings("all")
     ConfigureRequestEventBuilder() {
     }
@@ -277,6 +337,11 @@ public final class ConfigureRequestEvent implements XEvent {
       return this;
     }
 
+    /**
+     * 构建
+     *
+     * @return 处理结果
+     */
     @java.lang.SuppressWarnings("all")
     public ConfigureRequestEvent build() {
       return new ConfigureRequestEvent(this.firstEventOffset, this.sentEvent, this.stackMode, this.sequenceNumber, this.parent, this.window, this.sibling, this.x, this.y, this.width, this.height, this.borderWidth, this.valueMask);
@@ -289,6 +354,23 @@ public final class ConfigureRequestEvent implements XEvent {
     }
   }
 
+  /**
+   * 构造ConfigureRequestEvent实例
+   *
+   * @param firstEventOffset first事件偏移量
+   * @param sentEvent sent事件
+   * @param stackMode stack模式
+   * @param sequenceNumber sequence数值
+   * @param parent 父级
+   * @param window 窗口
+   * @param sibling sibling
+   * @param x 参数
+   * @param y 参数
+   * @param width 宽度
+   * @param height 高度
+   * @param borderWidth border宽度
+   * @param valueMask 值Mask
+   */
   @java.lang.SuppressWarnings("all")
   ConfigureRequestEvent(final byte firstEventOffset, final boolean sentEvent, final byte stackMode, final short sequenceNumber, final int parent, final int window, final int sibling, final short x, final short y, final short width, final short height, final short borderWidth, final short valueMask) {
     this.firstEventOffset = firstEventOffset;
@@ -306,71 +388,141 @@ public final class ConfigureRequestEvent implements XEvent {
     this.valueMask = valueMask;
   }
 
+  /**
+   * 获取构建器
+   *
+   * @return 处理结果
+   */
   @java.lang.SuppressWarnings("all")
   public static ConfigureRequestEvent.ConfigureRequestEventBuilder builder() {
     return new ConfigureRequestEvent.ConfigureRequestEventBuilder();
   }
 
+  /**
+   * 获取First事件偏移量
+   *
+   * @return 获取到的First事件偏移量
+   */
   @java.lang.SuppressWarnings("all")
   public byte getFirstEventOffset() {
     return this.firstEventOffset;
   }
 
+  /**
+   * 判断是否为Sent事件
+   *
+   * @return 是否满足条件
+   */
   @java.lang.SuppressWarnings("all")
   public boolean isSentEvent() {
     return this.sentEvent;
   }
 
+  /**
+   * 获取Stack模式
+   *
+   * @return 获取到的Stack模式
+   */
   @java.lang.SuppressWarnings("all")
   public byte getStackMode() {
     return this.stackMode;
   }
 
+  /**
+   * 获取Sequence数值
+   *
+   * @return 获取到的Sequence数值
+   */
   @java.lang.SuppressWarnings("all")
   public short getSequenceNumber() {
     return this.sequenceNumber;
   }
 
+  /**
+   * 获取父级
+   *
+   * @return 获取到的父级
+   */
   @java.lang.SuppressWarnings("all")
   public int getParent() {
     return this.parent;
   }
 
+  /**
+   * 获取窗口
+   *
+   * @return 获取到的窗口
+   */
   @java.lang.SuppressWarnings("all")
   public int getWindow() {
     return this.window;
   }
 
+  /**
+   * 获取Sibling
+   *
+   * @return 获取到的Sibling
+   */
   @java.lang.SuppressWarnings("all")
   public int getSibling() {
     return this.sibling;
   }
 
+  /**
+   * 获取X
+   *
+   * @return 获取到的X
+   */
   @java.lang.SuppressWarnings("all")
   public short getX() {
     return this.x;
   }
 
+  /**
+   * 获取Y
+   *
+   * @return 获取到的Y
+   */
   @java.lang.SuppressWarnings("all")
   public short getY() {
     return this.y;
   }
 
+  /**
+   * 获取宽度
+   *
+   * @return 获取到的宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getWidth() {
     return this.width;
   }
 
+  /**
+   * 获取高度
+   *
+   * @return 获取到的高度
+   */
   @java.lang.SuppressWarnings("all")
   public short getHeight() {
     return this.height;
   }
 
+  /**
+   * 获取Border宽度
+   *
+   * @return 获取到的Border宽度
+   */
   @java.lang.SuppressWarnings("all")
   public short getBorderWidth() {
     return this.borderWidth;
   }
 
+  /**
+   * 获取值Mask
+   *
+   * @return 获取到的值Mask
+   */
   @java.lang.SuppressWarnings("all")
   public short getValueMask() {
     return this.valueMask;

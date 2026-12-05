@@ -38,6 +38,11 @@ public class CacheRetentionManagerTest {
     @Rule
     public final TemporaryFolder temporaryFolder = new TemporaryFolder();
 
+    /**
+     * 执行removesOnlyExpiredCaches当前Application处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void removesOnlyExpiredCachesOfCurrentApplication() throws Exception {
         Path root = temporaryFolder.newFolder("cache-root").toPath();
@@ -63,6 +68,11 @@ public class CacheRetentionManagerTest {
         assertTrue(Files.isDirectory(uppercaseName));
     }
 
+    /**
+     * 执行retainsExpired缓存WhileUsage锁IsHeld处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void retainsExpiredCacheWhileUsageLockIsHeld() throws Exception {
         Path root = temporaryFolder.newFolder("locked-cache-root").toPath();
@@ -79,6 +89,11 @@ public class CacheRetentionManagerTest {
         assertFalse(Files.exists(old));
     }
 
+    /**
+     * 执行recognizesLegacyCachesFromApplicationManifest处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void recognizesLegacyCachesFromApplicationManifest() throws Exception {
         Path root = temporaryFolder.newFolder("legacy-cache-root").toPath();
@@ -96,6 +111,11 @@ public class CacheRetentionManagerTest {
         assertTrue(Files.isDirectory(otherApplication));
     }
 
+    /**
+     * 执行removesExpiredLegacy缓存WithoutApp标识OrLastUsed处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void removesExpiredLegacyCacheWithoutAppIdOrLastUsed() throws Exception {
         Path root = temporaryFolder.newFolder("legacy-without-markers-root").toPath();
@@ -109,6 +129,11 @@ public class CacheRetentionManagerTest {
         assertFalse(Files.exists(legacy));
     }
 
+    /**
+     * 执行removesTombstonesDoesNotFollowSymbolicLinks处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void removesTombstonesAndDoesNotFollowSymbolicLinks() throws Exception {
         Path root = temporaryFolder.newFolder("special-cache-root").toPath();
@@ -134,6 +159,11 @@ public class CacheRetentionManagerTest {
         }
     }
 
+    /**
+     * 执行cleanupNeverThrowsForMissingOrInvalidInputs处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void cleanupNeverThrowsForMissingOrInvalidInputs() throws Exception {
         Path missingRoot = temporaryFolder.getRoot().toPath().resolve("missing");
@@ -145,6 +175,11 @@ public class CacheRetentionManagerTest {
         assertEquals(0, CacheRetentionManager.cleanupExpired(current, applicationId(APPLICATION), null));
     }
 
+    /**
+     * 执行cleanupAsyncRemovesExpired缓存InBackground处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void cleanupAsyncRemovesExpiredCacheInBackground() throws Exception {
         Path root = temporaryFolder.newFolder("async-cache-root").toPath();
@@ -160,6 +195,11 @@ public class CacheRetentionManagerTest {
         assertFalse(Files.exists(old));
     }
 
+    /**
+     * 执行retains缓存WhenLastUsedIsMissingBut缓存MarkerIsRecent处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void retainsCacheWhenLastUsedIsMissingButCacheMarkerIsRecent() throws Exception {
         Path root = temporaryFolder.newFolder("missing-last-used-root").toPath();
@@ -172,6 +212,11 @@ public class CacheRetentionManagerTest {
         assertTrue(Files.isDirectory(old));
     }
 
+    /**
+     * 执行retains缓存WhenLastUsedIsMissingButNestedArtifactIsRecent处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void retainsCacheWhenLastUsedIsMissingButNestedArtifactIsRecent() throws Exception {
         Path root = temporaryFolder.newFolder("nested-artifact-root").toPath();
@@ -188,6 +233,11 @@ public class CacheRetentionManagerTest {
         assertTrue(Files.isDirectory(old));
     }
 
+    /**
+     * 执行usesRecent文件AccessWhenLastUsedIsMissing处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void usesRecentFileAccessWhenLastUsedIsMissing() throws Exception {
         Path root = temporaryFolder.newFolder("access-time-root").toPath();
@@ -205,6 +255,11 @@ public class CacheRetentionManagerTest {
         assertTrue(Files.isDirectory(old));
     }
 
+    /**
+     * 执行removes旧缓存WithoutLastUsedWhenAllArtifactsExpired处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void removesOldCacheWithoutLastUsedWhenAllArtifactsExpired() throws Exception {
         Path root = temporaryFolder.newFolder("expired-artifacts-root").toPath();
@@ -217,6 +272,11 @@ public class CacheRetentionManagerTest {
         assertFalse(Files.exists(old));
     }
 
+    /**
+     * 执行markUsedRefreshes缓存MarkerAsFallback处理
+     *
+     * @throws Exception 异常
+     */
     @Test
     public void markUsedRefreshesCacheMarkerAsFallback() throws Exception {
         Path root = temporaryFolder.newFolder("marker-refresh-root").toPath();
@@ -232,6 +292,9 @@ public class CacheRetentionManagerTest {
         assertTrue(Files.isDirectory(cache));
     }
 
+    /**
+     * 执行applicationIdentityIsStableApplicationSpecific处理
+     */
     @Test
     public void applicationIdentityIsStableAndApplicationSpecific() {
         assertTrue(applicationId(APPLICATION).matches("[0-9a-f]{64}"));
@@ -240,6 +303,16 @@ public class CacheRetentionManagerTest {
         assertEquals(null, CacheRetentionManager.applicationId(" "));
     }
 
+    /**
+     * 创建缓存
+     *
+     * @param root 根
+     * @param index 索引
+     * @param startClass start类
+     * @param lastUsed lastUsed
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     private static Path createCache(Path root, int index, String startClass, Instant lastUsed) throws IOException {
         Path cache = root.resolve(cacheName(index));
         Files.createDirectories(cache);
@@ -249,6 +322,17 @@ public class CacheRetentionManagerTest {
         return cache;
     }
 
+    /**
+     * 创建Legacy缓存
+     *
+     * @param root 根
+     * @param index 索引
+     * @param lastUsed lastUsed
+     * @param manifestName manifest名称
+     * @param startClass start类
+     * @return 处理结果
+     * @throws IOException 异常
+     */
     private static Path createLegacyCache(Path root, int index, Instant lastUsed, String manifestName,
                                           String startClass) throws IOException {
         Path cache = root.resolve(cacheName(index));
@@ -265,6 +349,13 @@ public class CacheRetentionManagerTest {
         return cache;
     }
 
+    /**
+     * 执行age缓存处理
+     *
+     * @param cache 缓存
+     * @param lastUsed lastUsed
+     * @throws IOException 异常
+     */
     private static void ageCache(Path cache, Instant lastUsed) throws IOException {
         FileTime time = FileTime.from(lastUsed);
         Files.setLastModifiedTime(cache.resolve("last-used"), time);
@@ -272,6 +363,13 @@ public class CacheRetentionManagerTest {
         Files.setLastModifiedTime(cache, time);
     }
 
+    /**
+     * 设置缓存树Times
+     *
+     * @param cache 缓存
+     * @param time 时间
+     * @throws IOException 异常
+     */
     private static void setCacheTreeTimes(Path cache, Instant time) throws IOException {
         try (Stream<Path> paths = Files.walk(cache)) {
             for (Path path : paths.sorted(Comparator.reverseOrder()).toList()) {
@@ -280,16 +378,36 @@ public class CacheRetentionManagerTest {
         }
     }
 
+    /**
+     * 设置Times
+     *
+     * @param path 路径
+     * @param modified modified
+     * @param accessed accessed
+     * @throws IOException 异常
+     */
     private static void setTimes(Path path, Instant modified, Instant accessed) throws IOException {
         BasicFileAttributeView view = Files.getFileAttributeView(path,
                 BasicFileAttributeView.class, LinkOption.NOFOLLOW_LINKS);
         view.setTimes(FileTime.from(modified), FileTime.from(accessed), null);
     }
 
+    /**
+     * 获取缓存名称
+     *
+     * @param value 值
+     * @return 结果字符串
+     */
     private static String cacheName(int value) {
         return String.format("%064x", value);
     }
 
+    /**
+     * 获取application标识
+     *
+     * @param startClass start类
+     * @return 结果字符串
+     */
     private static String applicationId(String startClass) {
         return CacheRetentionManager.applicationId(startClass);
     }

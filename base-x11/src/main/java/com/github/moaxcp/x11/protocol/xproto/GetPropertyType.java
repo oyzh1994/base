@@ -17,6 +17,11 @@ public enum GetPropertyType implements IntValue {
 
   private int value;
 
+  /**
+   * 构造GetPropertyType实例
+   *
+   * @param value 值
+   */
   GetPropertyType(int value) {
     this.value = value;
   }
@@ -26,6 +31,12 @@ public enum GetPropertyType implements IntValue {
     return value;
   }
 
+  /**
+   * 获取By代码
+   *
+   * @param code 代码
+   * @return 获取到的By代码
+   */
   public static GetPropertyType getByCode(int code) {
     return byCode.get(code);
   }
