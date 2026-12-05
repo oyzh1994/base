@@ -67,13 +67,11 @@ public class DataNode implements Record {
     /**
      * create a DataNode with parent, data, acls and stat
      *
-     * @param parent
-     *            the parent of this DataNode
-     * @param data
+     * @param data 数据
      *            the data to be set
-     * @param acl
+     * @param acl 参数
      *            the acls for this node
-     * @param stat
+     * @param stat 参数
      *            the stat for this node.
      */
     public DataNode(byte data[], Long acl, StatPersisted stat) {
@@ -85,7 +83,7 @@ public class DataNode implements Record {
     /**
      * Method that inserts a child into the children set
      *
-     * @param child
+     * @param child 子级
      *            to be inserted
      * @return true if this set did not already contain the specified element
      */
@@ -100,7 +98,7 @@ public class DataNode implements Record {
     /**
      * Method that removes a child from the children set
      *
-     * @param child
+     * @param child 子级
      * @return true if this set contained the specified element
      */
     public synchronized boolean removeChild(String child) {
@@ -113,7 +111,7 @@ public class DataNode implements Record {
     /**
      * convenience method for setting the children for this datanode
      *
-     * @param children
+     * @param children 子级
      */
     public synchronized void setChildren(HashSet<String> children) {
         this.children = children;

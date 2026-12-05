@@ -80,6 +80,8 @@ public final class QueryKeymapReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -89,6 +91,8 @@ public final class QueryKeymapReply implements XReply {
     }
 
     /**
+     *
+     * @param keys 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

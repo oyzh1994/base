@@ -83,6 +83,8 @@ public final class Overlay implements XStruct {
     }
 
     /**
+     *
+     * @param name 名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -92,6 +94,8 @@ public final class Overlay implements XStruct {
     }
 
     /**
+     *
+     * @param rows 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

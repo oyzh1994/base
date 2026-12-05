@@ -39,6 +39,7 @@ public final class XAuthority {
 
     /**
      * Returns the family code
+     *
      * @return
      */
     public int getCode() {
@@ -47,7 +48,8 @@ public final class XAuthority {
 
     /**
      * Returns the family with this code
-     * @param code
+     *
+     * @param code 代码
      * @return
      * @throws IllegalArgumentException if code is unsupported.
      */
@@ -69,11 +71,12 @@ public final class XAuthority {
 
   /**
    * Creates a new XAuthority.
-   * @param family
-   * @param address
-   * @param displayNumber
-   * @param protocolName
-   * @param protocolData
+   *
+   * @param family 参数
+   * @param address 地址
+   * @param displayNumber display数值
+   * @param protocolName protocol名称
+   * @param protocolData protocol数据
    * @throws NullPointerException if any parameter is null.
    * @throws IllegalArgumentException if displayNumber is less than 0 or protocolName is empty.
    */
@@ -178,6 +181,7 @@ public final class XAuthority {
   /**
    * Returns the XAuthority file for the current environment. First the XAUTHORITY environment variable is checked. If
    * XAUTHORITY is not set or empty the .XAuthority file in the user's home is returned.
+   *
    * @return XAuthority file to use for the current environment
    */
   public static File getXAuthorityFile() {

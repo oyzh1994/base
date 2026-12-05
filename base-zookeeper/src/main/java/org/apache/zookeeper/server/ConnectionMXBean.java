@@ -23,34 +23,42 @@ package org.apache.zookeeper.server;
  */
 public interface ConnectionMXBean {
     /**
+     *
      * @return source (client) IP address
      */
     public String getSourceIP();
     /**
+     *
      * @return client's session id
      */
     public String getSessionId();
     /**
+     *
      * @return time the connection was started
      */
     public String getStartedTime();
     /**
+     *
      * @return number of ephemeral nodes owned by this connection
      */
     public String[] getEphemeralNodes();
     /**
+     *
      * @return packets received from this client
      */
     public long getPacketsReceived();
     /**
+     *
      * @return number of packets sent to this client
      */
     public long getPacketsSent();
     /**
+     *
      * @return number of requets being processed
      */
     public long getOutstandingRequests();
     /**
+     *
      * @return session timeout in ms
      */
     public int getSessionTimeout();

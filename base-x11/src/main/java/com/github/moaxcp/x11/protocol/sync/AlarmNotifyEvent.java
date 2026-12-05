@@ -146,6 +146,8 @@ public final class AlarmNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -155,6 +157,8 @@ public final class AlarmNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -164,6 +168,8 @@ public final class AlarmNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param kind 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -173,6 +179,8 @@ public final class AlarmNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -182,6 +190,8 @@ public final class AlarmNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param alarm 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -191,6 +201,8 @@ public final class AlarmNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param counterValue 计数器值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -203,6 +215,8 @@ public final class AlarmNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param alarmValue alarm值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -215,6 +229,8 @@ public final class AlarmNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param timestamp 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

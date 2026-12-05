@@ -575,6 +575,7 @@ public class LexicalSqlSplitter implements SqlSplitter {
          * 判断单词是否为过程对象关键字（存储过程、函数、触发器等）
          *
          * @param word 单词
+         * @param nextWord 下一个Word
          * @return 结果
          */
         private static boolean isRoutineObject(String word, String nextWord) {

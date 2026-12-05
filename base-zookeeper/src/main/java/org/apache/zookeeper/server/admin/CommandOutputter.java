@@ -27,7 +27,9 @@ import java.io.PrintWriter;
  * @see JettyAdminServer
  */
 public interface CommandOutputter {
-    /** The MIME type of this output (e.g., "application/json") */
+    /**
+     * The MIME type of this output (e.g., "application/json")
+     */
     String getContentType();
 
     /**

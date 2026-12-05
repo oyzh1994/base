@@ -23,10 +23,12 @@ package org.apache.zookeeper.server.quorum;
  */
 public interface ServerMXBean {
     /**
+     *
      * @return name of the server MBean
      */
     public String getName();
     /**
+     *
      * @return the start time the server 
      */
     public String getStartTime();

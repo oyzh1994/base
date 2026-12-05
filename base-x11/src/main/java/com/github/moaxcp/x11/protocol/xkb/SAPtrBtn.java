@@ -106,6 +106,8 @@ public final class SAPtrBtn implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param flags 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -115,6 +117,8 @@ public final class SAPtrBtn implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param count 数量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -124,6 +128,8 @@ public final class SAPtrBtn implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param button 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

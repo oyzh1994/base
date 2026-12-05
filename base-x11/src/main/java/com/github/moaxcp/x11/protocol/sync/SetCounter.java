@@ -85,6 +85,8 @@ public final class SetCounter implements OneWayRequest {
     }
 
     /**
+     *
+     * @param counter 计数器
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -94,6 +96,8 @@ public final class SetCounter implements OneWayRequest {
     }
 
     /**
+     *
+     * @param value 值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

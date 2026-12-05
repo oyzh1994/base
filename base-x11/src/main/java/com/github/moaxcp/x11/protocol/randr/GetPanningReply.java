@@ -173,6 +173,8 @@ public final class GetPanningReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -182,6 +184,8 @@ public final class GetPanningReply implements XReply {
     }
 
     /**
+     *
+     * @param timestamp 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -191,6 +195,8 @@ public final class GetPanningReply implements XReply {
     }
 
     /**
+     *
+     * @param left 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -200,6 +206,8 @@ public final class GetPanningReply implements XReply {
     }
 
     /**
+     *
+     * @param top 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -209,6 +217,8 @@ public final class GetPanningReply implements XReply {
     }
 
     /**
+     *
+     * @param width 宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -218,6 +228,8 @@ public final class GetPanningReply implements XReply {
     }
 
     /**
+     *
+     * @param height 高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -227,6 +239,8 @@ public final class GetPanningReply implements XReply {
     }
 
     /**
+     *
+     * @param trackLeft trackLeft
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -236,6 +250,8 @@ public final class GetPanningReply implements XReply {
     }
 
     /**
+     *
+     * @param trackTop trackTop
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -245,6 +261,8 @@ public final class GetPanningReply implements XReply {
     }
 
     /**
+     *
+     * @param trackWidth track宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -254,6 +272,8 @@ public final class GetPanningReply implements XReply {
     }
 
     /**
+     *
+     * @param trackHeight track高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -263,6 +283,8 @@ public final class GetPanningReply implements XReply {
     }
 
     /**
+     *
+     * @param borderLeft borderLeft
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -272,6 +294,8 @@ public final class GetPanningReply implements XReply {
     }
 
     /**
+     *
+     * @param borderTop borderTop
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -281,6 +305,8 @@ public final class GetPanningReply implements XReply {
     }
 
     /**
+     *
+     * @param borderRight borderRight
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -290,6 +316,8 @@ public final class GetPanningReply implements XReply {
     }
 
     /**
+     *
+     * @param borderBottom borderBottom
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

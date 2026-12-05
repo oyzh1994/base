@@ -120,6 +120,8 @@ public final class SetDebuggingFlags implements TwoWayRequest<SetDebuggingFlagsR
     }
 
     /**
+     *
+     * @param affectFlags affectFlags
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -129,6 +131,8 @@ public final class SetDebuggingFlags implements TwoWayRequest<SetDebuggingFlagsR
     }
 
     /**
+     *
+     * @param flags 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -138,6 +142,8 @@ public final class SetDebuggingFlags implements TwoWayRequest<SetDebuggingFlagsR
     }
 
     /**
+     *
+     * @param affectCtrls affectCtrls
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -147,6 +153,8 @@ public final class SetDebuggingFlags implements TwoWayRequest<SetDebuggingFlagsR
     }
 
     /**
+     *
+     * @param ctrls 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -156,6 +164,8 @@ public final class SetDebuggingFlags implements TwoWayRequest<SetDebuggingFlagsR
     }
 
     /**
+     *
+     * @param message 消息
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

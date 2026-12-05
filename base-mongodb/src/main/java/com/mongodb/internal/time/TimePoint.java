@@ -72,6 +72,7 @@ public final class TimePoint implements Comparable<TimePoint> {
      * A {@linkplain Duration#isNegative() negative} {@link Duration} means that
      * this {@link TimePoint} is {@linkplain #compareTo(TimePoint) before} {@code t}.
      *
+     * @param t 参数
      * @see #elapsed()
      */
     public Duration durationSince(final TimePoint t) {

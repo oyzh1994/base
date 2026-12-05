@@ -50,6 +50,7 @@ public final class KTMapEntry implements XStruct {
   /**
    * 判断是否为ModsMaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isModsMaskEnabled(ModMask... maskEnums) {
@@ -67,6 +68,7 @@ public final class KTMapEntry implements XStruct {
   /**
    * 判断是否为ModsModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isModsModsEnabled(ModMask... maskEnums) {
@@ -84,6 +86,7 @@ public final class KTMapEntry implements XStruct {
   /**
    * 判断是否为ModsVmodsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isModsVmodsEnabled(VMod... maskEnums) {
@@ -128,6 +131,7 @@ public final class KTMapEntry implements XStruct {
     /**
      * 判断是否为ModsMaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isModsMaskEnabled(ModMask... maskEnums) {
@@ -145,6 +149,7 @@ public final class KTMapEntry implements XStruct {
     /**
      * 获取modsMaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public KTMapEntry.KTMapEntryBuilder modsMaskEnable(ModMask... maskEnums) {
@@ -157,6 +162,7 @@ public final class KTMapEntry implements XStruct {
     /**
      * 获取modsMaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public KTMapEntry.KTMapEntryBuilder modsMaskDisable(ModMask... maskEnums) {
@@ -169,6 +175,7 @@ public final class KTMapEntry implements XStruct {
     /**
      * 判断是否为ModsModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isModsModsEnabled(ModMask... maskEnums) {
@@ -186,6 +193,7 @@ public final class KTMapEntry implements XStruct {
     /**
      * 获取modsModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public KTMapEntry.KTMapEntryBuilder modsModsEnable(ModMask... maskEnums) {
@@ -198,6 +206,7 @@ public final class KTMapEntry implements XStruct {
     /**
      * 获取modsModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public KTMapEntry.KTMapEntryBuilder modsModsDisable(ModMask... maskEnums) {
@@ -210,6 +219,7 @@ public final class KTMapEntry implements XStruct {
     /**
      * 判断是否为ModsVmodsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isModsVmodsEnabled(VMod... maskEnums) {
@@ -227,6 +237,7 @@ public final class KTMapEntry implements XStruct {
     /**
      * 获取modsVmodsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public KTMapEntry.KTMapEntryBuilder modsVmodsEnable(VMod... maskEnums) {
@@ -239,6 +250,7 @@ public final class KTMapEntry implements XStruct {
     /**
      * 获取modsVmodsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public KTMapEntry.KTMapEntryBuilder modsVmodsDisable(VMod... maskEnums) {
@@ -265,6 +277,8 @@ public final class KTMapEntry implements XStruct {
     }
 
     /**
+     *
+     * @param active 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -274,6 +288,8 @@ public final class KTMapEntry implements XStruct {
     }
 
     /**
+     *
+     * @param modsMask modsMask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -283,6 +299,8 @@ public final class KTMapEntry implements XStruct {
     }
 
     /**
+     *
+     * @param level 级别
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -292,6 +310,8 @@ public final class KTMapEntry implements XStruct {
     }
 
     /**
+     *
+     * @param modsMods modsMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -301,6 +321,8 @@ public final class KTMapEntry implements XStruct {
     }
 
     /**
+     *
+     * @param modsVmods modsVmods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

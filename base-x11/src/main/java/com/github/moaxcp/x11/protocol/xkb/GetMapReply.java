@@ -244,6 +244,7 @@ public final class GetMapReply implements XReply {
   /**
    * 判断是否为PresentEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isPresentEnabled(MapPart... maskEnums) {
@@ -332,6 +333,7 @@ public final class GetMapReply implements XReply {
     /**
      * 判断是否为PresentEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isPresentEnabled(MapPart... maskEnums) {
@@ -349,6 +351,7 @@ public final class GetMapReply implements XReply {
     /**
      * 获取presentEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public GetMapReply.GetMapReplyBuilder presentEnable(MapPart... maskEnums) {
@@ -361,6 +364,7 @@ public final class GetMapReply implements XReply {
     /**
      * 获取presentDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public GetMapReply.GetMapReplyBuilder presentDisable(MapPart... maskEnums) {
@@ -495,6 +499,8 @@ public final class GetMapReply implements XReply {
     }
 
     /**
+     *
+     * @param deviceID device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -504,6 +510,8 @@ public final class GetMapReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -513,6 +521,8 @@ public final class GetMapReply implements XReply {
     }
 
     /**
+     *
+     * @param minKeyCode 最小值键代码
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -522,6 +532,8 @@ public final class GetMapReply implements XReply {
     }
 
     /**
+     *
+     * @param maxKeyCode 最大值键代码
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -531,6 +543,8 @@ public final class GetMapReply implements XReply {
     }
 
     /**
+     *
+     * @param present 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -540,6 +554,8 @@ public final class GetMapReply implements XReply {
     }
 
     /**
+     *
+     * @param firstType first类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -549,6 +565,8 @@ public final class GetMapReply implements XReply {
     }
 
     /**
+     *
+     * @param totalTypes 总数Types
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -558,6 +576,8 @@ public final class GetMapReply implements XReply {
     }
 
     /**
+     *
+     * @param firstKeySym first键Sym
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -567,6 +587,8 @@ public final class GetMapReply implements XReply {
     }
 
     /**
+     *
+     * @param totalSyms 总数Syms
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -576,6 +598,8 @@ public final class GetMapReply implements XReply {
     }
 
     /**
+     *
+     * @param firstKeyAction first键Action
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -585,6 +609,8 @@ public final class GetMapReply implements XReply {
     }
 
     /**
+     *
+     * @param firstKeyBehavior first键Behavior
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -594,6 +620,8 @@ public final class GetMapReply implements XReply {
     }
 
     /**
+     *
+     * @param nKeyBehaviors n键Behaviors
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -603,6 +631,8 @@ public final class GetMapReply implements XReply {
     }
 
     /**
+     *
+     * @param firstKeyExplicit first键Explicit
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -612,6 +642,8 @@ public final class GetMapReply implements XReply {
     }
 
     /**
+     *
+     * @param nKeyExplicit n键Explicit
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -621,6 +653,8 @@ public final class GetMapReply implements XReply {
     }
 
     /**
+     *
+     * @param firstModMapKey firstMod映射键
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -630,6 +664,8 @@ public final class GetMapReply implements XReply {
     }
 
     /**
+     *
+     * @param nModMapKeys nMod映射Keys
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -639,6 +675,8 @@ public final class GetMapReply implements XReply {
     }
 
     /**
+     *
+     * @param firstVModMapKey firstVMod映射键
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -648,6 +686,8 @@ public final class GetMapReply implements XReply {
     }
 
     /**
+     *
+     * @param nVModMapKeys nVMod映射Keys
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

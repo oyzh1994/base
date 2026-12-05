@@ -173,6 +173,8 @@ public final class ListComponentsReply implements XReply {
     }
 
     /**
+     *
+     * @param deviceID device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -182,6 +184,8 @@ public final class ListComponentsReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -191,6 +195,8 @@ public final class ListComponentsReply implements XReply {
     }
 
     /**
+     *
+     * @param extra 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -200,6 +206,8 @@ public final class ListComponentsReply implements XReply {
     }
 
     /**
+     *
+     * @param keymaps 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -212,6 +220,8 @@ public final class ListComponentsReply implements XReply {
     }
 
     /**
+     *
+     * @param keycodes 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -224,6 +234,8 @@ public final class ListComponentsReply implements XReply {
     }
 
     /**
+     *
+     * @param types 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -236,6 +248,8 @@ public final class ListComponentsReply implements XReply {
     }
 
     /**
+     *
+     * @param compatMaps compatMaps
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -248,6 +262,8 @@ public final class ListComponentsReply implements XReply {
     }
 
     /**
+     *
+     * @param symbols 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -260,6 +276,8 @@ public final class ListComponentsReply implements XReply {
     }
 
     /**
+     *
+     * @param geometries 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

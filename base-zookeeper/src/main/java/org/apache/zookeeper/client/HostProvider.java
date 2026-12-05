@@ -53,7 +53,7 @@ public interface HostProvider {
      *
      * For a spinDelay of 0 there should be no wait.
      *
-     * @param spinDelay
+     * @param spinDelay spin延迟
      *            Milliseconds to wait if all hosts have been tried once.
      */
     public InetSocketAddress next(long spinDelay);
@@ -67,6 +67,7 @@ public interface HostProvider {
 
     /**
      * Update the list of servers. This returns true if changing connections is necessary for load-balancing, false otherwise.
+     *
      * @param serverAddresses new host list
      * @param currentHost the host to which this client is currently connected
      * @return true if changing connections is necessary for load-balancing, false otherwise

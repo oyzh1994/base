@@ -96,6 +96,8 @@ public final class QueryExtension implements TwoWayRequest<QueryExtensionReply> 
     }
 
     /**
+     *
+     * @param name 名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

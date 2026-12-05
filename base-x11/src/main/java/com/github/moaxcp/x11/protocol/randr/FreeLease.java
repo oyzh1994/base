@@ -87,6 +87,8 @@ public final class FreeLease implements OneWayRequest {
     }
 
     /**
+     *
+     * @param lid 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -96,6 +98,8 @@ public final class FreeLease implements OneWayRequest {
     }
 
     /**
+     *
+     * @param terminate 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

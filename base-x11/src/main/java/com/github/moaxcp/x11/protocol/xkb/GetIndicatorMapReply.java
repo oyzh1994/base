@@ -110,6 +110,8 @@ public final class GetIndicatorMapReply implements XReply {
     }
 
     /**
+     *
+     * @param deviceID device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -119,6 +121,8 @@ public final class GetIndicatorMapReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -128,6 +132,8 @@ public final class GetIndicatorMapReply implements XReply {
     }
 
     /**
+     *
+     * @param realIndicators realIndicators
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -137,6 +143,8 @@ public final class GetIndicatorMapReply implements XReply {
     }
 
     /**
+     *
+     * @param nIndicators nIndicators
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -146,6 +154,8 @@ public final class GetIndicatorMapReply implements XReply {
     }
 
     /**
+     *
+     * @param maps 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

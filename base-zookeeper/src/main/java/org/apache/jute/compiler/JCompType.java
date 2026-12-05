@@ -24,7 +24,17 @@ package org.apache.jute.compiler;
  */
 abstract class JCompType extends JType {
     
-    /** Creates a new instance of JCompType */
+    /**
+     * Creates a new instance of JCompType
+     *
+     * @param cType c类型
+     * @param cppType cpp类型
+     * @param csharpType csharp类型
+     * @param javaType java类型
+     * @param suffix 后缀
+     * @param wrapper 包装器
+     * @param csharpWrapper csharp包装器
+     */
     JCompType(String cType, String cppType, String csharpType, String javaType, String suffix, String wrapper, String csharpWrapper) {
         super(cType, cppType, csharpType, javaType, suffix, wrapper, csharpWrapper, null);
     }

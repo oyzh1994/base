@@ -82,6 +82,7 @@ public class RecordReader {
     }
     /**
      * Creates a new instance of RecordReader.
+     *
      * @param in Stream from which to deserialize a record
      * @param format Deserialization format ("binary", "xml", or "csv")
      */
@@ -92,6 +93,7 @@ public class RecordReader {
     
     /**
      * Deserialize a record
+     *
      * @param r Record to be deserialized
      */
     public void read(Record r) throws IOException {

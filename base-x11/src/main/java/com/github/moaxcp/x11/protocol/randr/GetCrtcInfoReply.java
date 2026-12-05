@@ -89,6 +89,7 @@ public final class GetCrtcInfoReply implements XReply {
   /**
    * 判断是否为RotationEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isRotationEnabled(Rotation... maskEnums) {
@@ -106,6 +107,7 @@ public final class GetCrtcInfoReply implements XReply {
   /**
    * 判断是否为RotationsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isRotationsEnabled(Rotation... maskEnums) {
@@ -186,6 +188,7 @@ public final class GetCrtcInfoReply implements XReply {
     /**
      * 判断是否为RotationEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isRotationEnabled(Rotation... maskEnums) {
@@ -203,6 +206,7 @@ public final class GetCrtcInfoReply implements XReply {
     /**
      * 获取rotationEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetCrtcInfoReply.GetCrtcInfoReplyBuilder rotationEnable(Rotation... maskEnums) {
@@ -215,6 +219,7 @@ public final class GetCrtcInfoReply implements XReply {
     /**
      * 获取rotationDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetCrtcInfoReply.GetCrtcInfoReplyBuilder rotationDisable(Rotation... maskEnums) {
@@ -227,6 +232,7 @@ public final class GetCrtcInfoReply implements XReply {
     /**
      * 判断是否为RotationsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isRotationsEnabled(Rotation... maskEnums) {
@@ -244,6 +250,7 @@ public final class GetCrtcInfoReply implements XReply {
     /**
      * 获取rotationsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetCrtcInfoReply.GetCrtcInfoReplyBuilder rotationsEnable(Rotation... maskEnums) {
@@ -256,6 +263,7 @@ public final class GetCrtcInfoReply implements XReply {
     /**
      * 获取rotationsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetCrtcInfoReply.GetCrtcInfoReplyBuilder rotationsDisable(Rotation... maskEnums) {
@@ -282,6 +290,8 @@ public final class GetCrtcInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -291,6 +301,8 @@ public final class GetCrtcInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param timestamp 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -300,6 +312,8 @@ public final class GetCrtcInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param x 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -309,6 +323,8 @@ public final class GetCrtcInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param y 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -318,6 +334,8 @@ public final class GetCrtcInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param width 宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -327,6 +345,8 @@ public final class GetCrtcInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param height 高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -336,6 +356,8 @@ public final class GetCrtcInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param mode 模式
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -345,6 +367,8 @@ public final class GetCrtcInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param rotation 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -354,6 +378,8 @@ public final class GetCrtcInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param rotations 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -363,6 +389,8 @@ public final class GetCrtcInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param outputs 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -375,6 +403,8 @@ public final class GetCrtcInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param possible 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

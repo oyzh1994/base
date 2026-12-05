@@ -112,6 +112,8 @@ public final class Pictforminfo implements XStruct {
     }
 
     /**
+     *
+     * @param id 标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -121,6 +123,8 @@ public final class Pictforminfo implements XStruct {
     }
 
     /**
+     *
+     * @param depth 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -130,6 +134,8 @@ public final class Pictforminfo implements XStruct {
     }
 
     /**
+     *
+     * @param direct 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -142,6 +148,8 @@ public final class Pictforminfo implements XStruct {
     }
 
     /**
+     *
+     * @param colormap 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

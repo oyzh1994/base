@@ -72,6 +72,8 @@ public final class ResourceChange implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param timestamp 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -81,6 +83,8 @@ public final class ResourceChange implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

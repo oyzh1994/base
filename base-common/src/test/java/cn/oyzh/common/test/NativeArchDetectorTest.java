@@ -309,6 +309,10 @@ public class NativeArchDetectorTest {
 
     /**
      * ELF 文件头
+     *
+     * @param machine 参数
+     * @param is64 参数
+     * @param little 参数
      */
     private static byte[] elf(int machine, boolean is64, boolean little) {
         byte[] d = new byte[64];
@@ -325,6 +329,8 @@ public class NativeArchDetectorTest {
 
     /**
      * PE 文件头
+     *
+     * @param machine 参数
      */
     private static byte[] pe(int machine) {
         byte[] d = new byte[0x100];
@@ -341,6 +347,9 @@ public class NativeArchDetectorTest {
 
     /**
      * Mach-O 文件头
+     *
+     * @param cpuType cpu类型
+     * @param little 参数
      */
     private static byte[] macho(int cpuType, boolean little) {
         byte[] d = new byte[32];
@@ -351,6 +360,10 @@ public class NativeArchDetectorTest {
 
     /**
      * Fat(Universal) Mach-O 文件头
+     *
+     * @param fat64 参数
+     * @param little 参数
+     * @param cpuTypes cpuTypes
      */
     private static byte[] fat(boolean fat64, boolean little, int... cpuTypes) {
         int entryLength = fat64 ? 32 : 20;
@@ -398,6 +411,8 @@ public class NativeArchDetectorTest {
 
     /**
      * 按当前系统的库格式生成指定架构的头部数据
+     *
+     * @param arch 参数
      */
     private static byte[] headerForCurrentOsFormat(NativeArch arch) {
         if (OSUtil.isWindows()) {
@@ -411,6 +426,8 @@ public class NativeArchDetectorTest {
 
     /**
      * 架构对应的 ELF 信息：{e_machine, 是否64位, 是否小端}，返回 null 表示测试未覆盖
+     *
+     * @param arch 参数
      */
     private static int[] elfOf(NativeArch arch) {
         return switch (arch) {
@@ -440,6 +457,8 @@ public class NativeArchDetectorTest {
 
     /**
      * 架构对应的 PE machine，返回 -1 表示测试未覆盖
+     *
+     * @param arch 参数
      */
     private static int peOf(NativeArch arch) {
         return switch (arch) {
@@ -460,6 +479,8 @@ public class NativeArchDetectorTest {
 
     /**
      * 架构对应的 Mach-O cpu type，返回 -1 表示测试未覆盖
+     *
+     * @param arch 参数
      */
     private static int machoOf(NativeArch arch) {
         return switch (arch) {

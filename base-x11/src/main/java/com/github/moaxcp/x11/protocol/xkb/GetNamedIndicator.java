@@ -131,6 +131,8 @@ public final class GetNamedIndicator implements TwoWayRequest<GetNamedIndicatorR
     }
 
     /**
+     *
+     * @param deviceSpec deviceSpec
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -140,6 +142,8 @@ public final class GetNamedIndicator implements TwoWayRequest<GetNamedIndicatorR
     }
 
     /**
+     *
+     * @param ledID led标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -149,6 +153,8 @@ public final class GetNamedIndicator implements TwoWayRequest<GetNamedIndicatorR
     }
 
     /**
+     *
+     * @param indicator 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

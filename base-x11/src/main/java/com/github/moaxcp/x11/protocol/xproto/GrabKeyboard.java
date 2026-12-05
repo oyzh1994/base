@@ -157,6 +157,8 @@ public final class GrabKeyboard implements TwoWayRequest<GrabKeyboardReply> {
     }
 
     /**
+     *
+     * @param ownerEvents ownerEvents
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -166,6 +168,8 @@ public final class GrabKeyboard implements TwoWayRequest<GrabKeyboardReply> {
     }
 
     /**
+     *
+     * @param grabWindow grab窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -175,6 +179,8 @@ public final class GrabKeyboard implements TwoWayRequest<GrabKeyboardReply> {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

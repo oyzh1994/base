@@ -99,6 +99,8 @@ public final class ChangeKeyboardMapping implements OneWayRequest {
     }
 
     /**
+     *
+     * @param keycodeCount keycode数量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -108,6 +110,8 @@ public final class ChangeKeyboardMapping implements OneWayRequest {
     }
 
     /**
+     *
+     * @param firstKeycode firstKeycode
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -117,6 +121,8 @@ public final class ChangeKeyboardMapping implements OneWayRequest {
     }
 
     /**
+     *
+     * @param keysymsPerKeycode keysymsPerKeycode
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -126,6 +132,8 @@ public final class ChangeKeyboardMapping implements OneWayRequest {
     }
 
     /**
+     *
+     * @param keysyms 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

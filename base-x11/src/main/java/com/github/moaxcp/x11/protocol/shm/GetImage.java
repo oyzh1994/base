@@ -139,6 +139,8 @@ public final class GetImage implements TwoWayRequest<GetImageReply> {
     }
 
     /**
+     *
+     * @param drawable 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -148,6 +150,8 @@ public final class GetImage implements TwoWayRequest<GetImageReply> {
     }
 
     /**
+     *
+     * @param x 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -157,6 +161,8 @@ public final class GetImage implements TwoWayRequest<GetImageReply> {
     }
 
     /**
+     *
+     * @param y 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -166,6 +172,8 @@ public final class GetImage implements TwoWayRequest<GetImageReply> {
     }
 
     /**
+     *
+     * @param width 宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -175,6 +183,8 @@ public final class GetImage implements TwoWayRequest<GetImageReply> {
     }
 
     /**
+     *
+     * @param height 高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -184,6 +194,8 @@ public final class GetImage implements TwoWayRequest<GetImageReply> {
     }
 
     /**
+     *
+     * @param planeMask planeMask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -193,6 +205,8 @@ public final class GetImage implements TwoWayRequest<GetImageReply> {
     }
 
     /**
+     *
+     * @param format 格式
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -202,6 +216,8 @@ public final class GetImage implements TwoWayRequest<GetImageReply> {
     }
 
     /**
+     *
+     * @param shmseg 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -211,6 +227,8 @@ public final class GetImage implements TwoWayRequest<GetImageReply> {
     }
 
     /**
+     *
+     * @param offset 偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -82,6 +82,8 @@ public final class GetVersionReply implements XReply {
     }
 
     /**
+     *
+     * @param majorVersion major版本
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -91,6 +93,8 @@ public final class GetVersionReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -100,6 +104,8 @@ public final class GetVersionReply implements XReply {
     }
 
     /**
+     *
+     * @param minorVersion minor版本
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -158,6 +158,8 @@ public final class NotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -167,6 +169,8 @@ public final class NotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -176,6 +180,8 @@ public final class NotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -185,6 +191,8 @@ public final class NotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param affectedWindow affected窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -194,6 +202,8 @@ public final class NotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param extentsX extentsX
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -203,6 +213,8 @@ public final class NotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param extentsY extentsY
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -212,6 +224,8 @@ public final class NotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param extentsWidth extents宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -221,6 +235,8 @@ public final class NotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param extentsHeight extents高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -230,6 +246,8 @@ public final class NotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param serverTime 服务端时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -239,6 +257,8 @@ public final class NotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param shaped 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -93,6 +93,8 @@ public final class QueryPictIndexValuesReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -102,6 +104,8 @@ public final class QueryPictIndexValuesReply implements XReply {
     }
 
     /**
+     *
+     * @param values 值列表
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

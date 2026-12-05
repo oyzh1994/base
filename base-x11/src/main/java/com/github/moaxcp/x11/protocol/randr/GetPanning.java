@@ -89,6 +89,8 @@ public final class GetPanning implements TwoWayRequest<GetPanningReply> {
     }
 
     /**
+     *
+     * @param crtc 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

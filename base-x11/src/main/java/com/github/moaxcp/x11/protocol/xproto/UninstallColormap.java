@@ -79,6 +79,8 @@ public final class UninstallColormap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param cmap 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

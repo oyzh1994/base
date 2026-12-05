@@ -79,6 +79,8 @@ public final class FreePixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param pixmap 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

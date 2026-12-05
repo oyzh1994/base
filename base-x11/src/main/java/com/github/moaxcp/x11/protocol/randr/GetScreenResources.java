@@ -89,6 +89,8 @@ public final class GetScreenResources implements TwoWayRequest<GetScreenResource
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

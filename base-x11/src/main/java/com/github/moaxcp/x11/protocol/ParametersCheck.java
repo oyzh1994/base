@@ -3,6 +3,7 @@ package com.github.moaxcp.x11.protocol;
 final class ParametersCheck {
   /**
    * Checks that a variable is not blank and returns its value.
+   *
    * @param name of variable to check
    * @param value of variable to check
    * @return the value of the variable
@@ -27,6 +28,7 @@ final class ParametersCheck {
 
   /**
    * Checks that a variable is not empty and returns its value.
+   *
    * @param name of variable to check
    * @param value of variable to check
    * @return the value of the variable

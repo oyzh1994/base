@@ -70,6 +70,8 @@ public final class Waitcondition implements XStruct {
     }
 
     /**
+     *
+     * @param trigger 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -82,6 +84,8 @@ public final class Waitcondition implements XStruct {
     }
 
     /**
+     *
+     * @param eventThreshold 事件Threshold
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

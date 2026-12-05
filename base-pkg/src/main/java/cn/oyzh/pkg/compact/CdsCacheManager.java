@@ -176,6 +176,8 @@ final class CdsCacheManager {
     /**
      * 调用方显式传入的 -XX 形式经典 CDS 参数与托管流程冲突时放弃管理，保留原始启动方式。
      * {@code -Xshare} 参数不在此列：托管开启时被忽略并输出警告（见 {@link #ignoreXShareArguments}）。
+     *
+     * @param arguments 参数
      */
     static boolean isDisabledByArguments(List<String> arguments) {
         return arguments.stream().anyMatch(argument ->
@@ -303,6 +305,8 @@ final class CdsCacheManager {
     /**
      * 托管参数由启动器注入；来自调用方的同名参数一律剔除，避免重复或覆盖。
      * 不包含 {@code -Xshare}，该参数由 {@link #ignoreXShareArguments} 单独处理。
+     *
+     * @param argument 参数
      */
     private static boolean isManagedArgument(String argument) {
         String normalized = argument.toLowerCase(Locale.ROOT);
@@ -333,6 +337,8 @@ final class CdsCacheManager {
      * 托管开启后，调用方传入的 {@code -Xshare} 参数与启动器注入的共享参数冲突，
      * 直接忽略并向控制台输出警告。管理未开启或放弃管理的路径不经过本方法，
      * 这些参数保持原样传递。
+     *
+     * @param arguments 参数
      */
     static List<String> ignoreXShareArguments(List<String> arguments) {
         List<String> ignored = null;
@@ -723,6 +729,13 @@ final class CdsCacheManager {
     /**
      * 使用训练得到的类列表创建归档。dump 进程不运行应用，classpath 必须与运行时
      * 字面一致，JVM 参数保留训练进程的有效参数，保证压缩指针等归档元数据可被复用。
+     *
+     * @param archive 参数
+     * @param marker 参数
+     * @param classlist 参数
+     * @param state 状态
+     * @param log 日志
+     * @param signature 参数
      */
     private static boolean assemble(Path archive, Path marker, Path classlist, Path state, Path log,
                                     String signature) {
@@ -846,6 +859,9 @@ final class CdsCacheManager {
 
     /**
      * 独立后台归档入口：由 {@link CdsAssemblyMain} 在应用退出后调用。
+     *
+     * @param directory 目录
+     * @param signature 参数
      */
     static int assembleDetachedArchive(Path directory, String signature) {
         if (directory == null || !isSignature(signature)) {

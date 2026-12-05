@@ -49,8 +49,8 @@ public class ServerConfig {
 
     /**
      * Parse arguments for server configuration
+     *
      * @param args clientPort dataDir and optional tickTime
-     * @return ServerConfig configured wrt arguments
      * @throws IllegalArgumentException on invalid usage
      */
     public void parse(String[] args) {
@@ -72,8 +72,8 @@ public class ServerConfig {
 
     /**
      * Parse a ZooKeeper configuration file
+     *
      * @param path the patch of the configuration file
-     * @return ServerConfig configured wrt arguments
      * @throws ConfigException error processing configuration
      */
     public void parse(String path) throws ConfigException {
@@ -87,7 +87,8 @@ public class ServerConfig {
 
     /**
      * Read attributes from a QuorumPeerConfig.
-     * @param config
+     *
+     * @param config 配置
      */
     public void readFrom(QuorumPeerConfig config) {
         clientPortAddress = config.getClientPortAddress();
@@ -140,8 +141,12 @@ public class ServerConfig {
      * @return 获取到的最大值客户端Cnxns
      */
     public int getMaxClientCnxns() { return maxClientCnxns; }
-    /** minimum session timeout in milliseconds, -1 if unset */
+    /**
+     * minimum session timeout in milliseconds, -1 if unset
+     */
     public int getMinSessionTimeout() { return minSessionTimeout; }
-    /** maximum session timeout in milliseconds, -1 if unset */
+    /**
+     * maximum session timeout in milliseconds, -1 if unset
+     */
     public int getMaxSessionTimeout() { return maxSessionTimeout; }
 }

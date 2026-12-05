@@ -111,6 +111,7 @@ public interface XProtocolPlugin {
    * @param majorOpcode majorOpcode
    * @param minorOpcode minorOpcode
    * @param in in
+   * @param <T> 泛型类型
    * @return 处理结果
    * @throws IOException 异常
    */
@@ -121,6 +122,7 @@ public interface XProtocolPlugin {
    * @param number 数值
    * @param sentEvent sent事件
    * @param in in
+   * @param <T> 泛型类型
    * @return 处理结果
    * @throws IOException 异常
    */
@@ -130,6 +132,7 @@ public interface XProtocolPlugin {
    *
    * @param code 代码
    * @param in in
+   * @param <T> 泛型类型
    * @return 处理结果
    * @throws IOException 异常
    */
@@ -144,6 +147,7 @@ public interface XProtocolPlugin {
    * @param length 长度
    * @param eventType 事件类型
    * @param in in
+   * @param <T> 泛型类型
    * @return 处理结果
    * @throws IOException 异常
    */

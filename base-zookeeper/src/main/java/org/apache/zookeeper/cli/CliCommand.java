@@ -39,6 +39,7 @@ abstract public class CliCommand {
     /**
      * a CLI command with command string and options.
      * Using System.out and System.err for printing
+     *
      * @param cmdStr the string used to call this command
      * @param optionStr the string used to call this command
      */
@@ -51,7 +52,8 @@ abstract public class CliCommand {
 
     /**
      * Set out printStream (useable for testing)
-     * @param out
+     *
+     * @param out 参数
      */
     public void setOut(PrintStream out) {
         this.out = out;
@@ -59,7 +61,8 @@ abstract public class CliCommand {
 
     /**
      * Set err printStream (useable for testing)
-     * @param err
+     *
+     * @param err 错误
      */
     public void setErr(PrintStream err) {
         this.err = err;
@@ -67,6 +70,7 @@ abstract public class CliCommand {
 
     /**
      * set the zookeper instance
+     *
      * @param zk the zookeper instance
      */
     public void setZk(ZooKeeper zk) {
@@ -75,6 +79,7 @@ abstract public class CliCommand {
 
     /**
      * get the string used to call this command
+     *
      * @return
      */
     public String getCmdStr() {
@@ -83,6 +88,7 @@ abstract public class CliCommand {
 
     /**
      * get the option string
+     *
      * @return
      */
     public String getOptionStr() {
@@ -91,6 +97,7 @@ abstract public class CliCommand {
 
     /**
      * get a usage string, contains the command and the options
+     *
      * @return
      */
     public String getUsageStr() {
@@ -99,7 +106,8 @@ abstract public class CliCommand {
 
     /**
      * add this command to a map. Use the command string as key.
-     * @param cmdMap
+     *
+     * @param cmdMap 命令映射
      */
     public void addToMap(Map<String, CliCommand> cmdMap) {
         cmdMap.put(cmdStr, this);
@@ -107,7 +115,8 @@ abstract public class CliCommand {
 
     /**
      * parse the command arguments
-     * @param cmdArgs
+     *
+     * @param cmdArgs 命令参数
      * @return this CliCommand
      * @throws ParseException
      */

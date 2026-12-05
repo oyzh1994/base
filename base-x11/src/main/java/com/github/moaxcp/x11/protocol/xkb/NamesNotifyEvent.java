@@ -115,6 +115,7 @@ public final class NamesNotifyEvent implements XEvent {
   /**
    * 判断是否为ChangedEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isChangedEnabled(NameDetail... maskEnums) {
@@ -132,6 +133,7 @@ public final class NamesNotifyEvent implements XEvent {
   /**
    * 判断是否为Changed组NamesEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isChangedGroupNamesEnabled(SetOfGroup... maskEnums) {
@@ -149,6 +151,7 @@ public final class NamesNotifyEvent implements XEvent {
   /**
    * 判断是否为ChangedVirtualModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isChangedVirtualModsEnabled(VMod... maskEnums) {
@@ -219,6 +222,7 @@ public final class NamesNotifyEvent implements XEvent {
     /**
      * 判断是否为ChangedEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isChangedEnabled(NameDetail... maskEnums) {
@@ -236,6 +240,7 @@ public final class NamesNotifyEvent implements XEvent {
     /**
      * 获取changedEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public NamesNotifyEvent.NamesNotifyEventBuilder changedEnable(NameDetail... maskEnums) {
@@ -248,6 +253,7 @@ public final class NamesNotifyEvent implements XEvent {
     /**
      * 获取changedDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public NamesNotifyEvent.NamesNotifyEventBuilder changedDisable(NameDetail... maskEnums) {
@@ -260,6 +266,7 @@ public final class NamesNotifyEvent implements XEvent {
     /**
      * 判断是否为Changed组NamesEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isChangedGroupNamesEnabled(SetOfGroup... maskEnums) {
@@ -277,6 +284,7 @@ public final class NamesNotifyEvent implements XEvent {
     /**
      * 获取changed组NamesEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public NamesNotifyEvent.NamesNotifyEventBuilder changedGroupNamesEnable(SetOfGroup... maskEnums) {
@@ -289,6 +297,7 @@ public final class NamesNotifyEvent implements XEvent {
     /**
      * 获取changed组NamesDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public NamesNotifyEvent.NamesNotifyEventBuilder changedGroupNamesDisable(SetOfGroup... maskEnums) {
@@ -301,6 +310,7 @@ public final class NamesNotifyEvent implements XEvent {
     /**
      * 判断是否为ChangedVirtualModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isChangedVirtualModsEnabled(VMod... maskEnums) {
@@ -318,6 +328,7 @@ public final class NamesNotifyEvent implements XEvent {
     /**
      * 获取changedVirtualModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public NamesNotifyEvent.NamesNotifyEventBuilder changedVirtualModsEnable(VMod... maskEnums) {
@@ -330,6 +341,7 @@ public final class NamesNotifyEvent implements XEvent {
     /**
      * 获取changedVirtualModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public NamesNotifyEvent.NamesNotifyEventBuilder changedVirtualModsDisable(VMod... maskEnums) {
@@ -356,6 +368,8 @@ public final class NamesNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -365,6 +379,8 @@ public final class NamesNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -374,6 +390,8 @@ public final class NamesNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param xkbType xkb类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -383,6 +401,8 @@ public final class NamesNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -392,6 +412,8 @@ public final class NamesNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -401,6 +423,8 @@ public final class NamesNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param deviceID device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -410,6 +434,8 @@ public final class NamesNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param changed 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -419,6 +445,8 @@ public final class NamesNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstType first类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -428,6 +456,8 @@ public final class NamesNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param nTypes nTypes
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -437,6 +467,8 @@ public final class NamesNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstLevelName first级别名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -446,6 +478,8 @@ public final class NamesNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param nLevelNames n级别Names
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -455,6 +489,8 @@ public final class NamesNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param nRadioGroups nRadioGroups
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -464,6 +500,8 @@ public final class NamesNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param nKeyAliases n键Aliases
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -473,6 +511,8 @@ public final class NamesNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param changedGroupNames changed组Names
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -482,6 +522,8 @@ public final class NamesNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param changedVirtualMods changedVirtualMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -491,6 +533,8 @@ public final class NamesNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstKey first键
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -500,6 +544,8 @@ public final class NamesNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param nKeys nKeys
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -509,6 +555,8 @@ public final class NamesNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param changedIndicators changedIndicators
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

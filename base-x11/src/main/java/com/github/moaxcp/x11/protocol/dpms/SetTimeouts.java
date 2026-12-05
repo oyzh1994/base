@@ -93,6 +93,8 @@ public final class SetTimeouts implements OneWayRequest {
     }
 
     /**
+     *
+     * @param standbyTimeout standby超时时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -102,6 +104,8 @@ public final class SetTimeouts implements OneWayRequest {
     }
 
     /**
+     *
+     * @param suspendTimeout suspend超时时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -111,6 +115,8 @@ public final class SetTimeouts implements OneWayRequest {
     }
 
     /**
+     *
+     * @param offTimeout off超时时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -107,6 +107,8 @@ public final class TranslateCoordinates implements TwoWayRequest<TranslateCoordi
     }
 
     /**
+     *
+     * @param srcWindow src窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -116,6 +118,8 @@ public final class TranslateCoordinates implements TwoWayRequest<TranslateCoordi
     }
 
     /**
+     *
+     * @param dstWindow dst窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -125,6 +129,8 @@ public final class TranslateCoordinates implements TwoWayRequest<TranslateCoordi
     }
 
     /**
+     *
+     * @param srcX srcX
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -134,6 +140,8 @@ public final class TranslateCoordinates implements TwoWayRequest<TranslateCoordi
     }
 
     /**
+     *
+     * @param srcY srcY
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

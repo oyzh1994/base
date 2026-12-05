@@ -89,6 +89,8 @@ public final class GetGeometry implements TwoWayRequest<GetGeometryReply> {
     }
 
     /**
+     *
+     * @param drawable 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

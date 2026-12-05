@@ -37,6 +37,7 @@ public final class KeyVModMap implements XStruct {
   /**
    * 判断是否为VmodsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isVmodsEnabled(VMod... maskEnums) {
@@ -75,6 +76,7 @@ public final class KeyVModMap implements XStruct {
     /**
      * 判断是否为VmodsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isVmodsEnabled(VMod... maskEnums) {
@@ -92,6 +94,7 @@ public final class KeyVModMap implements XStruct {
     /**
      * 获取vmodsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public KeyVModMap.KeyVModMapBuilder vmodsEnable(VMod... maskEnums) {
@@ -104,6 +107,7 @@ public final class KeyVModMap implements XStruct {
     /**
      * 获取vmodsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public KeyVModMap.KeyVModMapBuilder vmodsDisable(VMod... maskEnums) {
@@ -130,6 +134,8 @@ public final class KeyVModMap implements XStruct {
     }
 
     /**
+     *
+     * @param keycode 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -139,6 +145,8 @@ public final class KeyVModMap implements XStruct {
     }
 
     /**
+     *
+     * @param vmods 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

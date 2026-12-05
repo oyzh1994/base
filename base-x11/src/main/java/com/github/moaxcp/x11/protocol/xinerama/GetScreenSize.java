@@ -95,6 +95,8 @@ public final class GetScreenSize implements TwoWayRequest<GetScreenSizeReply> {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -104,6 +106,8 @@ public final class GetScreenSize implements TwoWayRequest<GetScreenSizeReply> {
     }
 
     /**
+     *
+     * @param screen 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

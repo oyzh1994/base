@@ -82,6 +82,8 @@ public final class Systemcounter implements XStruct {
     }
 
     /**
+     *
+     * @param counter 计数器
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -91,6 +93,8 @@ public final class Systemcounter implements XStruct {
     }
 
     /**
+     *
+     * @param resolution 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -103,6 +107,8 @@ public final class Systemcounter implements XStruct {
     }
 
     /**
+     *
+     * @param name 名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

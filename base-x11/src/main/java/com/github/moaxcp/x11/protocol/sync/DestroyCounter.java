@@ -79,6 +79,8 @@ public final class DestroyCounter implements OneWayRequest {
     }
 
     /**
+     *
+     * @param counter 计数器
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -23,7 +23,9 @@ package org.apache.jute.compiler;
  */
 public class JBuffer extends JCompType {
     
-    /** Creates a new instance of JBuffer */
+    /**
+     * Creates a new instance of JBuffer
+     */
     public JBuffer() {
         super("struct buffer", " ::std::string", "byte[]", "byte[]", "Buffer", "byte[]", "byte[]");
     }

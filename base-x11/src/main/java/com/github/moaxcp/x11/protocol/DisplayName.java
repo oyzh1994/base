@@ -14,6 +14,7 @@ public final class DisplayName {
 
   /**
    * Returns the standard {@link DisplayName} based on the environment variable "DISPLAY".
+   *
    * @return
    */
   public static DisplayName standard() {
@@ -22,7 +23,8 @@ public final class DisplayName {
 
   /**
    * Returns the {@link DisplayName} represented by the provided string.
-   * @param displayName
+   *
+   * @param displayName display名称
    * @return
    */
   public static DisplayName displayName(String displayName) {
@@ -32,6 +34,7 @@ public final class DisplayName {
   /**
    * Creates a new display name. A network display name includes a hostName ("host:0.0"). A unix display name does not
    * have a hostName (":0"). The convention is "${hostName}:${displayNumber}.${screenNumber}".
+   *
    * @param displayName conventional connection string for x11
    * @throws NullPointerException if displayName is null
    * @throws NumberFormatException if displayNumber or screenNumber is not a number
@@ -61,6 +64,7 @@ public final class DisplayName {
 
   /**
    * Returns true if this is a conventional tcp network display name.
+   *
    * @return
    */
   public boolean isForNetworkSocket() {
@@ -69,6 +73,7 @@ public final class DisplayName {
 
   /**
    * Returns conventional port used for network connections.
+   *
    * @return port number
    */
   public int getPort() {
@@ -77,6 +82,7 @@ public final class DisplayName {
 
   /**
    * Returns true if this is a conventional unix socket display name.
+   *
    * @return
    */
   public boolean isForUnixSocket() {
@@ -85,6 +91,7 @@ public final class DisplayName {
 
   /**
    * Returns the conventional socket file name used in unix socket connections. ("/tmp/.X11-unix/X${displayNumber}").
+   *
    * @return
    */
   public String getSocketFileName() {
@@ -94,6 +101,7 @@ public final class DisplayName {
   /**
    * Returns string representation of this DisplayName in the conventional format:
    * "${hostName}:${displayNumber}.${screenNumber}".
+   *
    * @return
    */
   public String toString() {

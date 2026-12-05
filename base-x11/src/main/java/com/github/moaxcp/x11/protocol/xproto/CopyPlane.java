@@ -133,6 +133,8 @@ public final class CopyPlane implements OneWayRequest {
     }
 
     /**
+     *
+     * @param srcDrawable srcDrawable
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -142,6 +144,8 @@ public final class CopyPlane implements OneWayRequest {
     }
 
     /**
+     *
+     * @param dstDrawable dstDrawable
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -151,6 +155,8 @@ public final class CopyPlane implements OneWayRequest {
     }
 
     /**
+     *
+     * @param gc 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -160,6 +166,8 @@ public final class CopyPlane implements OneWayRequest {
     }
 
     /**
+     *
+     * @param srcX srcX
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -169,6 +177,8 @@ public final class CopyPlane implements OneWayRequest {
     }
 
     /**
+     *
+     * @param srcY srcY
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -178,6 +188,8 @@ public final class CopyPlane implements OneWayRequest {
     }
 
     /**
+     *
+     * @param dstX dstX
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -187,6 +199,8 @@ public final class CopyPlane implements OneWayRequest {
     }
 
     /**
+     *
+     * @param dstY dstY
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -196,6 +210,8 @@ public final class CopyPlane implements OneWayRequest {
     }
 
     /**
+     *
+     * @param width 宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -205,6 +221,8 @@ public final class CopyPlane implements OneWayRequest {
     }
 
     /**
+     *
+     * @param height 高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -214,6 +232,8 @@ public final class CopyPlane implements OneWayRequest {
     }
 
     /**
+     *
+     * @param bitPlane bitPlane
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -158,6 +158,8 @@ public final class CompositeGlyphs32 implements OneWayRequest {
     }
 
     /**
+     *
+     * @param src 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -167,6 +169,8 @@ public final class CompositeGlyphs32 implements OneWayRequest {
     }
 
     /**
+     *
+     * @param dst 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -176,6 +180,8 @@ public final class CompositeGlyphs32 implements OneWayRequest {
     }
 
     /**
+     *
+     * @param maskFormat mask格式
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -185,6 +191,8 @@ public final class CompositeGlyphs32 implements OneWayRequest {
     }
 
     /**
+     *
+     * @param glyphset 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -194,6 +202,8 @@ public final class CompositeGlyphs32 implements OneWayRequest {
     }
 
     /**
+     *
+     * @param srcX srcX
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -203,6 +213,8 @@ public final class CompositeGlyphs32 implements OneWayRequest {
     }
 
     /**
+     *
+     * @param srcY srcY
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -212,6 +224,8 @@ public final class CompositeGlyphs32 implements OneWayRequest {
     }
 
     /**
+     *
+     * @param glyphcmds 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

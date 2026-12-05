@@ -121,6 +121,8 @@ public final class MonitorInfo implements XStruct {
     }
 
     /**
+     *
+     * @param name 名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -130,6 +132,8 @@ public final class MonitorInfo implements XStruct {
     }
 
     /**
+     *
+     * @param primary 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -139,6 +143,8 @@ public final class MonitorInfo implements XStruct {
     }
 
     /**
+     *
+     * @param automatic 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -148,6 +154,8 @@ public final class MonitorInfo implements XStruct {
     }
 
     /**
+     *
+     * @param x 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -157,6 +165,8 @@ public final class MonitorInfo implements XStruct {
     }
 
     /**
+     *
+     * @param y 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -166,6 +176,8 @@ public final class MonitorInfo implements XStruct {
     }
 
     /**
+     *
+     * @param width 宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -175,6 +187,8 @@ public final class MonitorInfo implements XStruct {
     }
 
     /**
+     *
+     * @param height 高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -184,6 +198,8 @@ public final class MonitorInfo implements XStruct {
     }
 
     /**
+     *
+     * @param widthInMillimeters 宽度InMillimeters
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -193,6 +209,8 @@ public final class MonitorInfo implements XStruct {
     }
 
     /**
+     *
+     * @param heightInMillimeters 高度InMillimeters
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -202,6 +220,8 @@ public final class MonitorInfo implements XStruct {
     }
 
     /**
+     *
+     * @param outputs 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

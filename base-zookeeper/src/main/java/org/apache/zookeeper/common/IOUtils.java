@@ -43,7 +43,7 @@ public class IOUtils {
      * Closes the stream ignoring {@link IOException}. Must only be called in
      * cleaning up from exception handlers.
      *
-     * @param stream
+     * @param stream 流
      *            the Stream to close
      */
     public static void closeStream(Closeable stream) {
@@ -54,9 +54,9 @@ public class IOUtils {
      * Close the Closeable objects and <b>ignore</b> any {@link IOException} or
      * null pointers. Must only be used for cleanup in exception handlers.
      *
-     * @param log
+     * @param log 日志
      *            the log to record problems to at debug level. Can be null.
-     * @param closeables
+     * @param closeables 参数
      *            the objects to close
      */
     public static void cleanup(Logger log, Closeable... closeables) {
@@ -76,13 +76,13 @@ public class IOUtils {
     /**
      * Copies from one stream to another.
      *
-     * @param in
+     * @param in 参数
      *            InputStrem to read from
-     * @param out
+     * @param out 参数
      *            OutputStream to write to
-     * @param buffSize
+     * @param buffSize buff大小
      *            the size of the buffer
-     * @param close
+     * @param close 参数
      *            whether or not close the InputStream and OutputStream at the
      *            end. The streams are closed in the finally clause.
      */
@@ -107,11 +107,11 @@ public class IOUtils {
     /**
      * Copies from one stream to another.
      *
-     * @param in
+     * @param in 参数
      *            InputStrem to read from
-     * @param out
+     * @param out 参数
      *            OutputStream to write to
-     * @param buffSize
+     * @param buffSize buff大小
      *            the size of the buffer
      */
     public static void copyBytes(InputStream in, OutputStream out, int buffSize)

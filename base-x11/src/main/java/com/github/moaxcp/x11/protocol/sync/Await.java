@@ -94,6 +94,8 @@ public final class Await implements OneWayRequest {
     }
 
     /**
+     *
+     * @param waitList wait列表
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

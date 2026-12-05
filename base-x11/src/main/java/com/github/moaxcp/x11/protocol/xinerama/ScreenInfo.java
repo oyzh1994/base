@@ -82,6 +82,8 @@ public final class ScreenInfo implements XStruct {
     }
 
     /**
+     *
+     * @param xOrg xOrg
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -91,6 +93,8 @@ public final class ScreenInfo implements XStruct {
     }
 
     /**
+     *
+     * @param yOrg yOrg
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -100,6 +104,8 @@ public final class ScreenInfo implements XStruct {
     }
 
     /**
+     *
+     * @param width 宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -109,6 +115,8 @@ public final class ScreenInfo implements XStruct {
     }
 
     /**
+     *
+     * @param height 高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

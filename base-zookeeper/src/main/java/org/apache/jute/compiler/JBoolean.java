@@ -23,7 +23,9 @@ package org.apache.jute.compiler;
  */
 public class JBoolean extends JType {
     
-    /** Creates a new instance of JBoolean */
+    /**
+     * Creates a new instance of JBoolean
+     */
     public JBoolean() {
         super("int32_t", "bool", "bool", "boolean", "Bool", "Boolean", "bool", "toBoolean");
     }

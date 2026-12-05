@@ -98,6 +98,8 @@ public final class FreeColors implements OneWayRequest {
     }
 
     /**
+     *
+     * @param cmap 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -107,6 +109,8 @@ public final class FreeColors implements OneWayRequest {
     }
 
     /**
+     *
+     * @param planeMask planeMask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -116,6 +120,8 @@ public final class FreeColors implements OneWayRequest {
     }
 
     /**
+     *
+     * @param pixels 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

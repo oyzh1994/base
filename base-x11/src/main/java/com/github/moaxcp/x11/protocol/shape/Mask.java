@@ -155,6 +155,8 @@ public final class Mask implements OneWayRequest {
     }
 
     /**
+     *
+     * @param destinationWindow destination窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -164,6 +166,8 @@ public final class Mask implements OneWayRequest {
     }
 
     /**
+     *
+     * @param xOffset x偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -173,6 +177,8 @@ public final class Mask implements OneWayRequest {
     }
 
     /**
+     *
+     * @param yOffset y偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -182,6 +188,8 @@ public final class Mask implements OneWayRequest {
     }
 
     /**
+     *
+     * @param sourceBitmap 来源Bitmap
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

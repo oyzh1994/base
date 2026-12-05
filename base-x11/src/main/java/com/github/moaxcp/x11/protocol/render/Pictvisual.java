@@ -70,6 +70,8 @@ public final class Pictvisual implements XStruct {
     }
 
     /**
+     *
+     * @param visual 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -79,6 +81,8 @@ public final class Pictvisual implements XStruct {
     }
 
     /**
+     *
+     * @param format 格式
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

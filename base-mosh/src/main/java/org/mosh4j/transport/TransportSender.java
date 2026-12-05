@@ -106,6 +106,8 @@ public class TransportSender {
      * Compute the assumed receiver state based on sent states and RTT.
      * Uses optimistic assumption: if we sent a state and enough time has
      * passed for one RTT, assume the receiver has it.
+     *
+     * @param rttMs rttMs
      */
     public long getAssumedReceiverState(long rttMs) {
         long now = System.currentTimeMillis();
@@ -121,6 +123,8 @@ public class TransportSender {
     /**
      * Determine if it's time to send, and what kind of send is needed.
      * Returns the number of milliseconds until next send is needed, or 0 if send now.
+     *
+     * @param rttMs rttMs
      */
     public long millisUntilNextSend(long rttMs) {
         long now = System.currentTimeMillis();
@@ -175,6 +179,8 @@ public class TransportSender {
     /**
      * Produce the next instruction to send. Uses the assumed receiver state
      * for optimistic diff computation.
+     *
+     * @param assumedReceiverState assumedReceiver状态
      */
     public Transportinstruction.Instruction nextInstruction(long assumedReceiverState) {
         byte[] current = currentStateSupplier.get();

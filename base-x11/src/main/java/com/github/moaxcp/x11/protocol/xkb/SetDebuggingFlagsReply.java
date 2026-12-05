@@ -95,6 +95,8 @@ public final class SetDebuggingFlagsReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -104,6 +106,8 @@ public final class SetDebuggingFlagsReply implements XReply {
     }
 
     /**
+     *
+     * @param currentFlags 当前Flags
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -113,6 +117,8 @@ public final class SetDebuggingFlagsReply implements XReply {
     }
 
     /**
+     *
+     * @param currentCtrls 当前Ctrls
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -122,6 +128,8 @@ public final class SetDebuggingFlagsReply implements XReply {
     }
 
     /**
+     *
+     * @param supportedFlags supportedFlags
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -131,6 +139,8 @@ public final class SetDebuggingFlagsReply implements XReply {
     }
 
     /**
+     *
+     * @param supportedCtrls supportedCtrls
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

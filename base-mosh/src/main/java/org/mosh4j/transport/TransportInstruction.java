@@ -72,6 +72,12 @@ public final class TransportInstruction {
     /**
      * Build an instruction with protocol_version=2 and random chaff bytes,
      * matching the native C++ mosh wire format.
+     *
+     * @param oldNum 旧数值
+     * @param newNum new数值
+     * @param ackNum ack数值
+     * @param throwawayNum throwaway数值
+     * @param diff 参数
      */
     public static Transportinstruction.Instruction create(
             long oldNum,
@@ -98,6 +104,9 @@ public final class TransportInstruction {
 
     /**
      * Build a trial/ack-only instruction (empty diff).
+     *
+     * @param ackNum ack数值
+     * @param throwawayNum throwaway数值
      */
     public static Transportinstruction.Instruction createAckOnly(long ackNum, long throwawayNum) {
         return create(0, 0, ackNum, throwawayNum, null);
@@ -107,6 +116,11 @@ public final class TransportInstruction {
      * Build an ack-only instruction without changing sender state numbering.
      * This avoids state rollback (old/new jumping back to 0) after data packets
      * were already sent.
+     *
+     * @param oldNum 旧数值
+     * @param newNum new数值
+     * @param ackNum ack数值
+     * @param throwawayNum throwaway数值
      */
     public static Transportinstruction.Instruction createAckOnly(
             long oldNum,
@@ -118,6 +132,8 @@ public final class TransportInstruction {
 
     /**
      * Validate that a received instruction uses the expected protocol version.
+     *
+     * @param inst 参数
      */
     public static boolean isProtocolVersionValid(Transportinstruction.Instruction inst) {
         Objects.requireNonNull(inst, "instruction");

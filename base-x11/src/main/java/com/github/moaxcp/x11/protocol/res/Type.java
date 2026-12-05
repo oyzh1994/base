@@ -70,6 +70,8 @@ public final class Type implements XStruct {
     }
 
     /**
+     *
+     * @param resourceType resource类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -79,6 +81,8 @@ public final class Type implements XStruct {
     }
 
     /**
+     *
+     * @param count 数量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

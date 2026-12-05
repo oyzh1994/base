@@ -87,6 +87,8 @@ public final class SelectInput implements OneWayRequest {
     }
 
     /**
+     *
+     * @param destinationWindow destination窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -96,6 +98,8 @@ public final class SelectInput implements OneWayRequest {
     }
 
     /**
+     *
+     * @param enable 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

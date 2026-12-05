@@ -176,6 +176,8 @@ public final class BellNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -185,6 +187,8 @@ public final class BellNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -194,6 +198,8 @@ public final class BellNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param xkbType xkb类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -203,6 +209,8 @@ public final class BellNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -212,6 +220,8 @@ public final class BellNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -221,6 +231,8 @@ public final class BellNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param deviceID device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -230,6 +242,8 @@ public final class BellNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param bellID bell标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -239,6 +253,8 @@ public final class BellNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param percent 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -248,6 +264,8 @@ public final class BellNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param pitch 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -257,6 +275,8 @@ public final class BellNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param duration 时长
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -266,6 +286,8 @@ public final class BellNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param name 名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -275,6 +297,8 @@ public final class BellNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -284,6 +308,8 @@ public final class BellNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param eventOnly 事件Only
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

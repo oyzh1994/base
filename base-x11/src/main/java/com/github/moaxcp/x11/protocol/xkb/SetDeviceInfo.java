@@ -83,6 +83,7 @@ public final class SetDeviceInfo implements OneWayRequest {
   /**
    * 判断是否为ChangeEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isChangeEnabled(XIFeature... maskEnums) {
@@ -127,6 +128,7 @@ public final class SetDeviceInfo implements OneWayRequest {
     /**
      * 判断是否为ChangeEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isChangeEnabled(XIFeature... maskEnums) {
@@ -144,6 +146,7 @@ public final class SetDeviceInfo implements OneWayRequest {
     /**
      * 获取changeEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetDeviceInfo.SetDeviceInfoBuilder changeEnable(XIFeature... maskEnums) {
@@ -156,6 +159,7 @@ public final class SetDeviceInfo implements OneWayRequest {
     /**
      * 获取changeDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetDeviceInfo.SetDeviceInfoBuilder changeDisable(XIFeature... maskEnums) {
@@ -182,6 +186,8 @@ public final class SetDeviceInfo implements OneWayRequest {
     }
 
     /**
+     *
+     * @param deviceSpec deviceSpec
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -191,6 +197,8 @@ public final class SetDeviceInfo implements OneWayRequest {
     }
 
     /**
+     *
+     * @param firstBtn firstBtn
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -200,6 +208,8 @@ public final class SetDeviceInfo implements OneWayRequest {
     }
 
     /**
+     *
+     * @param change 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -209,6 +219,8 @@ public final class SetDeviceInfo implements OneWayRequest {
     }
 
     /**
+     *
+     * @param btnActions btnActions
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -221,6 +233,8 @@ public final class SetDeviceInfo implements OneWayRequest {
     }
 
     /**
+     *
+     * @param leds 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

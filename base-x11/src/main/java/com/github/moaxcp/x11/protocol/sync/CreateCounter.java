@@ -85,6 +85,8 @@ public final class CreateCounter implements OneWayRequest {
     }
 
     /**
+     *
+     * @param id 标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -94,6 +96,8 @@ public final class CreateCounter implements OneWayRequest {
     }
 
     /**
+     *
+     * @param initialValue initial值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

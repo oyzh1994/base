@@ -89,6 +89,8 @@ public final class QueryClientPixmapBytes implements TwoWayRequest<QueryClientPi
     }
 
     /**
+     *
+     * @param xid 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

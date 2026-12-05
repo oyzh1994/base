@@ -85,6 +85,8 @@ public final class CreateSolidFill implements OneWayRequest {
     }
 
     /**
+     *
+     * @param picture 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -94,6 +96,8 @@ public final class CreateSolidFill implements OneWayRequest {
     }
 
     /**
+     *
+     * @param color 颜色
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

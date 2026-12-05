@@ -108,6 +108,8 @@ public final class QueryResourceBytes implements TwoWayRequest<QueryResourceByte
     }
 
     /**
+     *
+     * @param client 客户端
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -117,6 +119,8 @@ public final class QueryResourceBytes implements TwoWayRequest<QueryResourceByte
     }
 
     /**
+     *
+     * @param specs 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -97,6 +97,8 @@ public final class GetMonitors implements TwoWayRequest<GetMonitorsReply> {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -106,6 +108,8 @@ public final class GetMonitors implements TwoWayRequest<GetMonitorsReply> {
     }
 
     /**
+     *
+     * @param getActive getActive
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -115,6 +115,8 @@ public final class Create implements OneWayRequest {
     }
 
     /**
+     *
+     * @param damage 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -124,6 +126,8 @@ public final class Create implements OneWayRequest {
     }
 
     /**
+     *
+     * @param drawable 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

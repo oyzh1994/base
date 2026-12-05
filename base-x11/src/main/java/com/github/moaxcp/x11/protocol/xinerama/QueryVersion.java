@@ -97,6 +97,8 @@ public final class QueryVersion implements TwoWayRequest<QueryVersionReply> {
     }
 
     /**
+     *
+     * @param major 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -106,6 +108,8 @@ public final class QueryVersion implements TwoWayRequest<QueryVersionReply> {
     }
 
     /**
+     *
+     * @param minor 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

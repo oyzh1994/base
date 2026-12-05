@@ -74,6 +74,8 @@ public final class InputSelectedReply implements XReply {
     }
 
     /**
+     *
+     * @param enabled 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -83,6 +85,8 @@ public final class InputSelectedReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

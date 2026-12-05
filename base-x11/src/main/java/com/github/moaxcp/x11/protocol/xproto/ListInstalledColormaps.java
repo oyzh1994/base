@@ -89,6 +89,8 @@ public final class ListInstalledColormaps implements TwoWayRequest<ListInstalled
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

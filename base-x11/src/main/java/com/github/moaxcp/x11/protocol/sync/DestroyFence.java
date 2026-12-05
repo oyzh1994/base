@@ -79,6 +79,8 @@ public final class DestroyFence implements OneWayRequest {
     }
 
     /**
+     *
+     * @param fence 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

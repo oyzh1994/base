@@ -140,6 +140,8 @@ public final class CreateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -149,6 +151,8 @@ public final class CreateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -158,6 +162,8 @@ public final class CreateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -167,6 +173,8 @@ public final class CreateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param parent 父级
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -176,6 +184,8 @@ public final class CreateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -185,6 +195,8 @@ public final class CreateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param x 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -194,6 +206,8 @@ public final class CreateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param y 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -203,6 +217,8 @@ public final class CreateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param width 宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -212,6 +228,8 @@ public final class CreateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param height 高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -221,6 +239,8 @@ public final class CreateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param borderWidth border宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -230,6 +250,8 @@ public final class CreateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param overrideRedirect overrideRedirect
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

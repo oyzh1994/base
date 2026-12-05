@@ -95,6 +95,8 @@ public final class Row implements XStruct {
     }
 
     /**
+     *
+     * @param top 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -104,6 +106,8 @@ public final class Row implements XStruct {
     }
 
     /**
+     *
+     * @param left 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -113,6 +117,8 @@ public final class Row implements XStruct {
     }
 
     /**
+     *
+     * @param vertical 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -122,6 +128,8 @@ public final class Row implements XStruct {
     }
 
     /**
+     *
+     * @param keys 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

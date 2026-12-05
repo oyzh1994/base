@@ -70,6 +70,8 @@ public final class OverlayKey implements XStruct {
     }
 
     /**
+     *
+     * @param over 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -82,6 +84,8 @@ public final class OverlayKey implements XStruct {
     }
 
     /**
+     *
+     * @param under 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -42,6 +42,8 @@ class AckRequestProcessor implements RequestProcessor {
 
     /**
      * Forward the request as an ACK to the leader
+     *
+     * @param request 请求
      */
     public void processRequest(Request request) {
         QuorumPeer self = leader.self;

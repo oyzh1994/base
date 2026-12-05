@@ -137,6 +137,8 @@ public final class Bell implements OneWayRequest {
     }
 
     /**
+     *
+     * @param deviceSpec deviceSpec
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -146,6 +148,8 @@ public final class Bell implements OneWayRequest {
     }
 
     /**
+     *
+     * @param bellClass bell类
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -155,6 +159,8 @@ public final class Bell implements OneWayRequest {
     }
 
     /**
+     *
+     * @param bellID bell标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -164,6 +170,8 @@ public final class Bell implements OneWayRequest {
     }
 
     /**
+     *
+     * @param percent 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -173,6 +181,8 @@ public final class Bell implements OneWayRequest {
     }
 
     /**
+     *
+     * @param forceSound forceSound
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -182,6 +192,8 @@ public final class Bell implements OneWayRequest {
     }
 
     /**
+     *
+     * @param eventOnly 事件Only
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -191,6 +203,8 @@ public final class Bell implements OneWayRequest {
     }
 
     /**
+     *
+     * @param pitch 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -200,6 +214,8 @@ public final class Bell implements OneWayRequest {
     }
 
     /**
+     *
+     * @param duration 时长
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -209,6 +225,8 @@ public final class Bell implements OneWayRequest {
     }
 
     /**
+     *
+     * @param name 名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -218,6 +236,8 @@ public final class Bell implements OneWayRequest {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

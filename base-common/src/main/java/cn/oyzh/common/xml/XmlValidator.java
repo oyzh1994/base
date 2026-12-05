@@ -14,6 +14,8 @@ public class XmlValidator {
 
     /**
      * 判断 FXML 是否"无效"：空文件 / 仅注释+PI+空白 / 无根元素 / XML格式不合法(多根等)
+     *
+     * @param path 路径
      */
     public static boolean isEffectivelyEmpty(Path path) {
         File file = path.toFile();

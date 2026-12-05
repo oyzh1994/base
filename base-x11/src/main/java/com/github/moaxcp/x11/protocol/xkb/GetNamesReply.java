@@ -231,6 +231,7 @@ public final class GetNamesReply implements XReply {
   /**
    * 判断是否为WhichEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isWhichEnabled(NameDetail... maskEnums) {
@@ -309,6 +310,7 @@ public final class GetNamesReply implements XReply {
     /**
      * 判断是否为WhichEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isWhichEnabled(NameDetail... maskEnums) {
@@ -326,6 +328,7 @@ public final class GetNamesReply implements XReply {
     /**
      * 获取whichEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetNamesReply.GetNamesReplyBuilder whichEnable(NameDetail... maskEnums) {
@@ -338,6 +341,7 @@ public final class GetNamesReply implements XReply {
     /**
      * 获取whichDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetNamesReply.GetNamesReplyBuilder whichDisable(NameDetail... maskEnums) {
@@ -544,6 +548,8 @@ public final class GetNamesReply implements XReply {
     }
 
     /**
+     *
+     * @param deviceID device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -553,6 +559,8 @@ public final class GetNamesReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -562,6 +570,8 @@ public final class GetNamesReply implements XReply {
     }
 
     /**
+     *
+     * @param which 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -571,6 +581,8 @@ public final class GetNamesReply implements XReply {
     }
 
     /**
+     *
+     * @param minKeyCode 最小值键代码
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -580,6 +592,8 @@ public final class GetNamesReply implements XReply {
     }
 
     /**
+     *
+     * @param maxKeyCode 最大值键代码
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -589,6 +603,8 @@ public final class GetNamesReply implements XReply {
     }
 
     /**
+     *
+     * @param firstKey first键
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -598,6 +614,8 @@ public final class GetNamesReply implements XReply {
     }
 
     /**
+     *
+     * @param nKTLevels nKTLevels
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

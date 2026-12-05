@@ -109,6 +109,8 @@ public final class ExpandRegion implements OneWayRequest {
     }
 
     /**
+     *
+     * @param source 来源
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -118,6 +120,8 @@ public final class ExpandRegion implements OneWayRequest {
     }
 
     /**
+     *
+     * @param destination 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -127,6 +131,8 @@ public final class ExpandRegion implements OneWayRequest {
     }
 
     /**
+     *
+     * @param left 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -136,6 +142,8 @@ public final class ExpandRegion implements OneWayRequest {
     }
 
     /**
+     *
+     * @param right 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -145,6 +153,8 @@ public final class ExpandRegion implements OneWayRequest {
     }
 
     /**
+     *
+     * @param top 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -154,6 +164,8 @@ public final class ExpandRegion implements OneWayRequest {
     }
 
     /**
+     *
+     * @param bottom 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -95,6 +95,8 @@ public final class UseExtension implements TwoWayRequest<UseExtensionReply> {
     }
 
     /**
+     *
+     * @param wantedMajor wantedMajor
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -104,6 +106,8 @@ public final class UseExtension implements TwoWayRequest<UseExtensionReply> {
     }
 
     /**
+     *
+     * @param wantedMinor wantedMinor
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

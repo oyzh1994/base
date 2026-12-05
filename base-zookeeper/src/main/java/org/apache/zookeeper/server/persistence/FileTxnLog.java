@@ -131,6 +131,7 @@ public class FileTxnLog implements TxnLog {
     /**
      * constructor for FileTxnLog. Take the directory
      * where the txnlogs are stored
+     *
      * @param logDir the directory where the txnlogs are stored
      */
     public FileTxnLog(File logDir) {
@@ -140,6 +141,7 @@ public class FileTxnLog implements TxnLog {
     /**
      * method to allow setting preallocate size
      * of log file to pad the file.
+     *
      * @param size the size to set to in bytes
      */
     public static void setPreallocSize(long size) {
@@ -148,6 +150,7 @@ public class FileTxnLog implements TxnLog {
 
     /**
      * creates a checksum alogrithm to be used
+     *
      * @return the checksum used for this txnlog
      */
     protected Checksum makeChecksumAlgorithm(){
@@ -157,6 +160,7 @@ public class FileTxnLog implements TxnLog {
 
     /**
      * rollover the current log file to a new one.
+     *
      * @throws IOException
      */
     public synchronized void rollLog() throws IOException {
@@ -169,6 +173,7 @@ public class FileTxnLog implements TxnLog {
 
     /**
      * close all the open file handles
+     *
      * @throws IOException
      */
     public synchronized void close() throws IOException {
@@ -182,6 +187,7 @@ public class FileTxnLog implements TxnLog {
 
     /**
      * append an entry to the transaction log
+     *
      * @param hdr the header of the transaction
      * @param txn the transaction part of the entry
      * returns true iff something appended, otw false
@@ -231,6 +237,7 @@ public class FileTxnLog implements TxnLog {
 
     /**
      * pad the current file to increase its size
+     *
      * @param out the outputstream to be padded
      * @throws IOException
      */
@@ -242,6 +249,7 @@ public class FileTxnLog implements TxnLog {
      * Find the log file that starts at, or just before, the snapshot. Return
      * this and all subsequent logs. Results are ordered by zxid of file,
      * ascending order.
+     *
      * @param logDirList array of files
      * @param snapshotZxid return files at, or before this zxid
      * @return
@@ -276,6 +284,7 @@ public class FileTxnLog implements TxnLog {
 
     /**
      * get the last zxid that was logged in the transaction logs
+     *
      * @return the last zxid logged in the transaction logs
      */
     public long getLastLoggedZxid() {
@@ -352,6 +361,7 @@ public class FileTxnLog implements TxnLog {
 
     /**
      * start reading all the transactions from the given zxid
+     *
      * @param zxid the zxid to start reading transactions from
      * @return returns an iterator to iterate through the transaction
      * logs
@@ -375,6 +385,7 @@ public class FileTxnLog implements TxnLog {
 
     /**
      * truncate the current transaction logs
+     *
      * @param zxid the zxid to truncate the logs to
      * @return true if successful false if not
      */
@@ -406,6 +417,7 @@ public class FileTxnLog implements TxnLog {
 
     /**
      * read the header of the transaction file
+     *
      * @param file the transaction file to read
      * @return header that was read fomr the file
      * @throws IOException
@@ -429,6 +441,7 @@ public class FileTxnLog implements TxnLog {
 
     /**
      * the dbid of this transaction database
+     *
      * @return the dbid of this database
      */
     public long getDbId() throws IOException {
@@ -442,6 +455,7 @@ public class FileTxnLog implements TxnLog {
 
     /**
      * the forceSync value. true if forceSync is enabled, false otherwise.
+     *
      * @return the forceSync value
      */
     public boolean isForceSync() {
@@ -553,6 +567,7 @@ public class FileTxnLog implements TxnLog {
 
         /**
          * create an iterator over a transaction database directory
+         *
          * @param logDir the transaction database directory
          * @param zxid the zxid to start reading from
          * @param fastForward   true if the iterator should be fast forwarded to
@@ -577,6 +592,7 @@ public class FileTxnLog implements TxnLog {
 
         /**
          * create an iterator over a transaction database directory
+         *
          * @param logDir the transaction database directory
          * @param zxid the zxid to start reading from
          * @throws IOException
@@ -588,6 +604,7 @@ public class FileTxnLog implements TxnLog {
         /**
          * initialize to the zxid specified
          * this is inclusive of the zxid
+         *
          * @throws IOException
          */
         void init() throws IOException {
@@ -621,6 +638,7 @@ public class FileTxnLog implements TxnLog {
 
         /**
          * go to the next logfile
+         *
          * @return true if there is one and false if there is no
          * new file to be read
          * @throws IOException
@@ -636,6 +654,7 @@ public class FileTxnLog implements TxnLog {
 
         /**
          * read the header from the inputarchive
+         *
          * @param ia the inputarchive to be read from
          * @param is the inputstream
          * @throws IOException
@@ -653,8 +672,8 @@ public class FileTxnLog implements TxnLog {
 
         /**
          * Invoked to indicate that the input stream has been created.
-         * @param ia input archive
-         * @param is file input stream associated with the input archive.
+         *
+         * @param logFile 日志文件
          * @throws IOException
          **/
         protected InputArchive createInputArchive(File logFile) throws IOException {
@@ -670,6 +689,7 @@ public class FileTxnLog implements TxnLog {
 
         /**
          * create a checksum algorithm
+         *
          * @return the checksum algorithm
          */
         protected Checksum makeChecksumAlgorithm(){
@@ -678,6 +698,7 @@ public class FileTxnLog implements TxnLog {
 
         /**
          * the iterator that moves to the next transaction
+         *
          * @return true if there is more transactions to be read
          * false if not.
          */
@@ -722,6 +743,7 @@ public class FileTxnLog implements TxnLog {
 
         /**
          * reutrn the current header
+         *
          * @return the current header that
          * is read
          */
@@ -731,6 +753,7 @@ public class FileTxnLog implements TxnLog {
 
         /**
          * return the current transaction
+         *
          * @return the current transaction
          * that is read
          */

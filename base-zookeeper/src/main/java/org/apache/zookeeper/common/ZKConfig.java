@@ -69,7 +69,8 @@ public class ZKConfig {
     }
 
     /**
-     * @param configPath
+     *
+     * @param configPath 配置路径
      *            Configuration file path
      * @throws ConfigException
      *             if failed to load configuration properties
@@ -81,7 +82,7 @@ public class ZKConfig {
 
     /**
      *
-     * @param configFile
+     * @param configFile 配置文件
      *            Configuration file
      * @throws ConfigException
      *             if failed to load configuration properties
@@ -121,7 +122,7 @@ public class ZKConfig {
     /**
      * Get the property value
      *
-     * @param key
+     * @param key 键
      * @return property value
      */
     public String getProperty(String key) {
@@ -131,9 +132,9 @@ public class ZKConfig {
     /**
      * Get the property value, if it is null return default value
      *
-     * @param key
+     * @param key 键
      *            property key
-     * @param defaultValue
+     * @param defaultValue 默认值值
      * @return property value or default value
      */
     public String getProperty(String key, String defaultValue) {
@@ -156,8 +157,8 @@ public class ZKConfig {
      * value of the <code>key</code> is replaced by the specified
      * <code>value</code>.
      *
-     * @param key
-     * @param value
+     * @param key 键
+     * @param value 值
      */
     public void setProperty(String key, String value) {
         if (null == key) {
@@ -175,7 +176,7 @@ public class ZKConfig {
      * Add a configuration resource. The properties form this configuration will
      * overwrite corresponding already loaded property and system property
      *
-     * @param configFile
+     * @param configFile 配置文件
      *            Configuration file.
      */
     public void addConfiguration(File configFile) throws ConfigException {
@@ -201,7 +202,7 @@ public class ZKConfig {
      * Add a configuration resource. The properties form this configuration will
      * overwrite corresponding already loaded property and system property
      *
-     * @param configPath
+     * @param configPath 配置路径
      *            Configuration file path.
      */
     public void addConfiguration(String configPath) throws ConfigException {
@@ -224,6 +225,8 @@ public class ZKConfig {
     /**
      * Returns {@code true} if and only if the property named by the argument
      * exists and is equal to the string {@code "true"}.
+     *
+     * @param key 键
      */
     public boolean getBoolean(String key) {
         return Boolean.parseBoolean(getProperty(key));

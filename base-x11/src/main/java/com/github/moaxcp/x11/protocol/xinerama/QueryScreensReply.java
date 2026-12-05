@@ -93,6 +93,8 @@ public final class QueryScreensReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -102,6 +104,8 @@ public final class QueryScreensReply implements XReply {
     }
 
     /**
+     *
+     * @param screenInfo screen信息
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

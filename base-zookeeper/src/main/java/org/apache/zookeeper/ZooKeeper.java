@@ -186,7 +186,7 @@ public class ZooKeeper {
      * connection is established. The client will continue attempts until the
      * session is explicitly closed (or the session is expired by the server).
 
-     * @param connectString
+     * @param connectString connect字符串
      *            comma separated host:port pairs, each corresponding to a zk
      *            server. e.g. "127.0.0.1:3000,127.0.0.1:3001,127.0.0.1:3002"
      *            If the optional chroot suffix is used the example would look
@@ -408,11 +408,11 @@ public class ZooKeeper {
          * Validate the provided znode path contains the given watcher and
          * watcherType
          *
-         * @param path
+         * @param path 路径
          *            - client path
-         * @param watcher
+         * @param watcher 参数
          *            - watcher object reference
-         * @param watcherType
+         * @param watcherType watcher类型
          *            - type of the watcher
          * @throws NoWatcherException
         */
@@ -618,6 +618,7 @@ public class ZooKeeper {
 
         /**
          * Register the watcher with the set of watches on path.
+         *
          * @param rc the result code of the operation that attempted to
          * add the watch on the path.
          */
@@ -636,6 +637,7 @@ public class ZooKeeper {
         }
         /**
          * Determine whether the watch should be added based on return code.
+         *
          * @param rc the result code of the operation that attempted to add the
          * watch on the node
          * @return true if the watch should be added, otw false
@@ -750,7 +752,7 @@ public class ZooKeeper {
      * connection string. This will run the client commands while interpreting
      * all paths relative to this root (similar to the unix chroot command).
      *
-     * @param connectString
+     * @param connectString connect字符串
      *            comma separated host:port pairs, each corresponding to a zk
      *            server. e.g. "127.0.0.1:3000,127.0.0.1:3001,127.0.0.1:3002" If
      *            the optional chroot suffix is used the example would look
@@ -759,9 +761,9 @@ public class ZooKeeper {
      *            would be relative to this root - ie getting/setting/etc...
      *            "/foo/bar" would result in operations being run on
      *            "/app/a/foo/bar" (from the server perspective).
-     * @param sessionTimeout
+     * @param sessionTimeout 会话超时时间
      *            session timeout in milliseconds
-     * @param watcher
+     * @param watcher 参数
      *            a watcher object which will be notified of state changes, may
      *            also be notified for node events
      *
@@ -799,7 +801,7 @@ public class ZooKeeper {
      * connection string. This will run the client commands while interpreting
      * all paths relative to this root (similar to the unix chroot command).
      *
-     * @param connectString
+     * @param connectString connect字符串
      *            comma separated host:port pairs, each corresponding to a zk
      *            server. e.g. "127.0.0.1:3000,127.0.0.1:3001,127.0.0.1:3002" If
      *            the optional chroot suffix is used the example would look
@@ -808,12 +810,12 @@ public class ZooKeeper {
      *            would be relative to this root - ie getting/setting/etc...
      *            "/foo/bar" would result in operations being run on
      *            "/app/a/foo/bar" (from the server perspective).
-     * @param sessionTimeout
+     * @param sessionTimeout 会话超时时间
      *            session timeout in milliseconds
-     * @param watcher
+     * @param watcher 参数
      *            a watcher object which will be notified of state changes, may
      *            also be notified for node events
-     * @param conf
+     * @param conf 配置
      *            (added in 3.5.2) passing this conf object gives each client the flexibility of
      *            configuring properties differently compared to other instances
      * @throws IOException
@@ -853,7 +855,7 @@ public class ZooKeeper {
      * {@link #ZooKeeper(String, int, Watcher, boolean)} which uses
      * default {@link StaticHostProvider}
      *
-     * @param connectString
+     * @param connectString connect字符串
      *            comma separated host:port pairs, each corresponding to a zk
      *            server. e.g. "127.0.0.1:3000,127.0.0.1:3001,127.0.0.1:3002" If
      *            the optional chroot suffix is used the example would look
@@ -862,12 +864,12 @@ public class ZooKeeper {
      *            would be relative to this root - ie getting/setting/etc...
      *            "/foo/bar" would result in operations being run on
      *            "/app/a/foo/bar" (from the server perspective).
-     * @param sessionTimeout
+     * @param sessionTimeout 会话超时时间
      *            session timeout in milliseconds
-     * @param watcher
+     * @param watcher 参数
      *            a watcher object which will be notified of state changes, may
      *            also be notified for node events
-     * @param canBeReadOnly
+     * @param canBeReadOnly canBe读取Only
      *            (added in 3.4) whether the created client is allowed to go to
      *            read-only mode in case of partitioning. Read-only mode
      *            basically means that if the client can't find any majority
@@ -875,7 +877,7 @@ public class ZooKeeper {
      *            connects to one in read-only mode, i.e. read requests are
      *            allowed while write requests are not. It continues seeking for
      *            majority in the background.
-     * @param aHostProvider
+     * @param aHostProvider 主机Provider
      *            use this as HostProvider to enable custom behaviour.
      *
      * @throws IOException
@@ -918,7 +920,7 @@ public class ZooKeeper {
      * {@link #ZooKeeper(String, int, Watcher, boolean)} which uses default
      * {@link StaticHostProvider}
      *
-     * @param connectString
+     * @param connectString connect字符串
      *            comma separated host:port pairs, each corresponding to a zk
      *            server. e.g. "127.0.0.1:3000,127.0.0.1:3001,127.0.0.1:3002" If
      *            the optional chroot suffix is used the example would look
@@ -927,12 +929,12 @@ public class ZooKeeper {
      *            would be relative to this root - ie getting/setting/etc...
      *            "/foo/bar" would result in operations being run on
      *            "/app/a/foo/bar" (from the server perspective).
-     * @param sessionTimeout
+     * @param sessionTimeout 会话超时时间
      *            session timeout in milliseconds
-     * @param watcher
+     * @param watcher 参数
      *            a watcher object which will be notified of state changes, may
      *            also be notified for node events
-     * @param canBeReadOnly
+     * @param canBeReadOnly canBe读取Only
      *            (added in 3.4) whether the created client is allowed to go to
      *            read-only mode in case of partitioning. Read-only mode
      *            basically means that if the client can't find any majority
@@ -940,9 +942,9 @@ public class ZooKeeper {
      *            connects to one in read-only mode, i.e. read requests are
      *            allowed while write requests are not. It continues seeking for
      *            majority in the background.
-     * @param aHostProvider
+     * @param aHostProvider 主机Provider
      *            use this as HostProvider to enable custom behaviour.
-     * @param clientConfig
+     * @param clientConfig 客户端配置
      *            (added in 3.5.2) passing this conf object gives each client the flexibility of
      *            configuring properties differently compared to other instances
      * @throws IOException
@@ -996,7 +998,7 @@ public class ZooKeeper {
      * all paths relative to this root (similar to the unix chroot command).
      * <p>
      *
-     * @param connectString
+     * @param connectString connect字符串
      *            comma separated host:port pairs, each corresponding to a zk
      *            server. e.g. "127.0.0.1:3000,127.0.0.1:3001,127.0.0.1:3002" If
      *            the optional chroot suffix is used the example would look
@@ -1005,12 +1007,12 @@ public class ZooKeeper {
      *            would be relative to this root - ie getting/setting/etc...
      *            "/foo/bar" would result in operations being run on
      *            "/app/a/foo/bar" (from the server perspective).
-     * @param sessionTimeout
+     * @param sessionTimeout 会话超时时间
      *            session timeout in milliseconds
-     * @param watcher
+     * @param watcher 参数
      *            a watcher object which will be notified of state changes, may
      *            also be notified for node events
-     * @param canBeReadOnly
+     * @param canBeReadOnly canBe读取Only
      *            (added in 3.4) whether the created client is allowed to go to
      *            read-only mode in case of partitioning. Read-only mode
      *            basically means that if the client can't find any majority
@@ -1054,7 +1056,7 @@ public class ZooKeeper {
      * all paths relative to this root (similar to the unix chroot command).
      * <p>
      *
-     * @param connectString
+     * @param connectString connect字符串
      *            comma separated host:port pairs, each corresponding to a zk
      *            server. e.g. "127.0.0.1:3000,127.0.0.1:3001,127.0.0.1:3002" If
      *            the optional chroot suffix is used the example would look
@@ -1063,12 +1065,12 @@ public class ZooKeeper {
      *            would be relative to this root - ie getting/setting/etc...
      *            "/foo/bar" would result in operations being run on
      *            "/app/a/foo/bar" (from the server perspective).
-     * @param sessionTimeout
+     * @param sessionTimeout 会话超时时间
      *            session timeout in milliseconds
-     * @param watcher
+     * @param watcher 参数
      *            a watcher object which will be notified of state changes, may
      *            also be notified for node events
-     * @param canBeReadOnly
+     * @param canBeReadOnly canBe读取Only
      *            (added in 3.4) whether the created client is allowed to go to
      *            read-only mode in case of partitioning. Read-only mode
      *            basically means that if the client can't find any majority
@@ -1076,7 +1078,7 @@ public class ZooKeeper {
      *            connects to one in read-only mode, i.e. read requests are
      *            allowed while write requests are not. It continues seeking for
      *            majority in the background.
-     * @param conf
+     * @param conf 配置
      *            (added in 3.5.2) passing this conf object gives each client the flexibility of
      *            configuring properties differently compared to other instances
      * @throws IOException
@@ -1119,7 +1121,7 @@ public class ZooKeeper {
      * reconnecting, use the other constructor which does not require these
      * parameters.
      *
-     * @param connectString
+     * @param connectString connect字符串
      *            comma separated host:port pairs, each corresponding to a zk
      *            server. e.g. "127.0.0.1:3000,127.0.0.1:3001,127.0.0.1:3002"
      *            If the optional chroot suffix is used the example would look
@@ -1128,14 +1130,14 @@ public class ZooKeeper {
      *            would be relative to this root - ie getting/setting/etc...
      *            "/foo/bar" would result in operations being run on
      *            "/app/a/foo/bar" (from the server perspective).
-     * @param sessionTimeout
+     * @param sessionTimeout 会话超时时间
      *            session timeout in milliseconds
-     * @param watcher
+     * @param watcher 参数
      *            a watcher object which will be notified of state changes, may
      *            also be notified for node events
-     * @param sessionId
+     * @param sessionId 会话标识
      *            specific session id to use if reconnecting
-     * @param sessionPasswd
+     * @param sessionPasswd 会话Passwd
      *            password for this session
      *
      * @throws IOException in cases of network failure
@@ -1182,7 +1184,7 @@ public class ZooKeeper {
      * {@link #ZooKeeper(String, int, Watcher, long, byte[], boolean)} which uses
      * default {@link StaticHostProvider}
      *
-     * @param connectString
+     * @param connectString connect字符串
      *            comma separated host:port pairs, each corresponding to a zk
      *            server. e.g. "127.0.0.1:3000,127.0.0.1:3001,127.0.0.1:3002"
      *            If the optional chroot suffix is used the example would look
@@ -1191,16 +1193,16 @@ public class ZooKeeper {
      *            would be relative to this root - ie getting/setting/etc...
      *            "/foo/bar" would result in operations being run on
      *            "/app/a/foo/bar" (from the server perspective).
-     * @param sessionTimeout
+     * @param sessionTimeout 会话超时时间
      *            session timeout in milliseconds
-     * @param watcher
+     * @param watcher 参数
      *            a watcher object which will be notified of state changes, may
      *            also be notified for node events
-     * @param sessionId
+     * @param sessionId 会话标识
      *            specific session id to use if reconnecting
-     * @param sessionPasswd
+     * @param sessionPasswd 会话Passwd
      *            password for this session
-     * @param canBeReadOnly
+     * @param canBeReadOnly canBe读取Only
      *            (added in 3.4) whether the created client is allowed to go to
      *            read-only mode in case of partitioning. Read-only mode
      *            basically means that if the client can't find any majority
@@ -1208,7 +1210,7 @@ public class ZooKeeper {
      *            connects to one in read-only mode, i.e. read requests are
      *            allowed while write requests are not. It continues seeking for
      *            majority in the background.
-     * @param aHostProvider
+     * @param aHostProvider 主机Provider
      *            use this as HostProvider to enable custom behaviour.
      * @throws IOException in cases of network failure
      * @throws IllegalArgumentException if an invalid chroot path is specified
@@ -1270,7 +1272,7 @@ public class ZooKeeper {
      * This constructor uses a StaticHostProvider; there is another one
      * to enable custom behaviour.
      *
-     * @param connectString
+     * @param connectString connect字符串
      *            comma separated host:port pairs, each corresponding to a zk
      *            server. e.g. "127.0.0.1:3000,127.0.0.1:3001,127.0.0.1:3002"
      *            If the optional chroot suffix is used the example would look
@@ -1279,16 +1281,16 @@ public class ZooKeeper {
      *            would be relative to this root - ie getting/setting/etc...
      *            "/foo/bar" would result in operations being run on
      *            "/app/a/foo/bar" (from the server perspective).
-     * @param sessionTimeout
+     * @param sessionTimeout 会话超时时间
      *            session timeout in milliseconds
-     * @param watcher
+     * @param watcher 参数
      *            a watcher object which will be notified of state changes, may
      *            also be notified for node events
-     * @param sessionId
+     * @param sessionId 会话标识
      *            specific session id to use if reconnecting
-     * @param sessionPasswd
+     * @param sessionPasswd 会话Passwd
      *            password for this session
-     * @param canBeReadOnly
+     * @param canBeReadOnly canBe读取Only
      *            (added in 3.4) whether the created client is allowed to go to
      *            read-only mode in case of partitioning. Read-only mode
      *            basically means that if the client can't find any majority
@@ -1318,6 +1320,11 @@ public class ZooKeeper {
     }
 
     /* Useful for testing watch handling behavior */
+    /**
+     * 获取默认值WatchManager
+     *
+     * @return 处理结果
+     */
     protected ZKWatchManager defaultWatchManager() {
         return new ZKWatchManager(getClientConfig().getBoolean(ZKClientConfig.DISABLE_AUTO_WATCH_RESET));
     }
@@ -1366,8 +1373,8 @@ public class ZooKeeper {
      *
      * This method is NOT thread safe
      *
-     * @param scheme
-     * @param auth
+     * @param scheme 参数
+     * @param auth 参数
      */
     public void addAuthInfo(String scheme, byte auth[]) {
         cnxn.addAuthInfo(scheme, auth);
@@ -1377,7 +1384,7 @@ public class ZooKeeper {
      * Specify the default watcher for the connection (overrides the one
      * specified during construction).
      *
-     * @param watcher
+     * @param watcher 参数
      */
     public synchronized void register(Watcher watcher) {
         watchManager.defaultWatcher = watcher;
@@ -1418,6 +1425,7 @@ public class ZooKeeper {
      * Prepend the chroot to the client path (if present). The expectation of
      * this function is that the client path has been validated before this
      * function is called
+     *
      * @param clientPath path to the node
      * @return server view of the path (chroot prepended to client path)
      */
@@ -1473,13 +1481,13 @@ public class ZooKeeper {
      * The maximum allowable size of the data array is 1 MB (1,048,576 bytes).
      * Arrays larger than this will cause a KeeperExecption to be thrown.
      *
-     * @param path
+     * @param path 路径
      *                the path for the node
-     * @param data
+     * @param data 数据
      *                the initial data for the node
-     * @param acl
+     * @param acl 参数
      *                the acl for the node
-     * @param createMode
+     * @param createMode 创建模式
      *                specifying whether the node to be created is ephemeral
      *                and/or sequential
      * @return the actual path of the created node
@@ -1560,16 +1568,16 @@ public class ZooKeeper {
      * The maximum allowable size of the data array is 1 MB (1,048,576 bytes).
      * Arrays larger than this will cause a KeeperExecption to be thrown.
      *
-     * @param path
+     * @param path 路径
      *                the path for the node
-     * @param data
+     * @param data 数据
      *                the initial data for the node
-     * @param acl
+     * @param acl 参数
      *                the acl for the node
-     * @param createMode
+     * @param createMode 创建模式
      *                specifying whether the node to be created is ephemeral
      *                and/or sequential
-     * @param stat
+     * @param stat 参数
      *                The output Stat object.
      * @return the actual path of the created node
      * @throws KeeperException if the server returns a non-zero error code
@@ -1614,6 +1622,12 @@ public class ZooKeeper {
     /**
      * The asynchronous version of create.
      *
+     * @param path 路径
+     * @param data 数据
+     * @param acl 参数
+     * @param createMode 创建模式
+     * @param cb 参数
+     * @param ctx 参数
      * @see #create(String, byte[], List, CreateMode)
      */
     public void create(final String path, byte data[], List<ACL> acl,
@@ -1640,6 +1654,12 @@ public class ZooKeeper {
     /**
      * The asynchronous version of create.
      *
+     * @param path 路径
+     * @param data 数据
+     * @param acl 参数
+     * @param createMode 创建模式
+     * @param cb 参数
+     * @param ctx 参数
      * @see #create(String, byte[], List, CreateMode, Stat)
      */
     public void create(final String path, byte data[], List<ACL> acl,
@@ -1681,9 +1701,9 @@ public class ZooKeeper {
      * of the given path left by exists API calls, and the watches on the parent
      * node left by getChildren API calls.
      *
-     * @param path
+     * @param path 路径
      *                the path of the node to be deleted.
-     * @param version
+     * @param version 版本
      *                the expected node version.
      * @throws InterruptedException IF the server transaction is interrupted
      * @throws KeeperException If the server signals an error with a non-zero
@@ -1759,6 +1779,9 @@ public class ZooKeeper {
     /**
      * The asynchronous version of multi.
      *
+     * @param ops 参数
+     * @param cb 参数
+     * @param ctx 参数
      * @see #multi(Iterable)
      */
     public void multi(Iterable<Op> ops, MultiCallback cb, Object ctx) {
@@ -1905,6 +1928,10 @@ public class ZooKeeper {
     /**
      * The asynchronous version of delete.
      *
+     * @param path 路径
+     * @param version 版本
+     * @param cb 参数
+     * @param ctx 参数
      * @see #delete(String, int)
      */
     public void delete(final String path, int version, VoidCallback cb,
@@ -1993,9 +2020,9 @@ public class ZooKeeper {
      * triggered by a successful operation that creates/delete the node or sets
      * the data on the node.
      *
-     * @param path
+     * @param path 路径
      *                the node path
-     * @param watch
+     * @param watch 参数
      *                whether need to watch this node
      * @return the stat of the node of the given path; return null if no such a
      *         node exists.
@@ -2011,6 +2038,10 @@ public class ZooKeeper {
     /**
      * The asynchronous version of exists.
      *
+     * @param path 路径
+     * @param watcher 参数
+     * @param cb 参数
+     * @param ctx 参数
      * @see #exists(String, Watcher)
      */
     public void exists(final String path, Watcher watcher,
@@ -2040,6 +2071,10 @@ public class ZooKeeper {
     /**
      * The asynchronous version of exists.
      *
+     * @param path 路径
+     * @param watch 参数
+     * @param cb 参数
+     * @param ctx 参数
      * @see #exists(String, boolean)
      */
     public void exists(String path, boolean watch, StatCallback cb, Object ctx) {
@@ -2122,6 +2157,10 @@ public class ZooKeeper {
     /**
      * The asynchronous version of getData.
      *
+     * @param path 路径
+     * @param watcher 参数
+     * @param cb 参数
+     * @param ctx 参数
      * @see #getData(String, Watcher, Stat)
      */
     public void getData(final String path, Watcher watcher,
@@ -2151,6 +2190,10 @@ public class ZooKeeper {
     /**
      * The asynchronous version of getData.
      *
+     * @param path 路径
+     * @param watch 参数
+     * @param cb 参数
+     * @param ctx 参数
      * @see #getData(String, boolean, Stat)
      */
     public void getData(String path, boolean watch, DataCallback cb, Object ctx) {
@@ -2205,6 +2248,9 @@ public class ZooKeeper {
     /**
      * The asynchronous version of getConfig.
      *
+     * @param watcher 参数
+     * @param cb 参数
+     * @param ctx 参数
      * @see #getConfig(Watcher, Stat)
      */
     public void getConfig(Watcher watcher,
@@ -2254,6 +2300,9 @@ public class ZooKeeper {
     /**
      * The Asynchronous version of getConfig.
      *
+     * @param watch 参数
+     * @param cb 参数
+     * @param ctx 参数
      * @see #getData(String, boolean, Stat)
      */
     public void getConfig(boolean watch, DataCallback cb, Object ctx) {
@@ -2262,13 +2311,14 @@ public class ZooKeeper {
 
     /**
      * Reconfigure - add/remove servers. Return the new configuration.
-     * @param joiningServers
+     *
+     * @param joiningServers joiningServers
      *                a comma separated list of servers being added (incremental reconfiguration)
-     * @param leavingServers
+     * @param leavingServers leavingServers
      *                a comma separated list of servers being removed (incremental reconfiguration)
-     * @param newMembers
+     * @param newMembers newMembers
      *                a comma separated list of new membership (non-incremental reconfiguration)
-     * @param fromConfig
+     * @param fromConfig from配置
      *                version of the current configuration (optional - causes reconfiguration to throw an exception if configuration is no longer current)
      * @param stat the stat of /zookeeper/config znode will be copied to this
      *             parameter if not null.
@@ -2295,6 +2345,11 @@ public class ZooKeeper {
     /**
      * Convenience wrapper around reconfig that takes Lists of strings instead of comma-separated servers.
      *
+     * @param joiningServers joiningServers
+     * @param leavingServers leavingServers
+     * @param newMembers newMembers
+     * @param fromConfig from配置
+     * @param stat 参数
      * @see #reconfig
      *
      */
@@ -2309,6 +2364,12 @@ public class ZooKeeper {
     /**
      * The Asynchronous version of reconfig.
      *
+     * @param joiningServers joiningServers
+     * @param leavingServers leavingServers
+     * @param newMembers newMembers
+     * @param fromConfig from配置
+     * @param cb 参数
+     * @param ctx 参数
      * @see #reconfig
      *
      **/
@@ -2326,6 +2387,12 @@ public class ZooKeeper {
     /**
      * Convenience wrapper around asynchronous reconfig that takes Lists of strings instead of comma-separated servers.
      *
+     * @param joiningServers joiningServers
+     * @param leavingServers leavingServers
+     * @param newMembers newMembers
+     * @param fromConfig from配置
+     * @param cb 参数
+     * @param ctx 参数
      * @see #reconfig
      *
      */
@@ -2356,11 +2423,11 @@ public class ZooKeeper {
      * The maximum allowable size of the data array is 1 MB (1,048,576 bytes).
      * Arrays larger than this will cause a KeeperException to be thrown.
      *
-     * @param path
+     * @param path 路径
      *                the path of the node
-     * @param data
+     * @param data 数据
      *                the data to set
-     * @param version
+     * @param version 版本
      *                the expected matching version
      * @return the state of the node
      * @throws InterruptedException If the server transaction is interrupted.
@@ -2393,6 +2460,11 @@ public class ZooKeeper {
     /**
      * The asynchronous version of setData.
      *
+     * @param path 路径
+     * @param data 数据
+     * @param version 版本
+     * @param cb 参数
+     * @param ctx 参数
      * @see #setData(String, byte[], int)
      */
     public void setData(final String path, byte data[], int version,
@@ -2420,9 +2492,9 @@ public class ZooKeeper {
      * A KeeperException with error code KeeperException.NoNode will be thrown
      * if no node with the given path exists.
      *
-     * @param path
+     * @param path 路径
      *                the given path for the node
-     * @param stat
+     * @param stat 参数
      *                the stat of the node will be copied to this parameter if
      *                not null.
      * @return the ACL array of the given node.
@@ -2457,6 +2529,10 @@ public class ZooKeeper {
     /**
      * The asynchronous version of getACL.
      *
+     * @param path 路径
+     * @param stat 参数
+     * @param cb 参数
+     * @param ctx 参数
      * @see #getACL(String, Stat)
      */
     public void getACL(final String path, Stat stat, ACLCallback cb,
@@ -2487,9 +2563,9 @@ public class ZooKeeper {
      * A KeeperException with error code KeeperException.BadVersion will be
      * thrown if the given version does not match the node's version.
      *
-     * @param path
-     * @param acl
-     * @param version
+     * @param path 路径
+     * @param acl 参数
+     * @param version 版本
      * @return the stat of the node.
      * @throws InterruptedException If the server transaction is interrupted.
      * @throws KeeperException If the server signals an error with a non-zero error code.
@@ -2525,6 +2601,11 @@ public class ZooKeeper {
     /**
      * The asynchronous version of setACL.
      *
+     * @param path 路径
+     * @param acl 参数
+     * @param version 版本
+     * @param cb 参数
+     * @param ctx 参数
      * @see #setACL(String, List, int)
      */
     public void setACL(final String path, List<ACL> acl, int version,
@@ -2560,7 +2641,7 @@ public class ZooKeeper {
      * A KeeperException with error code KeeperException.NoNode will be thrown
      * if no node with the given path exists.
      *
-     * @param path
+     * @param path 路径
      * @param watcher explicit watcher
      * @return an unordered array of children of the node with the given path
      * @throws InterruptedException If the server transaction is interrupted.
@@ -2609,8 +2690,8 @@ public class ZooKeeper {
      * A KeeperException with error code KeeperException.NoNode will be thrown
      * if no node with the given path exists.
      *
-     * @param path
-     * @param watch
+     * @param path 路径
+     * @param watch 参数
      * @return an unordered array of children of the node with the given path
      * @throws InterruptedException If the server transaction is interrupted.
      * @throws KeeperException If the server signals an error with a non-zero error code.
@@ -2623,6 +2704,10 @@ public class ZooKeeper {
     /**
      * The asynchronous version of getChildren.
      *
+     * @param path 路径
+     * @param watcher 参数
+     * @param cb 参数
+     * @param ctx 参数
      * @see #getChildren(String, Watcher)
      */
     public void getChildren(final String path, Watcher watcher,
@@ -2652,6 +2737,10 @@ public class ZooKeeper {
     /**
      * The asynchronous version of getChildren.
      *
+     * @param path 路径
+     * @param watch 参数
+     * @param cb 参数
+     * @param ctx 参数
      * @see #getChildren(String, boolean)
      */
     public void getChildren(String path, boolean watch, ChildrenCallback cb,
@@ -2676,7 +2765,7 @@ public class ZooKeeper {
      *
      * @since 3.3.0
      *
-     * @param path
+     * @param path 路径
      * @param watcher explicit watcher
      * @param stat stat of the znode designated by path
      * @return an unordered array of children of the node with the given path
@@ -2732,8 +2821,8 @@ public class ZooKeeper {
      *
      * @since 3.3.0
      *
-     * @param path
-     * @param watch
+     * @param path 路径
+     * @param watch 参数
      * @param stat stat of the znode designated by path
      * @return an unordered array of children of the node with the given path
      * @throws InterruptedException If the server transaction is interrupted.
@@ -2749,6 +2838,10 @@ public class ZooKeeper {
     /**
      * The asynchronous version of getChildren.
      *
+     * @param path 路径
+     * @param watcher 参数
+     * @param cb 参数
+     * @param ctx 参数
      * @since 3.3.0
      *
      * @see #getChildren(String, Watcher, Stat)
@@ -2780,6 +2873,10 @@ public class ZooKeeper {
     /**
      * The asynchronous version of getChildren.
      *
+     * @param path 路径
+     * @param watch 参数
+     * @param cb 参数
+     * @param ctx 参数
      * @since 3.3.0
      *
      * @see #getChildren(String, boolean, Stat)
@@ -2794,7 +2891,7 @@ public class ZooKeeper {
      * Synchronously gets all numbers of children nodes under a specific path
      *
      * @since 3.6.0
-     * @param path
+     * @param path 路径
      * @return Children nodes count under path
      * @throws KeeperException
      * @throws InterruptedException
@@ -2822,7 +2919,9 @@ public class ZooKeeper {
      * Asynchronously gets all numbers of children nodes under a specific path
      *
      * @since 3.6.0
-     * @param path
+     * @param path 路径
+     * @param cb 参数
+     * @param ctx 参数
      */
     public void getAllChildrenNumber(final String path, AsyncCallback.AllChildrenNumberCallback cb, Object ctx) {
 
@@ -2854,6 +2953,7 @@ public class ZooKeeper {
      * created by this session.  If prefixPath is "/" then it returns all
      * ephemerals
      *
+     * @param prefixPath 前缀路径
      * @since 3.6.0
      *
      */
@@ -2875,6 +2975,9 @@ public class ZooKeeper {
      * created by this session.  If prefixPath is "/" then it returns all
      * ephemerals
      *
+     * @param prefixPath 前缀路径
+     * @param cb 参数
+     * @param ctx 参数
      * @since 3.6.0
      *
      */
@@ -2891,6 +2994,8 @@ public class ZooKeeper {
      * Asynchronously gets all the ephemeral nodes created by this session.
      * ephemerals
      *
+     * @param cb 参数
+     * @param ctx 参数
      * @since 3.6.0
      *
      */
@@ -2900,7 +3005,8 @@ public class ZooKeeper {
 
     /**
      * Asynchronous sync. Flushes channel between process and leader.
-     * @param path
+     *
+     * @param path 路径
      * @param cb a handler for the callback
      * @param ctx context to be provided to the callback
      * @throws IllegalArgumentException if an invalid path is specified
@@ -2929,13 +3035,13 @@ public class ZooKeeper {
      * removed watcher won't be triggered.
      * </p>
      *
-     * @param path
+     * @param path 路径
      *            - the path of the node
-     * @param watcher
+     * @param watcher 参数
      *            - a concrete watcher
-     * @param watcherType
+     * @param watcherType watcher类型
      *            - the type of watcher to be removed
-     * @param local
+     * @param local 参数
      *            - whether the watcher can be removed locally when there is no
      *            server connection
      * @throws InterruptedException
@@ -2964,6 +3070,12 @@ public class ZooKeeper {
     /**
      * The asynchronous version of removeWatches.
      *
+     * @param path 路径
+     * @param watcher 参数
+     * @param watcherType watcher类型
+     * @param local 参数
+     * @param cb 参数
+     * @param ctx 参数
      * @see #removeWatches
      */
     public void removeWatches(String path, Watcher watcher,
@@ -2982,11 +3094,11 @@ public class ZooKeeper {
      * triggered.
      * </p>
      *
-     * @param path
+     * @param path 路径
      *            - the path of the node
-     * @param watcherType
+     * @param watcherType watcher类型
      *            - the type of watcher to be removed
-     * @param local
+     * @param local 参数
      *            - whether watches can be removed locally when there is no
      *            server connection
      * @throws InterruptedException
@@ -3010,6 +3122,11 @@ public class ZooKeeper {
     /**
      * The asynchronous version of removeAllWatches.
      *
+     * @param path 路径
+     * @param watcherType watcher类型
+     * @param local 参数
+     * @param cb 参数
+     * @param ctx 参数
      * @see #removeAllWatches
      */
     public void removeAllWatches(String path, WatcherType watcherType,

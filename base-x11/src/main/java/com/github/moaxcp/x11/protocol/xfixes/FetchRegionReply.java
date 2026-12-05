@@ -98,6 +98,8 @@ public final class FetchRegionReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -107,6 +109,8 @@ public final class FetchRegionReply implements XReply {
     }
 
     /**
+     *
+     * @param extents 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -119,6 +123,8 @@ public final class FetchRegionReply implements XReply {
     }
 
     /**
+     *
+     * @param rectangles 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

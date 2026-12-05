@@ -128,6 +128,8 @@ public final class ExposeEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -137,6 +139,8 @@ public final class ExposeEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -146,6 +150,8 @@ public final class ExposeEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -155,6 +161,8 @@ public final class ExposeEvent implements XEvent {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -164,6 +172,8 @@ public final class ExposeEvent implements XEvent {
     }
 
     /**
+     *
+     * @param x 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -173,6 +183,8 @@ public final class ExposeEvent implements XEvent {
     }
 
     /**
+     *
+     * @param y 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -182,6 +194,8 @@ public final class ExposeEvent implements XEvent {
     }
 
     /**
+     *
+     * @param width 宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -191,6 +205,8 @@ public final class ExposeEvent implements XEvent {
     }
 
     /**
+     *
+     * @param height 高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -200,6 +216,8 @@ public final class ExposeEvent implements XEvent {
     }
 
     /**
+     *
+     * @param count 数量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

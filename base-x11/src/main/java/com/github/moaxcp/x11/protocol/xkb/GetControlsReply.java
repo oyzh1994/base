@@ -152,6 +152,7 @@ public final class GetControlsReply implements XReply {
   /**
    * 判断是否为InternalModsMaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isInternalModsMaskEnabled(ModMask... maskEnums) {
@@ -169,6 +170,7 @@ public final class GetControlsReply implements XReply {
   /**
    * 判断是否为Ignore锁ModsMaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isIgnoreLockModsMaskEnabled(ModMask... maskEnums) {
@@ -186,6 +188,7 @@ public final class GetControlsReply implements XReply {
   /**
    * 判断是否为InternalModsRealModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isInternalModsRealModsEnabled(ModMask... maskEnums) {
@@ -203,6 +206,7 @@ public final class GetControlsReply implements XReply {
   /**
    * 判断是否为Ignore锁ModsRealModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isIgnoreLockModsRealModsEnabled(ModMask... maskEnums) {
@@ -220,6 +224,7 @@ public final class GetControlsReply implements XReply {
   /**
    * 判断是否为InternalModsVmodsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isInternalModsVmodsEnabled(VMod... maskEnums) {
@@ -237,6 +242,7 @@ public final class GetControlsReply implements XReply {
   /**
    * 判断是否为Ignore锁ModsVmodsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isIgnoreLockModsVmodsEnabled(VMod... maskEnums) {
@@ -254,6 +260,7 @@ public final class GetControlsReply implements XReply {
   /**
    * 判断是否为AccessX选项Enabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAccessXOptionEnabled(AXOption... maskEnums) {
@@ -271,6 +278,7 @@ public final class GetControlsReply implements XReply {
   /**
    * 判断是否为AccessX超时时间OptionsMaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAccessXTimeoutOptionsMaskEnabled(AXOption... maskEnums) {
@@ -288,6 +296,7 @@ public final class GetControlsReply implements XReply {
   /**
    * 判断是否为AccessX超时时间Options值列表Enabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAccessXTimeoutOptionsValuesEnabled(AXOption... maskEnums) {
@@ -305,6 +314,7 @@ public final class GetControlsReply implements XReply {
   /**
    * 判断是否为AccessX超时时间MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAccessXTimeoutMaskEnabled(BoolCtrl... maskEnums) {
@@ -322,6 +332,7 @@ public final class GetControlsReply implements XReply {
   /**
    * 判断是否为AccessX超时时间值列表Enabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAccessXTimeoutValuesEnabled(BoolCtrl... maskEnums) {
@@ -339,6 +350,7 @@ public final class GetControlsReply implements XReply {
   /**
    * 判断是否为EnabledControlsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isEnabledControlsEnabled(BoolCtrl... maskEnums) {
@@ -429,6 +441,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 判断是否为InternalModsMaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isInternalModsMaskEnabled(ModMask... maskEnums) {
@@ -446,6 +459,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 获取internalModsMaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder internalModsMaskEnable(ModMask... maskEnums) {
@@ -458,6 +472,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 获取internalModsMaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder internalModsMaskDisable(ModMask... maskEnums) {
@@ -470,6 +485,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 判断是否为Ignore锁ModsMaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isIgnoreLockModsMaskEnabled(ModMask... maskEnums) {
@@ -487,6 +503,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 忽略锁ModsMaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder ignoreLockModsMaskEnable(ModMask... maskEnums) {
@@ -499,6 +516,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 忽略锁ModsMaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder ignoreLockModsMaskDisable(ModMask... maskEnums) {
@@ -511,6 +529,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 判断是否为InternalModsRealModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isInternalModsRealModsEnabled(ModMask... maskEnums) {
@@ -528,6 +547,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 获取internalModsRealModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder internalModsRealModsEnable(ModMask... maskEnums) {
@@ -540,6 +560,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 获取internalModsRealModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder internalModsRealModsDisable(ModMask... maskEnums) {
@@ -552,6 +573,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 判断是否为Ignore锁ModsRealModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isIgnoreLockModsRealModsEnabled(ModMask... maskEnums) {
@@ -569,6 +591,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 忽略锁ModsRealModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder ignoreLockModsRealModsEnable(ModMask... maskEnums) {
@@ -581,6 +604,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 忽略锁ModsRealModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder ignoreLockModsRealModsDisable(ModMask... maskEnums) {
@@ -593,6 +617,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 判断是否为InternalModsVmodsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isInternalModsVmodsEnabled(VMod... maskEnums) {
@@ -610,6 +635,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 获取internalModsVmodsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder internalModsVmodsEnable(VMod... maskEnums) {
@@ -622,6 +648,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 获取internalModsVmodsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder internalModsVmodsDisable(VMod... maskEnums) {
@@ -634,6 +661,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 判断是否为Ignore锁ModsVmodsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isIgnoreLockModsVmodsEnabled(VMod... maskEnums) {
@@ -651,6 +679,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 忽略锁ModsVmodsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder ignoreLockModsVmodsEnable(VMod... maskEnums) {
@@ -663,6 +692,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 忽略锁ModsVmodsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder ignoreLockModsVmodsDisable(VMod... maskEnums) {
@@ -675,6 +705,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 判断是否为AccessX选项Enabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAccessXOptionEnabled(AXOption... maskEnums) {
@@ -692,6 +723,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 获取accessX选项Enable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder accessXOptionEnable(AXOption... maskEnums) {
@@ -704,6 +736,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 获取accessX选项Disable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder accessXOptionDisable(AXOption... maskEnums) {
@@ -716,6 +749,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 判断是否为AccessX超时时间OptionsMaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAccessXTimeoutOptionsMaskEnabled(AXOption... maskEnums) {
@@ -733,6 +767,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 获取accessX超时时间OptionsMaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder accessXTimeoutOptionsMaskEnable(AXOption... maskEnums) {
@@ -745,6 +780,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 获取accessX超时时间OptionsMaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder accessXTimeoutOptionsMaskDisable(AXOption... maskEnums) {
@@ -757,6 +793,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 判断是否为AccessX超时时间Options值列表Enabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAccessXTimeoutOptionsValuesEnabled(AXOption... maskEnums) {
@@ -774,6 +811,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 获取accessX超时时间Options值列表Enable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder accessXTimeoutOptionsValuesEnable(AXOption... maskEnums) {
@@ -786,6 +824,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 获取accessX超时时间Options值列表Disable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder accessXTimeoutOptionsValuesDisable(AXOption... maskEnums) {
@@ -798,6 +837,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 判断是否为AccessX超时时间MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAccessXTimeoutMaskEnabled(BoolCtrl... maskEnums) {
@@ -815,6 +855,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 获取accessX超时时间MaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder accessXTimeoutMaskEnable(BoolCtrl... maskEnums) {
@@ -827,6 +868,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 获取accessX超时时间MaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder accessXTimeoutMaskDisable(BoolCtrl... maskEnums) {
@@ -839,6 +881,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 判断是否为AccessX超时时间值列表Enabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAccessXTimeoutValuesEnabled(BoolCtrl... maskEnums) {
@@ -856,6 +899,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 获取accessX超时时间值列表Enable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder accessXTimeoutValuesEnable(BoolCtrl... maskEnums) {
@@ -868,6 +912,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 获取accessX超时时间值列表Disable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder accessXTimeoutValuesDisable(BoolCtrl... maskEnums) {
@@ -880,6 +925,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 判断是否为EnabledControlsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isEnabledControlsEnabled(BoolCtrl... maskEnums) {
@@ -897,6 +943,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 获取enabledControlsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder enabledControlsEnable(BoolCtrl... maskEnums) {
@@ -909,6 +956,7 @@ public final class GetControlsReply implements XReply {
     /**
      * 获取enabledControlsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetControlsReply.GetControlsReplyBuilder enabledControlsDisable(BoolCtrl... maskEnums) {
@@ -935,6 +983,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param deviceID device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -944,6 +994,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -953,6 +1005,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param mouseKeysDfltBtn 鼠标KeysDfltBtn
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -962,6 +1016,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param numGroups 数值Groups
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -971,6 +1027,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param groupsWrap groupsWrap
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -980,6 +1038,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param internalModsMask internalModsMask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -989,6 +1049,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param ignoreLockModsMask ignore锁ModsMask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -998,6 +1060,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param internalModsRealMods internalModsRealMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1007,6 +1071,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param ignoreLockModsRealMods ignore锁ModsRealMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1016,6 +1082,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param internalModsVmods internalModsVmods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1025,6 +1093,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param ignoreLockModsVmods ignore锁ModsVmods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1034,6 +1104,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param repeatDelay repeat延迟
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1043,6 +1115,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param repeatInterval repeat间隔
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1052,6 +1126,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param slowKeysDelay slowKeys延迟
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1061,6 +1137,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param debounceDelay debounce延迟
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1070,6 +1148,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param mouseKeysDelay 鼠标Keys延迟
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1079,6 +1159,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param mouseKeysInterval 鼠标Keys间隔
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1088,6 +1170,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param mouseKeysTimeToMax 鼠标Keys时间To最大值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1097,6 +1181,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param mouseKeysMaxSpeed 鼠标Keys最大值速度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1106,6 +1192,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param mouseKeysCurve 鼠标KeysCurve
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1115,6 +1203,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param accessXOption accessX选项
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1124,6 +1214,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param accessXTimeout accessX超时时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1133,6 +1225,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param accessXTimeoutOptionsMask accessX超时时间OptionsMask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1142,6 +1236,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param accessXTimeoutOptionsValues accessX超时时间Options值列表
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1151,6 +1247,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param accessXTimeoutMask accessX超时时间Mask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1160,6 +1258,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param accessXTimeoutValues accessX超时时间值列表
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1169,6 +1269,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param enabledControls enabledControls
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1178,6 +1280,8 @@ public final class GetControlsReply implements XReply {
     }
 
     /**
+     *
+     * @param perKeyRepeat per键Repeat
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

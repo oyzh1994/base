@@ -169,6 +169,8 @@ public final class FillPoly implements OneWayRequest {
     }
 
     /**
+     *
+     * @param drawable 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -178,6 +180,8 @@ public final class FillPoly implements OneWayRequest {
     }
 
     /**
+     *
+     * @param gc 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -187,6 +191,8 @@ public final class FillPoly implements OneWayRequest {
     }
 
     /**
+     *
+     * @param points 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

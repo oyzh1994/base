@@ -79,6 +79,7 @@ public final class AccessXNotifyEvent implements XEvent {
   /**
    * 判断是否为DetailtEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isDetailtEnabled(AXNDetail... maskEnums) {
@@ -133,6 +134,7 @@ public final class AccessXNotifyEvent implements XEvent {
     /**
      * 判断是否为DetailtEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isDetailtEnabled(AXNDetail... maskEnums) {
@@ -150,6 +152,7 @@ public final class AccessXNotifyEvent implements XEvent {
     /**
      * 获取detailtEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public AccessXNotifyEvent.AccessXNotifyEventBuilder detailtEnable(AXNDetail... maskEnums) {
@@ -162,6 +165,7 @@ public final class AccessXNotifyEvent implements XEvent {
     /**
      * 获取detailtDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public AccessXNotifyEvent.AccessXNotifyEventBuilder detailtDisable(AXNDetail... maskEnums) {
@@ -188,6 +192,8 @@ public final class AccessXNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -197,6 +203,8 @@ public final class AccessXNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -206,6 +214,8 @@ public final class AccessXNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param xkbType xkb类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -215,6 +225,8 @@ public final class AccessXNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -224,6 +236,8 @@ public final class AccessXNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -233,6 +247,8 @@ public final class AccessXNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param deviceID device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -242,6 +258,8 @@ public final class AccessXNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param keycode 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -251,6 +269,8 @@ public final class AccessXNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param detailt 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -260,6 +280,8 @@ public final class AccessXNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param slowKeysDelay slowKeys延迟
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -269,6 +291,8 @@ public final class AccessXNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param debounceDelay debounce延迟
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

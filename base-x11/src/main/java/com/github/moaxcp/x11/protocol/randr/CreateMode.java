@@ -108,6 +108,8 @@ public final class CreateMode implements TwoWayRequest<CreateModeReply> {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -117,6 +119,8 @@ public final class CreateMode implements TwoWayRequest<CreateModeReply> {
     }
 
     /**
+     *
+     * @param modeInfo 模式信息
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -129,6 +133,8 @@ public final class CreateMode implements TwoWayRequest<CreateModeReply> {
     }
 
     /**
+     *
+     * @param name 名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

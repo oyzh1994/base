@@ -107,6 +107,7 @@ public final class SetNamedIndicator implements OneWayRequest {
   /**
    * 判断是否为映射FlagsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMapFlagsEnabled(IMFlag... maskEnums) {
@@ -124,6 +125,7 @@ public final class SetNamedIndicator implements OneWayRequest {
   /**
    * 判断是否为映射WhichgroupsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMapWhichgroupsEnabled(IMGroupsWhich... maskEnums) {
@@ -141,6 +143,7 @@ public final class SetNamedIndicator implements OneWayRequest {
   /**
    * 判断是否为映射GroupsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMapGroupsEnabled(SetOfGroups... maskEnums) {
@@ -158,6 +161,7 @@ public final class SetNamedIndicator implements OneWayRequest {
   /**
    * 判断是否为映射WhichmodsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMapWhichmodsEnabled(IMModsWhich... maskEnums) {
@@ -175,6 +179,7 @@ public final class SetNamedIndicator implements OneWayRequest {
   /**
    * 判断是否为映射RealmodsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMapRealmodsEnabled(ModMask... maskEnums) {
@@ -192,6 +197,7 @@ public final class SetNamedIndicator implements OneWayRequest {
   /**
    * 判断是否为映射VmodsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMapVmodsEnabled(VMod... maskEnums) {
@@ -209,6 +215,7 @@ public final class SetNamedIndicator implements OneWayRequest {
   /**
    * 判断是否为映射CtrlsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMapCtrlsEnabled(BoolCtrl... maskEnums) {
@@ -295,6 +302,7 @@ public final class SetNamedIndicator implements OneWayRequest {
     /**
      * 判断是否为映射FlagsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMapFlagsEnabled(IMFlag... maskEnums) {
@@ -312,6 +320,7 @@ public final class SetNamedIndicator implements OneWayRequest {
     /**
      * 获取映射FlagsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapFlagsEnable(IMFlag... maskEnums) {
@@ -324,6 +333,7 @@ public final class SetNamedIndicator implements OneWayRequest {
     /**
      * 获取映射FlagsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapFlagsDisable(IMFlag... maskEnums) {
@@ -336,6 +346,7 @@ public final class SetNamedIndicator implements OneWayRequest {
     /**
      * 判断是否为映射WhichgroupsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMapWhichgroupsEnabled(IMGroupsWhich... maskEnums) {
@@ -353,6 +364,7 @@ public final class SetNamedIndicator implements OneWayRequest {
     /**
      * 获取映射WhichgroupsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapWhichgroupsEnable(IMGroupsWhich... maskEnums) {
@@ -365,6 +377,7 @@ public final class SetNamedIndicator implements OneWayRequest {
     /**
      * 获取映射WhichgroupsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapWhichgroupsDisable(IMGroupsWhich... maskEnums) {
@@ -377,6 +390,7 @@ public final class SetNamedIndicator implements OneWayRequest {
     /**
      * 判断是否为映射GroupsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMapGroupsEnabled(SetOfGroups... maskEnums) {
@@ -394,6 +408,7 @@ public final class SetNamedIndicator implements OneWayRequest {
     /**
      * 获取映射GroupsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapGroupsEnable(SetOfGroups... maskEnums) {
@@ -406,6 +421,7 @@ public final class SetNamedIndicator implements OneWayRequest {
     /**
      * 获取映射GroupsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapGroupsDisable(SetOfGroups... maskEnums) {
@@ -418,6 +434,7 @@ public final class SetNamedIndicator implements OneWayRequest {
     /**
      * 判断是否为映射WhichmodsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMapWhichmodsEnabled(IMModsWhich... maskEnums) {
@@ -435,6 +452,7 @@ public final class SetNamedIndicator implements OneWayRequest {
     /**
      * 获取映射WhichmodsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapWhichmodsEnable(IMModsWhich... maskEnums) {
@@ -447,6 +465,7 @@ public final class SetNamedIndicator implements OneWayRequest {
     /**
      * 获取映射WhichmodsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapWhichmodsDisable(IMModsWhich... maskEnums) {
@@ -459,6 +478,7 @@ public final class SetNamedIndicator implements OneWayRequest {
     /**
      * 判断是否为映射RealmodsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMapRealmodsEnabled(ModMask... maskEnums) {
@@ -476,6 +496,7 @@ public final class SetNamedIndicator implements OneWayRequest {
     /**
      * 获取映射RealmodsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapRealmodsEnable(ModMask... maskEnums) {
@@ -488,6 +509,7 @@ public final class SetNamedIndicator implements OneWayRequest {
     /**
      * 获取映射RealmodsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapRealmodsDisable(ModMask... maskEnums) {
@@ -500,6 +522,7 @@ public final class SetNamedIndicator implements OneWayRequest {
     /**
      * 判断是否为映射VmodsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMapVmodsEnabled(VMod... maskEnums) {
@@ -517,6 +540,7 @@ public final class SetNamedIndicator implements OneWayRequest {
     /**
      * 获取映射VmodsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapVmodsEnable(VMod... maskEnums) {
@@ -529,6 +553,7 @@ public final class SetNamedIndicator implements OneWayRequest {
     /**
      * 获取映射VmodsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapVmodsDisable(VMod... maskEnums) {
@@ -541,6 +566,7 @@ public final class SetNamedIndicator implements OneWayRequest {
     /**
      * 判断是否为映射CtrlsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMapCtrlsEnabled(BoolCtrl... maskEnums) {
@@ -558,6 +584,7 @@ public final class SetNamedIndicator implements OneWayRequest {
     /**
      * 获取映射CtrlsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapCtrlsEnable(BoolCtrl... maskEnums) {
@@ -570,6 +597,7 @@ public final class SetNamedIndicator implements OneWayRequest {
     /**
      * 获取映射CtrlsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetNamedIndicator.SetNamedIndicatorBuilder mapCtrlsDisable(BoolCtrl... maskEnums) {
@@ -596,6 +624,8 @@ public final class SetNamedIndicator implements OneWayRequest {
     }
 
     /**
+     *
+     * @param deviceSpec deviceSpec
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -605,6 +635,8 @@ public final class SetNamedIndicator implements OneWayRequest {
     }
 
     /**
+     *
+     * @param ledID led标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -614,6 +646,8 @@ public final class SetNamedIndicator implements OneWayRequest {
     }
 
     /**
+     *
+     * @param indicator 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -623,6 +657,8 @@ public final class SetNamedIndicator implements OneWayRequest {
     }
 
     /**
+     *
+     * @param setState set状态
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -632,6 +668,8 @@ public final class SetNamedIndicator implements OneWayRequest {
     }
 
     /**
+     *
+     * @param on 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -641,6 +679,8 @@ public final class SetNamedIndicator implements OneWayRequest {
     }
 
     /**
+     *
+     * @param setMap set映射
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -650,6 +690,8 @@ public final class SetNamedIndicator implements OneWayRequest {
     }
 
     /**
+     *
+     * @param createMap 创建映射
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -659,6 +701,8 @@ public final class SetNamedIndicator implements OneWayRequest {
     }
 
     /**
+     *
+     * @param mapFlags 映射Flags
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -668,6 +712,8 @@ public final class SetNamedIndicator implements OneWayRequest {
     }
 
     /**
+     *
+     * @param mapWhichgroups 映射Whichgroups
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -677,6 +723,8 @@ public final class SetNamedIndicator implements OneWayRequest {
     }
 
     /**
+     *
+     * @param mapGroups 映射Groups
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -686,6 +734,8 @@ public final class SetNamedIndicator implements OneWayRequest {
     }
 
     /**
+     *
+     * @param mapWhichmods 映射Whichmods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -695,6 +745,8 @@ public final class SetNamedIndicator implements OneWayRequest {
     }
 
     /**
+     *
+     * @param mapRealmods 映射Realmods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -704,6 +756,8 @@ public final class SetNamedIndicator implements OneWayRequest {
     }
 
     /**
+     *
+     * @param mapVmods 映射Vmods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -713,6 +767,8 @@ public final class SetNamedIndicator implements OneWayRequest {
     }
 
     /**
+     *
+     * @param mapCtrls 映射Ctrls
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

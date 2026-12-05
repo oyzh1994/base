@@ -207,6 +207,8 @@ public final class Rectangles implements OneWayRequest {
     }
 
     /**
+     *
+     * @param destinationWindow destination窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -216,6 +218,8 @@ public final class Rectangles implements OneWayRequest {
     }
 
     /**
+     *
+     * @param xOffset x偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -225,6 +229,8 @@ public final class Rectangles implements OneWayRequest {
     }
 
     /**
+     *
+     * @param yOffset y偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -234,6 +240,8 @@ public final class Rectangles implements OneWayRequest {
     }
 
     /**
+     *
+     * @param rectangles 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

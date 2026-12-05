@@ -60,6 +60,7 @@ public final class IndicatorMap implements XStruct {
   /**
    * 判断是否为ModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isModsEnabled(ModMask... maskEnums) {
@@ -77,6 +78,7 @@ public final class IndicatorMap implements XStruct {
   /**
    * 判断是否为RealModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isRealModsEnabled(ModMask... maskEnums) {
@@ -94,6 +96,7 @@ public final class IndicatorMap implements XStruct {
   /**
    * 判断是否为VmodsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isVmodsEnabled(VMod... maskEnums) {
@@ -111,6 +114,7 @@ public final class IndicatorMap implements XStruct {
   /**
    * 判断是否为CtrlsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isCtrlsEnabled(BoolCtrl... maskEnums) {
@@ -249,6 +253,7 @@ public final class IndicatorMap implements XStruct {
     /**
      * 判断是否为ModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isModsEnabled(ModMask... maskEnums) {
@@ -266,6 +271,7 @@ public final class IndicatorMap implements XStruct {
     /**
      * 获取modsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public IndicatorMap.IndicatorMapBuilder modsEnable(ModMask... maskEnums) {
@@ -278,6 +284,7 @@ public final class IndicatorMap implements XStruct {
     /**
      * 获取modsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public IndicatorMap.IndicatorMapBuilder modsDisable(ModMask... maskEnums) {
@@ -290,6 +297,7 @@ public final class IndicatorMap implements XStruct {
     /**
      * 判断是否为RealModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isRealModsEnabled(ModMask... maskEnums) {
@@ -307,6 +315,7 @@ public final class IndicatorMap implements XStruct {
     /**
      * 获取realModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public IndicatorMap.IndicatorMapBuilder realModsEnable(ModMask... maskEnums) {
@@ -319,6 +328,7 @@ public final class IndicatorMap implements XStruct {
     /**
      * 获取realModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public IndicatorMap.IndicatorMapBuilder realModsDisable(ModMask... maskEnums) {
@@ -331,6 +341,7 @@ public final class IndicatorMap implements XStruct {
     /**
      * 判断是否为VmodsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isVmodsEnabled(VMod... maskEnums) {
@@ -348,6 +359,7 @@ public final class IndicatorMap implements XStruct {
     /**
      * 获取vmodsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public IndicatorMap.IndicatorMapBuilder vmodsEnable(VMod... maskEnums) {
@@ -360,6 +372,7 @@ public final class IndicatorMap implements XStruct {
     /**
      * 获取vmodsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public IndicatorMap.IndicatorMapBuilder vmodsDisable(VMod... maskEnums) {
@@ -372,6 +385,7 @@ public final class IndicatorMap implements XStruct {
     /**
      * 判断是否为CtrlsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isCtrlsEnabled(BoolCtrl... maskEnums) {
@@ -389,6 +403,7 @@ public final class IndicatorMap implements XStruct {
     /**
      * 获取ctrlsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public IndicatorMap.IndicatorMapBuilder ctrlsEnable(BoolCtrl... maskEnums) {
@@ -401,6 +416,7 @@ public final class IndicatorMap implements XStruct {
     /**
      * 获取ctrlsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public IndicatorMap.IndicatorMapBuilder ctrlsDisable(BoolCtrl... maskEnums) {
@@ -427,6 +443,8 @@ public final class IndicatorMap implements XStruct {
     }
 
     /**
+     *
+     * @param mods 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -436,6 +454,8 @@ public final class IndicatorMap implements XStruct {
     }
 
     /**
+     *
+     * @param realMods realMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -445,6 +465,8 @@ public final class IndicatorMap implements XStruct {
     }
 
     /**
+     *
+     * @param vmods 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -454,6 +476,8 @@ public final class IndicatorMap implements XStruct {
     }
 
     /**
+     *
+     * @param ctrls 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

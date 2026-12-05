@@ -30,6 +30,7 @@ public class PathUtils {
 	}
 
 	/** validate the provided znode path string
+	 *
 	 * @param path znode path string
 	 * @param isSequential if the path is being created
 	 * with a sequential flag
@@ -42,6 +43,7 @@ public class PathUtils {
 
     /**
      * Validate the provided znode path string
+     *
      * @param path znode path string
      * @throws IllegalArgumentException if the path is invalid
      */
@@ -109,7 +111,7 @@ public class PathUtils {
     /**
      * Convert Windows path to Unix
      *
-     * @param path
+     * @param path 路径
      *            file path
      * @return converted file path
      */

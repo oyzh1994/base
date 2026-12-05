@@ -78,6 +78,8 @@ public final class Format implements XStruct {
     }
 
     /**
+     *
+     * @param depth 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -87,6 +89,8 @@ public final class Format implements XStruct {
     }
 
     /**
+     *
+     * @param bitsPerPixel bitsPerPixel
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -96,6 +100,8 @@ public final class Format implements XStruct {
     }
 
     /**
+     *
+     * @param scanlinePad scanlinePad
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

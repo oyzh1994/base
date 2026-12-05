@@ -114,6 +114,8 @@ public final class ImageText16 implements OneWayRequest {
     }
 
     /**
+     *
+     * @param drawable 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -123,6 +125,8 @@ public final class ImageText16 implements OneWayRequest {
     }
 
     /**
+     *
+     * @param gc 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -132,6 +136,8 @@ public final class ImageText16 implements OneWayRequest {
     }
 
     /**
+     *
+     * @param x 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -141,6 +147,8 @@ public final class ImageText16 implements OneWayRequest {
     }
 
     /**
+     *
+     * @param y 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -150,6 +158,8 @@ public final class ImageText16 implements OneWayRequest {
     }
 
     /**
+     *
+     * @param string 字符串
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

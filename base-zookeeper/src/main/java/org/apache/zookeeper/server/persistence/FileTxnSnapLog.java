@@ -80,6 +80,7 @@ public class FileTxnSnapLog {
     /**
      * the constructor which takes the datadir and
      * snapdir.
+     *
      * @param dataDir the trasaction directory
      * @param snapDir the snapshot directory
      */
@@ -132,6 +133,7 @@ public class FileTxnSnapLog {
     /**
      * get the datadir used by this filetxn
      * snap log
+     *
      * @return the data dir
      */
     public File getDataDir() {
@@ -141,6 +143,7 @@ public class FileTxnSnapLog {
     /**
      * get the snap dir used by this
      * filetxn snap log
+     *
      * @return the snap dir
      */
     public File getSnapDir() {
@@ -151,6 +154,7 @@ public class FileTxnSnapLog {
      * this function restores the server
      * database after reading from the
      * snapshots and transaction logs
+     *
      * @param dt the datatree to be restored
      * @param sessions the sessions to be restored
      * @param listener the playback listener to run on the
@@ -228,6 +232,7 @@ public class FileTxnSnapLog {
 
     /**
      * process the transaction on the datatree
+     *
      * @param hdr the hdr of the transaction
      * @param dt the datatree to apply transaction to
      * @param sessions the sessions to be restored
@@ -279,6 +284,7 @@ public class FileTxnSnapLog {
 
     /**
      * the last logged zxid on the transaction logs
+     *
      * @return the last logged zxid
      */
     public long getLastLoggedZxid() {
@@ -288,6 +294,7 @@ public class FileTxnSnapLog {
 
     /**
      * save the datatree and the sessions into a snapshot
+     *
      * @param dataTree the datatree to be serialized onto disk
      * @param sessionsWithTimeouts the sesssion timeouts to be
      * serialized onto disk
@@ -307,6 +314,7 @@ public class FileTxnSnapLog {
     /**
      * truncate the transaction logs the zxid
      * specified
+     *
      * @param zxid the zxid to truncate the logs to
      * @return true if able to truncate the log, false if not
      * @throws IOException
@@ -333,6 +341,7 @@ public class FileTxnSnapLog {
     /**
      * the most recent snapshot in the snapshot
      * directory
+     *
      * @return the file that contains the most
      * recent snapshot
      * @throws IOException
@@ -344,6 +353,7 @@ public class FileTxnSnapLog {
 
     /**
      * the n most recent snapshots
+     *
      * @param n the number of recent snapshots
      * @return the list of n most recent snapshots, with
      * the most recent in front
@@ -357,6 +367,7 @@ public class FileTxnSnapLog {
     /**
      * get the snapshot logs that are greater than
      * the given zxid
+     *
      * @param zxid the zxid that contains logs greater than
      * zxid
      * @return
@@ -367,6 +378,7 @@ public class FileTxnSnapLog {
 
     /**
      * append the request to the transaction logs
+     *
      * @param si the request to be appended
      * returns true iff something appended, otw false
      * @throws IOException
@@ -377,6 +389,7 @@ public class FileTxnSnapLog {
 
     /**
      * commit the transaction of logs
+     *
      * @throws IOException
      */
     public void commit() throws IOException {
@@ -385,6 +398,7 @@ public class FileTxnSnapLog {
 
     /**
      * roll the transaction logs
+     *
      * @throws IOException
      */
     public void rollLog() throws IOException {
@@ -393,6 +407,7 @@ public class FileTxnSnapLog {
 
     /**
      * close the transaction log files
+     *
      * @throws IOException
      */
     public void close() throws IOException {

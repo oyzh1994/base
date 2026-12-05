@@ -97,6 +97,7 @@ public final class ControlsNotifyEvent implements XEvent {
   /**
    * 判断是否为ChangedControlsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isChangedControlsEnabled(Control... maskEnums) {
@@ -114,6 +115,7 @@ public final class ControlsNotifyEvent implements XEvent {
   /**
    * 判断是否为EnabledControlsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isEnabledControlsEnabled(BoolCtrl... maskEnums) {
@@ -131,6 +133,7 @@ public final class ControlsNotifyEvent implements XEvent {
   /**
    * 判断是否为Enabled控件ChangesEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isEnabledControlChangesEnabled(BoolCtrl... maskEnums) {
@@ -193,6 +196,7 @@ public final class ControlsNotifyEvent implements XEvent {
     /**
      * 判断是否为ChangedControlsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isChangedControlsEnabled(Control... maskEnums) {
@@ -210,6 +214,7 @@ public final class ControlsNotifyEvent implements XEvent {
     /**
      * 获取changedControlsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ControlsNotifyEvent.ControlsNotifyEventBuilder changedControlsEnable(Control... maskEnums) {
@@ -222,6 +227,7 @@ public final class ControlsNotifyEvent implements XEvent {
     /**
      * 获取changedControlsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ControlsNotifyEvent.ControlsNotifyEventBuilder changedControlsDisable(Control... maskEnums) {
@@ -234,6 +240,7 @@ public final class ControlsNotifyEvent implements XEvent {
     /**
      * 判断是否为EnabledControlsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isEnabledControlsEnabled(BoolCtrl... maskEnums) {
@@ -251,6 +258,7 @@ public final class ControlsNotifyEvent implements XEvent {
     /**
      * 获取enabledControlsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ControlsNotifyEvent.ControlsNotifyEventBuilder enabledControlsEnable(BoolCtrl... maskEnums) {
@@ -263,6 +271,7 @@ public final class ControlsNotifyEvent implements XEvent {
     /**
      * 获取enabledControlsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ControlsNotifyEvent.ControlsNotifyEventBuilder enabledControlsDisable(BoolCtrl... maskEnums) {
@@ -275,6 +284,7 @@ public final class ControlsNotifyEvent implements XEvent {
     /**
      * 判断是否为Enabled控件ChangesEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isEnabledControlChangesEnabled(BoolCtrl... maskEnums) {
@@ -292,6 +302,7 @@ public final class ControlsNotifyEvent implements XEvent {
     /**
      * 获取enabled控件ChangesEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ControlsNotifyEvent.ControlsNotifyEventBuilder enabledControlChangesEnable(BoolCtrl... maskEnums) {
@@ -304,6 +315,7 @@ public final class ControlsNotifyEvent implements XEvent {
     /**
      * 获取enabled控件ChangesDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ControlsNotifyEvent.ControlsNotifyEventBuilder enabledControlChangesDisable(BoolCtrl... maskEnums) {
@@ -330,6 +342,8 @@ public final class ControlsNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -339,6 +353,8 @@ public final class ControlsNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -348,6 +364,8 @@ public final class ControlsNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param xkbType xkb类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -357,6 +375,8 @@ public final class ControlsNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -366,6 +386,8 @@ public final class ControlsNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -375,6 +397,8 @@ public final class ControlsNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param deviceID device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -384,6 +408,8 @@ public final class ControlsNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param numGroups 数值Groups
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -393,6 +419,8 @@ public final class ControlsNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param changedControls changedControls
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -402,6 +430,8 @@ public final class ControlsNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param enabledControls enabledControls
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -411,6 +441,8 @@ public final class ControlsNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param enabledControlChanges enabled控件Changes
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -420,6 +452,8 @@ public final class ControlsNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param keycode 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -429,6 +463,8 @@ public final class ControlsNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param eventType 事件类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -438,6 +474,8 @@ public final class ControlsNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param requestMajor 请求Major
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -447,6 +485,8 @@ public final class ControlsNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param requestMinor 请求Minor
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

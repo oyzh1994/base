@@ -128,6 +128,8 @@ public final class QueryPictFormatsReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -137,6 +139,8 @@ public final class QueryPictFormatsReply implements XReply {
     }
 
     /**
+     *
+     * @param numDepths 数值Depths
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -146,6 +150,8 @@ public final class QueryPictFormatsReply implements XReply {
     }
 
     /**
+     *
+     * @param numVisuals 数值Visuals
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -155,6 +161,8 @@ public final class QueryPictFormatsReply implements XReply {
     }
 
     /**
+     *
+     * @param formats 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -167,6 +175,8 @@ public final class QueryPictFormatsReply implements XReply {
     }
 
     /**
+     *
+     * @param screens 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -179,6 +189,8 @@ public final class QueryPictFormatsReply implements XReply {
     }
 
     /**
+     *
+     * @param subpixels 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

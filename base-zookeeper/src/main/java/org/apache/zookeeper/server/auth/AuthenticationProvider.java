@@ -40,9 +40,9 @@ public interface AuthenticationProvider {
      * implementor may attach new ids to the authInfo field of cnxn or may use
      * cnxn to send packets back to the client.
      * 
-     * @param cnxn
+     * @param cnxn 连接
      *                the cnxn that received the authentication information.
-     * @param authData
+     * @param authData auth数据
      *                the authentication data received.
      * @return TODO
      */
@@ -53,9 +53,9 @@ public interface AuthenticationProvider {
      * expression in the ACL. This allows schemes to use application specific
      * wild cards.
      * 
-     * @param id
+     * @param id 标识
      *                the id to check.
-     * @param aclExpr
+     * @param aclExpr aclExpr
      *                the expression to match ids against.
      * @return true if the id can be matched by the expression.
      */
@@ -74,7 +74,7 @@ public interface AuthenticationProvider {
     /**
      * Validates the syntax of an id.
      * 
-     * @param id
+     * @param id 标识
      *                the id to validate.
      * @return true if id is well formed.
      */

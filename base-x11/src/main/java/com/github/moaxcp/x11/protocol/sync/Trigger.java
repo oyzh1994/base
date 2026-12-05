@@ -126,6 +126,8 @@ public final class Trigger implements XStruct {
     }
 
     /**
+     *
+     * @param counter 计数器
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -135,6 +137,8 @@ public final class Trigger implements XStruct {
     }
 
     /**
+     *
+     * @param waitValue wait值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

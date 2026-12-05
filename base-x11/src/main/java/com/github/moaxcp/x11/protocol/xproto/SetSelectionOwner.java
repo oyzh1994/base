@@ -91,6 +91,8 @@ public final class SetSelectionOwner implements OneWayRequest {
     }
 
     /**
+     *
+     * @param owner 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -100,6 +102,8 @@ public final class SetSelectionOwner implements OneWayRequest {
     }
 
     /**
+     *
+     * @param selection 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -109,6 +113,8 @@ public final class SetSelectionOwner implements OneWayRequest {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

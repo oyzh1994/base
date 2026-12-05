@@ -103,6 +103,8 @@ public final class SetScreenSize implements OneWayRequest {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -112,6 +114,8 @@ public final class SetScreenSize implements OneWayRequest {
     }
 
     /**
+     *
+     * @param width 宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -121,6 +125,8 @@ public final class SetScreenSize implements OneWayRequest {
     }
 
     /**
+     *
+     * @param height 高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -130,6 +136,8 @@ public final class SetScreenSize implements OneWayRequest {
     }
 
     /**
+     *
+     * @param mmWidth mm宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -139,6 +147,8 @@ public final class SetScreenSize implements OneWayRequest {
     }
 
     /**
+     *
+     * @param mmHeight mm高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

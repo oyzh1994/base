@@ -40,6 +40,7 @@ public final class ModDef implements XStruct {
   /**
    * 判断是否为MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMaskEnabled(ModMask... maskEnums) {
@@ -57,6 +58,7 @@ public final class ModDef implements XStruct {
   /**
    * 判断是否为RealModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isRealModsEnabled(ModMask... maskEnums) {
@@ -74,6 +76,7 @@ public final class ModDef implements XStruct {
   /**
    * 判断是否为VmodsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isVmodsEnabled(VMod... maskEnums) {
@@ -114,6 +117,7 @@ public final class ModDef implements XStruct {
     /**
      * 判断是否为MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMaskEnabled(ModMask... maskEnums) {
@@ -131,6 +135,7 @@ public final class ModDef implements XStruct {
     /**
      * 获取maskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ModDef.ModDefBuilder maskEnable(ModMask... maskEnums) {
@@ -143,6 +148,7 @@ public final class ModDef implements XStruct {
     /**
      * 获取maskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ModDef.ModDefBuilder maskDisable(ModMask... maskEnums) {
@@ -155,6 +161,7 @@ public final class ModDef implements XStruct {
     /**
      * 判断是否为RealModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isRealModsEnabled(ModMask... maskEnums) {
@@ -172,6 +179,7 @@ public final class ModDef implements XStruct {
     /**
      * 获取realModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ModDef.ModDefBuilder realModsEnable(ModMask... maskEnums) {
@@ -184,6 +192,7 @@ public final class ModDef implements XStruct {
     /**
      * 获取realModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ModDef.ModDefBuilder realModsDisable(ModMask... maskEnums) {
@@ -196,6 +205,7 @@ public final class ModDef implements XStruct {
     /**
      * 判断是否为VmodsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isVmodsEnabled(VMod... maskEnums) {
@@ -213,6 +223,7 @@ public final class ModDef implements XStruct {
     /**
      * 获取vmodsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ModDef.ModDefBuilder vmodsEnable(VMod... maskEnums) {
@@ -225,6 +236,7 @@ public final class ModDef implements XStruct {
     /**
      * 获取vmodsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ModDef.ModDefBuilder vmodsDisable(VMod... maskEnums) {
@@ -251,6 +263,8 @@ public final class ModDef implements XStruct {
     }
 
     /**
+     *
+     * @param mask 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -260,6 +274,8 @@ public final class ModDef implements XStruct {
     }
 
     /**
+     *
+     * @param realMods realMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -269,6 +285,8 @@ public final class ModDef implements XStruct {
     }
 
     /**
+     *
+     * @param vmods 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

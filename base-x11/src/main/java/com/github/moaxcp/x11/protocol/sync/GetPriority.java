@@ -89,6 +89,8 @@ public final class GetPriority implements TwoWayRequest<GetPriorityReply> {
     }
 
     /**
+     *
+     * @param id 标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

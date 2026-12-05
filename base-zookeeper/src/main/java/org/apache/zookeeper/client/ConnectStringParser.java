@@ -45,6 +45,7 @@ public final class ConnectStringParser {
 
     /**
      * 
+     * @param connectString connect字符串
      * @throws IllegalArgumentException
      *             for an invalid chroot path.
      */

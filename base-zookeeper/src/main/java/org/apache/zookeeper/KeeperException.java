@@ -54,6 +54,9 @@ public abstract class KeeperException extends Exception {
     }
 
     /**
+     *
+     * @param code 代码
+     * @param path 路径
      * @deprecated deprecated in 3.1.0, use {@link #create(Code, String)}
      * instead
      */
@@ -65,6 +68,8 @@ public abstract class KeeperException extends Exception {
     }
 
     /**
+     *
+     * @param code 代码
      * @deprecated deprecated in 3.1.0, use {@link #create(Code)}
      * instead
      */
@@ -147,6 +152,7 @@ public abstract class KeeperException extends Exception {
 
     /**
      * Set the code for this exception
+     *
      * @param code error code
      * @deprecated deprecated in 3.1.0, exceptions should be immutable, this
      * method should not be used
@@ -406,12 +412,14 @@ public abstract class KeeperException extends Exception {
 
         /**
          * Get the int value for a particular Code.
+         *
          * @return error code as integer
          */
         public int intValue() { return code; }
 
         /**
          * Get the Code value for a particular integer error code
+         *
          * @param code int error code
          * @return Code value corresponding to specified int code, or null
          */
@@ -511,6 +519,7 @@ public abstract class KeeperException extends Exception {
 
     /**
      * Read the error code for this exception
+     *
      * @return the error code for this exception
      * @deprecated deprecated in 3.1.0, use {@link #code()} instead
      */
@@ -521,6 +530,7 @@ public abstract class KeeperException extends Exception {
 
     /**
      * Read the error Code for this exception
+     *
      * @return the error Code for this exception
      */
     public Code code() {
@@ -529,6 +539,7 @@ public abstract class KeeperException extends Exception {
 
     /**
      * Read the path for this exception
+     *
      * @return the path associated with this error, null if none
      */
     public String getPath() {
@@ -555,6 +566,7 @@ public abstract class KeeperException extends Exception {
     /**
      * If this exception was thrown by a multi-request then the (partial) results
      * and error codes can be retrieved using this getter.
+     *
      * @return A copy of the list of results from the operations in the multi-request.
      *
      * @since 3.4.0

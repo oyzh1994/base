@@ -79,6 +79,7 @@ public final class LatchLockState implements OneWayRequest {
   /**
    * 判断是否为AffectModLocksEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAffectModLocksEnabled(ModMask... maskEnums) {
@@ -96,6 +97,7 @@ public final class LatchLockState implements OneWayRequest {
   /**
    * 判断是否为ModLocksEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isModLocksEnabled(ModMask... maskEnums) {
@@ -113,6 +115,7 @@ public final class LatchLockState implements OneWayRequest {
   /**
    * 判断是否为AffectModLatchesEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAffectModLatchesEnabled(ModMask... maskEnums) {
@@ -163,6 +166,7 @@ public final class LatchLockState implements OneWayRequest {
     /**
      * 判断是否为AffectModLocksEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAffectModLocksEnabled(ModMask... maskEnums) {
@@ -180,6 +184,7 @@ public final class LatchLockState implements OneWayRequest {
     /**
      * 获取affectModLocksEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public LatchLockState.LatchLockStateBuilder affectModLocksEnable(ModMask... maskEnums) {
@@ -192,6 +197,7 @@ public final class LatchLockState implements OneWayRequest {
     /**
      * 获取affectModLocksDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public LatchLockState.LatchLockStateBuilder affectModLocksDisable(ModMask... maskEnums) {
@@ -204,6 +210,7 @@ public final class LatchLockState implements OneWayRequest {
     /**
      * 判断是否为ModLocksEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isModLocksEnabled(ModMask... maskEnums) {
@@ -221,6 +228,7 @@ public final class LatchLockState implements OneWayRequest {
     /**
      * 获取modLocksEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public LatchLockState.LatchLockStateBuilder modLocksEnable(ModMask... maskEnums) {
@@ -233,6 +241,7 @@ public final class LatchLockState implements OneWayRequest {
     /**
      * 获取modLocksDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public LatchLockState.LatchLockStateBuilder modLocksDisable(ModMask... maskEnums) {
@@ -267,6 +276,7 @@ public final class LatchLockState implements OneWayRequest {
     /**
      * 判断是否为AffectModLatchesEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAffectModLatchesEnabled(ModMask... maskEnums) {
@@ -284,6 +294,7 @@ public final class LatchLockState implements OneWayRequest {
     /**
      * 获取affectModLatchesEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public LatchLockState.LatchLockStateBuilder affectModLatchesEnable(ModMask... maskEnums) {
@@ -296,6 +307,7 @@ public final class LatchLockState implements OneWayRequest {
     /**
      * 获取affectModLatchesDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public LatchLockState.LatchLockStateBuilder affectModLatchesDisable(ModMask... maskEnums) {
@@ -322,6 +334,8 @@ public final class LatchLockState implements OneWayRequest {
     }
 
     /**
+     *
+     * @param deviceSpec deviceSpec
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -331,6 +345,8 @@ public final class LatchLockState implements OneWayRequest {
     }
 
     /**
+     *
+     * @param affectModLocks affectModLocks
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -340,6 +356,8 @@ public final class LatchLockState implements OneWayRequest {
     }
 
     /**
+     *
+     * @param modLocks modLocks
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -349,6 +367,8 @@ public final class LatchLockState implements OneWayRequest {
     }
 
     /**
+     *
+     * @param lockGroup 锁组
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -358,6 +378,8 @@ public final class LatchLockState implements OneWayRequest {
     }
 
     /**
+     *
+     * @param affectModLatches affectModLatches
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -367,6 +389,8 @@ public final class LatchLockState implements OneWayRequest {
     }
 
     /**
+     *
+     * @param latchGroup latch组
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -376,6 +400,8 @@ public final class LatchLockState implements OneWayRequest {
     }
 
     /**
+     *
+     * @param groupLatch 组Latch
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

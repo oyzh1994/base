@@ -50,8 +50,9 @@ public class ObserverRequestProcessor extends ZooKeeperCriticalThread implements
     /**
      * Constructor - takes an ObserverZooKeeperServer to associate with
      * and the next processor to pass requests to after we're finished.
-     * @param zks
-     * @param nextProcessor
+     *
+     * @param zks 参数
+     * @param nextProcessor 下一个Processor
      */
     public ObserverRequestProcessor(ObserverZooKeeperServer zks,
             RequestProcessor nextProcessor) {
@@ -117,6 +118,8 @@ public class ObserverRequestProcessor extends ZooKeeperCriticalThread implements
 
     /**
      * Simply queue the request, which will be processed in FIFO order.
+     *
+     * @param request 请求
      */
     public void processRequest(Request request) {
         if (!finished) {

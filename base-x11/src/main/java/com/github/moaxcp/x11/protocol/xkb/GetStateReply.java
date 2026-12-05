@@ -100,6 +100,7 @@ public final class GetStateReply implements XReply {
   /**
    * 判断是否为ModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isModsEnabled(ModMask... maskEnums) {
@@ -117,6 +118,7 @@ public final class GetStateReply implements XReply {
   /**
    * 判断是否为BaseModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isBaseModsEnabled(ModMask... maskEnums) {
@@ -134,6 +136,7 @@ public final class GetStateReply implements XReply {
   /**
    * 判断是否为LatchedModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isLatchedModsEnabled(ModMask... maskEnums) {
@@ -151,6 +154,7 @@ public final class GetStateReply implements XReply {
   /**
    * 判断是否为LockedModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isLockedModsEnabled(ModMask... maskEnums) {
@@ -168,6 +172,7 @@ public final class GetStateReply implements XReply {
   /**
    * 判断是否为Compat状态Enabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isCompatStateEnabled(ModMask... maskEnums) {
@@ -185,6 +190,7 @@ public final class GetStateReply implements XReply {
   /**
    * 判断是否为GrabModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isGrabModsEnabled(ModMask... maskEnums) {
@@ -202,6 +208,7 @@ public final class GetStateReply implements XReply {
   /**
    * 判断是否为CompatGrabModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isCompatGrabModsEnabled(ModMask... maskEnums) {
@@ -219,6 +226,7 @@ public final class GetStateReply implements XReply {
   /**
    * 判断是否为LookupModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isLookupModsEnabled(ModMask... maskEnums) {
@@ -236,6 +244,7 @@ public final class GetStateReply implements XReply {
   /**
    * 判断是否为CompatLookupModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isCompatLookupModsEnabled(ModMask... maskEnums) {
@@ -253,6 +262,7 @@ public final class GetStateReply implements XReply {
   /**
    * 判断是否为PtrBtn状态Enabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isPtrBtnStateEnabled(KeyButMask... maskEnums) {
@@ -319,6 +329,7 @@ public final class GetStateReply implements XReply {
     /**
      * 判断是否为ModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isModsEnabled(ModMask... maskEnums) {
@@ -336,6 +347,7 @@ public final class GetStateReply implements XReply {
     /**
      * 获取modsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetStateReply.GetStateReplyBuilder modsEnable(ModMask... maskEnums) {
@@ -348,6 +360,7 @@ public final class GetStateReply implements XReply {
     /**
      * 获取modsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetStateReply.GetStateReplyBuilder modsDisable(ModMask... maskEnums) {
@@ -360,6 +373,7 @@ public final class GetStateReply implements XReply {
     /**
      * 判断是否为BaseModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isBaseModsEnabled(ModMask... maskEnums) {
@@ -377,6 +391,7 @@ public final class GetStateReply implements XReply {
     /**
      * 获取baseModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetStateReply.GetStateReplyBuilder baseModsEnable(ModMask... maskEnums) {
@@ -389,6 +404,7 @@ public final class GetStateReply implements XReply {
     /**
      * 获取baseModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetStateReply.GetStateReplyBuilder baseModsDisable(ModMask... maskEnums) {
@@ -401,6 +417,7 @@ public final class GetStateReply implements XReply {
     /**
      * 判断是否为LatchedModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isLatchedModsEnabled(ModMask... maskEnums) {
@@ -418,6 +435,7 @@ public final class GetStateReply implements XReply {
     /**
      * 获取latchedModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetStateReply.GetStateReplyBuilder latchedModsEnable(ModMask... maskEnums) {
@@ -430,6 +448,7 @@ public final class GetStateReply implements XReply {
     /**
      * 获取latchedModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetStateReply.GetStateReplyBuilder latchedModsDisable(ModMask... maskEnums) {
@@ -442,6 +461,7 @@ public final class GetStateReply implements XReply {
     /**
      * 判断是否为LockedModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isLockedModsEnabled(ModMask... maskEnums) {
@@ -459,6 +479,7 @@ public final class GetStateReply implements XReply {
     /**
      * 获取lockedModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetStateReply.GetStateReplyBuilder lockedModsEnable(ModMask... maskEnums) {
@@ -471,6 +492,7 @@ public final class GetStateReply implements XReply {
     /**
      * 获取lockedModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetStateReply.GetStateReplyBuilder lockedModsDisable(ModMask... maskEnums) {
@@ -527,6 +549,7 @@ public final class GetStateReply implements XReply {
     /**
      * 判断是否为Compat状态Enabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isCompatStateEnabled(ModMask... maskEnums) {
@@ -544,6 +567,7 @@ public final class GetStateReply implements XReply {
     /**
      * 获取compat状态Enable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetStateReply.GetStateReplyBuilder compatStateEnable(ModMask... maskEnums) {
@@ -556,6 +580,7 @@ public final class GetStateReply implements XReply {
     /**
      * 获取compat状态Disable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetStateReply.GetStateReplyBuilder compatStateDisable(ModMask... maskEnums) {
@@ -568,6 +593,7 @@ public final class GetStateReply implements XReply {
     /**
      * 判断是否为GrabModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isGrabModsEnabled(ModMask... maskEnums) {
@@ -585,6 +611,7 @@ public final class GetStateReply implements XReply {
     /**
      * 获取grabModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetStateReply.GetStateReplyBuilder grabModsEnable(ModMask... maskEnums) {
@@ -597,6 +624,7 @@ public final class GetStateReply implements XReply {
     /**
      * 获取grabModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetStateReply.GetStateReplyBuilder grabModsDisable(ModMask... maskEnums) {
@@ -609,6 +637,7 @@ public final class GetStateReply implements XReply {
     /**
      * 判断是否为CompatGrabModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isCompatGrabModsEnabled(ModMask... maskEnums) {
@@ -626,6 +655,7 @@ public final class GetStateReply implements XReply {
     /**
      * 获取compatGrabModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetStateReply.GetStateReplyBuilder compatGrabModsEnable(ModMask... maskEnums) {
@@ -638,6 +668,7 @@ public final class GetStateReply implements XReply {
     /**
      * 获取compatGrabModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetStateReply.GetStateReplyBuilder compatGrabModsDisable(ModMask... maskEnums) {
@@ -650,6 +681,7 @@ public final class GetStateReply implements XReply {
     /**
      * 判断是否为LookupModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isLookupModsEnabled(ModMask... maskEnums) {
@@ -667,6 +699,7 @@ public final class GetStateReply implements XReply {
     /**
      * 获取lookupModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetStateReply.GetStateReplyBuilder lookupModsEnable(ModMask... maskEnums) {
@@ -679,6 +712,7 @@ public final class GetStateReply implements XReply {
     /**
      * 获取lookupModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetStateReply.GetStateReplyBuilder lookupModsDisable(ModMask... maskEnums) {
@@ -691,6 +725,7 @@ public final class GetStateReply implements XReply {
     /**
      * 判断是否为CompatLookupModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isCompatLookupModsEnabled(ModMask... maskEnums) {
@@ -708,6 +743,7 @@ public final class GetStateReply implements XReply {
     /**
      * 获取compatLookupModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetStateReply.GetStateReplyBuilder compatLookupModsEnable(ModMask... maskEnums) {
@@ -720,6 +756,7 @@ public final class GetStateReply implements XReply {
     /**
      * 获取compatLookupModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetStateReply.GetStateReplyBuilder compatLookupModsDisable(ModMask... maskEnums) {
@@ -732,6 +769,7 @@ public final class GetStateReply implements XReply {
     /**
      * 判断是否为PtrBtn状态Enabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isPtrBtnStateEnabled(KeyButMask... maskEnums) {
@@ -749,6 +787,7 @@ public final class GetStateReply implements XReply {
     /**
      * 获取ptrBtn状态Enable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetStateReply.GetStateReplyBuilder ptrBtnStateEnable(KeyButMask... maskEnums) {
@@ -761,6 +800,7 @@ public final class GetStateReply implements XReply {
     /**
      * 获取ptrBtn状态Disable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetStateReply.GetStateReplyBuilder ptrBtnStateDisable(KeyButMask... maskEnums) {
@@ -787,6 +827,8 @@ public final class GetStateReply implements XReply {
     }
 
     /**
+     *
+     * @param deviceID device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -796,6 +838,8 @@ public final class GetStateReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -805,6 +849,8 @@ public final class GetStateReply implements XReply {
     }
 
     /**
+     *
+     * @param mods 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -814,6 +860,8 @@ public final class GetStateReply implements XReply {
     }
 
     /**
+     *
+     * @param baseMods baseMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -823,6 +871,8 @@ public final class GetStateReply implements XReply {
     }
 
     /**
+     *
+     * @param latchedMods latchedMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -832,6 +882,8 @@ public final class GetStateReply implements XReply {
     }
 
     /**
+     *
+     * @param lockedMods lockedMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -841,6 +893,8 @@ public final class GetStateReply implements XReply {
     }
 
     /**
+     *
+     * @param baseGroup base组
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -850,6 +904,8 @@ public final class GetStateReply implements XReply {
     }
 
     /**
+     *
+     * @param latchedGroup latched组
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -859,6 +915,8 @@ public final class GetStateReply implements XReply {
     }
 
     /**
+     *
+     * @param compatState compat状态
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -868,6 +926,8 @@ public final class GetStateReply implements XReply {
     }
 
     /**
+     *
+     * @param grabMods grabMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -877,6 +937,8 @@ public final class GetStateReply implements XReply {
     }
 
     /**
+     *
+     * @param compatGrabMods compatGrabMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -886,6 +948,8 @@ public final class GetStateReply implements XReply {
     }
 
     /**
+     *
+     * @param lookupMods lookupMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -895,6 +959,8 @@ public final class GetStateReply implements XReply {
     }
 
     /**
+     *
+     * @param compatLookupMods compatLookupMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -904,6 +970,8 @@ public final class GetStateReply implements XReply {
     }
 
     /**
+     *
+     * @param ptrBtnState ptrBtn状态
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

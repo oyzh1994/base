@@ -88,7 +88,11 @@ public final class ReplayWindow {
         return true;
     }
 
-    /** Shift accepted-bit indices up by {@code delta} as the window advances; bits past the window drop off. */
+    /**
+     * Shift accepted-bit indices up by {@code delta} as the window advances; bits past the window drop off.
+     *
+     * @param delta 参数
+     */
     private void shiftForward(int delta) {
         for (int dest = windowSize - 1; dest >= delta; dest--) {
             seen.set(dest, seen.get(dest - delta));

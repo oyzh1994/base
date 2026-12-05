@@ -126,6 +126,7 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
   /**
    * 判断是否为FullEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isFullEnabled(MapPart... maskEnums) {
@@ -143,6 +144,7 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
   /**
    * 判断是否为PartialEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isPartialEnabled(MapPart... maskEnums) {
@@ -160,6 +162,7 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
   /**
    * 判断是否为VirtualModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isVirtualModsEnabled(VMod... maskEnums) {
@@ -230,6 +233,7 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     /**
      * 判断是否为FullEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isFullEnabled(MapPart... maskEnums) {
@@ -247,6 +251,7 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     /**
      * 获取fullEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public GetMap.GetMapBuilder fullEnable(MapPart... maskEnums) {
@@ -259,6 +264,7 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     /**
      * 获取fullDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public GetMap.GetMapBuilder fullDisable(MapPart... maskEnums) {
@@ -271,6 +277,7 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     /**
      * 判断是否为PartialEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isPartialEnabled(MapPart... maskEnums) {
@@ -288,6 +295,7 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     /**
      * 获取partialEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public GetMap.GetMapBuilder partialEnable(MapPart... maskEnums) {
@@ -300,6 +308,7 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     /**
      * 获取partialDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public GetMap.GetMapBuilder partialDisable(MapPart... maskEnums) {
@@ -312,6 +321,7 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     /**
      * 判断是否为VirtualModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isVirtualModsEnabled(VMod... maskEnums) {
@@ -329,6 +339,7 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     /**
      * 获取virtualModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public GetMap.GetMapBuilder virtualModsEnable(VMod... maskEnums) {
@@ -341,6 +352,7 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     /**
      * 获取virtualModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public GetMap.GetMapBuilder virtualModsDisable(VMod... maskEnums) {
@@ -367,6 +379,8 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     }
 
     /**
+     *
+     * @param deviceSpec deviceSpec
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -376,6 +390,8 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     }
 
     /**
+     *
+     * @param full 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -385,6 +401,8 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     }
 
     /**
+     *
+     * @param partial 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -394,6 +412,8 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     }
 
     /**
+     *
+     * @param firstType first类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -403,6 +423,8 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     }
 
     /**
+     *
+     * @param nTypes nTypes
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -412,6 +434,8 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     }
 
     /**
+     *
+     * @param firstKeySym first键Sym
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -421,6 +445,8 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     }
 
     /**
+     *
+     * @param nKeySyms n键Syms
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -430,6 +456,8 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     }
 
     /**
+     *
+     * @param firstKeyAction first键Action
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -439,6 +467,8 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     }
 
     /**
+     *
+     * @param nKeyActions n键Actions
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -448,6 +478,8 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     }
 
     /**
+     *
+     * @param firstKeyBehavior first键Behavior
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -457,6 +489,8 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     }
 
     /**
+     *
+     * @param nKeyBehaviors n键Behaviors
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -466,6 +500,8 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     }
 
     /**
+     *
+     * @param virtualMods virtualMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -475,6 +511,8 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     }
 
     /**
+     *
+     * @param firstKeyExplicit first键Explicit
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -484,6 +522,8 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     }
 
     /**
+     *
+     * @param nKeyExplicit n键Explicit
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -493,6 +533,8 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     }
 
     /**
+     *
+     * @param firstModMapKey firstMod映射键
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -502,6 +544,8 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     }
 
     /**
+     *
+     * @param nModMapKeys nMod映射Keys
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -511,6 +555,8 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     }
 
     /**
+     *
+     * @param firstVModMapKey firstVMod映射键
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -520,6 +566,8 @@ public final class GetMap implements TwoWayRequest<GetMapReply> {
     }
 
     /**
+     *
+     * @param nVModMapKeys nVMod映射Keys
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

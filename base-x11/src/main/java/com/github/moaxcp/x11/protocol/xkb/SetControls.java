@@ -167,6 +167,7 @@ public final class SetControls implements OneWayRequest {
   /**
    * 判断是否为AffectInternalRealModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAffectInternalRealModsEnabled(ModMask... maskEnums) {
@@ -184,6 +185,7 @@ public final class SetControls implements OneWayRequest {
   /**
    * 判断是否为InternalRealModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isInternalRealModsEnabled(ModMask... maskEnums) {
@@ -201,6 +203,7 @@ public final class SetControls implements OneWayRequest {
   /**
    * 判断是否为AffectIgnore锁RealModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAffectIgnoreLockRealModsEnabled(ModMask... maskEnums) {
@@ -218,6 +221,7 @@ public final class SetControls implements OneWayRequest {
   /**
    * 判断是否为Ignore锁RealModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isIgnoreLockRealModsEnabled(ModMask... maskEnums) {
@@ -235,6 +239,7 @@ public final class SetControls implements OneWayRequest {
   /**
    * 判断是否为AffectInternalVirtualModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAffectInternalVirtualModsEnabled(VMod... maskEnums) {
@@ -252,6 +257,7 @@ public final class SetControls implements OneWayRequest {
   /**
    * 判断是否为InternalVirtualModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isInternalVirtualModsEnabled(VMod... maskEnums) {
@@ -269,6 +275,7 @@ public final class SetControls implements OneWayRequest {
   /**
    * 判断是否为AffectIgnore锁VirtualModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAffectIgnoreLockVirtualModsEnabled(VMod... maskEnums) {
@@ -286,6 +293,7 @@ public final class SetControls implements OneWayRequest {
   /**
    * 判断是否为Ignore锁VirtualModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isIgnoreLockVirtualModsEnabled(VMod... maskEnums) {
@@ -303,6 +311,7 @@ public final class SetControls implements OneWayRequest {
   /**
    * 判断是否为AccessXOptionsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAccessXOptionsEnabled(AXOption... maskEnums) {
@@ -320,6 +329,7 @@ public final class SetControls implements OneWayRequest {
   /**
    * 判断是否为AffectEnabledControlsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAffectEnabledControlsEnabled(BoolCtrl... maskEnums) {
@@ -337,6 +347,7 @@ public final class SetControls implements OneWayRequest {
   /**
    * 判断是否为EnabledControlsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isEnabledControlsEnabled(BoolCtrl... maskEnums) {
@@ -354,6 +365,7 @@ public final class SetControls implements OneWayRequest {
   /**
    * 判断是否为ChangeControlsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isChangeControlsEnabled(Control... maskEnums) {
@@ -371,6 +383,7 @@ public final class SetControls implements OneWayRequest {
   /**
    * 判断是否为AccessX超时时间MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAccessXTimeoutMaskEnabled(BoolCtrl... maskEnums) {
@@ -388,6 +401,7 @@ public final class SetControls implements OneWayRequest {
   /**
    * 判断是否为AccessX超时时间值列表Enabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAccessXTimeoutValuesEnabled(BoolCtrl... maskEnums) {
@@ -405,6 +419,7 @@ public final class SetControls implements OneWayRequest {
   /**
    * 判断是否为AccessX超时时间OptionsMaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAccessXTimeoutOptionsMaskEnabled(AXOption... maskEnums) {
@@ -422,6 +437,7 @@ public final class SetControls implements OneWayRequest {
   /**
    * 判断是否为AccessX超时时间Options值列表Enabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAccessXTimeoutOptionsValuesEnabled(AXOption... maskEnums) {
@@ -516,6 +532,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 判断是否为AffectInternalRealModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAffectInternalRealModsEnabled(ModMask... maskEnums) {
@@ -533,6 +550,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取affectInternalRealModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder affectInternalRealModsEnable(ModMask... maskEnums) {
@@ -545,6 +563,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取affectInternalRealModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder affectInternalRealModsDisable(ModMask... maskEnums) {
@@ -557,6 +576,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 判断是否为InternalRealModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isInternalRealModsEnabled(ModMask... maskEnums) {
@@ -574,6 +594,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取internalRealModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder internalRealModsEnable(ModMask... maskEnums) {
@@ -586,6 +607,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取internalRealModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder internalRealModsDisable(ModMask... maskEnums) {
@@ -598,6 +620,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 判断是否为AffectIgnore锁RealModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAffectIgnoreLockRealModsEnabled(ModMask... maskEnums) {
@@ -615,6 +638,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取affectIgnore锁RealModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder affectIgnoreLockRealModsEnable(ModMask... maskEnums) {
@@ -627,6 +651,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取affectIgnore锁RealModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder affectIgnoreLockRealModsDisable(ModMask... maskEnums) {
@@ -639,6 +664,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 判断是否为Ignore锁RealModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isIgnoreLockRealModsEnabled(ModMask... maskEnums) {
@@ -656,6 +682,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 忽略锁RealModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder ignoreLockRealModsEnable(ModMask... maskEnums) {
@@ -668,6 +695,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 忽略锁RealModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder ignoreLockRealModsDisable(ModMask... maskEnums) {
@@ -680,6 +708,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 判断是否为AffectInternalVirtualModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAffectInternalVirtualModsEnabled(VMod... maskEnums) {
@@ -697,6 +726,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取affectInternalVirtualModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder affectInternalVirtualModsEnable(VMod... maskEnums) {
@@ -709,6 +739,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取affectInternalVirtualModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder affectInternalVirtualModsDisable(VMod... maskEnums) {
@@ -721,6 +752,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 判断是否为InternalVirtualModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isInternalVirtualModsEnabled(VMod... maskEnums) {
@@ -738,6 +770,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取internalVirtualModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder internalVirtualModsEnable(VMod... maskEnums) {
@@ -750,6 +783,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取internalVirtualModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder internalVirtualModsDisable(VMod... maskEnums) {
@@ -762,6 +796,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 判断是否为AffectIgnore锁VirtualModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAffectIgnoreLockVirtualModsEnabled(VMod... maskEnums) {
@@ -779,6 +814,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取affectIgnore锁VirtualModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder affectIgnoreLockVirtualModsEnable(VMod... maskEnums) {
@@ -791,6 +827,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取affectIgnore锁VirtualModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder affectIgnoreLockVirtualModsDisable(VMod... maskEnums) {
@@ -803,6 +840,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 判断是否为Ignore锁VirtualModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isIgnoreLockVirtualModsEnabled(VMod... maskEnums) {
@@ -820,6 +858,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 忽略锁VirtualModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder ignoreLockVirtualModsEnable(VMod... maskEnums) {
@@ -832,6 +871,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 忽略锁VirtualModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder ignoreLockVirtualModsDisable(VMod... maskEnums) {
@@ -844,6 +884,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 判断是否为AccessXOptionsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAccessXOptionsEnabled(AXOption... maskEnums) {
@@ -861,6 +902,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取accessXOptionsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder accessXOptionsEnable(AXOption... maskEnums) {
@@ -873,6 +915,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取accessXOptionsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder accessXOptionsDisable(AXOption... maskEnums) {
@@ -885,6 +928,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 判断是否为AffectEnabledControlsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAffectEnabledControlsEnabled(BoolCtrl... maskEnums) {
@@ -902,6 +946,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取affectEnabledControlsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder affectEnabledControlsEnable(BoolCtrl... maskEnums) {
@@ -914,6 +959,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取affectEnabledControlsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder affectEnabledControlsDisable(BoolCtrl... maskEnums) {
@@ -926,6 +972,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 判断是否为EnabledControlsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isEnabledControlsEnabled(BoolCtrl... maskEnums) {
@@ -943,6 +990,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取enabledControlsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder enabledControlsEnable(BoolCtrl... maskEnums) {
@@ -955,6 +1003,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取enabledControlsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder enabledControlsDisable(BoolCtrl... maskEnums) {
@@ -967,6 +1016,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 判断是否为ChangeControlsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isChangeControlsEnabled(Control... maskEnums) {
@@ -984,6 +1034,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取changeControlsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder changeControlsEnable(Control... maskEnums) {
@@ -996,6 +1047,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取changeControlsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder changeControlsDisable(Control... maskEnums) {
@@ -1008,6 +1060,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 判断是否为AccessX超时时间MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAccessXTimeoutMaskEnabled(BoolCtrl... maskEnums) {
@@ -1025,6 +1078,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取accessX超时时间MaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder accessXTimeoutMaskEnable(BoolCtrl... maskEnums) {
@@ -1037,6 +1091,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取accessX超时时间MaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder accessXTimeoutMaskDisable(BoolCtrl... maskEnums) {
@@ -1049,6 +1104,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 判断是否为AccessX超时时间值列表Enabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAccessXTimeoutValuesEnabled(BoolCtrl... maskEnums) {
@@ -1066,6 +1122,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取accessX超时时间值列表Enable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder accessXTimeoutValuesEnable(BoolCtrl... maskEnums) {
@@ -1078,6 +1135,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取accessX超时时间值列表Disable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder accessXTimeoutValuesDisable(BoolCtrl... maskEnums) {
@@ -1090,6 +1148,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 判断是否为AccessX超时时间OptionsMaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAccessXTimeoutOptionsMaskEnabled(AXOption... maskEnums) {
@@ -1107,6 +1166,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取accessX超时时间OptionsMaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder accessXTimeoutOptionsMaskEnable(AXOption... maskEnums) {
@@ -1119,6 +1179,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取accessX超时时间OptionsMaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder accessXTimeoutOptionsMaskDisable(AXOption... maskEnums) {
@@ -1131,6 +1192,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 判断是否为AccessX超时时间Options值列表Enabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAccessXTimeoutOptionsValuesEnabled(AXOption... maskEnums) {
@@ -1148,6 +1210,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取accessX超时时间Options值列表Enable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder accessXTimeoutOptionsValuesEnable(AXOption... maskEnums) {
@@ -1160,6 +1223,7 @@ public final class SetControls implements OneWayRequest {
     /**
      * 获取accessX超时时间Options值列表Disable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetControls.SetControlsBuilder accessXTimeoutOptionsValuesDisable(AXOption... maskEnums) {
@@ -1186,6 +1250,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param deviceSpec deviceSpec
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1195,6 +1261,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param affectInternalRealMods affectInternalRealMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1204,6 +1272,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param internalRealMods internalRealMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1213,6 +1283,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param affectIgnoreLockRealMods affectIgnore锁RealMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1222,6 +1294,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param ignoreLockRealMods ignore锁RealMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1231,6 +1305,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param affectInternalVirtualMods affectInternalVirtualMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1240,6 +1316,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param internalVirtualMods internalVirtualMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1249,6 +1327,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param affectIgnoreLockVirtualMods affectIgnore锁VirtualMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1258,6 +1338,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param ignoreLockVirtualMods ignore锁VirtualMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1267,6 +1349,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param mouseKeysDfltBtn 鼠标KeysDfltBtn
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1276,6 +1360,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param groupsWrap groupsWrap
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1285,6 +1371,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param accessXOptions accessXOptions
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1294,6 +1382,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param affectEnabledControls affectEnabledControls
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1303,6 +1393,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param enabledControls enabledControls
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1312,6 +1404,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param changeControls changeControls
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1321,6 +1415,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param repeatDelay repeat延迟
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1330,6 +1426,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param repeatInterval repeat间隔
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1339,6 +1437,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param slowKeysDelay slowKeys延迟
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1348,6 +1448,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param debounceDelay debounce延迟
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1357,6 +1459,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param mouseKeysDelay 鼠标Keys延迟
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1366,6 +1470,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param mouseKeysInterval 鼠标Keys间隔
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1375,6 +1481,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param mouseKeysTimeToMax 鼠标Keys时间To最大值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1384,6 +1492,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param mouseKeysMaxSpeed 鼠标Keys最大值速度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1393,6 +1503,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param mouseKeysCurve 鼠标KeysCurve
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1402,6 +1514,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param accessXTimeout accessX超时时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1411,6 +1525,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param accessXTimeoutMask accessX超时时间Mask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1420,6 +1536,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param accessXTimeoutValues accessX超时时间值列表
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1429,6 +1547,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param accessXTimeoutOptionsMask accessX超时时间OptionsMask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1438,6 +1558,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param accessXTimeoutOptionsValues accessX超时时间Options值列表
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1447,6 +1569,8 @@ public final class SetControls implements OneWayRequest {
     }
 
     /**
+     *
+     * @param perKeyRepeat per键Repeat
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

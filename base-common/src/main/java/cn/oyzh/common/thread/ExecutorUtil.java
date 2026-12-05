@@ -89,6 +89,7 @@ public class ExecutorUtil {
      *
      * @param task  任务
      * @param delay 延迟
+     * @param <V> 泛型类型
      * @return 任务执行结果
      */
     public static <V> ScheduledFuture<V> invoke(Callable<V> task, long delay) {

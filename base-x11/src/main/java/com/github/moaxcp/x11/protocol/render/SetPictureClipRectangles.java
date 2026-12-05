@@ -116,6 +116,8 @@ public final class SetPictureClipRectangles implements OneWayRequest {
     }
 
     /**
+     *
+     * @param picture 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -125,6 +127,8 @@ public final class SetPictureClipRectangles implements OneWayRequest {
     }
 
     /**
+     *
+     * @param clipXOrigin clipX原始值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -134,6 +138,8 @@ public final class SetPictureClipRectangles implements OneWayRequest {
     }
 
     /**
+     *
+     * @param clipYOrigin clipY原始值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -143,6 +149,8 @@ public final class SetPictureClipRectangles implements OneWayRequest {
     }
 
     /**
+     *
+     * @param rectangles 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

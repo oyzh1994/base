@@ -38,7 +38,7 @@ class CppGenerator {
      * @param name possibly full pathname to the file
      * @param ilist included files (as JFile)
      * @param rlist List of records defined within this file
-     * @param outputDirectory
+     * @param outputDirectory 输出目录
      */
     CppGenerator(String name, ArrayList<JFile> ilist, ArrayList<JRecord> rlist,
             File outputDirectory)

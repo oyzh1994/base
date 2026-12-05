@@ -82,6 +82,9 @@ public abstract class ServerCnxn implements Stats, Watcher {
         throws IOException;
 
     /* notify the client the session is closing and close/cleanup socket */
+    /**
+     * 发送Close会话
+     */
     abstract void sendCloseSession();
 
     /**
@@ -105,7 +108,9 @@ public abstract class ServerCnxn implements Stats, Watcher {
      */
     abstract void setSessionId(long sessionId);
 
-    /** auth info for the cnxn, returns an unmodifyable list */
+    /**
+     * auth info for the cnxn, returns an unmodifyable list
+     */
     public List<Id> getAuthInfo() {
         return Collections.unmodifiableList(authInfo);
     }
@@ -462,8 +467,9 @@ public abstract class ServerCnxn implements Stats, Watcher {
 
     /**
      * Print information about the connection.
+     *
      * @param brief iff true prints brief details, otw full detail
-     * @return information about this connection
+     * @param pwriter 打印写入器
      */
     public synchronized void
     dumpConnectionInfo(PrintWriter pwriter, boolean brief) {
@@ -545,7 +551,7 @@ public abstract class ServerCnxn implements Stats, Watcher {
      * clean up the socket related to a command and also make sure we flush the
      * data before we do that
      *
-     * @param pwriter
+     * @param pwriter 打印写入器
      *            the pwriter for a command socket
      */
     public void cleanupWriterSocket(PrintWriter pwriter) {

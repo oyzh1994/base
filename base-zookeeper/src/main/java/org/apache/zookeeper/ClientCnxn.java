@@ -282,7 +282,15 @@ public class ClientCnxn {
 
         WatchDeregistration watchDeregistration;
 
-        /** Convenience ctor */
+        /**
+         * Convenience ctor
+         *
+         * @param requestHeader 请求头信息
+         * @param replyHeader reply头信息
+         * @param request 请求
+         * @param response 响应
+         * @param watchRegistration watchRegistration
+         */
         Packet(RequestHeader requestHeader, ReplyHeader replyHeader,
                Record request, Record response,
                WatchRegistration watchRegistration) {
@@ -363,16 +371,16 @@ public class ClientCnxn {
      * subsequent to construction.
      *
      * @param chrootPath - the chroot of this client. Should be removed from this Class in ZOOKEEPER-838
-     * @param hostProvider
+     * @param hostProvider 主机Provider
      *                the list of ZooKeeper servers to connect to
-     * @param sessionTimeout
+     * @param sessionTimeout 会话超时时间
      *                the timeout for connections.
-     * @param zooKeeper
+     * @param zooKeeper zooKeeper
      *                the zookeeper object that this connection is related to.
      * @param watcher watcher for this connection
-     * @param clientCnxnSocket
+     * @param clientCnxnSocket 客户端连接Socket
      *                the socket implementation used (e.g. NIO/Netty)
-     * @param canBeReadOnly
+     * @param canBeReadOnly canBe读取Only
      *                whether the connection is allowed to go to read-only
      *                mode in case of partitioning
      * @throws IOException
@@ -390,18 +398,18 @@ public class ClientCnxn {
      * subsequent to construction.
      *
      * @param chrootPath - the chroot of this client. Should be removed from this Class in ZOOKEEPER-838
-     * @param hostProvider
+     * @param hostProvider 主机Provider
      *                the list of ZooKeeper servers to connect to
-     * @param sessionTimeout
+     * @param sessionTimeout 会话超时时间
      *                the timeout for connections.
-     * @param zooKeeper
+     * @param zooKeeper zooKeeper
      *                the zookeeper object that this connection is related to.
      * @param watcher watcher for this connection
-     * @param clientCnxnSocket
+     * @param clientCnxnSocket 客户端连接Socket
      *                the socket implementation used (e.g. NIO/Netty)
      * @param sessionId session id if re-establishing session
      * @param sessionPasswd session passwd if re-establishing session
-     * @param canBeReadOnly
+     * @param canBeReadOnly canBe读取Only
      *                whether the connection is allowed to go to read-only
      *                mode in case of partitioning
      * @throws IOException
@@ -456,6 +464,8 @@ public class ClientCnxn {
      * Guard against creating "-EventThread-EventThread-EventThread-..." thread
      * names when ZooKeeper object is being created from within a watcher.
      * See ZOOKEEPER-795 for details.
+     *
+     * @param suffix 后缀
      */
     private static String makeThreadName(String suffix) {
         String name = Thread.currentThread().getName().
@@ -1518,10 +1528,10 @@ public class ClientCnxn {
          * Callback invoked by the ClientCnxnSocket once a connection has been
          * established.
          *
-         * @param _negotiatedSessionTimeout
-         * @param _sessionId
-         * @param _sessionPasswd
-         * @param isRO
+         * @param _negotiatedSessionTimeout negotiated会话超时时间
+         * @param _sessionId 会话标识
+         * @param _sessionPasswd 会话Passwd
+         * @param isRO isRO
          * @throws IOException
          */
         void onConnected(int _negotiatedSessionTimeout, long _sessionId,
@@ -1669,6 +1679,11 @@ public class ClientCnxn {
     /*
      * getXid() is called externally by ClientCnxnNIO::doIO() when packets are sent from the outgoingQueue to
      * the server. Thus, getXid() must be public.
+     */
+    /**
+     * 获取Xid
+     *
+     * @return 获取到的Xid
      */
     synchronized public int getXid() {
         return xid++;

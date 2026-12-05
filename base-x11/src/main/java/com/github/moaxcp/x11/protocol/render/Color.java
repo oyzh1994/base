@@ -82,6 +82,8 @@ public final class Color implements XStruct {
     }
 
     /**
+     *
+     * @param red 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -91,6 +93,8 @@ public final class Color implements XStruct {
     }
 
     /**
+     *
+     * @param green 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -100,6 +104,8 @@ public final class Color implements XStruct {
     }
 
     /**
+     *
+     * @param blue 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -109,6 +115,8 @@ public final class Color implements XStruct {
     }
 
     /**
+     *
+     * @param alpha 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

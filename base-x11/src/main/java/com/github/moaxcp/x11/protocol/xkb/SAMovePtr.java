@@ -53,6 +53,7 @@ public final class SAMovePtr implements ActionUnion, XStruct {
   /**
    * 判断是否为FlagsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isFlagsEnabled(SAMovePtrFlag... maskEnums) {
@@ -121,6 +122,7 @@ public final class SAMovePtr implements ActionUnion, XStruct {
     /**
      * 判断是否为FlagsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isFlagsEnabled(SAMovePtrFlag... maskEnums) {
@@ -138,6 +140,7 @@ public final class SAMovePtr implements ActionUnion, XStruct {
     /**
      * 获取flagsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SAMovePtr.SAMovePtrBuilder flagsEnable(SAMovePtrFlag... maskEnums) {
@@ -150,6 +153,7 @@ public final class SAMovePtr implements ActionUnion, XStruct {
     /**
      * 获取flagsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SAMovePtr.SAMovePtrBuilder flagsDisable(SAMovePtrFlag... maskEnums) {
@@ -176,6 +180,8 @@ public final class SAMovePtr implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param flags 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -185,6 +191,8 @@ public final class SAMovePtr implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param xHigh xHigh
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -194,6 +202,8 @@ public final class SAMovePtr implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param xLow xLow
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -203,6 +213,8 @@ public final class SAMovePtr implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param yHigh yHigh
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -212,6 +224,8 @@ public final class SAMovePtr implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param yLow yLow
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

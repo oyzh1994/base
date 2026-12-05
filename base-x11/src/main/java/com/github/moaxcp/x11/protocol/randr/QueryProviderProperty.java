@@ -95,6 +95,8 @@ public final class QueryProviderProperty implements TwoWayRequest<QueryProviderP
     }
 
     /**
+     *
+     * @param provider 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -104,6 +106,8 @@ public final class QueryProviderProperty implements TwoWayRequest<QueryProviderP
     }
 
     /**
+     *
+     * @param property 属性
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

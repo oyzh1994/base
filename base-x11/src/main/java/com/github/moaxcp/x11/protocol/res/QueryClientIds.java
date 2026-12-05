@@ -102,6 +102,8 @@ public final class QueryClientIds implements TwoWayRequest<QueryClientIdsReply> 
     }
 
     /**
+     *
+     * @param specs 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

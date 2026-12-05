@@ -78,6 +78,7 @@ public final class SetScreenConfig implements TwoWayRequest<SetScreenConfigReply
   /**
    * 判断是否为RotationEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isRotationEnabled(Rotation... maskEnums) {
@@ -124,6 +125,7 @@ public final class SetScreenConfig implements TwoWayRequest<SetScreenConfigReply
     /**
      * 判断是否为RotationEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isRotationEnabled(Rotation... maskEnums) {
@@ -141,6 +143,7 @@ public final class SetScreenConfig implements TwoWayRequest<SetScreenConfigReply
     /**
      * 获取rotationEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetScreenConfig.SetScreenConfigBuilder rotationEnable(Rotation... maskEnums) {
@@ -153,6 +156,7 @@ public final class SetScreenConfig implements TwoWayRequest<SetScreenConfigReply
     /**
      * 获取rotationDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetScreenConfig.SetScreenConfigBuilder rotationDisable(Rotation... maskEnums) {
@@ -179,6 +183,8 @@ public final class SetScreenConfig implements TwoWayRequest<SetScreenConfigReply
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -188,6 +194,8 @@ public final class SetScreenConfig implements TwoWayRequest<SetScreenConfigReply
     }
 
     /**
+     *
+     * @param timestamp 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -197,6 +205,8 @@ public final class SetScreenConfig implements TwoWayRequest<SetScreenConfigReply
     }
 
     /**
+     *
+     * @param configTimestamp 配置Timestamp
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -206,6 +216,8 @@ public final class SetScreenConfig implements TwoWayRequest<SetScreenConfigReply
     }
 
     /**
+     *
+     * @param sizeID 大小标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -215,6 +227,8 @@ public final class SetScreenConfig implements TwoWayRequest<SetScreenConfigReply
     }
 
     /**
+     *
+     * @param rotation 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -224,6 +238,8 @@ public final class SetScreenConfig implements TwoWayRequest<SetScreenConfigReply
     }
 
     /**
+     *
+     * @param rate 比率
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

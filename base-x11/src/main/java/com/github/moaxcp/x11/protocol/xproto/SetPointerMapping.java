@@ -92,6 +92,8 @@ public final class SetPointerMapping implements TwoWayRequest<SetPointerMappingR
     }
 
     /**
+     *
+     * @param map 映射
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

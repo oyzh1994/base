@@ -94,6 +94,8 @@ public final class AllocColorCellsReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -103,6 +105,8 @@ public final class AllocColorCellsReply implements XReply {
     }
 
     /**
+     *
+     * @param pixels 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -115,6 +119,8 @@ public final class AllocColorCellsReply implements XReply {
     }
 
     /**
+     *
+     * @param masks 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

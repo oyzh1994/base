@@ -79,6 +79,7 @@ public final class CompatMapNotifyEvent implements XEvent {
   /**
    * 判断是否为ChangedGroupsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isChangedGroupsEnabled(SetOfGroup... maskEnums) {
@@ -133,6 +134,7 @@ public final class CompatMapNotifyEvent implements XEvent {
     /**
      * 判断是否为ChangedGroupsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isChangedGroupsEnabled(SetOfGroup... maskEnums) {
@@ -150,6 +152,7 @@ public final class CompatMapNotifyEvent implements XEvent {
     /**
      * 获取changedGroupsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public CompatMapNotifyEvent.CompatMapNotifyEventBuilder changedGroupsEnable(SetOfGroup... maskEnums) {
@@ -162,6 +165,7 @@ public final class CompatMapNotifyEvent implements XEvent {
     /**
      * 获取changedGroupsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public CompatMapNotifyEvent.CompatMapNotifyEventBuilder changedGroupsDisable(SetOfGroup... maskEnums) {
@@ -188,6 +192,8 @@ public final class CompatMapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -197,6 +203,8 @@ public final class CompatMapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -206,6 +214,8 @@ public final class CompatMapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param xkbType xkb类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -215,6 +225,8 @@ public final class CompatMapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -224,6 +236,8 @@ public final class CompatMapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -233,6 +247,8 @@ public final class CompatMapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param deviceID device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -242,6 +258,8 @@ public final class CompatMapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param changedGroups changedGroups
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -251,6 +269,8 @@ public final class CompatMapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstSI firstSI
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -260,6 +280,8 @@ public final class CompatMapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param nSI nSI
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -269,6 +291,8 @@ public final class CompatMapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param nTotalSI n总数SI
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

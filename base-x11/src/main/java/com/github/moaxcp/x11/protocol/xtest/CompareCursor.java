@@ -95,6 +95,8 @@ public final class CompareCursor implements TwoWayRequest<CompareCursorReply> {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -104,6 +106,8 @@ public final class CompareCursor implements TwoWayRequest<CompareCursorReply> {
     }
 
     /**
+     *
+     * @param cursor 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

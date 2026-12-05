@@ -23,7 +23,9 @@ package org.apache.jute.compiler;
  */
 public class JLong extends JType {
     
-    /** Creates a new instance of JLong */
+    /**
+     * Creates a new instance of JLong
+     */
     public JLong() {
         super("int64_t", "int64_t", "long", "long", "Long", "Long", "long", "toLong");
     }

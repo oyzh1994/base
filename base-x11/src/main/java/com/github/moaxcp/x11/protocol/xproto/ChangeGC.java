@@ -259,6 +259,7 @@ public final class ChangeGC implements OneWayRequest {
   /**
    * 判断是否为值MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isValueMaskEnabled(Gc... maskEnums) {
@@ -354,6 +355,7 @@ public final class ChangeGC implements OneWayRequest {
     /**
      * 判断是否为值MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isValueMaskEnabled(Gc... maskEnums) {
@@ -371,6 +373,7 @@ public final class ChangeGC implements OneWayRequest {
     /**
      * 获取值MaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     private ChangeGC.ChangeGCBuilder valueMaskEnable(Gc... maskEnums) {
@@ -383,6 +386,7 @@ public final class ChangeGC implements OneWayRequest {
     /**
      * 获取值MaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     private ChangeGC.ChangeGCBuilder valueMaskDisable(Gc... maskEnums) {
@@ -781,6 +785,8 @@ public final class ChangeGC implements OneWayRequest {
     }
 
     /**
+     *
+     * @param gc 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -127,6 +127,8 @@ public final class QueryInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param state 状态
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -136,6 +138,8 @@ public final class QueryInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -145,6 +149,8 @@ public final class QueryInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param saverWindow saver窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -154,6 +160,8 @@ public final class QueryInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param msUntilServer msUntil服务端
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -163,6 +171,8 @@ public final class QueryInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param msSinceUserInput msSince用户输入
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -172,6 +182,8 @@ public final class QueryInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param eventMask 事件Mask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

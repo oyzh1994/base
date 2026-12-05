@@ -79,6 +79,8 @@ public final class Suspend implements OneWayRequest {
     }
 
     /**
+     *
+     * @param suspend 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

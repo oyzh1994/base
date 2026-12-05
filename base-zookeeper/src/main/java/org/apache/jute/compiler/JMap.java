@@ -53,7 +53,12 @@ public class JMap extends JCompType {
     private JType mKey;
     private JType mValue;
     
-    /** Creates a new instance of JMap */
+    /**
+     * Creates a new instance of JMap
+     *
+     * @param t1 参数
+     * @param t2 参数
+     */
     public JMap(JType t1, JType t2) {
         super("#error", " ::std::map<"+t1.getCppType()+","+t2.getCppType()+">",
                 "System.Collections.Generic.SortedDictionary<string, string>", "java.util.TreeMap", "Map", "System.Collections.Generic.SortedDictionary<string, string>", "java.util.TreeMap");

@@ -105,6 +105,8 @@ public final class NotifyMSC implements OneWayRequest {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -114,6 +116,8 @@ public final class NotifyMSC implements OneWayRequest {
     }
 
     /**
+     *
+     * @param serial 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -123,6 +127,8 @@ public final class NotifyMSC implements OneWayRequest {
     }
 
     /**
+     *
+     * @param targetMsc 目标Msc
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -132,6 +138,8 @@ public final class NotifyMSC implements OneWayRequest {
     }
 
     /**
+     *
+     * @param divisor 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -141,6 +149,8 @@ public final class NotifyMSC implements OneWayRequest {
     }
 
     /**
+     *
+     * @param remainder 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

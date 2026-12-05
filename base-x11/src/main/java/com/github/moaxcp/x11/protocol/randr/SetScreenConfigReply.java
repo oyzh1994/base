@@ -144,6 +144,8 @@ public final class SetScreenConfigReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -153,6 +155,8 @@ public final class SetScreenConfigReply implements XReply {
     }
 
     /**
+     *
+     * @param newTimestamp newTimestamp
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -162,6 +166,8 @@ public final class SetScreenConfigReply implements XReply {
     }
 
     /**
+     *
+     * @param configTimestamp 配置Timestamp
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -171,6 +177,8 @@ public final class SetScreenConfigReply implements XReply {
     }
 
     /**
+     *
+     * @param root 根
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

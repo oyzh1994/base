@@ -97,6 +97,8 @@ public final class Initialize implements TwoWayRequest<InitializeReply> {
     }
 
     /**
+     *
+     * @param desiredMajorVersion desiredMajor版本
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -106,6 +108,8 @@ public final class Initialize implements TwoWayRequest<InitializeReply> {
     }
 
     /**
+     *
+     * @param desiredMinorVersion desiredMinor版本
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

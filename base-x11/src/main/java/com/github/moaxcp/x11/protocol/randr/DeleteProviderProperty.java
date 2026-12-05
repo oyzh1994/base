@@ -85,6 +85,8 @@ public final class DeleteProviderProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param provider 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -94,6 +96,8 @@ public final class DeleteProviderProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param property 属性
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

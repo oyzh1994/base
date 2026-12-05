@@ -97,6 +97,7 @@ public final class GetScreenInfoReply implements XReply {
   /**
    * 判断是否为RotationsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isRotationsEnabled(Rotation... maskEnums) {
@@ -114,6 +115,7 @@ public final class GetScreenInfoReply implements XReply {
   /**
    * 判断是否为RotationEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isRotationEnabled(Rotation... maskEnums) {
@@ -170,6 +172,7 @@ public final class GetScreenInfoReply implements XReply {
     /**
      * 判断是否为RotationsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isRotationsEnabled(Rotation... maskEnums) {
@@ -187,6 +190,7 @@ public final class GetScreenInfoReply implements XReply {
     /**
      * 获取rotationsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetScreenInfoReply.GetScreenInfoReplyBuilder rotationsEnable(Rotation... maskEnums) {
@@ -199,6 +203,7 @@ public final class GetScreenInfoReply implements XReply {
     /**
      * 获取rotationsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetScreenInfoReply.GetScreenInfoReplyBuilder rotationsDisable(Rotation... maskEnums) {
@@ -211,6 +216,7 @@ public final class GetScreenInfoReply implements XReply {
     /**
      * 判断是否为RotationEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isRotationEnabled(Rotation... maskEnums) {
@@ -228,6 +234,7 @@ public final class GetScreenInfoReply implements XReply {
     /**
      * 获取rotationEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetScreenInfoReply.GetScreenInfoReplyBuilder rotationEnable(Rotation... maskEnums) {
@@ -240,6 +247,7 @@ public final class GetScreenInfoReply implements XReply {
     /**
      * 获取rotationDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetScreenInfoReply.GetScreenInfoReplyBuilder rotationDisable(Rotation... maskEnums) {
@@ -266,6 +274,8 @@ public final class GetScreenInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param rotations 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -275,6 +285,8 @@ public final class GetScreenInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -284,6 +296,8 @@ public final class GetScreenInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param root 根
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -293,6 +307,8 @@ public final class GetScreenInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param timestamp 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -302,6 +318,8 @@ public final class GetScreenInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param configTimestamp 配置Timestamp
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -311,6 +329,8 @@ public final class GetScreenInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param sizeID 大小标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -320,6 +340,8 @@ public final class GetScreenInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param rotation 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -329,6 +351,8 @@ public final class GetScreenInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param rate 比率
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -338,6 +362,8 @@ public final class GetScreenInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param nInfo n信息
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -347,6 +373,8 @@ public final class GetScreenInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param sizes 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -359,6 +387,8 @@ public final class GetScreenInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param rates 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

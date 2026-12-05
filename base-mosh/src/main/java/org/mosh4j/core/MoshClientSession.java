@@ -98,6 +98,8 @@ public class MoshClientSession {
     /**
      * Apply a diff received from the server. The diff contains a serialized
      * HostBuffers.HostMessage protobuf with HostBytes, ResizeMessage, EchoAck.
+     *
+     * @param diff 参数
      */
     private byte[] applyHostDiff(byte[] diff) {
         if (diff == null || diff.length == 0) {
@@ -143,6 +145,8 @@ public class MoshClientSession {
     /**
      * Send user input (keystrokes) to the server. Wraps in ClientBuffers.UserMessage,
      * then in a TransportBuffers.Instruction, fragments with zlib, and sends.
+     *
+     * @param keys 参数
      */
     public void sendUserInput(byte[] keys) {
         if (keys == null || keys.length == 0) return;
@@ -161,6 +165,9 @@ public class MoshClientSession {
 
     /**
      * Send a resize notification to the server.
+     *
+     * @param width 宽度
+     * @param height 高度
      */
     public void sendResize(int width, int height) {
         Userinput.ResizeMessage resizeMsg = Userinput.ResizeMessage.newBuilder()

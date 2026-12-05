@@ -127,6 +127,8 @@ public final class GetProviderProperty implements TwoWayRequest<GetProviderPrope
     }
 
     /**
+     *
+     * @param provider 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -136,6 +138,8 @@ public final class GetProviderProperty implements TwoWayRequest<GetProviderPrope
     }
 
     /**
+     *
+     * @param property 属性
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -145,6 +149,8 @@ public final class GetProviderProperty implements TwoWayRequest<GetProviderPrope
     }
 
     /**
+     *
+     * @param type 类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -154,6 +160,8 @@ public final class GetProviderProperty implements TwoWayRequest<GetProviderPrope
     }
 
     /**
+     *
+     * @param longOffset long偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -163,6 +171,8 @@ public final class GetProviderProperty implements TwoWayRequest<GetProviderPrope
     }
 
     /**
+     *
+     * @param longLength long长度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -172,6 +182,8 @@ public final class GetProviderProperty implements TwoWayRequest<GetProviderPrope
     }
 
     /**
+     *
+     * @param delete 删除
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -181,6 +193,8 @@ public final class GetProviderProperty implements TwoWayRequest<GetProviderPrope
     }
 
     /**
+     *
+     * @param pending 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

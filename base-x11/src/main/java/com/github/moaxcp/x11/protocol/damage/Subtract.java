@@ -91,6 +91,8 @@ public final class Subtract implements OneWayRequest {
     }
 
     /**
+     *
+     * @param damage 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -100,6 +102,8 @@ public final class Subtract implements OneWayRequest {
     }
 
     /**
+     *
+     * @param repair 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -109,6 +113,8 @@ public final class Subtract implements OneWayRequest {
     }
 
     /**
+     *
+     * @param parts 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

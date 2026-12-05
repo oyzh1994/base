@@ -85,7 +85,8 @@ public class SyncRequestProcessor extends ZooKeeperCriticalThread implements
     /**
      * used by tests to check for changing
      * snapcounts
-     * @param count
+     *
+     * @param count 数量
      */
     public static void setSnapCount(int count) {
         snapCount = count;
@@ -93,6 +94,7 @@ public class SyncRequestProcessor extends ZooKeeperCriticalThread implements
 
     /**
      * used by tests to get the snapcount
+     *
      * @return the snapcount
      */
     public static int getSnapCount() {

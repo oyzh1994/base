@@ -64,6 +64,7 @@ public class Observer extends Learner{
 
     /**
      * the main method called by the observer to observe the leader
+     *
      * @throws Exception
      */
     void observeLeader() throws Exception {
@@ -102,7 +103,8 @@ public class Observer extends Learner{
 
     /**
      * Controls the response of an observer to the receipt of a quorumpacket
-     * @param qp
+     *
+     * @param qp 参数
      * @throws Exception
      */
     protected void processPacket(QuorumPacket qp) throws Exception{

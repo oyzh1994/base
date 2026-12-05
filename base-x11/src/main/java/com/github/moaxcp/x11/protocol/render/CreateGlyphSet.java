@@ -85,6 +85,8 @@ public final class CreateGlyphSet implements OneWayRequest {
     }
 
     /**
+     *
+     * @param gsid 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -94,6 +96,8 @@ public final class CreateGlyphSet implements OneWayRequest {
     }
 
     /**
+     *
+     * @param format 格式
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

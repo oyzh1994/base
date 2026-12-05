@@ -70,6 +70,8 @@ public final class KeyAlias implements XStruct {
     }
 
     /**
+     *
+     * @param real 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -82,6 +84,8 @@ public final class KeyAlias implements XStruct {
     }
 
     /**
+     *
+     * @param alias 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

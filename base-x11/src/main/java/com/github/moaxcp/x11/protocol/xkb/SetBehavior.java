@@ -72,6 +72,8 @@ public final class SetBehavior implements XStruct {
     }
 
     /**
+     *
+     * @param keycode 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -81,6 +83,8 @@ public final class SetBehavior implements XStruct {
     }
 
     /**
+     *
+     * @param behavior 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

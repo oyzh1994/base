@@ -39,6 +39,7 @@ public class FourLetterWordMain {
     private static final int DEFAULT_SOCKET_TIMEOUT = 5000;
     /**
      * Send the 4letterword
+     *
      * @param host the destination host
      * @param port the destination port
      * @param cmd the 4letterword
@@ -53,6 +54,7 @@ public class FourLetterWordMain {
 
     /**
      * Send the 4letterword
+     *
      * @param host the destination host
      * @param port the destination port
      * @param cmd the 4letterword
@@ -68,6 +70,7 @@ public class FourLetterWordMain {
 
     /**
      * Send the 4letterword
+     *
      * @param host the destination host
      * @param port the destination port
      * @param cmd the 4letterword

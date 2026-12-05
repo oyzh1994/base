@@ -79,6 +79,8 @@ public final class DeletePointerBarrier implements OneWayRequest {
     }
 
     /**
+     *
+     * @param barrier 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

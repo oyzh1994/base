@@ -63,6 +63,7 @@ public final class StoreNamedColor implements OneWayRequest {
   /**
    * 判断是否为FlagsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isFlagsEnabled(ColorFlag... maskEnums) {
@@ -105,6 +106,7 @@ public final class StoreNamedColor implements OneWayRequest {
     /**
      * 判断是否为FlagsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isFlagsEnabled(ColorFlag... maskEnums) {
@@ -122,6 +124,7 @@ public final class StoreNamedColor implements OneWayRequest {
     /**
      * 获取flagsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StoreNamedColor.StoreNamedColorBuilder flagsEnable(ColorFlag... maskEnums) {
@@ -134,6 +137,7 @@ public final class StoreNamedColor implements OneWayRequest {
     /**
      * 获取flagsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StoreNamedColor.StoreNamedColorBuilder flagsDisable(ColorFlag... maskEnums) {
@@ -160,6 +164,8 @@ public final class StoreNamedColor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param flags 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -169,6 +175,8 @@ public final class StoreNamedColor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param cmap 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -178,6 +186,8 @@ public final class StoreNamedColor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param pixel 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -187,6 +197,8 @@ public final class StoreNamedColor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param name 名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

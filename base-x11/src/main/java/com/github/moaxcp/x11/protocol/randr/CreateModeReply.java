@@ -77,6 +77,8 @@ public final class CreateModeReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -86,6 +88,8 @@ public final class CreateModeReply implements XReply {
     }
 
     /**
+     *
+     * @param mode 模式
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

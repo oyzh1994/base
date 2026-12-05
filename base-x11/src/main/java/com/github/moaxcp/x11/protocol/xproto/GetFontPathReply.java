@@ -93,6 +93,8 @@ public final class GetFontPathReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -102,6 +104,8 @@ public final class GetFontPathReply implements XReply {
     }
 
     /**
+     *
+     * @param path 路径
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

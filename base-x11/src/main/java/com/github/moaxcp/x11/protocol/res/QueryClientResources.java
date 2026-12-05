@@ -89,6 +89,8 @@ public final class QueryClientResources implements TwoWayRequest<QueryClientReso
     }
 
     /**
+     *
+     * @param xid 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

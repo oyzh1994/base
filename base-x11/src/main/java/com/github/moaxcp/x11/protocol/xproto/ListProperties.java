@@ -89,6 +89,8 @@ public final class ListProperties implements TwoWayRequest<ListPropertiesReply> 
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -221,6 +221,8 @@ public final class CompressedJarLauncher {
 
     /**
      * 读取并校验 payload 分块长度；旧格式没有分块信息时按单个 XZ 流处理。
+     *
+     * @param manifest 参数
      */
     private static List<Long> parseChunkSizes(Manifest manifest) {
         String value = manifest.getMainAttributes().getValue("Payload-Chunk-Sizes");
@@ -240,6 +242,8 @@ public final class CompressedJarLauncher {
 
     /**
      * 读取预期依赖数量；旧格式没有该属性时仅校验依赖 ID 是否连续。
+     *
+     * @param manifest 参数
      */
     private static int parseDependencyCount(Manifest manifest) {
         String value = manifest.getMainAttributes().getValue("Dependency-Count");
@@ -258,6 +262,8 @@ public final class CompressedJarLauncher {
      * <p>
      * 用户标识会散列为稳定目录名，因此不同系统用户即使运行完全相同的 JAR，
      * 也不会共享或覆盖彼此无权访问的缓存；同一用户仍可跨进程复用缓存。
+     *
+     * @param launcherSha256 launcherSha256
      */
     private static Path cacheDirectory(String launcherSha256) throws Exception {
         String configured = System.getProperty(CACHE_DIRECTORY_PROPERTY);
@@ -308,6 +314,8 @@ public final class CompressedJarLauncher {
 
     /**
      * 判断条目是否属于 HYBRID 模式的直接存储扩展名；未知、类文件和普通文本仍使用 DEFLATE。
+     *
+     * @param name 名称
      */
     private static boolean isHybridStoredEntry(String name) {
         int separator = Math.max(name.lastIndexOf('/'), name.lastIndexOf('\\'));
@@ -321,6 +329,16 @@ public final class CompressedJarLauncher {
 
     /**
      * 使用文件锁准备缓存；只有完整重建成功后才写入校验标记。
+     *
+     * @param launcherJar launcherJar
+     * @param cache 缓存
+     * @param payloadEntry 负载条目
+     * @param launcherSha256 launcherSha256
+     * @param payloadSha256 负载Sha256
+     * @param applicationSha256 applicationSha256
+     * @param payloadChunkSizes 负载数据块Sizes
+     * @param dependencyCount dependency数量
+     * @param cacheMode 缓存模式
      */
     private static void prepareCache(Path launcherJar, Path cache, String payloadEntry, String launcherSha256,
                                      String payloadSha256, String applicationSha256,
@@ -348,6 +366,8 @@ public final class CompressedJarLauncher {
 
     /**
      * 创建仅当前用户可访问的缓存目录；非 POSIX 文件系统使用其默认访问控制。
+     *
+     * @param directory 目录
      */
     private static void createPrivateDirectories(Path directory) throws IOException {
         Files.createDirectories(directory);
@@ -362,6 +382,12 @@ public final class CompressedJarLauncher {
 
     /**
      * 检查缓存标记和必要文件，防止使用不完整或旧版本缓存。
+     *
+     * @param cache 缓存
+     * @param launcherSha256 launcherSha256
+     * @param payloadSha256 负载Sha256
+     * @param applicationSha256 applicationSha256
+     * @param cacheMode 缓存模式
      */
     private static boolean isCacheValid(Path cache, String launcherSha256, String payloadSha256,
                                         String applicationSha256, CacheMode cacheMode) throws Exception {
@@ -459,6 +485,13 @@ public final class CompressedJarLauncher {
      * <p>
      * 每段都是独立 XZ 流。读取线程只保留尚未处理的压缩分块，
      * 解压线程每完成一个依赖 JAR 就立即交给重建线程，避免累计完整解压数据。
+     *
+     * @param launcher 参数
+     * @param payloadEntryName 负载条目名称
+     * @param payloadChunkSizes 负载数据块Sizes
+     * @param dependencyCount dependency数量
+     * @param cache 缓存
+     * @param cacheMode 缓存模式
      */
     private static void unpackPayload(JarFile launcher, String payloadEntryName, List<Long> payloadChunkSizes,
                                       int dependencyCount, Path cache, CacheMode cacheMode) throws Exception {
@@ -513,6 +546,9 @@ public final class CompressedJarLauncher {
 
     /**
      * 校验所有依赖 ID 连续且数量与 Manifest 一致，避免部分 payload 被误认为完整缓存。
+     *
+     * @param dependencies 参数
+     * @param expectedCount expected数量
      */
     private static void validateDependencies(Map<Integer, String> dependencies, int expectedCount) throws IOException {
         if (expectedCount >= 0 && dependencies.size() != expectedCount) {
@@ -527,6 +563,9 @@ public final class CompressedJarLauncher {
 
     /**
      * 校验 Manifest 分块长度总和，防止截断、重复或伪造的 payload 布局进入缓存。
+     *
+     * @param chunkSizes 数据块Sizes
+     * @param payloadSize 负载大小
      */
     private static void validateChunkSizes(List<Long> chunkSizes, long payloadSize) throws IOException {
         if (payloadSize < 0 || (chunkSizes.size() == 1 && chunkSizes.get(0) < 0)) {
@@ -546,6 +585,10 @@ public final class CompressedJarLauncher {
 
     /**
      * 按 Manifest 长度读取一个独立 XZ 块，避免把整个 payload 同时载入内存。
+     *
+     * @param payload 负载
+     * @param declaredSize declared大小
+     * @param totalSize 总数大小
      */
     private static byte[] readChunk(InputStream payload, long declaredSize, long totalSize) throws IOException {
         if (declaredSize < 0) {
@@ -565,6 +608,12 @@ public final class CompressedJarLauncher {
      * 解压一个独立 XZ 块，并直接流式写入应用或依赖 JAR。
      * <p>
      * 不再把整个 JAR 的条目收集到内存队列中，单个超大资源也只使用固定大小的复制缓冲区。
+     *
+     * @param compressedChunk compressed数据块
+     * @param cache 缓存
+     * @param dependencies 参数
+     * @param applicationPayloadSeen application负载Seen
+     * @param cacheMode 缓存模式
      */
     private static void unpackChunk(byte[] compressedChunk, Path cache, Map<Integer, String> dependencies,
                                     AtomicBoolean applicationPayloadSeen, CacheMode cacheMode) throws Exception {
@@ -638,6 +687,8 @@ public final class CompressedJarLauncher {
 
     /**
      * 取消尚未执行或仍在执行的任务，保证异常路径能够尽快释放线程。
+     *
+     * @param jobs 参数
      */
     private static void cancelJobs(Iterable<? extends Future<?>> jobs) {
         for (Future<?> job : jobs) {
@@ -661,6 +712,9 @@ public final class CompressedJarLauncher {
 
     /**
      * 使用工作线程私有的大缓冲区复制 ZIP 条目，减少首次缓存重建时的系统调用。
+     *
+     * @param input 输入
+     * @param output 输出
      */
     private static void copy(InputStream input, OutputStream output) throws IOException {
         byte[] buffer = COPY_BUFFERS.get();
@@ -724,6 +778,10 @@ public final class CompressedJarLauncher {
         /**
          * STORED 条目必须在写入前提供长度和 CRC。正常 payload 已保存元数据；
          * 旧格式元数据不完整时先流式写入临时文件，避免占用大块堆内存。
+         *
+         * @param name 名称
+         * @param sourceEntry 来源条目
+         * @param input 输入
          */
         private void addStored(String name, ZipEntry sourceEntry, InputStream input) throws IOException {
             long size = sourceEntry.getSize();
@@ -799,6 +857,9 @@ public final class CompressedJarLauncher {
 
     /**
      * 生成 Manifest 路径 JAR，避免把完整依赖列表写入子进程命令行。
+     *
+     * @param cache 缓存
+     * @param dependencies 参数
      */
     private static void writeClasspathJar(Path cache, Iterable<String> dependencies) throws Exception {
         StringBuilder classPath = new StringBuilder(new URI(null, null, APPLICATION_JAR, null).toASCIIString());
@@ -858,6 +919,12 @@ public final class CompressedJarLauncher {
     /**
      * 启动实际应用；AOT 开启时优先使用 AOT 缓存（Java 24+），否则回退 AppCDS
      * （Java 10+）。两者都不可用时直接使用当前 JVM。
+     *
+     * @param cache 缓存
+     * @param startClass start类
+     * @param args 参数
+     * @param applicationIdentity applicationIdentity
+     * @param applicationId application标识
      */
     private static int launch(Path cache, String startClass, String[] args, String applicationIdentity,
                               String applicationId) throws Exception {
@@ -878,6 +945,12 @@ public final class CompressedJarLauncher {
 
     /**
      * 在独立子 JVM 中启动应用，退出后执行缓存收尾（训练归档）。
+     *
+     * @param cache 缓存
+     * @param startClass start类
+     * @param args 参数
+     * @param jvmArguments jvmArguments
+     * @param onComplete onComplete
      */
     private static int launchChild(Path cache, String startClass, String[] args,
                                    List<String> jvmArguments, Runnable onComplete) throws Exception {
@@ -896,6 +969,10 @@ public final class CompressedJarLauncher {
 
     /**
      * AOT 未启用时直接在当前 JVM 加载应用，避免额外启动 java 子进程。
+     *
+     * @param cache 缓存
+     * @param startClass start类
+     * @param args 参数
      */
     private static void launchInProcess(Path cache, String startClass, String[] args) throws Exception {
         List<URL> urls = new ArrayList<>();

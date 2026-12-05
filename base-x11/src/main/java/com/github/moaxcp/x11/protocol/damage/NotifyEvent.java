@@ -145,6 +145,8 @@ public final class NotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -154,6 +156,8 @@ public final class NotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -163,6 +167,8 @@ public final class NotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -172,6 +178,8 @@ public final class NotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param drawable 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -181,6 +189,8 @@ public final class NotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param damage 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -190,6 +200,8 @@ public final class NotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param timestamp 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -199,6 +211,8 @@ public final class NotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param area 区域
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -211,6 +225,8 @@ public final class NotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param geometry 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

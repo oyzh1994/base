@@ -69,6 +69,7 @@ public final class QueryPointerReply implements XReply {
   /**
    * 判断是否为MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMaskEnabled(KeyButMask... maskEnums) {
@@ -121,6 +122,7 @@ public final class QueryPointerReply implements XReply {
     /**
      * 判断是否为MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMaskEnabled(KeyButMask... maskEnums) {
@@ -138,6 +140,7 @@ public final class QueryPointerReply implements XReply {
     /**
      * 获取maskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public QueryPointerReply.QueryPointerReplyBuilder maskEnable(KeyButMask... maskEnums) {
@@ -150,6 +153,7 @@ public final class QueryPointerReply implements XReply {
     /**
      * 获取maskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public QueryPointerReply.QueryPointerReplyBuilder maskDisable(KeyButMask... maskEnums) {
@@ -176,6 +180,8 @@ public final class QueryPointerReply implements XReply {
     }
 
     /**
+     *
+     * @param sameScreen sameScreen
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -185,6 +191,8 @@ public final class QueryPointerReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -194,6 +202,8 @@ public final class QueryPointerReply implements XReply {
     }
 
     /**
+     *
+     * @param root 根
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -203,6 +213,8 @@ public final class QueryPointerReply implements XReply {
     }
 
     /**
+     *
+     * @param child 子级
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -212,6 +224,8 @@ public final class QueryPointerReply implements XReply {
     }
 
     /**
+     *
+     * @param rootX 根X
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -221,6 +235,8 @@ public final class QueryPointerReply implements XReply {
     }
 
     /**
+     *
+     * @param rootY 根Y
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -230,6 +246,8 @@ public final class QueryPointerReply implements XReply {
     }
 
     /**
+     *
+     * @param winX winX
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -239,6 +257,8 @@ public final class QueryPointerReply implements XReply {
     }
 
     /**
+     *
+     * @param winY winY
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -248,6 +268,8 @@ public final class QueryPointerReply implements XReply {
     }
 
     /**
+     *
+     * @param mask 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

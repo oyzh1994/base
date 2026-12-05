@@ -95,6 +95,8 @@ public final class ListComponents implements TwoWayRequest<ListComponentsReply> 
     }
 
     /**
+     *
+     * @param deviceSpec deviceSpec
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -104,6 +106,8 @@ public final class ListComponents implements TwoWayRequest<ListComponentsReply> 
     }
 
     /**
+     *
+     * @param maxNames 最大值Names
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

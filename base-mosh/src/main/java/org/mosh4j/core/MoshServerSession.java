@@ -73,6 +73,8 @@ public class MoshServerSession {
 
     /**
      * Feed host output (terminal bytes from PTY) into the framebuffer and send an update to the client.
+     *
+     * @param hostBytes 主机字节数组
      */
     public void feedHostOutput(byte[] hostBytes) {
         if (hostBytes == null || hostBytes.length == 0) return;

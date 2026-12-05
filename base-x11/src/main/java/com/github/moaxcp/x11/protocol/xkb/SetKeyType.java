@@ -74,6 +74,7 @@ public final class SetKeyType implements XStruct {
   /**
    * 判断是否为MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMaskEnabled(ModMask... maskEnums) {
@@ -91,6 +92,7 @@ public final class SetKeyType implements XStruct {
   /**
    * 判断是否为RealModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isRealModsEnabled(ModMask... maskEnums) {
@@ -108,6 +110,7 @@ public final class SetKeyType implements XStruct {
   /**
    * 判断是否为VirtualModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isVirtualModsEnabled(VMod... maskEnums) {
@@ -156,6 +159,7 @@ public final class SetKeyType implements XStruct {
     /**
      * 判断是否为MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMaskEnabled(ModMask... maskEnums) {
@@ -173,6 +177,7 @@ public final class SetKeyType implements XStruct {
     /**
      * 获取maskEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetKeyType.SetKeyTypeBuilder maskEnable(ModMask... maskEnums) {
@@ -185,6 +190,7 @@ public final class SetKeyType implements XStruct {
     /**
      * 获取maskDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetKeyType.SetKeyTypeBuilder maskDisable(ModMask... maskEnums) {
@@ -197,6 +203,7 @@ public final class SetKeyType implements XStruct {
     /**
      * 判断是否为RealModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isRealModsEnabled(ModMask... maskEnums) {
@@ -214,6 +221,7 @@ public final class SetKeyType implements XStruct {
     /**
      * 获取realModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetKeyType.SetKeyTypeBuilder realModsEnable(ModMask... maskEnums) {
@@ -226,6 +234,7 @@ public final class SetKeyType implements XStruct {
     /**
      * 获取realModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetKeyType.SetKeyTypeBuilder realModsDisable(ModMask... maskEnums) {
@@ -238,6 +247,7 @@ public final class SetKeyType implements XStruct {
     /**
      * 判断是否为VirtualModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isVirtualModsEnabled(VMod... maskEnums) {
@@ -255,6 +265,7 @@ public final class SetKeyType implements XStruct {
     /**
      * 获取virtualModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetKeyType.SetKeyTypeBuilder virtualModsEnable(VMod... maskEnums) {
@@ -267,6 +278,7 @@ public final class SetKeyType implements XStruct {
     /**
      * 获取virtualModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetKeyType.SetKeyTypeBuilder virtualModsDisable(VMod... maskEnums) {
@@ -293,6 +305,8 @@ public final class SetKeyType implements XStruct {
     }
 
     /**
+     *
+     * @param mask 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -302,6 +316,8 @@ public final class SetKeyType implements XStruct {
     }
 
     /**
+     *
+     * @param realMods realMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -311,6 +327,8 @@ public final class SetKeyType implements XStruct {
     }
 
     /**
+     *
+     * @param virtualMods virtualMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -320,6 +338,8 @@ public final class SetKeyType implements XStruct {
     }
 
     /**
+     *
+     * @param numLevels 数值Levels
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -329,6 +349,8 @@ public final class SetKeyType implements XStruct {
     }
 
     /**
+     *
+     * @param preserve 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -338,6 +360,8 @@ public final class SetKeyType implements XStruct {
     }
 
     /**
+     *
+     * @param entries 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -350,6 +374,8 @@ public final class SetKeyType implements XStruct {
     }
 
     /**
+     *
+     * @param preserveEntries preserveEntries
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

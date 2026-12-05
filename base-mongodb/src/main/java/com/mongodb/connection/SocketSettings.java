@@ -178,6 +178,7 @@ public final class SocketSettings {
 
         /**
          * Build an instance of {@code SocketSettings}.
+         *
          * @return the socket settings for this builder
          */
         public SocketSettings build() {

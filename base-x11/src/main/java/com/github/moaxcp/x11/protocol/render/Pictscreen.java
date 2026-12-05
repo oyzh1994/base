@@ -81,6 +81,8 @@ public final class Pictscreen implements XStruct {
     }
 
     /**
+     *
+     * @param fallback 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -90,6 +92,8 @@ public final class Pictscreen implements XStruct {
     }
 
     /**
+     *
+     * @param depths 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

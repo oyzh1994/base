@@ -89,6 +89,8 @@ public final class QueryCounter implements TwoWayRequest<QueryCounterReply> {
     }
 
     /**
+     *
+     * @param counter 计数器
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

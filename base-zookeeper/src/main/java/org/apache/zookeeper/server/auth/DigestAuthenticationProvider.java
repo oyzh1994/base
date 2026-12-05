@@ -174,6 +174,7 @@ public class DigestAuthenticationProvider implements AuthenticationProvider {
 
     /** Call with a single argument of user:pass to generate authdata.
      * Authdata output can be used when setting superDigest for example.
+     *
      * @param args single argument of user:pass
      * @throws NoSuchAlgorithmException
      */

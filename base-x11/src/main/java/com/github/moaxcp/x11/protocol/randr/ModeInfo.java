@@ -79,6 +79,7 @@ public final class ModeInfo implements XStruct {
   /**
    * 判断是否为模式FlagsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isModeFlagsEnabled(ModeFlag... maskEnums) {
@@ -139,6 +140,7 @@ public final class ModeInfo implements XStruct {
     /**
      * 判断是否为模式FlagsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isModeFlagsEnabled(ModeFlag... maskEnums) {
@@ -156,6 +158,7 @@ public final class ModeInfo implements XStruct {
     /**
      * 获取模式FlagsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ModeInfo.ModeInfoBuilder modeFlagsEnable(ModeFlag... maskEnums) {
@@ -168,6 +171,7 @@ public final class ModeInfo implements XStruct {
     /**
      * 获取模式FlagsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ModeInfo.ModeInfoBuilder modeFlagsDisable(ModeFlag... maskEnums) {
@@ -194,6 +198,8 @@ public final class ModeInfo implements XStruct {
     }
 
     /**
+     *
+     * @param id 标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -203,6 +209,8 @@ public final class ModeInfo implements XStruct {
     }
 
     /**
+     *
+     * @param width 宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -212,6 +220,8 @@ public final class ModeInfo implements XStruct {
     }
 
     /**
+     *
+     * @param height 高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -221,6 +231,8 @@ public final class ModeInfo implements XStruct {
     }
 
     /**
+     *
+     * @param dotClock dotClock
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -230,6 +242,8 @@ public final class ModeInfo implements XStruct {
     }
 
     /**
+     *
+     * @param hsyncStart hsyncStart
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -239,6 +253,8 @@ public final class ModeInfo implements XStruct {
     }
 
     /**
+     *
+     * @param hsyncEnd hsyncEnd
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -248,6 +264,8 @@ public final class ModeInfo implements XStruct {
     }
 
     /**
+     *
+     * @param htotal 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -257,6 +275,8 @@ public final class ModeInfo implements XStruct {
     }
 
     /**
+     *
+     * @param hskew 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -266,6 +286,8 @@ public final class ModeInfo implements XStruct {
     }
 
     /**
+     *
+     * @param vsyncStart vsyncStart
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -275,6 +297,8 @@ public final class ModeInfo implements XStruct {
     }
 
     /**
+     *
+     * @param vsyncEnd vsyncEnd
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -284,6 +308,8 @@ public final class ModeInfo implements XStruct {
     }
 
     /**
+     *
+     * @param vtotal 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -293,6 +319,8 @@ public final class ModeInfo implements XStruct {
     }
 
     /**
+     *
+     * @param nameLen 名称Len
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -302,6 +330,8 @@ public final class ModeInfo implements XStruct {
     }
 
     /**
+     *
+     * @param modeFlags 模式Flags
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

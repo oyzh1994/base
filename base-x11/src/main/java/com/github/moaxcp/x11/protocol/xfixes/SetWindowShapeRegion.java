@@ -128,6 +128,8 @@ public final class SetWindowShapeRegion implements OneWayRequest {
     }
 
     /**
+     *
+     * @param dest 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -137,6 +139,8 @@ public final class SetWindowShapeRegion implements OneWayRequest {
     }
 
     /**
+     *
+     * @param xOffset x偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -146,6 +150,8 @@ public final class SetWindowShapeRegion implements OneWayRequest {
     }
 
     /**
+     *
+     * @param yOffset y偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -155,6 +161,8 @@ public final class SetWindowShapeRegion implements OneWayRequest {
     }
 
     /**
+     *
+     * @param region 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

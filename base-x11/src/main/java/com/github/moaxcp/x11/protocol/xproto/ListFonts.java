@@ -100,6 +100,8 @@ public final class ListFonts implements TwoWayRequest<ListFontsReply> {
     }
 
     /**
+     *
+     * @param maxNames 最大值Names
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -109,6 +111,8 @@ public final class ListFonts implements TwoWayRequest<ListFontsReply> {
     }
 
     /**
+     *
+     * @param pattern 模式
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

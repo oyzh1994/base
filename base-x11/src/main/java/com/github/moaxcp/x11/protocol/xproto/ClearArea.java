@@ -107,6 +107,8 @@ public final class ClearArea implements OneWayRequest {
     }
 
     /**
+     *
+     * @param exposures 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -116,6 +118,8 @@ public final class ClearArea implements OneWayRequest {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -125,6 +129,8 @@ public final class ClearArea implements OneWayRequest {
     }
 
     /**
+     *
+     * @param x 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -134,6 +140,8 @@ public final class ClearArea implements OneWayRequest {
     }
 
     /**
+     *
+     * @param y 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -143,6 +151,8 @@ public final class ClearArea implements OneWayRequest {
     }
 
     /**
+     *
+     * @param width 宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -152,6 +162,8 @@ public final class ClearArea implements OneWayRequest {
     }
 
     /**
+     *
+     * @param height 高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

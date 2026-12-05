@@ -54,7 +54,8 @@ public class ReferenceCountedACLCache {
     /**
      * converts the list of acls to a long.
      * Increments the reference counter for this ACL.
-     * @param acls
+     *
+     * @param acls 参数
      * @return a long that map to the acls
      */
     public synchronized Long convertAcls(List<ACL> acls) {
@@ -77,7 +78,7 @@ public class ReferenceCountedACLCache {
     /**
      * converts a long to a list of acls.
      *
-     * @param longVal
+     * @param longVal long值
      * @return a list of ACLs that map to the long
      */
     public synchronized List<ACL> convertLong(Long longVal) {

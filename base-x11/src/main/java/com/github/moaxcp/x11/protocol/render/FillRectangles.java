@@ -141,6 +141,8 @@ public final class FillRectangles implements OneWayRequest {
     }
 
     /**
+     *
+     * @param dst 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -150,6 +152,8 @@ public final class FillRectangles implements OneWayRequest {
     }
 
     /**
+     *
+     * @param color 颜色
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -162,6 +166,8 @@ public final class FillRectangles implements OneWayRequest {
     }
 
     /**
+     *
+     * @param rects 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

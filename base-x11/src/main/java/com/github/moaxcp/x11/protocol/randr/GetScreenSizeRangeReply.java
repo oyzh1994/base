@@ -95,6 +95,8 @@ public final class GetScreenSizeRangeReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -104,6 +106,8 @@ public final class GetScreenSizeRangeReply implements XReply {
     }
 
     /**
+     *
+     * @param minWidth 最小值宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -113,6 +117,8 @@ public final class GetScreenSizeRangeReply implements XReply {
     }
 
     /**
+     *
+     * @param minHeight 最小值高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -122,6 +128,8 @@ public final class GetScreenSizeRangeReply implements XReply {
     }
 
     /**
+     *
+     * @param maxWidth 最大值宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -131,6 +139,8 @@ public final class GetScreenSizeRangeReply implements XReply {
     }
 
     /**
+     *
+     * @param maxHeight 最大值高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

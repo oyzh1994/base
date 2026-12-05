@@ -97,6 +97,8 @@ public final class GetVersion implements TwoWayRequest<GetVersionReply> {
     }
 
     /**
+     *
+     * @param majorVersion major版本
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -106,6 +108,8 @@ public final class GetVersion implements TwoWayRequest<GetVersionReply> {
     }
 
     /**
+     *
+     * @param minorVersion minor版本
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

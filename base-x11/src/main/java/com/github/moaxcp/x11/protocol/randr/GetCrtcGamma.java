@@ -89,6 +89,8 @@ public final class GetCrtcGamma implements TwoWayRequest<GetCrtcGammaReply> {
     }
 
     /**
+     *
+     * @param crtc 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

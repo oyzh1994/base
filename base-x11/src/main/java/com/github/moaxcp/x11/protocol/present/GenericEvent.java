@@ -114,6 +114,8 @@ public final class GenericEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -123,6 +125,8 @@ public final class GenericEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -132,6 +136,8 @@ public final class GenericEvent implements XEvent {
     }
 
     /**
+     *
+     * @param extension 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -141,6 +147,8 @@ public final class GenericEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -150,6 +158,8 @@ public final class GenericEvent implements XEvent {
     }
 
     /**
+     *
+     * @param length 长度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -159,6 +169,8 @@ public final class GenericEvent implements XEvent {
     }
 
     /**
+     *
+     * @param evtype 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -168,6 +180,8 @@ public final class GenericEvent implements XEvent {
     }
 
     /**
+     *
+     * @param event 事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

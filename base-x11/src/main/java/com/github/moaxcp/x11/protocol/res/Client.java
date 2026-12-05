@@ -70,6 +70,8 @@ public final class Client implements XStruct {
     }
 
     /**
+     *
+     * @param resourceBase resourceBase
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -79,6 +81,8 @@ public final class Client implements XStruct {
     }
 
     /**
+     *
+     * @param resourceMask resourceMask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

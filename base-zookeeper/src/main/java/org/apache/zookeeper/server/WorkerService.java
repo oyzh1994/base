@@ -56,6 +56,7 @@ public class WorkerService {
     private volatile boolean stopped = true;
 
     /**
+     *
      * @param name                  worker threads are named <name>Thread-##
      * @param numThreads            number of worker threads (0 - N)
      *                              If 0, scheduled work is run immediately by
@@ -94,6 +95,8 @@ public class WorkerService {
      * used, work is done directly by this thread. This schedule API is
      * for use with non-assignable WorkerServices. For assignable
      * WorkerServices, will always run on the first thread.
+     *
+     * @param workRequest work请求
      */
     public void schedule(WorkRequest workRequest) {
         schedule(workRequest, 0);
@@ -104,6 +107,9 @@ public class WorkerService {
      * assignment is a single mod operation on the number of threads.  If a
      * worker thread pool is not being used, work is done directly by
      * this thread.
+     *
+     * @param workRequest work请求
+     * @param id 标识
      */
     public void schedule(WorkRequest workRequest, long id) {
         if (stopped) {

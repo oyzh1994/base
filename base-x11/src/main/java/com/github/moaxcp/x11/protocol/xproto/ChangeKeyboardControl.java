@@ -120,6 +120,7 @@ public final class ChangeKeyboardControl implements OneWayRequest {
   /**
    * 判断是否为值MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isValueMaskEnabled(Kb... maskEnums) {
@@ -183,6 +184,7 @@ public final class ChangeKeyboardControl implements OneWayRequest {
     /**
      * 判断是否为值MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isValueMaskEnabled(Kb... maskEnums) {
@@ -200,6 +202,7 @@ public final class ChangeKeyboardControl implements OneWayRequest {
     /**
      * 获取值MaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     private ChangeKeyboardControl.ChangeKeyboardControlBuilder valueMaskEnable(Kb... maskEnums) {
@@ -212,6 +215,7 @@ public final class ChangeKeyboardControl implements OneWayRequest {
     /**
      * 获取值MaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     private ChangeKeyboardControl.ChangeKeyboardControlBuilder valueMaskDisable(Kb... maskEnums) {

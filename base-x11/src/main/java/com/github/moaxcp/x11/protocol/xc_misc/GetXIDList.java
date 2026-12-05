@@ -89,6 +89,8 @@ public final class GetXIDList implements TwoWayRequest<GetXIDListReply> {
     }
 
     /**
+     *
+     * @param count 数量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -26,6 +26,8 @@ public final class StatefulAnsiRenderer {
     /**
      * Render framebuffer to ANSI output. The first call emits a full screen redraw.
      * Later calls emit only changed rows (plus cursor state updates).
+     *
+     * @param framebuffer 参数
      */
     public synchronized String render(Framebuffer framebuffer) {
         if (framebuffer == null) {

@@ -127,6 +127,8 @@ public class QuorumHierarchical implements QuorumVerifier {
      * This contructor requires the quorum configuration
      * to be declared in a separate file, and it takes the
      * file as an input parameter.
+     *
+     * @param filename 文件名
      */
     public QuorumHierarchical(String filename)
     throws ConfigException {
@@ -136,6 +138,8 @@ public class QuorumHierarchical implements QuorumVerifier {
     /**
      * This constructor takes a set of properties. We use
      * it in the unit test for this feature.
+     *
+     * @param qp 参数
      */
 
     public QuorumHierarchical(Properties qp) throws ConfigException {
@@ -146,7 +150,7 @@ public class QuorumHierarchical implements QuorumVerifier {
     /**
      * Returns the weight of a server.
      *
-     * @param id
+     * @param id 标识
      */
     public long getWeight(long id){
         return serverWeight.get(id);
@@ -155,6 +159,8 @@ public class QuorumHierarchical implements QuorumVerifier {
     /**
      * Reads a configration file. Called from the constructor
      * that takes a file as an input.
+     *
+     * @param filename 文件名
      */
     private void readConfigFile(String filename)
     throws ConfigException{
@@ -189,6 +195,8 @@ public class QuorumHierarchical implements QuorumVerifier {
     /**
      * Parse properties if configuration given in a separate file.
      * Assumes that allMembers has been already assigned
+     *
+     * @param quorumProp quorumProp
      * @throws ConfigException
      */
     private void parse(Properties quorumProp) throws ConfigException{
@@ -336,6 +344,8 @@ public class QuorumHierarchical implements QuorumVerifier {
 
     /**
      * Verifies if a given set is a quorum.
+     *
+     * @param set 参数
      */
     public boolean containsQuorum(Set<Long> set){
         HashMap<Long, Long> expansion = new HashMap<Long, Long>();

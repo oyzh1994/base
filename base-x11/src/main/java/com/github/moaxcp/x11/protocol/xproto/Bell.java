@@ -77,6 +77,8 @@ public final class Bell implements OneWayRequest {
     }
 
     /**
+     *
+     * @param percent 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

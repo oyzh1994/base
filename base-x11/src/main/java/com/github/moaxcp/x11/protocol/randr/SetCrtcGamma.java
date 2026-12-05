@@ -104,6 +104,8 @@ public final class SetCrtcGamma implements OneWayRequest {
     }
 
     /**
+     *
+     * @param crtc 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -113,6 +115,8 @@ public final class SetCrtcGamma implements OneWayRequest {
     }
 
     /**
+     *
+     * @param red 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -125,6 +129,8 @@ public final class SetCrtcGamma implements OneWayRequest {
     }
 
     /**
+     *
+     * @param green 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -137,6 +143,8 @@ public final class SetCrtcGamma implements OneWayRequest {
     }
 
     /**
+     *
+     * @param blue 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

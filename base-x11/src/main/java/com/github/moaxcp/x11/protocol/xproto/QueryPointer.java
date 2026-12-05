@@ -89,6 +89,8 @@ public final class QueryPointer implements TwoWayRequest<QueryPointerReply> {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

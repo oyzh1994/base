@@ -82,6 +82,8 @@ public final class GetXIDRangeReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -91,6 +93,8 @@ public final class GetXIDRangeReply implements XReply {
     }
 
     /**
+     *
+     * @param startId start标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -100,6 +104,8 @@ public final class GetXIDRangeReply implements XReply {
     }
 
     /**
+     *
+     * @param count 数量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

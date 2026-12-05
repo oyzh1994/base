@@ -34,6 +34,10 @@ public class WatchedEvent {
 
     /**
      * Create a WatchedEvent with specified type, state and path
+     *
+     * @param eventType 事件类型
+     * @param keeperState keeper状态
+     * @param path 路径
      */
     public WatchedEvent(EventType eventType, KeeperState keeperState, String path) {
         this.keeperState = keeperState;
@@ -43,6 +47,8 @@ public class WatchedEvent {
 
     /**
      * Convert a WatcherEvent sent over the wire into a full-fledged WatcherEvent
+     *
+     * @param eventMessage 事件消息
      */
     public WatchedEvent(WatcherEvent eventMessage) {
         keeperState = KeeperState.fromInt(eventMessage.getState());

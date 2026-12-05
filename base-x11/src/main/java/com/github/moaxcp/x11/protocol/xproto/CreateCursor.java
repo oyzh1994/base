@@ -139,6 +139,8 @@ public final class CreateCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param cid 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -148,6 +150,8 @@ public final class CreateCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param source 来源
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -157,6 +161,8 @@ public final class CreateCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param mask 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -166,6 +172,8 @@ public final class CreateCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param foreRed foreRed
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -175,6 +183,8 @@ public final class CreateCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param foreGreen foreGreen
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -184,6 +194,8 @@ public final class CreateCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param foreBlue foreBlue
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -193,6 +205,8 @@ public final class CreateCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param backRed backRed
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -202,6 +216,8 @@ public final class CreateCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param backGreen backGreen
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -211,6 +227,8 @@ public final class CreateCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param backBlue backBlue
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -220,6 +238,8 @@ public final class CreateCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param x 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -229,6 +249,8 @@ public final class CreateCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param y 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

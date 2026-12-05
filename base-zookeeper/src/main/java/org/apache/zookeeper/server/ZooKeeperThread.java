@@ -47,9 +47,9 @@ public class ZooKeeperThread extends Thread {
      * This will be used by the uncaught exception handler and just log a
      * warning message and return.
      *
-     * @param thName
+     * @param thName th名称
      *            - thread name
-     * @param e
+     * @param e 参数
      *            - exception object
      */
     protected void handleException(String thName, Throwable e) {

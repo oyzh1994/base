@@ -37,6 +37,8 @@ public final class SspCipher {
     /**
      * Pad a wire-format 8-byte nonce to the 12-byte OCB nonce used by native mosh:
      * {@code [0x00 0x00 0x00 0x00] + [8 bytes direction|seq]}.
+     *
+     * @param wireNonce wireNonce
      */
     private static byte[] toOcbNonce(byte[] wireNonce) {
         byte[] full = new byte[OCB_NONCE_LEN];

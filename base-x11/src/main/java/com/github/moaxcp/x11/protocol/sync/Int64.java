@@ -70,6 +70,8 @@ public final class Int64 implements XStruct {
     }
 
     /**
+     *
+     * @param hi 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -79,6 +81,8 @@ public final class Int64 implements XStruct {
     }
 
     /**
+     *
+     * @param lo 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

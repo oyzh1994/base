@@ -65,6 +65,10 @@ public final class Timeout {
      * Note that the contract of this method is also used in some places to specify the behavior of methods that accept
      * {@code (long timeout, TimeUnit unit)}, e.g., {@link com.mongodb.internal.connection.ConcurrentPool#get(long, TimeUnit)},
      * so it cannot be changed without updating those methods.</p>
+     *
+     * @param duration 时长
+     * @param unit 参数
+     * @param at 位置
      */
     public static Timeout started(final long duration, final TimeUnit unit, final TimePoint at) {
         return started(unit.toNanos(duration), assertNotNull(at));
@@ -79,6 +83,9 @@ public final class Timeout {
      * Note that the contract of this method is also used in some places to specify the behavior of methods that accept
      * {@code (long timeout, TimeUnit unit)}, e.g., {@link com.mongodb.internal.connection.ConcurrentPool#get(long, TimeUnit)},
      * so it cannot be changed without updating those methods.</p>
+     *
+     * @param durationNanos 时长Nanos
+     * @param at 位置
      */
     public static Timeout started(final long durationNanos, final TimePoint at) {
         if (durationNanos < 0 || durationNanos == Long.MAX_VALUE) {
@@ -93,6 +100,9 @@ public final class Timeout {
     /**
      * This method acts identically to {@link #started(long, TimeUnit, TimePoint)}
      * with the {@linkplain TimePoint#now() current} {@link TimePoint} passed to it.
+     *
+     * @param duration 时长
+     * @param unit 参数
      */
     public static Timeout startNow(final long duration, final TimeUnit unit) {
         return started(duration, unit, TimePoint.now());
@@ -101,12 +111,15 @@ public final class Timeout {
     /**
      * This method acts identically to {@link #started(long, TimePoint)}
      * with the {@linkplain TimePoint#now() current} {@link TimePoint} passed to it.
+     *
+     * @param durationNanos 时长Nanos
      */
     public static Timeout startNow(final long durationNanos) {
         return started(durationNanos, TimePoint.now());
     }
 
     /**
+     *
      * @see #started(long, TimePoint)
      */
     public static Timeout infinite() {
@@ -114,6 +127,7 @@ public final class Timeout {
     }
 
     /**
+     *
      * @see #started(long, TimePoint)
      */
     public static Timeout immediate() {
@@ -124,6 +138,7 @@ public final class Timeout {
      * Returns 0 or a positive value.
      * 0 means that the timeout has expired.
      *
+     * @param now 参数
      * @throws AssertionError If the timeout is {@linkplain #isInfinite() infinite} or {@linkplain #isImmediate() immediate}.
      */
     @VisibleForTesting(otherwise = PRIVATE)
@@ -158,6 +173,7 @@ public final class Timeout {
      * otherwise behaves identically to {@link #remaining(TimeUnit)}.
      * Use {@link #expired(long)} to check if the returned value signifies that a timeout is expired.
      *
+     * @param unit 参数
      * @see #remaining(TimeUnit)
      */
     public long remainingOrInfinite(final TimeUnit unit) {
@@ -165,6 +181,7 @@ public final class Timeout {
     }
 
     /**
+     *
      * @see #expired(long)
      */
     public boolean expired() {
@@ -174,6 +191,7 @@ public final class Timeout {
     /**
      * Returns {@code true} if and only if the {@code remaining} time is 0 (the time unit is irrelevant).
      *
+     * @param remaining 参数
      * @see #remaining(TimeUnit)
      * @see #remainingOrInfinite(TimeUnit)
      * @see #expired()
@@ -183,6 +201,7 @@ public final class Timeout {
     }
 
     /**
+     *
      * @return {@code true} if and only if the timeout duration is considered to be infinite.
      */
     public boolean isInfinite() {
@@ -190,6 +209,7 @@ public final class Timeout {
     }
 
     /**
+     *
      * @return {@code true} if and only if the timeout duration is 0.
      */
     public boolean isImmediate() {

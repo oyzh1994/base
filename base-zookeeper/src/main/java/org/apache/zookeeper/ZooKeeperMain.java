@@ -219,6 +219,7 @@ public class ZooKeeperMain {
         /**
          * Parses a command line that may contain one or more flags
          * before an optional command string
+         *
          * @param args command line arguments
          * @return true if parsing succeeded, false otherwise.
          */
@@ -257,6 +258,7 @@ public class ZooKeeperMain {
 
         /**
          * Breaks a string into command + arguments.
+         *
          * @param cmdstring string of form "cmd arg1 arg2..etc"
          * @return true if parsing succeeded.
          */
@@ -286,6 +288,8 @@ public class ZooKeeperMain {
      * Makes a list of possible completions, either for commands
      * or for zk nodes if the token to complete begins with /
      *
+     * @param i 参数
+     * @param cmd 命令
      */
 
 
@@ -471,6 +475,7 @@ public class ZooKeeperMain {
     /**
      * trim the quota tree to recover unwanted tree elements
      * in the quota's tree
+     *
      * @param zk the zookeeper client
      * @param path the path to start from and go up and see if their
      * is any unwanted parent in the path.
@@ -497,6 +502,7 @@ public class ZooKeeperMain {
 
     /**
      * this method deletes quota for a node.
+     *
      * @param zk the zookeeper client
      * @param path the path to delete quota for
      * @param bytes true if number of bytes needs to
@@ -587,6 +593,7 @@ public class ZooKeeperMain {
 
     /**
      * this method creates a quota node for the path
+     *
      * @param zk the ZooKeeper client
      * @param path the path for which quota needs to be created
      * @param bytes the limit of bytes on this path

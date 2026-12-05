@@ -109,6 +109,8 @@ public final class AllocColor implements TwoWayRequest<AllocColorReply> {
     }
 
     /**
+     *
+     * @param cmap 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -118,6 +120,8 @@ public final class AllocColor implements TwoWayRequest<AllocColorReply> {
     }
 
     /**
+     *
+     * @param red 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -127,6 +131,8 @@ public final class AllocColor implements TwoWayRequest<AllocColorReply> {
     }
 
     /**
+     *
+     * @param green 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -136,6 +142,8 @@ public final class AllocColor implements TwoWayRequest<AllocColorReply> {
     }
 
     /**
+     *
+     * @param blue 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

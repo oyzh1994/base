@@ -139,6 +139,7 @@ public final class MapNotifyEvent implements XEvent {
   /**
    * 判断是否为ChangedEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isChangedEnabled(MapPart... maskEnums) {
@@ -156,6 +157,7 @@ public final class MapNotifyEvent implements XEvent {
   /**
    * 判断是否为VirtualModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isVirtualModsEnabled(VMod... maskEnums) {
@@ -240,6 +242,7 @@ public final class MapNotifyEvent implements XEvent {
     /**
      * 判断是否为ChangedEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isChangedEnabled(MapPart... maskEnums) {
@@ -257,6 +260,7 @@ public final class MapNotifyEvent implements XEvent {
     /**
      * 获取changedEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public MapNotifyEvent.MapNotifyEventBuilder changedEnable(MapPart... maskEnums) {
@@ -269,6 +273,7 @@ public final class MapNotifyEvent implements XEvent {
     /**
      * 获取changedDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public MapNotifyEvent.MapNotifyEventBuilder changedDisable(MapPart... maskEnums) {
@@ -281,6 +286,7 @@ public final class MapNotifyEvent implements XEvent {
     /**
      * 判断是否为VirtualModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isVirtualModsEnabled(VMod... maskEnums) {
@@ -298,6 +304,7 @@ public final class MapNotifyEvent implements XEvent {
     /**
      * 获取virtualModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public MapNotifyEvent.MapNotifyEventBuilder virtualModsEnable(VMod... maskEnums) {
@@ -310,6 +317,7 @@ public final class MapNotifyEvent implements XEvent {
     /**
      * 获取virtualModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public MapNotifyEvent.MapNotifyEventBuilder virtualModsDisable(VMod... maskEnums) {
@@ -336,6 +344,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -345,6 +355,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -354,6 +366,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param xkbType xkb类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -363,6 +377,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -372,6 +388,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -381,6 +399,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param deviceID device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -390,6 +410,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param ptrBtnActions ptrBtnActions
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -399,6 +421,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param changed 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -408,6 +432,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param minKeyCode 最小值键代码
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -417,6 +443,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param maxKeyCode 最大值键代码
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -426,6 +454,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstType first类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -435,6 +465,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param nTypes nTypes
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -444,6 +476,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstKeySym first键Sym
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -453,6 +487,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param nKeySyms n键Syms
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -462,6 +498,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstKeyAct first键Act
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -471,6 +509,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param nKeyActs n键Acts
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -480,6 +520,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstKeyBehavior first键Behavior
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -489,6 +531,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param nKeyBehavior n键Behavior
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -498,6 +542,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstKeyExplicit first键Explicit
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -507,6 +553,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param nKeyExplicit n键Explicit
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -516,6 +564,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstModMapKey firstMod映射键
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -525,6 +575,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param nModMapKeys nMod映射Keys
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -534,6 +586,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstVModMapKey firstVMod映射键
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -543,6 +597,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param nVModMapKeys nVMod映射Keys
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -552,6 +608,8 @@ public final class MapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param virtualMods virtualMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

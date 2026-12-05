@@ -92,6 +92,8 @@ public final class OpenFont implements OneWayRequest {
     }
 
     /**
+     *
+     * @param fid 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -101,6 +103,8 @@ public final class OpenFont implements OneWayRequest {
     }
 
     /**
+     *
+     * @param name 名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

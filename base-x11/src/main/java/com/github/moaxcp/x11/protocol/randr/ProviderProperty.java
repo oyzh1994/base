@@ -90,6 +90,8 @@ public final class ProviderProperty implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -99,6 +101,8 @@ public final class ProviderProperty implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param provider 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -108,6 +112,8 @@ public final class ProviderProperty implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param atom 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -117,6 +123,8 @@ public final class ProviderProperty implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param timestamp 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -126,6 +134,8 @@ public final class ProviderProperty implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param state 状态
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

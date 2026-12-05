@@ -91,6 +91,8 @@ public final class GetCursorNameReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -100,6 +102,8 @@ public final class GetCursorNameReply implements XReply {
     }
 
     /**
+     *
+     * @param atom 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -109,6 +113,8 @@ public final class GetCursorNameReply implements XReply {
     }
 
     /**
+     *
+     * @param name 名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -115,6 +115,8 @@ public final class RecolorCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param cursor 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -124,6 +126,8 @@ public final class RecolorCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param foreRed foreRed
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -133,6 +137,8 @@ public final class RecolorCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param foreGreen foreGreen
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -142,6 +148,8 @@ public final class RecolorCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param foreBlue foreBlue
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -151,6 +159,8 @@ public final class RecolorCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param backRed backRed
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -160,6 +170,8 @@ public final class RecolorCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param backGreen backGreen
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -169,6 +181,8 @@ public final class RecolorCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param backBlue backBlue
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

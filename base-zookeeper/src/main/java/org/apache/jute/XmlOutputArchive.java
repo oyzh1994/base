@@ -192,7 +192,11 @@ class XmlOutputArchive implements OutputArchive {
         return new XmlOutputArchive(strm);
     }
     
-    /** Creates a new instance of XmlOutputArchive */
+    /**
+     * Creates a new instance of XmlOutputArchive
+     *
+     * @param out 参数
+     */
     public XmlOutputArchive(OutputStream out) {
         stream = new PrintStream(out);
         compoundStack = new Stack<String>();

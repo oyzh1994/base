@@ -135,6 +135,8 @@ public final class SetCompatMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param deviceSpec deviceSpec
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -144,6 +146,8 @@ public final class SetCompatMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param recomputeActions recomputeActions
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -153,6 +157,8 @@ public final class SetCompatMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param truncateSI truncateSI
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -162,6 +168,8 @@ public final class SetCompatMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param firstSI firstSI
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -171,6 +179,8 @@ public final class SetCompatMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param si 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -183,6 +193,8 @@ public final class SetCompatMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param groupMaps 组Maps
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -23,7 +23,9 @@ package org.apache.jute.compiler;
  */
 public class JDouble extends JType {
     
-    /** Creates a new instance of JDouble */
+    /**
+     * Creates a new instance of JDouble
+     */
     public JDouble() {
         super("double", "double", "double", "double", "Double", "Double", "double", "toDouble");
     }

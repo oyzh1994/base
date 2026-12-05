@@ -94,6 +94,8 @@ public final class GetScreenSizeReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -103,6 +105,8 @@ public final class GetScreenSizeReply implements XReply {
     }
 
     /**
+     *
+     * @param width 宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -112,6 +116,8 @@ public final class GetScreenSizeReply implements XReply {
     }
 
     /**
+     *
+     * @param height 高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -121,6 +127,8 @@ public final class GetScreenSizeReply implements XReply {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -130,6 +138,8 @@ public final class GetScreenSizeReply implements XReply {
     }
 
     /**
+     *
+     * @param screen 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

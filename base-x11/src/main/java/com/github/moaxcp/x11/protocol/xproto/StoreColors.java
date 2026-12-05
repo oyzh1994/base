@@ -101,6 +101,8 @@ public final class StoreColors implements OneWayRequest {
     }
 
     /**
+     *
+     * @param cmap 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -110,6 +112,8 @@ public final class StoreColors implements OneWayRequest {
     }
 
     /**
+     *
+     * @param items 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

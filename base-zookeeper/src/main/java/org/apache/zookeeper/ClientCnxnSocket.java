@@ -260,7 +260,7 @@ public abstract class ClientCnxnSocket {
      * @param waitTimeOut timeout in blocking wait. Unit in MilliSecond.
      * @param pendingQueue These are the packets that have been sent and
      *                     are waiting for a response.
-     * @param cnxn
+     * @param cnxn 连接
      * @throws IOException
      * @throws InterruptedException
      */
@@ -283,6 +283,8 @@ public abstract class ClientCnxnSocket {
      * The Sasl process will send the first (requestHeader == null) packet,
      * and then block the doTransport write,
      * finally unblock it when finished.
+     *
+     * @param p 参数
      */
     abstract void sendPacket(Packet p) throws IOException;
 

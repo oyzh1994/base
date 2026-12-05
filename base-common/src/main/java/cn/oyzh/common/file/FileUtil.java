@@ -1292,6 +1292,8 @@ public class FileUtil {
 
     /**
      * 将 POSIX 权限集合转换为八进制模式值（如 "rwxr-xr-x" -> 0755）。
+     *
+     * @param perms 参数
      */
     public static int posixPermissionsToInt(Set<PosixFilePermission> perms) {
         String permStr = PosixFilePermissions.toString(perms); // 如 "rwxr-xr-x"

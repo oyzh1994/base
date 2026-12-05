@@ -233,7 +233,13 @@ public class ChannelX11 extends AbstractClientChannel {
         return new int[] { authOffset, dlen };
     }
 
-    /** Append the received channel data to the pending connection setup request. */
+    /**
+     * Append the received channel data to the pending connection setup request.
+     *
+     * @param data 数据
+     * @param off 参数
+     * @param len 参数
+     */
     private byte[] appendSetupRequest(byte[] data, int off, int len) {
         byte[] pending = setupRequest;
         int pendingLength = (pending == null) ? 0 : pending.length;

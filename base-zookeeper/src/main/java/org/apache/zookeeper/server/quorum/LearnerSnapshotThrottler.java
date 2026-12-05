@@ -39,6 +39,7 @@ public class LearnerSnapshotThrottler {
     /**
      * Constructs a new instance limiting the concurrent number of snapshots to
      * <code>maxConcurrentSnapshots</code>.
+     *
      * @param maxConcurrentSnapshots maximum concurrent number of snapshots
      * @param timeoutMillis milliseconds to attempt to wait when attempting to
      *                      begin a snapshot that would otherwise be throttled;

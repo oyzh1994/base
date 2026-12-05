@@ -104,6 +104,8 @@ public final class GetProviderPropertyReply implements XReply {
     }
 
     /**
+     *
+     * @param format 格式
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -113,6 +115,8 @@ public final class GetProviderPropertyReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -122,6 +126,8 @@ public final class GetProviderPropertyReply implements XReply {
     }
 
     /**
+     *
+     * @param type 类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -131,6 +137,8 @@ public final class GetProviderPropertyReply implements XReply {
     }
 
     /**
+     *
+     * @param bytesAfter 字节数组After
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -140,6 +148,8 @@ public final class GetProviderPropertyReply implements XReply {
     }
 
     /**
+     *
+     * @param numItems 数值Items
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -149,6 +159,8 @@ public final class GetProviderPropertyReply implements XReply {
     }
 
     /**
+     *
+     * @param data 数据
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

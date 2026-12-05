@@ -87,6 +87,8 @@ public final class GetKeyboardMappingReply implements XReply {
     }
 
     /**
+     *
+     * @param keysymsPerKeycode keysymsPerKeycode
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -96,6 +98,8 @@ public final class GetKeyboardMappingReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -105,6 +109,8 @@ public final class GetKeyboardMappingReply implements XReply {
     }
 
     /**
+     *
+     * @param keysyms 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

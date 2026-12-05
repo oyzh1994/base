@@ -170,9 +170,10 @@ class WatchManager {
 
     /**
      * String representation of watches. Warning, may be large!
+     *
      * @param byPath iff true output watches by paths, otw output
      * watches by connection
-     * @return string representation of watches
+     * @param pwriter 打印写入器
      */
     synchronized void dumpWatches(PrintWriter pwriter, boolean byPath) {
         if (byPath) {
@@ -199,9 +200,9 @@ class WatchManager {
     /**
      * Checks the specified watcher exists for the given path
      *
-     * @param path
+     * @param path 路径
      *            znode path
-     * @param watcher
+     * @param watcher 参数
      *            watcher object reference
      * @return true if the watcher exists, false otherwise
      */
@@ -216,9 +217,9 @@ class WatchManager {
     /**
      * Removes the specified watcher for the given path
      *
-     * @param path
+     * @param path 路径
      *            znode path
-     * @param watcher
+     * @param watcher 参数
      *            watcher object reference
      * @return true if the watcher successfully removed, false otherwise
      */

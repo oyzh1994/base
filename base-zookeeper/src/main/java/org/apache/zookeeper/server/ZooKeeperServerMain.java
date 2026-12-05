@@ -49,6 +49,11 @@ public class ZooKeeperServerMain {
      *
      * @param args the configfile or the port datadir [ticktime]
      */
+    /**
+     * 程序入口
+     *
+     * @param args 参数
+     */
     public static void main(String[] args) {
         ZooKeeperServerMain main = new ZooKeeperServerMain();
         try {
@@ -107,6 +112,7 @@ public class ZooKeeperServerMain {
 
     /**
      * Run from a ServerConfig.
+     *
      * @param config ServerConfig to use.
      * @throws IOException
      * @throws AdminServerException

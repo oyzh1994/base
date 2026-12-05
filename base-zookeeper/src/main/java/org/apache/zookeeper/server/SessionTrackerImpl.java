@@ -103,6 +103,8 @@ public class SessionTrackerImpl extends ZooKeeperCriticalThread implements
     /**
      * Generates an initial sessionId. High order byte is serverId, next 5
      * 5 bytes are from timestamp, and low order 2 bytes are 0s.
+     *
+     * @param id 标识
      */
     public static long initializeNextSession(long id) {
         long nextSid;

@@ -82,6 +82,7 @@ public final class GetDeviceInfo implements TwoWayRequest<GetDeviceInfoReply> {
   /**
    * 判断是否为WantedEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isWantedEnabled(XIFeature... maskEnums) {
@@ -130,6 +131,7 @@ public final class GetDeviceInfo implements TwoWayRequest<GetDeviceInfoReply> {
     /**
      * 判断是否为WantedEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isWantedEnabled(XIFeature... maskEnums) {
@@ -147,6 +149,7 @@ public final class GetDeviceInfo implements TwoWayRequest<GetDeviceInfoReply> {
     /**
      * 获取wantedEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetDeviceInfo.GetDeviceInfoBuilder wantedEnable(XIFeature... maskEnums) {
@@ -159,6 +162,7 @@ public final class GetDeviceInfo implements TwoWayRequest<GetDeviceInfoReply> {
     /**
      * 获取wantedDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetDeviceInfo.GetDeviceInfoBuilder wantedDisable(XIFeature... maskEnums) {
@@ -207,6 +211,8 @@ public final class GetDeviceInfo implements TwoWayRequest<GetDeviceInfoReply> {
     }
 
     /**
+     *
+     * @param deviceSpec deviceSpec
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -216,6 +222,8 @@ public final class GetDeviceInfo implements TwoWayRequest<GetDeviceInfoReply> {
     }
 
     /**
+     *
+     * @param wanted 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -225,6 +233,8 @@ public final class GetDeviceInfo implements TwoWayRequest<GetDeviceInfoReply> {
     }
 
     /**
+     *
+     * @param allButtons allButtons
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -234,6 +244,8 @@ public final class GetDeviceInfo implements TwoWayRequest<GetDeviceInfoReply> {
     }
 
     /**
+     *
+     * @param firstButton firstButton
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -243,6 +255,8 @@ public final class GetDeviceInfo implements TwoWayRequest<GetDeviceInfoReply> {
     }
 
     /**
+     *
+     * @param nButtons nButtons
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -252,6 +266,8 @@ public final class GetDeviceInfo implements TwoWayRequest<GetDeviceInfoReply> {
     }
 
     /**
+     *
+     * @param ledID led标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

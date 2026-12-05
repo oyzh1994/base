@@ -93,6 +93,8 @@ public final class CreateFence implements OneWayRequest {
     }
 
     /**
+     *
+     * @param drawable 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -102,6 +104,8 @@ public final class CreateFence implements OneWayRequest {
     }
 
     /**
+     *
+     * @param fence 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -111,6 +115,8 @@ public final class CreateFence implements OneWayRequest {
     }
 
     /**
+     *
+     * @param initiallyTriggered initiallyTriggered
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

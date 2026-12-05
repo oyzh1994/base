@@ -139,6 +139,7 @@ public final class StateNotifyEvent implements XEvent {
   /**
    * 判断是否为ModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isModsEnabled(ModMask... maskEnums) {
@@ -156,6 +157,7 @@ public final class StateNotifyEvent implements XEvent {
   /**
    * 判断是否为BaseModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isBaseModsEnabled(ModMask... maskEnums) {
@@ -173,6 +175,7 @@ public final class StateNotifyEvent implements XEvent {
   /**
    * 判断是否为LatchedModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isLatchedModsEnabled(ModMask... maskEnums) {
@@ -190,6 +193,7 @@ public final class StateNotifyEvent implements XEvent {
   /**
    * 判断是否为LockedModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isLockedModsEnabled(ModMask... maskEnums) {
@@ -207,6 +211,7 @@ public final class StateNotifyEvent implements XEvent {
   /**
    * 判断是否为Compat状态Enabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isCompatStateEnabled(ModMask... maskEnums) {
@@ -224,6 +229,7 @@ public final class StateNotifyEvent implements XEvent {
   /**
    * 判断是否为GrabModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isGrabModsEnabled(ModMask... maskEnums) {
@@ -241,6 +247,7 @@ public final class StateNotifyEvent implements XEvent {
   /**
    * 判断是否为CompatGrabModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isCompatGrabModsEnabled(ModMask... maskEnums) {
@@ -258,6 +265,7 @@ public final class StateNotifyEvent implements XEvent {
   /**
    * 判断是否为LookupModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isLookupModsEnabled(ModMask... maskEnums) {
@@ -275,6 +283,7 @@ public final class StateNotifyEvent implements XEvent {
   /**
    * 判断是否为CompatLoockupModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isCompatLoockupModsEnabled(ModMask... maskEnums) {
@@ -292,6 +301,7 @@ public final class StateNotifyEvent implements XEvent {
   /**
    * 判断是否为PtrBtn状态Enabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isPtrBtnStateEnabled(KeyButMask... maskEnums) {
@@ -309,6 +319,7 @@ public final class StateNotifyEvent implements XEvent {
   /**
    * 判断是否为ChangedEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isChangedEnabled(StatePart... maskEnums) {
@@ -393,6 +404,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 判断是否为ModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isModsEnabled(ModMask... maskEnums) {
@@ -410,6 +422,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取modsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder modsEnable(ModMask... maskEnums) {
@@ -422,6 +435,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取modsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder modsDisable(ModMask... maskEnums) {
@@ -434,6 +448,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 判断是否为BaseModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isBaseModsEnabled(ModMask... maskEnums) {
@@ -451,6 +466,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取baseModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder baseModsEnable(ModMask... maskEnums) {
@@ -463,6 +479,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取baseModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder baseModsDisable(ModMask... maskEnums) {
@@ -475,6 +492,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 判断是否为LatchedModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isLatchedModsEnabled(ModMask... maskEnums) {
@@ -492,6 +510,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取latchedModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder latchedModsEnable(ModMask... maskEnums) {
@@ -504,6 +523,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取latchedModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder latchedModsDisable(ModMask... maskEnums) {
@@ -516,6 +536,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 判断是否为LockedModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isLockedModsEnabled(ModMask... maskEnums) {
@@ -533,6 +554,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取lockedModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder lockedModsEnable(ModMask... maskEnums) {
@@ -545,6 +567,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取lockedModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder lockedModsDisable(ModMask... maskEnums) {
@@ -601,6 +624,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 判断是否为Compat状态Enabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isCompatStateEnabled(ModMask... maskEnums) {
@@ -618,6 +642,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取compat状态Enable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder compatStateEnable(ModMask... maskEnums) {
@@ -630,6 +655,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取compat状态Disable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder compatStateDisable(ModMask... maskEnums) {
@@ -642,6 +668,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 判断是否为GrabModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isGrabModsEnabled(ModMask... maskEnums) {
@@ -659,6 +686,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取grabModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder grabModsEnable(ModMask... maskEnums) {
@@ -671,6 +699,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取grabModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder grabModsDisable(ModMask... maskEnums) {
@@ -683,6 +712,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 判断是否为CompatGrabModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isCompatGrabModsEnabled(ModMask... maskEnums) {
@@ -700,6 +730,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取compatGrabModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder compatGrabModsEnable(ModMask... maskEnums) {
@@ -712,6 +743,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取compatGrabModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder compatGrabModsDisable(ModMask... maskEnums) {
@@ -724,6 +756,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 判断是否为LookupModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isLookupModsEnabled(ModMask... maskEnums) {
@@ -741,6 +774,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取lookupModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder lookupModsEnable(ModMask... maskEnums) {
@@ -753,6 +787,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取lookupModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder lookupModsDisable(ModMask... maskEnums) {
@@ -765,6 +800,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 判断是否为CompatLoockupModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isCompatLoockupModsEnabled(ModMask... maskEnums) {
@@ -782,6 +818,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取compatLoockupModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder compatLoockupModsEnable(ModMask... maskEnums) {
@@ -794,6 +831,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取compatLoockupModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder compatLoockupModsDisable(ModMask... maskEnums) {
@@ -806,6 +844,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 判断是否为PtrBtn状态Enabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isPtrBtnStateEnabled(KeyButMask... maskEnums) {
@@ -823,6 +862,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取ptrBtn状态Enable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder ptrBtnStateEnable(KeyButMask... maskEnums) {
@@ -835,6 +875,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取ptrBtn状态Disable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder ptrBtnStateDisable(KeyButMask... maskEnums) {
@@ -847,6 +888,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 判断是否为ChangedEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isChangedEnabled(StatePart... maskEnums) {
@@ -864,6 +906,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取changedEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder changedEnable(StatePart... maskEnums) {
@@ -876,6 +919,7 @@ public final class StateNotifyEvent implements XEvent {
     /**
      * 获取changedDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public StateNotifyEvent.StateNotifyEventBuilder changedDisable(StatePart... maskEnums) {
@@ -902,6 +946,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -911,6 +957,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -920,6 +968,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param xkbType xkb类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -929,6 +979,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -938,6 +990,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -947,6 +1001,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param deviceID device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -956,6 +1012,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param mods 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -965,6 +1023,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param baseMods baseMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -974,6 +1034,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param latchedMods latchedMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -983,6 +1045,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param lockedMods lockedMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -992,6 +1056,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param baseGroup base组
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1001,6 +1067,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param latchedGroup latched组
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1010,6 +1078,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param compatState compat状态
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1019,6 +1089,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param grabMods grabMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1028,6 +1100,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param compatGrabMods compatGrabMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1037,6 +1111,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param lookupMods lookupMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1046,6 +1122,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param compatLoockupMods compatLoockupMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1055,6 +1133,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param ptrBtnState ptrBtn状态
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1064,6 +1144,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param changed 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1073,6 +1155,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param keycode 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1082,6 +1166,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param eventType 事件类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1091,6 +1177,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param requestMajor 请求Major
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1100,6 +1188,8 @@ public final class StateNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param requestMinor 请求Minor
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

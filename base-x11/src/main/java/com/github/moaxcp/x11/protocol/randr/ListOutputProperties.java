@@ -89,6 +89,8 @@ public final class ListOutputProperties implements TwoWayRequest<ListOutputPrope
     }
 
     /**
+     *
+     * @param output 输出
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

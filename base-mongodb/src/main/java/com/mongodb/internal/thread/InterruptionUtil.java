@@ -34,6 +34,9 @@ public final class InterruptionUtil {
      * We do this because the interrupt status is cleared before throwing {@link InterruptedException},
      * we are not propagating {@link InterruptedException}, which means we must reinstate the interrupt status.
      * This matches the behavior documented by {@link MongoInterruptedException}.
+     *
+     * @param msg 消息
+     * @param cause 参数
      */
     public static MongoInterruptedException interruptAndCreateMongoInterruptedException(
             @Nullable final String msg, @Nullable final InterruptedException cause) {
@@ -45,6 +48,8 @@ public final class InterruptionUtil {
      * If {@code e} is {@link InterruptedException}, then {@link #interruptAndCreateMongoInterruptedException(String, InterruptedException)}
      * is used.
      *
+     * @param e 参数
+     * @param message 消息
      * @return {@link Optional#empty()} iff {@code e} does not communicate an interrupt.
      */
     public static Optional<MongoInterruptedException> translateInterruptedException(

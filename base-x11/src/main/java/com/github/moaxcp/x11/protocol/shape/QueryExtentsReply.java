@@ -132,6 +132,8 @@ public final class QueryExtentsReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -141,6 +143,8 @@ public final class QueryExtentsReply implements XReply {
     }
 
     /**
+     *
+     * @param boundingShaped boundingShaped
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -150,6 +154,8 @@ public final class QueryExtentsReply implements XReply {
     }
 
     /**
+     *
+     * @param clipShaped clipShaped
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -159,6 +165,8 @@ public final class QueryExtentsReply implements XReply {
     }
 
     /**
+     *
+     * @param boundingShapeExtentsX boundingShapeExtentsX
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -168,6 +176,8 @@ public final class QueryExtentsReply implements XReply {
     }
 
     /**
+     *
+     * @param boundingShapeExtentsY boundingShapeExtentsY
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -177,6 +187,8 @@ public final class QueryExtentsReply implements XReply {
     }
 
     /**
+     *
+     * @param boundingShapeExtentsWidth boundingShapeExtents宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -186,6 +198,8 @@ public final class QueryExtentsReply implements XReply {
     }
 
     /**
+     *
+     * @param boundingShapeExtentsHeight boundingShapeExtents高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -195,6 +209,8 @@ public final class QueryExtentsReply implements XReply {
     }
 
     /**
+     *
+     * @param clipShapeExtentsX clipShapeExtentsX
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -204,6 +220,8 @@ public final class QueryExtentsReply implements XReply {
     }
 
     /**
+     *
+     * @param clipShapeExtentsY clipShapeExtentsY
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -213,6 +231,8 @@ public final class QueryExtentsReply implements XReply {
     }
 
     /**
+     *
+     * @param clipShapeExtentsWidth clipShapeExtents宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -222,6 +242,8 @@ public final class QueryExtentsReply implements XReply {
     }
 
     /**
+     *
+     * @param clipShapeExtentsHeight clipShapeExtents高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

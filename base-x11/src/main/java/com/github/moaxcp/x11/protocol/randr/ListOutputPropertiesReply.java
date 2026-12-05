@@ -85,6 +85,8 @@ public final class ListOutputPropertiesReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -94,6 +96,8 @@ public final class ListOutputPropertiesReply implements XReply {
     }
 
     /**
+     *
+     * @param atoms 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -101,6 +101,8 @@ public final class CreateAnimCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param cid 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -110,6 +112,8 @@ public final class CreateAnimCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param cursors 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

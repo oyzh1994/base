@@ -134,6 +134,8 @@ public final class PolyPoint implements OneWayRequest {
     }
 
     /**
+     *
+     * @param drawable 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -143,6 +145,8 @@ public final class PolyPoint implements OneWayRequest {
     }
 
     /**
+     *
+     * @param gc 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -152,6 +156,8 @@ public final class PolyPoint implements OneWayRequest {
     }
 
     /**
+     *
+     * @param points 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

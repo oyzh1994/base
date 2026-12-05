@@ -58,7 +58,7 @@ public class WatchDeregistration {
     /**
      * Unregistering watcher that was added on path.
      *
-     * @param rc
+     * @param rc 参数
      *            the result code of the operation that attempted to remove
      *            watch on the path.
      */

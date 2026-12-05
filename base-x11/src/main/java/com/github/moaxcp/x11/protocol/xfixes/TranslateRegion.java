@@ -91,6 +91,8 @@ public final class TranslateRegion implements OneWayRequest {
     }
 
     /**
+     *
+     * @param region 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -100,6 +102,8 @@ public final class TranslateRegion implements OneWayRequest {
     }
 
     /**
+     *
+     * @param dx 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -109,6 +113,8 @@ public final class TranslateRegion implements OneWayRequest {
     }
 
     /**
+     *
+     * @param dy 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

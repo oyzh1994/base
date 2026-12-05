@@ -76,6 +76,8 @@ public final class Spanfix implements XStruct {
     }
 
     /**
+     *
+     * @param l 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -85,6 +87,8 @@ public final class Spanfix implements XStruct {
     }
 
     /**
+     *
+     * @param r 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -94,6 +98,8 @@ public final class Spanfix implements XStruct {
     }
 
     /**
+     *
+     * @param y 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

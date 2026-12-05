@@ -172,6 +172,8 @@ public final class SADeviceValuator implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param device 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -181,6 +183,8 @@ public final class SADeviceValuator implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param val1index 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -190,6 +194,8 @@ public final class SADeviceValuator implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param val1value 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -199,6 +205,8 @@ public final class SADeviceValuator implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param val2index 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -208,6 +216,8 @@ public final class SADeviceValuator implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param val2value 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

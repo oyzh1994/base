@@ -140,6 +140,8 @@ public final class ChangeHosts implements OneWayRequest {
     }
 
     /**
+     *
+     * @param address 地址
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

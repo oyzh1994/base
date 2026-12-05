@@ -56,6 +56,7 @@ public final class ChangeActivePointerGrab implements OneWayRequest {
   /**
    * 判断是否为事件MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isEventMaskEnabled(EventMask... maskEnums) {
@@ -96,6 +97,7 @@ public final class ChangeActivePointerGrab implements OneWayRequest {
     /**
      * 判断是否为事件MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isEventMaskEnabled(EventMask... maskEnums) {
@@ -113,6 +115,7 @@ public final class ChangeActivePointerGrab implements OneWayRequest {
     /**
      * 获取事件MaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ChangeActivePointerGrab.ChangeActivePointerGrabBuilder eventMaskEnable(EventMask... maskEnums) {
@@ -125,6 +128,7 @@ public final class ChangeActivePointerGrab implements OneWayRequest {
     /**
      * 获取事件MaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ChangeActivePointerGrab.ChangeActivePointerGrabBuilder eventMaskDisable(EventMask... maskEnums) {
@@ -151,6 +155,8 @@ public final class ChangeActivePointerGrab implements OneWayRequest {
     }
 
     /**
+     *
+     * @param cursor 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -160,6 +166,8 @@ public final class ChangeActivePointerGrab implements OneWayRequest {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -169,6 +177,8 @@ public final class ChangeActivePointerGrab implements OneWayRequest {
     }
 
     /**
+     *
+     * @param eventMask 事件Mask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

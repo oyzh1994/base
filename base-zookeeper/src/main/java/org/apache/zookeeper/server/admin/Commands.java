@@ -55,6 +55,8 @@ public class Commands {
     /**
      * Registers the given command. Registered commands can be run by passing
      * any of their names to runCommand.
+     *
+     * @param command 命令
      */
     public static void registerCommand(Command command) {
         for (String name : command.getNames()) {
@@ -72,8 +74,8 @@ public class Commands {
      * "error" entry of the returned map. Likewise, if no command with the given
      * name is registered, this will be noted in the "error" entry.
      *
-     * @param cmdName
-     * @param zkServer
+     * @param cmdName 命令名称
+     * @param zkServer zk服务端
      * @param kwargs String-valued keyword arguments to the command
      *        (may be null if command requires no additional arguments)
      * @return Map representing response to command containing at minimum:
@@ -100,6 +102,8 @@ public class Commands {
     /**
      * Returns the commands registered under cmdName with registerCommand, or
      * null if no command is registered with that name.
+     *
+     * @param cmdName 命令名称
      */
     public static Command getCommand(String cmdName) {
         return commands.get(cmdName);

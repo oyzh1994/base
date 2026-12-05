@@ -45,6 +45,7 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
   /**
    * 判断是否为FlagsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isFlagsEnabled(SASetPtrDfltFlag... maskEnums) {
@@ -62,6 +63,7 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
   /**
    * 判断是否为AffectEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAffectEnabled(SASetPtrDfltFlag... maskEnums) {
@@ -126,6 +128,7 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
     /**
      * 判断是否为FlagsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isFlagsEnabled(SASetPtrDfltFlag... maskEnums) {
@@ -143,6 +146,7 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
     /**
      * 获取flagsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SASetPtrDflt.SASetPtrDfltBuilder flagsEnable(SASetPtrDfltFlag... maskEnums) {
@@ -155,6 +159,7 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
     /**
      * 获取flagsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SASetPtrDflt.SASetPtrDfltBuilder flagsDisable(SASetPtrDfltFlag... maskEnums) {
@@ -167,6 +172,7 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
     /**
      * 判断是否为AffectEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAffectEnabled(SASetPtrDfltFlag... maskEnums) {
@@ -184,6 +190,7 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
     /**
      * 获取affectEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SASetPtrDflt.SASetPtrDfltBuilder affectEnable(SASetPtrDfltFlag... maskEnums) {
@@ -196,6 +203,7 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
     /**
      * 获取affectDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SASetPtrDflt.SASetPtrDfltBuilder affectDisable(SASetPtrDfltFlag... maskEnums) {
@@ -222,6 +230,8 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param flags 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -231,6 +241,8 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param affect 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -240,6 +252,8 @@ public final class SASetPtrDflt implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param value 值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

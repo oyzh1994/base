@@ -100,6 +100,8 @@ public final class InternAtom implements TwoWayRequest<InternAtomReply> {
     }
 
     /**
+     *
+     * @param onlyIfExists onlyIfExists
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -109,6 +111,8 @@ public final class InternAtom implements TwoWayRequest<InternAtomReply> {
     }
 
     /**
+     *
+     * @param name 名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -108,6 +108,8 @@ public final class PolyArc implements OneWayRequest {
     }
 
     /**
+     *
+     * @param drawable 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -117,6 +119,8 @@ public final class PolyArc implements OneWayRequest {
     }
 
     /**
+     *
+     * @param gc 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -126,6 +130,8 @@ public final class PolyArc implements OneWayRequest {
     }
 
     /**
+     *
+     * @param arcs 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

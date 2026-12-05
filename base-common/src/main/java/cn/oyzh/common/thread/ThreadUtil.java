@@ -116,6 +116,7 @@ public class ThreadUtil {
      * TODO: 虚拟线程，轻量级别，适合io密集型任务
      *
      * @param tasks 任务列表
+     * @param <V> 泛型类型
      */
     public static <V> List<V> invokeVirtual(List<Callable<V>> tasks) {
         List<V> results = new ArrayList<>();
@@ -137,6 +138,7 @@ public class ThreadUtil {
      * TODO: 虚拟线程，轻量级别，适合io密集型任务
      *
      * @param task 任务
+     * @param <V> 泛型类型
      */
     public static <V> V invokeVirtual(Callable<V> task) {
         if (task != null) {

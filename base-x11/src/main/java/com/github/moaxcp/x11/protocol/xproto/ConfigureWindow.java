@@ -117,6 +117,7 @@ public final class ConfigureWindow implements OneWayRequest {
   /**
    * 判断是否为值MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isValueMaskEnabled(ConfigWindow... maskEnums) {
@@ -180,6 +181,7 @@ public final class ConfigureWindow implements OneWayRequest {
     /**
      * 判断是否为值MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isValueMaskEnabled(ConfigWindow... maskEnums) {
@@ -197,6 +199,7 @@ public final class ConfigureWindow implements OneWayRequest {
     /**
      * 获取值MaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     private ConfigureWindow.ConfigureWindowBuilder valueMaskEnable(ConfigWindow... maskEnums) {
@@ -209,6 +212,7 @@ public final class ConfigureWindow implements OneWayRequest {
     /**
      * 获取值MaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     private ConfigureWindow.ConfigureWindowBuilder valueMaskDisable(ConfigWindow... maskEnums) {
@@ -331,6 +335,8 @@ public final class ConfigureWindow implements OneWayRequest {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

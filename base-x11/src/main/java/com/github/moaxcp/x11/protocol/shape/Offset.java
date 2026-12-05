@@ -121,6 +121,8 @@ public final class Offset implements OneWayRequest {
     }
 
     /**
+     *
+     * @param destinationWindow destination窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -130,6 +132,8 @@ public final class Offset implements OneWayRequest {
     }
 
     /**
+     *
+     * @param xOffset x偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -139,6 +143,8 @@ public final class Offset implements OneWayRequest {
     }
 
     /**
+     *
+     * @param yOffset y偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -31,7 +31,8 @@ public class AclParser {
 
     /**
      * parse string into list of ACL
-     * @param aclString
+     *
+     * @param aclString acl字符串
      * @return
      */
     public static List<ACL> parse(String aclString) {

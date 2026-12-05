@@ -82,6 +82,8 @@ public final class Key implements XStruct {
     }
 
     /**
+     *
+     * @param name 名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -94,6 +96,8 @@ public final class Key implements XStruct {
     }
 
     /**
+     *
+     * @param gap 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -103,6 +107,8 @@ public final class Key implements XStruct {
     }
 
     /**
+     *
+     * @param shapeNdx shapeNdx
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -112,6 +118,8 @@ public final class Key implements XStruct {
     }
 
     /**
+     *
+     * @param colorNdx 颜色Ndx
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

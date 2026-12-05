@@ -329,6 +329,7 @@ public interface AsyncCallback {
     interface EphemeralsCallback extends AsyncCallback {
 
         /**
+         *
          * @param rc      The return code or the result of the call.
          * @param ctx     Whatever context object that we passed to asynchronous calls.
          * @param paths   The path that we passed to asynchronous calls.
@@ -345,10 +346,12 @@ public interface AsyncCallback {
     interface AllChildrenNumberCallback extends AsyncCallback {
 
         /**
+         *
          * @param rc      The return code or the result of the call.
          * @param ctx     Whatever context object that we passed to asynchronous calls.
          * @param number  The number of children nodes under a specific path.
          *
+         * @param path 路径
          * @see ZooKeeper#getAllChildrenNumber(String, AllChildrenNumberCallback, Object)
          */
         void processResult(int rc, String path, Object ctx, int number);

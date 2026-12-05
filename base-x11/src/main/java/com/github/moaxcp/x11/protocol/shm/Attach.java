@@ -93,6 +93,8 @@ public final class Attach implements OneWayRequest {
     }
 
     /**
+     *
+     * @param shmseg 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -102,6 +104,8 @@ public final class Attach implements OneWayRequest {
     }
 
     /**
+     *
+     * @param shmid 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -111,6 +115,8 @@ public final class Attach implements OneWayRequest {
     }
 
     /**
+     *
+     * @param readOnly 读取Only
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

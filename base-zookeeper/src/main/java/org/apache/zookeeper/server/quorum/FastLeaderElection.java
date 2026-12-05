@@ -765,8 +765,12 @@ public class FastLeaderElection implements Election {
      * Check if a pair (server id, zxid) succeeds our
      * current vote.
      *
-     * @param id    Server identifier
-     * @param zxid  Last zxid observed by the issuer of this vote
+     * @param newId new标识
+     * @param newZxid newZXID
+     * @param newEpoch new纪元
+     * @param curId cur标识
+     * @param curZxid curZXID
+     * @param curEpoch cur纪元
      */
     protected boolean totalOrderPredicate(long newId, long newZxid, long newEpoch, long curId, long curZxid, long curEpoch) {
         JulLog.debug("id: " + newId + ", proposed id: " + curId + ", zxid: 0x" +
@@ -792,9 +796,9 @@ public class FastLeaderElection implements Election {
      * Termination predicate. Given a set of votes, determines if have
      * sufficient to declare the end of the election round.
      *
-     * @param votes
+     * @param votes 参数
      *            Set of votes
-     * @param vote
+     * @param vote 参数
      *            Identifier of the vote received last
      */
     private boolean termPredicate(HashMap<Long, Vote> votes, Vote vote) {

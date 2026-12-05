@@ -89,6 +89,7 @@ public class ZKDatabase {
      * the filetxnsnaplog that this zk database
      * maps to. There is a one to one relationship
      * between a filetxnsnaplog and zkdatabase.
+     *
      * @param snapLog the FileTxnSnapLog mapping this zkdatabase
      */
     public ZKDatabase(FileTxnSnapLog snapLog) {
@@ -100,6 +101,7 @@ public class ZKDatabase {
     /**
      * checks to see if the zk database has been
      * initialized or not.
+     *
      * @return true if zk database is initialized and false if not
      */
     public boolean isInitialized() {
@@ -132,6 +134,7 @@ public class ZKDatabase {
 
     /**
      * the datatree for this zkdatabase
+     *
      * @return the datatree for this zkdatabase
      */
     public DataTree getDataTree() {
@@ -140,6 +143,7 @@ public class ZKDatabase {
 
     /**
      * the committed log for this zk database
+     *
      * @return the committed log for this zkdatabase
      */
     public long getmaxCommittedLog() {
@@ -150,6 +154,7 @@ public class ZKDatabase {
     /**
      * the minimum committed transaction log
      * available in memory
+     *
      * @return the minimum committed transaction
      * log available in memory
      */
@@ -159,6 +164,7 @@ public class ZKDatabase {
     /**
      * Get the lock that controls the committedLog. If you want to get the pointer to the committedLog, you need
      * to use this lock to acquire a read lock before calling getCommittedLog()
+     *
      * @return the lock that controls the committed log
      */
     public ReentrantReadWriteLock getLogLock() {
@@ -187,6 +193,7 @@ public class ZKDatabase {
 
     /**
      * get the last processed zxid from a datatree
+     *
      * @return the last processed zxid of a datatree
      */
     public long getDataTreeLastProcessedZxid() {
@@ -195,6 +202,7 @@ public class ZKDatabase {
 
     /**
      * return the sessions in the datatree
+     *
      * @return the data tree sessions
      */
     public Collection<Long> getSessions() {
@@ -203,6 +211,7 @@ public class ZKDatabase {
 
     /**
      * get sessions with timeouts
+     *
      * @return the hashmap of sessions with timeouts
      */
     public ConcurrentHashMap<Long, Integer> getSessionWithTimeOuts() {
@@ -213,6 +222,7 @@ public class ZKDatabase {
     /**
      * load the database from the disk onto memory and also add
      * the transactions to the committedlog in memory.
+     *
      * @return the last valid zxid on disk
      * @throws IOException
      */
@@ -239,6 +249,7 @@ public class ZKDatabase {
      * maintains a list of last <i>committedLog</i>
      *  or so committed requests. This is used for
      * fast follower synchronization.
+     *
      * @param request committed request
      */
     public void addCommittedProposal(Request request) {
@@ -365,6 +376,7 @@ public class ZKDatabase {
     }
     /**
      * remove a cnxn from the datatree
+     *
      * @param cnxn the cnxn to remove from the datatree
      */
     public void removeCnxn(ServerCnxn cnxn) {
@@ -373,6 +385,7 @@ public class ZKDatabase {
 
     /**
      * kill a given session in the datatree
+     *
      * @param sessionId the session id to be killed
      * @param zxid the zxid of kill session transaction
      */
@@ -382,6 +395,7 @@ public class ZKDatabase {
 
     /**
      * write a text dump of all the ephemerals in the datatree
+     *
      * @param pwriter the output to write to
      */
     public void dumpEphemerals(PrintWriter pwriter) {
@@ -399,6 +413,7 @@ public class ZKDatabase {
 
     /**
      * the node count of the datatree
+     *
      * @return the node count of datatree
      */
     public int getNodeCount() {
@@ -407,6 +422,7 @@ public class ZKDatabase {
 
     /**
      * the paths for  ephemeral session id
+     *
      * @param sessionId the session id for which paths match to
      * @return the paths for a session id
      */
@@ -416,6 +432,7 @@ public class ZKDatabase {
 
     /**
      * the last processed zxid in the datatree
+     *
      * @param zxid the last processed zxid in the datatree
      */
     public void setlastProcessedZxid(long zxid) {
@@ -424,6 +441,7 @@ public class ZKDatabase {
 
     /**
      * the process txn on the data
+     *
      * @param hdr the txnheader for the txn
      * @param txn the transaction that needs to be processed
      * @return the result of processing the transaction on this
@@ -435,6 +453,7 @@ public class ZKDatabase {
 
     /**
      * stat the path
+     *
      * @param path the path for which stat is to be done
      * @param serverCnxn the servercnxn attached to this request
      * @return the stat of this node
@@ -446,6 +465,7 @@ public class ZKDatabase {
 
     /**
      * get the datanode for this path
+     *
      * @param path the path to lookup
      * @return the datanode for getting the path
      */
@@ -455,6 +475,7 @@ public class ZKDatabase {
 
     /**
      * get data and stat for a path
+     *
      * @param path the path being queried
      * @param stat the stat for this path
      * @param watcher the watcher function
@@ -468,6 +489,7 @@ public class ZKDatabase {
 
     /**
      * set watches on the datatree
+     *
      * @param relativeZxid the relative zxid that client has seen
      * @param dataWatches the data watches the client wants to reset
      * @param existWatches the exists watches the client wants to reset
@@ -481,6 +503,7 @@ public class ZKDatabase {
 
     /**
      * get acl for a path
+     *
      * @param path the path to query for acl
      * @param stat the stat for the node
      * @return the acl list for this path
@@ -492,6 +515,7 @@ public class ZKDatabase {
 
     /**
      * get children list for this path
+     *
      * @param path the path of the node
      * @param stat the stat of the node
      * @param watcher the watcher function for this path
@@ -505,6 +529,7 @@ public class ZKDatabase {
 
     /**
      * check if the path is special or not
+     *
      * @param path the input path
      * @return true if path is special and false if not
      */
@@ -514,6 +539,7 @@ public class ZKDatabase {
 
     /**
      * get the acl size of the datatree
+     *
      * @return the acl size of the datatree
      */
     public int getAclSize() {
@@ -522,6 +548,7 @@ public class ZKDatabase {
 
     /**
      * Truncate the ZKDatabase to the specified zxid
+     *
      * @param zxid the zxid to truncate zk database to
      * @return true if the truncate is successful and false if not
      * @throws IOException
@@ -542,6 +569,7 @@ public class ZKDatabase {
 
     /**
      * deserialize a snapshot from an input archive
+     *
      * @param ia the input archive you want to deserialize from
      * @throws IOException
      */
@@ -553,6 +581,7 @@ public class ZKDatabase {
 
     /**
      * serialize the snapshot
+     *
      * @param oa the output archive to which the snapshot needs to be serialized
      * @throws IOException
      * @throws InterruptedException
@@ -564,6 +593,7 @@ public class ZKDatabase {
 
     /**
      * append to the underlying transaction log
+     *
      * @param si the request to append
      * @return true if the append was succesfull and false if not
      */
@@ -580,6 +610,7 @@ public class ZKDatabase {
 
     /**
      * commit to the underlying transaction log
+     *
      * @throws IOException
      */
     public void commit() throws IOException {
@@ -588,6 +619,7 @@ public class ZKDatabase {
 
     /**
      * close this database. free the resources
+     *
      * @throws IOException
      */
     public void close() throws IOException {
@@ -615,6 +647,7 @@ public class ZKDatabase {
 
     /**
      * Use for unit testing, so we can turn this feature on/off
+     *
      * @param snapshotSizeFactor Set to minus value to turn this off.
      */
     public void setSnapshotSizeFactor(double snapshotSizeFactor) {
@@ -624,11 +657,11 @@ public class ZKDatabase {
     /**
      * Check whether the given watcher exists in datatree
      *
-     * @param path
+     * @param path 路径
      *            node to check watcher existence
-     * @param type
+     * @param type 类型
      *            type of watcher
-     * @param watcher
+     * @param watcher 参数
      *            watcher function
      */
     public boolean containsWatcher(String path, WatcherType type, Watcher watcher) {
@@ -638,11 +671,11 @@ public class ZKDatabase {
     /**
      * Remove watch from the datatree
      *
-     * @param path
+     * @param path 路径
      *            node to remove watches from
-     * @param type
+     * @param type 类型
      *            type of watcher to remove
-     * @param watcher
+     * @param watcher 参数
      *            watcher function to remove
      */
     public boolean removeWatch(String path, WatcherType type, Watcher watcher) {

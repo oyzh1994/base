@@ -92,6 +92,8 @@ public final class SIAction implements XStruct {
     }
 
     /**
+     *
+     * @param data 数据
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

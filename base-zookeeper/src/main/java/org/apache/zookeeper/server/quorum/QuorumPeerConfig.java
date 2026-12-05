@@ -118,6 +118,7 @@ public class QuorumPeerConfig {
 
     /**
      * Parse a ZooKeeper configuration file
+     *
      * @param path the patch of the configuration file
      * @throws ConfigException error processing configuration
      */
@@ -219,6 +220,7 @@ public class QuorumPeerConfig {
 
     /**
      * Parse config from a Properties.
+     *
      * @param zkProp Properties to parse from.
      * @throws IOException
      * @throws ConfigException
@@ -414,6 +416,10 @@ public class QuorumPeerConfig {
 
     /**
      * Writes dynamic configuration file
+     *
+     * @param dynamicConfigFilename dynamic配置文件名
+     * @param qv 参数
+     * @param needKeepVersion needKeep版本
      */
     public static void writeDynamicConfig(final String dynamicConfigFilename,
                                           final QuorumVerifier qv,
@@ -452,6 +458,10 @@ public class QuorumPeerConfig {
      * If it needs to erase client port information left by the old config,
      * "eraseClientPortAddress" should be set true.
      * It should also updates dynamic file pointer on reconfig.
+     *
+     * @param configFileStr 配置文件字符串
+     * @param dynamicFileStr dynamic文件字符串
+     * @param eraseClientPortAddress erase客户端端口地址
      */
     public static void editStaticConfig(final String configFileStr,
                                         final String dynamicFileStr,
@@ -567,7 +577,11 @@ public class QuorumPeerConfig {
     /**
      * Parse dynamic configuration file and return
      * quorumVerifier for new configuration.
+     *
      * @param dynamicConfigProp Properties to parse from.
+     * @param eAlg eAlg
+     * @param warnings 参数
+     * @param configBackwardCompatibilityMode 配置BackwardCompatibility模式
      * @throws IOException
      * @throws ConfigException
      */

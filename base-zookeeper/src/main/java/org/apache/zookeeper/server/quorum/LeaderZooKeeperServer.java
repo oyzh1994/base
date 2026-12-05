@@ -50,8 +50,10 @@ public class LeaderZooKeeperServer extends QuorumZooKeeperServer {
     PrepRequestProcessor prepRequestProcessor;
 
     /**
-     * @param port
-     * @param dataDir
+     *
+     * @param logFactory 日志工厂
+     * @param self 参数
+     * @param zkDb zk数据库
      * @throws IOException
      */
     LeaderZooKeeperServer(FileTxnSnapLog logFactory, QuorumPeer self, ZKDatabase zkDb) throws IOException {
@@ -155,7 +157,7 @@ public class LeaderZooKeeperServer extends QuorumZooKeeperServer {
      * Requests coming from the learner should go directly to
      * PrepRequestProcessor
      *
-     * @param request
+     * @param request 请求
      */
     public void submitLearnerRequest(Request request) {
         /*

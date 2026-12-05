@@ -266,6 +266,7 @@ public final class SelectEvents implements OneWayRequest {
   /**
    * 判断是否为AffectWhichEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAffectWhichEnabled(EventType... maskEnums) {
@@ -283,6 +284,7 @@ public final class SelectEvents implements OneWayRequest {
   /**
    * 判断是否为清空Enabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isClearEnabled(EventType... maskEnums) {
@@ -300,6 +302,7 @@ public final class SelectEvents implements OneWayRequest {
   /**
    * 判断是否为选择AllEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isSelectAllEnabled(EventType... maskEnums) {
@@ -317,6 +320,7 @@ public final class SelectEvents implements OneWayRequest {
   /**
    * 判断是否为Affect映射Enabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAffectMapEnabled(MapPart... maskEnums) {
@@ -334,6 +338,7 @@ public final class SelectEvents implements OneWayRequest {
   /**
    * 判断是否为映射Enabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMapEnabled(MapPart... maskEnums) {
@@ -351,6 +356,7 @@ public final class SelectEvents implements OneWayRequest {
   /**
    * 判断是否为AffectNewKeyboardEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAffectNewKeyboardEnabled(NKNDetail... maskEnums) {
@@ -368,6 +374,7 @@ public final class SelectEvents implements OneWayRequest {
   /**
    * 判断是否为NewKeyboardDetailsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isNewKeyboardDetailsEnabled(NKNDetail... maskEnums) {
@@ -385,6 +392,7 @@ public final class SelectEvents implements OneWayRequest {
   /**
    * 判断是否为Affect状态Enabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAffectStateEnabled(StatePart... maskEnums) {
@@ -402,6 +410,7 @@ public final class SelectEvents implements OneWayRequest {
   /**
    * 判断是否为状态DetailsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isStateDetailsEnabled(StatePart... maskEnums) {
@@ -419,6 +428,7 @@ public final class SelectEvents implements OneWayRequest {
   /**
    * 判断是否为AffectCtrlsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAffectCtrlsEnabled(Control... maskEnums) {
@@ -436,6 +446,7 @@ public final class SelectEvents implements OneWayRequest {
   /**
    * 判断是否为CtrlDetailsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isCtrlDetailsEnabled(Control... maskEnums) {
@@ -453,6 +464,7 @@ public final class SelectEvents implements OneWayRequest {
   /**
    * 判断是否为AffectNamesEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAffectNamesEnabled(NameDetail... maskEnums) {
@@ -470,6 +482,7 @@ public final class SelectEvents implements OneWayRequest {
   /**
    * 判断是否为NamesDetailsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isNamesDetailsEnabled(NameDetail... maskEnums) {
@@ -487,6 +500,7 @@ public final class SelectEvents implements OneWayRequest {
   /**
    * 判断是否为AffectCompatEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAffectCompatEnabled(CMDetail... maskEnums) {
@@ -504,6 +518,7 @@ public final class SelectEvents implements OneWayRequest {
   /**
    * 判断是否为CompatDetailsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isCompatDetailsEnabled(CMDetail... maskEnums) {
@@ -521,6 +536,7 @@ public final class SelectEvents implements OneWayRequest {
   /**
    * 判断是否为AffectAccessXEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAffectAccessXEnabled(AXNDetail... maskEnums) {
@@ -538,6 +554,7 @@ public final class SelectEvents implements OneWayRequest {
   /**
    * 判断是否为AccessXDetailsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAccessXDetailsEnabled(AXNDetail... maskEnums) {
@@ -555,6 +572,7 @@ public final class SelectEvents implements OneWayRequest {
   /**
    * 判断是否为AffectExtDevEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAffectExtDevEnabled(XIFeature... maskEnums) {
@@ -572,6 +590,7 @@ public final class SelectEvents implements OneWayRequest {
   /**
    * 判断是否为ExtdevDetailsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isExtdevDetailsEnabled(XIFeature... maskEnums) {
@@ -662,6 +681,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 判断是否为AffectWhichEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAffectWhichEnabled(EventType... maskEnums) {
@@ -679,6 +699,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取affectWhichEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder affectWhichEnable(EventType... maskEnums) {
@@ -691,6 +712,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取affectWhichDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder affectWhichDisable(EventType... maskEnums) {
@@ -703,6 +725,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 判断是否为清空Enabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isClearEnabled(EventType... maskEnums) {
@@ -720,6 +743,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 清空Enable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder clearEnable(EventType... maskEnums) {
@@ -732,6 +756,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 清空Disable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder clearDisable(EventType... maskEnums) {
@@ -744,6 +769,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 判断是否为选择AllEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isSelectAllEnabled(EventType... maskEnums) {
@@ -761,6 +787,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 查询AllEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder selectAllEnable(EventType... maskEnums) {
@@ -773,6 +800,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 查询AllDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder selectAllDisable(EventType... maskEnums) {
@@ -785,6 +813,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 判断是否为Affect映射Enabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAffectMapEnabled(MapPart... maskEnums) {
@@ -802,6 +831,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取affect映射Enable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder affectMapEnable(MapPart... maskEnums) {
@@ -814,6 +844,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取affect映射Disable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder affectMapDisable(MapPart... maskEnums) {
@@ -826,6 +857,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 判断是否为映射Enabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMapEnabled(MapPart... maskEnums) {
@@ -843,6 +875,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取映射Enable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder mapEnable(MapPart... maskEnums) {
@@ -855,6 +888,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取映射Disable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder mapDisable(MapPart... maskEnums) {
@@ -879,6 +913,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 判断是否为AffectNewKeyboardEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAffectNewKeyboardEnabled(NKNDetail... maskEnums) {
@@ -896,6 +931,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取affectNewKeyboardEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder affectNewKeyboardEnable(NKNDetail... maskEnums) {
@@ -908,6 +944,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取affectNewKeyboardDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder affectNewKeyboardDisable(NKNDetail... maskEnums) {
@@ -932,6 +969,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 判断是否为NewKeyboardDetailsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isNewKeyboardDetailsEnabled(NKNDetail... maskEnums) {
@@ -949,6 +987,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 创建KeyboardDetailsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder newKeyboardDetailsEnable(NKNDetail... maskEnums) {
@@ -961,6 +1000,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 创建KeyboardDetailsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder newKeyboardDetailsDisable(NKNDetail... maskEnums) {
@@ -985,6 +1025,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 判断是否为Affect状态Enabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAffectStateEnabled(StatePart... maskEnums) {
@@ -1002,6 +1043,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取affect状态Enable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder affectStateEnable(StatePart... maskEnums) {
@@ -1014,6 +1056,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取affect状态Disable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder affectStateDisable(StatePart... maskEnums) {
@@ -1038,6 +1081,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 判断是否为状态DetailsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isStateDetailsEnabled(StatePart... maskEnums) {
@@ -1055,6 +1099,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取状态DetailsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder stateDetailsEnable(StatePart... maskEnums) {
@@ -1067,6 +1112,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取状态DetailsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder stateDetailsDisable(StatePart... maskEnums) {
@@ -1091,6 +1137,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 判断是否为AffectCtrlsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAffectCtrlsEnabled(Control... maskEnums) {
@@ -1108,6 +1155,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取affectCtrlsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder affectCtrlsEnable(Control... maskEnums) {
@@ -1120,6 +1168,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取affectCtrlsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder affectCtrlsDisable(Control... maskEnums) {
@@ -1144,6 +1193,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 判断是否为CtrlDetailsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isCtrlDetailsEnabled(Control... maskEnums) {
@@ -1161,6 +1211,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取ctrlDetailsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder ctrlDetailsEnable(Control... maskEnums) {
@@ -1173,6 +1224,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取ctrlDetailsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder ctrlDetailsDisable(Control... maskEnums) {
@@ -1245,6 +1297,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 判断是否为AffectNamesEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAffectNamesEnabled(NameDetail... maskEnums) {
@@ -1262,6 +1315,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取affectNamesEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder affectNamesEnable(NameDetail... maskEnums) {
@@ -1274,6 +1328,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取affectNamesDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder affectNamesDisable(NameDetail... maskEnums) {
@@ -1298,6 +1353,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 判断是否为NamesDetailsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isNamesDetailsEnabled(NameDetail... maskEnums) {
@@ -1315,6 +1371,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取namesDetailsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder namesDetailsEnable(NameDetail... maskEnums) {
@@ -1327,6 +1384,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取namesDetailsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder namesDetailsDisable(NameDetail... maskEnums) {
@@ -1351,6 +1409,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 判断是否为AffectCompatEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAffectCompatEnabled(CMDetail... maskEnums) {
@@ -1368,6 +1427,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取affectCompatEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder affectCompatEnable(CMDetail... maskEnums) {
@@ -1380,6 +1440,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取affectCompatDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder affectCompatDisable(CMDetail... maskEnums) {
@@ -1404,6 +1465,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 判断是否为CompatDetailsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isCompatDetailsEnabled(CMDetail... maskEnums) {
@@ -1421,6 +1483,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取compatDetailsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder compatDetailsEnable(CMDetail... maskEnums) {
@@ -1433,6 +1496,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取compatDetailsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder compatDetailsDisable(CMDetail... maskEnums) {
@@ -1505,6 +1569,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 判断是否为AffectAccessXEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAffectAccessXEnabled(AXNDetail... maskEnums) {
@@ -1522,6 +1587,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取affectAccessXEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder affectAccessXEnable(AXNDetail... maskEnums) {
@@ -1534,6 +1600,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取affectAccessXDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder affectAccessXDisable(AXNDetail... maskEnums) {
@@ -1558,6 +1625,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 判断是否为AccessXDetailsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAccessXDetailsEnabled(AXNDetail... maskEnums) {
@@ -1575,6 +1643,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取accessXDetailsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder accessXDetailsEnable(AXNDetail... maskEnums) {
@@ -1587,6 +1656,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取accessXDetailsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder accessXDetailsDisable(AXNDetail... maskEnums) {
@@ -1611,6 +1681,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 判断是否为AffectExtDevEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAffectExtDevEnabled(XIFeature... maskEnums) {
@@ -1628,6 +1699,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取affectExtDevEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder affectExtDevEnable(XIFeature... maskEnums) {
@@ -1640,6 +1712,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取affectExtDevDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder affectExtDevDisable(XIFeature... maskEnums) {
@@ -1664,6 +1737,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 判断是否为ExtdevDetailsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isExtdevDetailsEnabled(XIFeature... maskEnums) {
@@ -1681,6 +1755,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取extdevDetailsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder extdevDetailsEnable(XIFeature... maskEnums) {
@@ -1693,6 +1768,7 @@ public final class SelectEvents implements OneWayRequest {
     /**
      * 获取extdevDetailsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectEvents.SelectEventsBuilder extdevDetailsDisable(XIFeature... maskEnums) {
@@ -1719,6 +1795,8 @@ public final class SelectEvents implements OneWayRequest {
     }
 
     /**
+     *
+     * @param deviceSpec deviceSpec
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1728,6 +1806,8 @@ public final class SelectEvents implements OneWayRequest {
     }
 
     /**
+     *
+     * @param affectWhich affectWhich
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1737,6 +1817,8 @@ public final class SelectEvents implements OneWayRequest {
     }
 
     /**
+     *
+     * @param clear 清空
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1746,6 +1828,8 @@ public final class SelectEvents implements OneWayRequest {
     }
 
     /**
+     *
+     * @param selectAll 选择All
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1755,6 +1839,8 @@ public final class SelectEvents implements OneWayRequest {
     }
 
     /**
+     *
+     * @param affectMap affect映射
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -1764,6 +1850,8 @@ public final class SelectEvents implements OneWayRequest {
     }
 
     /**
+     *
+     * @param map 映射
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

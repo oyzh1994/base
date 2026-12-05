@@ -82,6 +82,7 @@ public final class GrabPointer implements TwoWayRequest<GrabPointerReply> {
   /**
    * 判断是否为事件MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isEventMaskEnabled(EventMask... maskEnums) {
@@ -132,6 +133,7 @@ public final class GrabPointer implements TwoWayRequest<GrabPointerReply> {
     /**
      * 判断是否为事件MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isEventMaskEnabled(EventMask... maskEnums) {
@@ -149,6 +151,7 @@ public final class GrabPointer implements TwoWayRequest<GrabPointerReply> {
     /**
      * 获取事件MaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GrabPointer.GrabPointerBuilder eventMaskEnable(EventMask... maskEnums) {
@@ -161,6 +164,7 @@ public final class GrabPointer implements TwoWayRequest<GrabPointerReply> {
     /**
      * 获取事件MaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GrabPointer.GrabPointerBuilder eventMaskDisable(EventMask... maskEnums) {
@@ -231,6 +235,8 @@ public final class GrabPointer implements TwoWayRequest<GrabPointerReply> {
     }
 
     /**
+     *
+     * @param ownerEvents ownerEvents
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -240,6 +246,8 @@ public final class GrabPointer implements TwoWayRequest<GrabPointerReply> {
     }
 
     /**
+     *
+     * @param grabWindow grab窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -249,6 +257,8 @@ public final class GrabPointer implements TwoWayRequest<GrabPointerReply> {
     }
 
     /**
+     *
+     * @param eventMask 事件Mask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -258,6 +268,8 @@ public final class GrabPointer implements TwoWayRequest<GrabPointerReply> {
     }
 
     /**
+     *
+     * @param confineTo confineTo
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -267,6 +279,8 @@ public final class GrabPointer implements TwoWayRequest<GrabPointerReply> {
     }
 
     /**
+     *
+     * @param cursor 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -276,6 +290,8 @@ public final class GrabPointer implements TwoWayRequest<GrabPointerReply> {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

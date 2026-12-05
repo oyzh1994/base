@@ -85,6 +85,8 @@ public final class SetOutputPrimary implements OneWayRequest {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -94,6 +96,8 @@ public final class SetOutputPrimary implements OneWayRequest {
     }
 
     /**
+     *
+     * @param output 输出
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

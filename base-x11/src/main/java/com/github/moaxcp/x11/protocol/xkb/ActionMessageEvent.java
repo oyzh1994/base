@@ -92,6 +92,7 @@ public final class ActionMessageEvent implements XEvent {
   /**
    * 判断是否为ModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isModsEnabled(ModMask... maskEnums) {
@@ -150,6 +151,7 @@ public final class ActionMessageEvent implements XEvent {
     /**
      * 判断是否为ModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isModsEnabled(ModMask... maskEnums) {
@@ -167,6 +169,7 @@ public final class ActionMessageEvent implements XEvent {
     /**
      * 获取modsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ActionMessageEvent.ActionMessageEventBuilder modsEnable(ModMask... maskEnums) {
@@ -179,6 +182,7 @@ public final class ActionMessageEvent implements XEvent {
     /**
      * 获取modsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ActionMessageEvent.ActionMessageEventBuilder modsDisable(ModMask... maskEnums) {
@@ -227,6 +231,8 @@ public final class ActionMessageEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -236,6 +242,8 @@ public final class ActionMessageEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -245,6 +253,8 @@ public final class ActionMessageEvent implements XEvent {
     }
 
     /**
+     *
+     * @param xkbType xkb类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -254,6 +264,8 @@ public final class ActionMessageEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -263,6 +275,8 @@ public final class ActionMessageEvent implements XEvent {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -272,6 +286,8 @@ public final class ActionMessageEvent implements XEvent {
     }
 
     /**
+     *
+     * @param deviceID device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -281,6 +297,8 @@ public final class ActionMessageEvent implements XEvent {
     }
 
     /**
+     *
+     * @param keycode 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -290,6 +308,8 @@ public final class ActionMessageEvent implements XEvent {
     }
 
     /**
+     *
+     * @param press 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -299,6 +319,8 @@ public final class ActionMessageEvent implements XEvent {
     }
 
     /**
+     *
+     * @param keyEventFollows 键事件Follows
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -308,6 +330,8 @@ public final class ActionMessageEvent implements XEvent {
     }
 
     /**
+     *
+     * @param mods 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -317,6 +341,8 @@ public final class ActionMessageEvent implements XEvent {
     }
 
     /**
+     *
+     * @param message 消息
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

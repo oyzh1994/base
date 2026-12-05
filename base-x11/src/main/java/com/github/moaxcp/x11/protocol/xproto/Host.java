@@ -100,6 +100,8 @@ public final class Host implements XStruct {
     }
 
     /**
+     *
+     * @param address 地址
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

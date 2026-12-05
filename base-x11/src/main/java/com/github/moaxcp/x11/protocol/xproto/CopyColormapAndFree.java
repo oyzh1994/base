@@ -85,6 +85,8 @@ public final class CopyColormapAndFree implements OneWayRequest {
     }
 
     /**
+     *
+     * @param mid 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -94,6 +96,8 @@ public final class CopyColormapAndFree implements OneWayRequest {
     }
 
     /**
+     *
+     * @param srcCmap srcCmap
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

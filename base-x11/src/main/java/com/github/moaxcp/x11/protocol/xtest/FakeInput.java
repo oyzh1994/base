@@ -121,6 +121,8 @@ public final class FakeInput implements OneWayRequest {
     }
 
     /**
+     *
+     * @param type 类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -130,6 +132,8 @@ public final class FakeInput implements OneWayRequest {
     }
 
     /**
+     *
+     * @param detail 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -139,6 +143,8 @@ public final class FakeInput implements OneWayRequest {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -148,6 +154,8 @@ public final class FakeInput implements OneWayRequest {
     }
 
     /**
+     *
+     * @param root 根
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -157,6 +165,8 @@ public final class FakeInput implements OneWayRequest {
     }
 
     /**
+     *
+     * @param rootX 根X
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -166,6 +176,8 @@ public final class FakeInput implements OneWayRequest {
     }
 
     /**
+     *
+     * @param rootY 根Y
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -175,6 +187,8 @@ public final class FakeInput implements OneWayRequest {
     }
 
     /**
+     *
+     * @param deviceid 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -23,11 +23,13 @@ package org.apache.zookeeper.server.quorum;
  */
 public interface QuorumMXBean {
     /**
+     *
      * @return the name of the quorum
      */
     public String getName();
     
     /**
+     *
      * @return configured number of peers in the quorum
      */
     public int getQuorumSize();

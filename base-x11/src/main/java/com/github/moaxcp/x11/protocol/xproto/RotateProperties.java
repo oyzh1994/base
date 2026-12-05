@@ -96,6 +96,8 @@ public final class RotateProperties implements OneWayRequest {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -105,6 +107,8 @@ public final class RotateProperties implements OneWayRequest {
     }
 
     /**
+     *
+     * @param delta 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -114,6 +118,8 @@ public final class RotateProperties implements OneWayRequest {
     }
 
     /**
+     *
+     * @param atoms 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

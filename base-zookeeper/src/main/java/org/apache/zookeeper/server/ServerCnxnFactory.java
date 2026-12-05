@@ -84,6 +84,8 @@ public abstract class ServerCnxnFactory {
     }
 
     /**
+     *
+     * @param sessionId 会话标识
      * @return true if the cnxn that contains the sessionId exists in this ServerCnxnFactory
      *         and it's closed. Otherwise false.
      */
@@ -121,10 +123,16 @@ public abstract class ServerCnxnFactory {
     protected SaslServerCallbackHandler saslServerCallbackHandler;
     public Login login;
 
-    /** Maximum number of connections allowed from particular host (ip) */
+    /**
+     * Maximum number of connections allowed from particular host (ip)
+     */
     public abstract int getMaxClientCnxnsPerHost();
 
-    /** Maximum number of connections allowed from particular host (ip) */
+    /**
+     * Maximum number of connections allowed from particular host (ip)
+     *
+     * @param max 最大值
+     */
     public abstract void setMaxClientCnxnsPerHost(int max);
 
     /**

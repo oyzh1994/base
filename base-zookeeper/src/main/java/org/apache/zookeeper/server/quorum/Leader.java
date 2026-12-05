@@ -174,7 +174,7 @@ public class Leader {
     /**
      * Adds peer to the leader.
      *
-     * @param learner
+     * @param learner 参数
      *                instance of learner handle
      */
     void addLearnerHandler(LearnerHandler learner) {
@@ -186,7 +186,7 @@ public class Leader {
     /**
      * Remove the learner from the learner list
      *
-     * @param peer
+     * @param peer 参数
      */
     void removeLearnerHandler(LearnerHandler peer) {
         synchronized (forwardingFollowers) {
@@ -644,6 +644,8 @@ public class Leader {
 
     /**
      * Close down all the LearnerHandlers
+     *
+     * @param reason 参数
      */
     void shutdown(String reason) {
         JulLog.info("Shutting down");
@@ -688,7 +690,7 @@ public class Leader {
      *  Otherwise, choose one of the new voters that acked the reconfiguartion, such that it is as
      * up-to-date as possible, i.e., acked as many outstanding proposals as possible.
      *
-     * @param reconfigProposal
+     * @param reconfigProposal reconfigProposal
      * @param zxid of the reconfigProposal
      * @return server if of the designated leader
      */
@@ -734,8 +736,11 @@ public class Leader {
     }
 
     /**
+     *
+     * @param p 参数
+     * @param zxid ZXID
+     * @param followerAddr followerAddr
      * @return True if committed, otherwise false.
-     * @param a proposal p
      **/
     synchronized public boolean tryToCommit(Proposal p, long zxid, SocketAddress followerAddr) {
        // make sure that ops are committed in order. With reconfigurations it is now possible
@@ -814,7 +819,7 @@ public class Leader {
      *
      * @param zxid, the zxid of the proposal sent out
      * @param sid, the id of the server that sent the ack
-     * @param followerAddr
+     * @param followerAddr followerAddr
      */
     synchronized public void processAck(long sid, long zxid, SocketAddress followerAddr) {
         if (!allowedToCommit) return; // last op committed was a leader change - from now on
@@ -898,8 +903,9 @@ public class Leader {
          * FinalRequestProcessor.processRequest MUST process the request
          * synchronously!
          *
-         * @param next
+         * @param next 下一个
          *                a reference to the FinalRequestProcessor
+         * @param leader 参数
          */
         ToBeAppliedRequestProcessor(RequestProcessor next, Leader leader) {
             if (!(next instanceof FinalRequestProcessor)) {
@@ -918,6 +924,12 @@ public class Leader {
          * (non-Javadoc)
          *
          * @see org.apache.zookeeper.server.RequestProcessor#processRequest(org.apache.zookeeper.server.Request)
+         */
+        /**
+         * 处理请求
+         *
+         * @param request 请求
+         * @throws RequestProcessorException 异常
          */
         public void processRequest(Request request) throws RequestProcessorException {
             next.processRequest(request);
@@ -946,6 +958,9 @@ public class Leader {
          *
          * @see org.apache.zookeeper.server.RequestProcessor#shutdown()
          */
+        /**
+         * 关闭
+         */
         public void shutdown() {
             JulLog.info("Shutting down");
             next.shutdown();
@@ -955,7 +970,7 @@ public class Leader {
     /**
      * send a packet to all the followers ready to follow
      *
-     * @param qp
+     * @param qp 参数
      *                the packet to be sent
      */
     void sendPacket(QuorumPacket qp) {
@@ -968,6 +983,8 @@ public class Leader {
 
     /**
      * send a packet to all observers
+     *
+     * @param qp 参数
      */
     void sendObserverPacket(QuorumPacket qp) {
         for (LearnerHandler f : getObservingLearners()) {
@@ -980,7 +997,7 @@ public class Leader {
     /**
      * Create a commit packet and send it to all the members of the quorum
      *
-     * @param zxid
+     * @param zxid ZXID
      */
     public void commit(long zxid) {
         synchronized(this){
@@ -1006,8 +1023,8 @@ public class Leader {
 
     /**
      * Create an inform packet and send it to all observers.
-     * @param zxid
-     * @param proposal
+     *
+     * @param proposal 参数
      */
     public void inform(Proposal proposal) {
         QuorumPacket qp = new QuorumPacket(Leader.INFORM, proposal.request.zxid,
@@ -1018,8 +1035,9 @@ public class Leader {
 
     /**
      * Create an inform&activate packet and send it to all observers.
-     * @param zxid
-     * @param proposal
+     *
+     * @param proposal 参数
+     * @param designatedLeader designatedLeader
      */
     public void informAndActivate(Proposal proposal, long designatedLeader) {
        byte[] proposalData = proposal.packet.getData();
@@ -1059,7 +1077,7 @@ public class Leader {
     /**
      * create a proposal and send it out to all the members
      *
-     * @param request
+     * @param request 请求
      * @return the proposal that is queued to send to all the members
      */
     public Proposal propose(Request request) throws XidRolloverException {
@@ -1145,8 +1163,7 @@ public class Leader {
     /**
      * Sends a sync message to the appropriate server
      *
-     * @param f
-     * @param r
+     * @param r 参数
      */
 
     public void sendSync(LearnerSyncRequest r){
@@ -1159,6 +1176,7 @@ public class Leader {
      * syncing
      *
      * @param handler handler of the follower
+     * @param lastSeenZxid lastSeenZXID
      * @return last proposed zxid
      * @throws InterruptedException
      */
@@ -1285,6 +1303,8 @@ public class Leader {
 
     /**
      * Return a list of sid in set as string
+     *
+     * @param sidSet sidSet
      */
     private String getSidSetString(Set<Long> sidSet) {
         StringBuilder sids = new StringBuilder();
@@ -1343,8 +1363,9 @@ public class Leader {
      * Process NEWLEADER ack of a given sid and wait until the leader receives
      * sufficient acks.
      *
-     * @param sid
-     * @param learnerType
+     * @param sid 参数
+     * @param learnerType learner类型
+     * @param zxid ZXID
      * @throws InterruptedException
      */
     public void waitForNewLeaderAck(long sid, long zxid, LearnerType learnerType)
@@ -1392,7 +1413,8 @@ public class Leader {
 
     /**
      * Get string representation of a given packet type
-     * @param packetType
+     *
+     * @param packetType 数据包类型
      * @return string representing the packet type
      */
     public static String getPacketType(int packetType) {

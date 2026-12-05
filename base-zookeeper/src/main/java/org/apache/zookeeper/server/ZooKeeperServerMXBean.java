@@ -23,38 +23,47 @@ package org.apache.zookeeper.server;
  */
 public interface ZooKeeperServerMXBean {
     /**
+     *
      * @return the server socket port number
      */
     public String getClientPort();
     /**
+     *
      * @return the zookeeper server version
      */
     public String getVersion();
     /**
+     *
      * @return time the server was started
      */
     public String getStartTime();
     /**
+     *
      * @return min request latency in ms
      */
     public long getMinRequestLatency();
     /**
+     *
      * @return average request latency in ms
      */
     public long getAvgRequestLatency();
     /**
+     *
      * @return max request latency in ms
      */
     public long getMaxRequestLatency();
     /**
+     *
      * @return number of packets received so far
      */
     public long getPacketsReceived();
     /**
+     *
      * @return number of packets sent so far
      */
     public long getPacketsSent();
     /**
+     *
      * @return number of outstanding requests.
      */
     public long getOutstandingRequests();
@@ -64,13 +73,21 @@ public interface ZooKeeperServerMXBean {
     public int getTickTime();
     /**
      * Set TickTime of server in milliseconds
+     *
+     * @param tickTime tick时间
      */
     public void setTickTime(int tickTime);
 
-    /** Current maxClientCnxns allowed from a particular host */
+    /**
+     * Current maxClientCnxns allowed from a particular host
+     */
     public int getMaxClientCnxnsPerHost();
 
-    /** Set maxClientCnxns allowed from a particular host */
+    /**
+     * Set maxClientCnxns allowed from a particular host
+     *
+     * @param max 最大值
+     */
     public void setMaxClientCnxnsPerHost(int max);
 
     /**
@@ -79,6 +96,8 @@ public interface ZooKeeperServerMXBean {
     public int getMinSessionTimeout();
     /**
      * Set minSessionTimeout of server in milliseconds
+     *
+     * @param min 最小值
      */
     public void setMinSessionTimeout(int min);
 
@@ -88,6 +107,8 @@ public interface ZooKeeperServerMXBean {
     public int getMaxSessionTimeout();
     /**
      * Set maxSessionTimeout of server in milliseconds
+     *
+     * @param max 最大值
      */
     public void setMaxSessionTimeout(int max);
 
@@ -104,24 +125,29 @@ public interface ZooKeeperServerMXBean {
      */
     public void resetMaxLatency();
     /**
+     *
      * @return number of alive client connections
      */
     public long getNumAliveConnections();
 
     /**
+     *
      * @return estimated size of data directory in bytes
     */
     public long getDataDirSize();
     /**
+     *
      * @return estimated size of log directory in bytes
      */
     public long getLogDirSize();
 
     /**
+     *
      * @return secure client port
     */
     public String getSecureClientPort();
     /**
+     *
      * @return secure client address
      */
     public String getSecureClientAddress();

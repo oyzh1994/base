@@ -115,6 +115,8 @@ public final class AddTraps implements OneWayRequest {
     }
 
     /**
+     *
+     * @param picture 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -124,6 +126,8 @@ public final class AddTraps implements OneWayRequest {
     }
 
     /**
+     *
+     * @param xOff xOff
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -133,6 +137,8 @@ public final class AddTraps implements OneWayRequest {
     }
 
     /**
+     *
+     * @param yOff yOff
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -142,6 +148,8 @@ public final class AddTraps implements OneWayRequest {
     }
 
     /**
+     *
+     * @param traps 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

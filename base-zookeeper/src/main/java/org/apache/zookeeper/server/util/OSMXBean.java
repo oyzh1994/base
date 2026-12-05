@@ -70,6 +70,7 @@ public class OSMXBean
     /**
      * Load the implementation of UnixOperatingSystemMXBean for sun jvm
      * and runs the desired method.
+     *
      * @param mBeanMethodName : method to run from the interface UnixOperatingSystemMXBean
      * @return the method result
      */
@@ -97,6 +98,7 @@ public class OSMXBean
      * Get the number of opened filed descriptor for the runtime jvm.
      * If sun java, it will use the com.sun.management interfaces.
      * Otherwise, this methods implements it (linux only).
+     *
      * @return number of open file descriptors for the jvm
      */
     public long getOpenFileDescriptorCount()
@@ -142,6 +144,7 @@ public class OSMXBean
      * Get the number of the maximum file descriptors the system can use.
      * If sun java, it will use the com.sun.management interfaces.
      * Otherwise, this methods implements it (linux only).
+     *
      * @return max number of file descriptors the operating system can use.
      */
     public long getMaxFileDescriptorCount()

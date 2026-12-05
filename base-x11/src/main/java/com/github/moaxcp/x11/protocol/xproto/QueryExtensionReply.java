@@ -94,6 +94,8 @@ public final class QueryExtensionReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -103,6 +105,8 @@ public final class QueryExtensionReply implements XReply {
     }
 
     /**
+     *
+     * @param present 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -112,6 +116,8 @@ public final class QueryExtensionReply implements XReply {
     }
 
     /**
+     *
+     * @param majorOpcode majorOpcode
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -121,6 +127,8 @@ public final class QueryExtensionReply implements XReply {
     }
 
     /**
+     *
+     * @param firstEvent first事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -130,6 +138,8 @@ public final class QueryExtensionReply implements XReply {
     }
 
     /**
+     *
+     * @param firstError first错误
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

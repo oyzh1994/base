@@ -33,9 +33,13 @@ interface Stats {
      * responded to.
      */
     long getOutstandingRequests();
-    /** Number of packets received */
+    /**
+     * Number of packets received
+     */
     long getPacketsReceived();
-    /** Number of packets sent (incl notifications) */
+    /**
+     * Number of packets sent (incl notifications)
+     */
     long getPacketsSent();
     /** Min latency in ms
      * @since 3.3.0 */

@@ -82,6 +82,8 @@ public final class QueryVersionReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -91,6 +93,8 @@ public final class QueryVersionReply implements XReply {
     }
 
     /**
+     *
+     * @param serverMajor 服务端Major
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -100,6 +104,8 @@ public final class QueryVersionReply implements XReply {
     }
 
     /**
+     *
+     * @param serverMinor 服务端Minor
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

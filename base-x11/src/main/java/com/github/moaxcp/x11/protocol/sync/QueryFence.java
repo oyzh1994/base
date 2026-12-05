@@ -89,6 +89,8 @@ public final class QueryFence implements TwoWayRequest<QueryFenceReply> {
     }
 
     /**
+     *
+     * @param fence 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

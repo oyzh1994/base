@@ -155,6 +155,9 @@ public class SocketStream implements Stream {
     /**
      * Creates an unresolved {@link InetSocketAddress}.
      * This method is used to create an address that is meant to be resolved by a SOCKS proxy.
+     *
+     * @param serverHost 服务端主机
+     * @param serverPort 服务端端口
      */
     private static InetSocketAddress toSocketAddress(final String serverHost, final int serverPort) {
         return InetSocketAddress.createUnresolved(serverHost, serverPort);

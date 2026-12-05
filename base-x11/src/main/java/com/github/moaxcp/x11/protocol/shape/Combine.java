@@ -183,6 +183,8 @@ public final class Combine implements OneWayRequest {
     }
 
     /**
+     *
+     * @param destinationWindow destination窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -192,6 +194,8 @@ public final class Combine implements OneWayRequest {
     }
 
     /**
+     *
+     * @param xOffset x偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -201,6 +205,8 @@ public final class Combine implements OneWayRequest {
     }
 
     /**
+     *
+     * @param yOffset y偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -210,6 +216,8 @@ public final class Combine implements OneWayRequest {
     }
 
     /**
+     *
+     * @param sourceWindow 来源窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

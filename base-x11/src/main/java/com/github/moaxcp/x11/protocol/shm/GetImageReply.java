@@ -86,6 +86,8 @@ public final class GetImageReply implements XReply {
     }
 
     /**
+     *
+     * @param depth 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -95,6 +97,8 @@ public final class GetImageReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -104,6 +108,8 @@ public final class GetImageReply implements XReply {
     }
 
     /**
+     *
+     * @param visual 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -113,6 +119,8 @@ public final class GetImageReply implements XReply {
     }
 
     /**
+     *
+     * @param size 大小
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -103,6 +103,8 @@ public final class QueryFiltersReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -112,6 +114,8 @@ public final class QueryFiltersReply implements XReply {
     }
 
     /**
+     *
+     * @param aliases 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -124,6 +128,8 @@ public final class QueryFiltersReply implements XReply {
     }
 
     /**
+     *
+     * @param filters 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

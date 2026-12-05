@@ -95,6 +95,8 @@ public final class KeymapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -104,6 +106,8 @@ public final class KeymapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -113,6 +117,8 @@ public final class KeymapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param keys 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

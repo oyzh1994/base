@@ -67,6 +67,8 @@ public final class RefreshRates implements XStruct {
     }
 
     /**
+     *
+     * @param rates 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

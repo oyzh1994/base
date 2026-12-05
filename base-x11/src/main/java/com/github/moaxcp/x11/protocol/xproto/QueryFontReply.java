@@ -197,6 +197,8 @@ public final class QueryFontReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -206,6 +208,8 @@ public final class QueryFontReply implements XReply {
     }
 
     /**
+     *
+     * @param minBounds 最小值Bounds
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -218,6 +222,8 @@ public final class QueryFontReply implements XReply {
     }
 
     /**
+     *
+     * @param maxBounds 最大值Bounds
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -230,6 +236,8 @@ public final class QueryFontReply implements XReply {
     }
 
     /**
+     *
+     * @param minCharOrByte2 最小值字符OrByte2
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -239,6 +247,8 @@ public final class QueryFontReply implements XReply {
     }
 
     /**
+     *
+     * @param maxCharOrByte2 最大值字符OrByte2
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -248,6 +258,8 @@ public final class QueryFontReply implements XReply {
     }
 
     /**
+     *
+     * @param defaultChar 默认值字符
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -257,6 +269,8 @@ public final class QueryFontReply implements XReply {
     }
 
     /**
+     *
+     * @param minByte1 最小值Byte1
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -266,6 +280,8 @@ public final class QueryFontReply implements XReply {
     }
 
     /**
+     *
+     * @param maxByte1 最大值Byte1
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -275,6 +291,8 @@ public final class QueryFontReply implements XReply {
     }
 
     /**
+     *
+     * @param allCharsExist allCharsExist
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -284,6 +302,8 @@ public final class QueryFontReply implements XReply {
     }
 
     /**
+     *
+     * @param fontAscent 字体Ascent
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -293,6 +313,8 @@ public final class QueryFontReply implements XReply {
     }
 
     /**
+     *
+     * @param fontDescent 字体Descent
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -302,6 +324,8 @@ public final class QueryFontReply implements XReply {
     }
 
     /**
+     *
+     * @param properties 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -314,6 +338,8 @@ public final class QueryFontReply implements XReply {
     }
 
     /**
+     *
+     * @param charInfos 字符Infos
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -66,6 +66,7 @@ public final class GrabKey implements OneWayRequest {
   /**
    * 判断是否为ModifiersEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isModifiersEnabled(ModMask... maskEnums) {
@@ -112,6 +113,7 @@ public final class GrabKey implements OneWayRequest {
     /**
      * 判断是否为ModifiersEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isModifiersEnabled(ModMask... maskEnums) {
@@ -129,6 +131,7 @@ public final class GrabKey implements OneWayRequest {
     /**
      * 获取modifiersEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GrabKey.GrabKeyBuilder modifiersEnable(ModMask... maskEnums) {
@@ -141,6 +144,7 @@ public final class GrabKey implements OneWayRequest {
     /**
      * 获取modifiersDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GrabKey.GrabKeyBuilder modifiersDisable(ModMask... maskEnums) {
@@ -211,6 +215,8 @@ public final class GrabKey implements OneWayRequest {
     }
 
     /**
+     *
+     * @param ownerEvents ownerEvents
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -220,6 +226,8 @@ public final class GrabKey implements OneWayRequest {
     }
 
     /**
+     *
+     * @param grabWindow grab窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -229,6 +237,8 @@ public final class GrabKey implements OneWayRequest {
     }
 
     /**
+     *
+     * @param modifiers 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -238,6 +248,8 @@ public final class GrabKey implements OneWayRequest {
     }
 
     /**
+     *
+     * @param key 键
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -124,6 +124,8 @@ public final class Visualtype implements XStruct {
     }
 
     /**
+     *
+     * @param visualId visual标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -133,6 +135,8 @@ public final class Visualtype implements XStruct {
     }
 
     /**
+     *
+     * @param bitsPerRgbValue bitsPerRgb值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -142,6 +146,8 @@ public final class Visualtype implements XStruct {
     }
 
     /**
+     *
+     * @param colormapEntries colormapEntries
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -151,6 +157,8 @@ public final class Visualtype implements XStruct {
     }
 
     /**
+     *
+     * @param redMask redMask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -160,6 +168,8 @@ public final class Visualtype implements XStruct {
     }
 
     /**
+     *
+     * @param greenMask greenMask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -169,6 +179,8 @@ public final class Visualtype implements XStruct {
     }
 
     /**
+     *
+     * @param blueMask blueMask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

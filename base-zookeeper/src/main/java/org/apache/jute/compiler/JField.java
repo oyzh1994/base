@@ -26,6 +26,9 @@ public class JField {
     private String mName;
     /**
      * Creates a new instance of JField
+     *
+     * @param type 类型
+     * @param name 名称
      */
     public JField(JType type, String name) {
         mType = type;

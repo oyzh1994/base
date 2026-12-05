@@ -77,6 +77,8 @@ public final class GetOverlayWindowReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -86,6 +88,8 @@ public final class GetOverlayWindowReply implements XReply {
     }
 
     /**
+     *
+     * @param overlayWin overlayWin
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -91,6 +91,8 @@ public final class SetupFailed implements XStruct {
     }
 
     /**
+     *
+     * @param status 状态
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -100,6 +102,8 @@ public final class SetupFailed implements XStruct {
     }
 
     /**
+     *
+     * @param protocolMajorVersion protocolMajor版本
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -109,6 +113,8 @@ public final class SetupFailed implements XStruct {
     }
 
     /**
+     *
+     * @param protocolMinorVersion protocolMinor版本
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -118,6 +124,8 @@ public final class SetupFailed implements XStruct {
     }
 
     /**
+     *
+     * @param length 长度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -127,6 +135,8 @@ public final class SetupFailed implements XStruct {
     }
 
     /**
+     *
+     * @param reason 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

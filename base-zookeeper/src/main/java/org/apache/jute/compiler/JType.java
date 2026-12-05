@@ -35,6 +35,15 @@ abstract public class JType {
 
     /**
      * Creates a new instance of JType
+     *
+     * @param cname 参数
+     * @param cppname 参数
+     * @param csharpName csharp名称
+     * @param javaname 参数
+     * @param suffix 后缀
+     * @param wrapper 包装器
+     * @param csharpWrapper csharp包装器
+     * @param unwrap 参数
      */
     JType(String cname, String cppname, String csharpName, String javaname, String suffix, String wrapper, String csharpWrapper, String unwrap) {
     	mCName = cname;

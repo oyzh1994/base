@@ -119,6 +119,8 @@ public final class GetRectangles implements TwoWayRequest<GetRectanglesReply> {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

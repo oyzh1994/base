@@ -121,6 +121,8 @@ public final class WarpPointer implements OneWayRequest {
     }
 
     /**
+     *
+     * @param srcWindow src窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -130,6 +132,8 @@ public final class WarpPointer implements OneWayRequest {
     }
 
     /**
+     *
+     * @param dstWindow dst窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -139,6 +143,8 @@ public final class WarpPointer implements OneWayRequest {
     }
 
     /**
+     *
+     * @param srcX srcX
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -148,6 +154,8 @@ public final class WarpPointer implements OneWayRequest {
     }
 
     /**
+     *
+     * @param srcY srcY
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -157,6 +165,8 @@ public final class WarpPointer implements OneWayRequest {
     }
 
     /**
+     *
+     * @param srcWidth src宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -166,6 +176,8 @@ public final class WarpPointer implements OneWayRequest {
     }
 
     /**
+     *
+     * @param srcHeight src高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -175,6 +187,8 @@ public final class WarpPointer implements OneWayRequest {
     }
 
     /**
+     *
+     * @param dstX dstX
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -184,6 +198,8 @@ public final class WarpPointer implements OneWayRequest {
     }
 
     /**
+     *
+     * @param dstY dstY
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

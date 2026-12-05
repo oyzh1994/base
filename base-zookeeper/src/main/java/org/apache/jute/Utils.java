@@ -26,7 +26,9 @@ import java.io.IOException;
  */
 public class Utils {
 
-    /** Cannot create a new instance of Utils */
+    /**
+     * Cannot create a new instance of Utils
+     */
     private Utils() {
         super();
     }
@@ -57,7 +59,7 @@ public class Utils {
                                             'C', 'D', 'E', 'F' };
     /**
      *
-     * @param s
+     * @param s 参数
      * @return
      */
     static String toXMLString(String s) {
@@ -103,7 +105,7 @@ public class Utils {
 
     /**
      *
-     * @param s
+     * @param s 参数
      * @return
      */
     static String fromXMLString(String s) {
@@ -125,7 +127,7 @@ public class Utils {
 
     /**
      *
-     * @param s
+     * @param s 参数
      * @return
      */
     static String toCSVString(String s) {
@@ -165,7 +167,7 @@ public class Utils {
 
     /**
      *
-     * @param s
+     * @param s 参数
      * @throws IOException
      * @return
      */
@@ -197,7 +199,7 @@ public class Utils {
 
     /**
      *
-     * @param s
+     * @param barr 参数
      * @return
      */
     static String toXMLBuffer(byte barr[]) {
@@ -213,7 +215,7 @@ public class Utils {
 
     /**
      *
-     * @param s
+     * @param s 参数
      * @throws IOException
      * @return
      */
@@ -234,7 +236,7 @@ public class Utils {
 
     /**
      *
-     * @param buf
+     * @param barr 参数
      * @return
      */
     static String toCSVBuffer(byte barr[]) {
@@ -252,6 +254,7 @@ public class Utils {
     /**
      * Converts a CSV-serialized representation of buffer to a new
      * ByteArrayOutputStream.
+     *
      * @param s CSV-serialized representation of buffer
      * @throws IOException
      * @return Deserialized ByteArrayOutputStream

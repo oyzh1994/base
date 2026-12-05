@@ -7,6 +7,7 @@ public interface XObject {
    * 获取大小
    *
    * @param objects objects
+   * @param <T> 泛型类型
    * @return 处理结果
    */
   static <T extends XObject> int sizeOf(List<T> objects) {
@@ -38,6 +39,7 @@ public interface XObject {
 
   /**
    * length of object expressed in units of 4 bytes
+   *
    * @return
    */
   int getSize();

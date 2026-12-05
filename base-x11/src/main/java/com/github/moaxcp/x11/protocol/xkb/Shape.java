@@ -95,6 +95,8 @@ public final class Shape implements XStruct {
     }
 
     /**
+     *
+     * @param name 名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -104,6 +106,8 @@ public final class Shape implements XStruct {
     }
 
     /**
+     *
+     * @param primaryNdx primaryNdx
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -113,6 +117,8 @@ public final class Shape implements XStruct {
     }
 
     /**
+     *
+     * @param approxNdx approxNdx
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -122,6 +128,8 @@ public final class Shape implements XStruct {
     }
 
     /**
+     *
+     * @param outlines 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

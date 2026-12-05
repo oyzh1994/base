@@ -289,7 +289,7 @@ public class DataTree {
     /**
      * is the path one of the special paths owned by zookeeper.
      *
-     * @param path
+     * @param path 路径
      *            the path to be checked
      * @return true if a special path. false if not.
      */
@@ -342,9 +342,9 @@ public class DataTree {
     /**
      * update the count of this stat datanode
      *
-     * @param lastPrefix
+     * @param lastPrefix last前缀
      *            the path of the node that is quotaed.
-     * @param diff
+     * @param diff 参数
      *            the diff to be added to the count
      */
     public void updateCount(String lastPrefix, int diff) {
@@ -383,9 +383,9 @@ public class DataTree {
     /**
      * update the count of bytes of this stat datanode
      *
-     * @param lastPrefix
+     * @param lastPrefix last前缀
      *            the path of the node that is quotaed
-     * @param diff
+     * @param diff 参数
      *            the diff to added to number of bytes
      * @throws IOException
      *             if path is not found
@@ -427,18 +427,20 @@ public class DataTree {
 
     /**
      * Add a new node to the DataTree.
-     * @param path
+     *
+     * @param path 路径
      * 			  Path for the new node.
-     * @param data
+     * @param data 数据
      *            Data to store in the node.
-     * @param acl
+     * @param acl 参数
      *            Node acls
-     * @param ephemeralOwner
+     * @param ephemeralOwner ephemeralOwner
      *            the session id that owns this node. -1 indicates this is not
      *            an ephemeral node.
-     * @param zxid
+     * @param zxid ZXID
      *            Transaction ID
-     * @param time
+     * @param time 时间
+     * @param parentCVersion 父级C版本
      * @throws NodeExistsException
      * @throws NoNodeException
      * @throws KeeperException
@@ -451,20 +453,22 @@ public class DataTree {
 
     /**
      * Add a new node to the DataTree.
-     * @param path
+     *
+     * @param path 路径
      * 			  Path for the new node.
-     * @param data
+     * @param data 数据
      *            Data to store in the node.
-     * @param acl
+     * @param acl 参数
      *            Node acls
-     * @param ephemeralOwner
+     * @param ephemeralOwner ephemeralOwner
      *            the session id that owns this node. -1 indicates this is not
      *            an ephemeral node.
-     * @param zxid
+     * @param zxid ZXID
      *            Transaction ID
-     * @param time
-     * @param outputStat
+     * @param time 时间
+     * @param outputStat 输出Stat
      * 			  A Stat object to store Stat output results into.
+     * @param parentCVersion 父级C版本
      * @throws NodeExistsException
      * @throws NoNodeException
      * @throws KeeperException
@@ -549,9 +553,9 @@ public class DataTree {
     /**
      * remove the path from the datatree
      *
-     * @param path
+     * @param path 路径
      *            the path to of the node to be deleted
-     * @param zxid
+     * @param zxid ZXID
      *            the current zxid
      * @throws NoNodeException
      */
@@ -657,6 +661,7 @@ public class DataTree {
     /**
      * If there is a quota set, return the appropriate prefix for that quota
      * Else return null
+     *
      * @param path The ZK path to check for quota
      * @return Max quota prefix, or null if none
      */
@@ -1118,9 +1123,9 @@ public class DataTree {
     /**
      * this method gets the count of nodes and the bytes under a subtree
      *
-     * @param path
+     * @param path 路径
      *            the path to be used
-     * @param counts
+     * @param counts 参数
      *            the int count
      */
     private void getCounts(String path, Counts counts) {
@@ -1151,7 +1156,7 @@ public class DataTree {
     /**
      * update the quota for the given path
      *
-     * @param path
+     * @param path 路径
      *            the path to be used
      */
     private void updateQuotaForPath(String path) {
@@ -1175,7 +1180,7 @@ public class DataTree {
     /**
      * this method traverses the quota path and update the path trie and sets
      *
-     * @param path
+     * @param path 路径
      */
     private void traverseNode(String path) {
         DataNode node = getNode(path);
@@ -1223,9 +1228,9 @@ public class DataTree {
      * this method uses a stringbuilder to create a new path for children. This
      * is faster than string appends ( str1 + str2).
      *
-     * @param oa
+     * @param oa 参数
      *            OutputArchive to write to.
-     * @param path
+     * @param path 路径
      *            a string builder.
      * @throws IOException
      * @throws InterruptedException
@@ -1338,6 +1343,7 @@ public class DataTree {
 
     /**
      * Summary of the watches on the datatree.
+     *
      * @param pwriter the output to write to
      */
     public synchronized void dumpWatchesSummary(PrintWriter pwriter) {
@@ -1347,7 +1353,9 @@ public class DataTree {
     /**
      * Write a text dump of all the watches on the datatree.
      * Warning, this is expensive, use sparingly!
+     *
      * @param pwriter the output to write to
+     * @param byPath by路径
      */
     public synchronized void dumpWatches(PrintWriter pwriter, boolean byPath) {
         dataWatches.dumpWatches(pwriter, byPath);
@@ -1385,6 +1393,7 @@ public class DataTree {
 
     /**
      * Write a text dump of all the ephemerals in the datatree.
+     *
      * @param pwriter the output to write to
      */
     public void dumpEphemerals(PrintWriter pwriter) {
@@ -1484,12 +1493,12 @@ public class DataTree {
       * is greater than the current Cversion. A NoNodeException is thrown if
       * a znode for the specified path is not found.
       *
-      * @param path
+      * @param path 路径
       *     Full path to the znode whose Cversion needs to be modified.
       *     A "/" at the end of the path is ignored.
-      * @param newCversion
+      * @param newCversion newCversion
       *     Value to be assigned to Cversion
-      * @param zxid
+      * @param zxid ZXID
       *     Value to be assigned to Pzxid
       * @throws NoNodeException
       *     If znode not found.

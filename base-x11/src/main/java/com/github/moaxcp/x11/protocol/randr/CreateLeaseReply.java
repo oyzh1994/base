@@ -81,6 +81,8 @@ public final class CreateLeaseReply implements XReply {
     }
 
     /**
+     *
+     * @param nfd 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -90,6 +92,8 @@ public final class CreateLeaseReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -99,6 +103,8 @@ public final class CreateLeaseReply implements XReply {
     }
 
     /**
+     *
+     * @param masterFd masterFd
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

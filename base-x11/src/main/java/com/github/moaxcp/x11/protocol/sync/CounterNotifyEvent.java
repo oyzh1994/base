@@ -130,6 +130,8 @@ public final class CounterNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -139,6 +141,8 @@ public final class CounterNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -148,6 +152,8 @@ public final class CounterNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param kind 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -157,6 +163,8 @@ public final class CounterNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -166,6 +174,8 @@ public final class CounterNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param counter 计数器
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -175,6 +185,8 @@ public final class CounterNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param waitValue wait值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -187,6 +199,8 @@ public final class CounterNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param counterValue 计数器值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -199,6 +213,8 @@ public final class CounterNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param timestamp 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -208,6 +224,8 @@ public final class CounterNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param count 数量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -217,6 +235,8 @@ public final class CounterNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param destroyed 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

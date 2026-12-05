@@ -241,6 +241,7 @@ public final class SetMap implements OneWayRequest {
   /**
    * 判断是否为PresentEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isPresentEnabled(MapPart... maskEnums) {
@@ -258,6 +259,7 @@ public final class SetMap implements OneWayRequest {
   /**
    * 判断是否为FlagsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isFlagsEnabled(SetMapFlags... maskEnums) {
@@ -344,6 +346,7 @@ public final class SetMap implements OneWayRequest {
     /**
      * 判断是否为PresentEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isPresentEnabled(MapPart... maskEnums) {
@@ -361,6 +364,7 @@ public final class SetMap implements OneWayRequest {
     /**
      * 获取presentEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetMap.SetMapBuilder presentEnable(MapPart... maskEnums) {
@@ -373,6 +377,7 @@ public final class SetMap implements OneWayRequest {
     /**
      * 获取presentDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetMap.SetMapBuilder presentDisable(MapPart... maskEnums) {
@@ -385,6 +390,7 @@ public final class SetMap implements OneWayRequest {
     /**
      * 判断是否为FlagsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isFlagsEnabled(SetMapFlags... maskEnums) {
@@ -402,6 +408,7 @@ public final class SetMap implements OneWayRequest {
     /**
      * 获取flagsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetMap.SetMapBuilder flagsEnable(SetMapFlags... maskEnums) {
@@ -414,6 +421,7 @@ public final class SetMap implements OneWayRequest {
     /**
      * 获取flagsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetMap.SetMapBuilder flagsDisable(SetMapFlags... maskEnums) {
@@ -548,6 +556,8 @@ public final class SetMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param deviceSpec deviceSpec
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -557,6 +567,8 @@ public final class SetMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param present 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -566,6 +578,8 @@ public final class SetMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param flags 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -575,6 +589,8 @@ public final class SetMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param minKeyCode 最小值键代码
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -584,6 +600,8 @@ public final class SetMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param maxKeyCode 最大值键代码
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -593,6 +611,8 @@ public final class SetMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param firstType first类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -602,6 +622,8 @@ public final class SetMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param firstKeySym first键Sym
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -611,6 +633,8 @@ public final class SetMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param totalSyms 总数Syms
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -620,6 +644,8 @@ public final class SetMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param firstKeyAction first键Action
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -629,6 +655,8 @@ public final class SetMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param firstKeyBehavior first键Behavior
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -638,6 +666,8 @@ public final class SetMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param nKeyBehaviors n键Behaviors
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -647,6 +677,8 @@ public final class SetMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param firstKeyExplicit first键Explicit
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -656,6 +688,8 @@ public final class SetMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param nKeyExplicit n键Explicit
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -665,6 +699,8 @@ public final class SetMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param firstModMapKey firstMod映射键
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -674,6 +710,8 @@ public final class SetMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param nModMapKeys nMod映射Keys
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -683,6 +721,8 @@ public final class SetMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param firstVModMapKey firstVMod映射键
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -692,6 +732,8 @@ public final class SetMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param nVModMapKeys nVMod映射Keys
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

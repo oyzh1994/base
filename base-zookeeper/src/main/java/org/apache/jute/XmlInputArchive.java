@@ -221,7 +221,11 @@ class XmlInputArchive implements InputArchive {
         return new XmlInputArchive(strm);
     }
 
-    /** Creates a new instance of BinaryInputArchive */
+    /**
+     * Creates a new instance of BinaryInputArchive
+     *
+     * @param in 参数
+     */
     public XmlInputArchive(InputStream in)
     throws ParserConfigurationException, SAXException, IOException {
         valList = new ArrayList<Value>();

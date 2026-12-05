@@ -93,6 +93,8 @@ public final class AttachFd implements OneWayRequest {
     }
 
     /**
+     *
+     * @param shmseg 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -102,6 +104,8 @@ public final class AttachFd implements OneWayRequest {
     }
 
     /**
+     *
+     * @param shmFd shmFd
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -111,6 +115,8 @@ public final class AttachFd implements OneWayRequest {
     }
 
     /**
+     *
+     * @param readOnly 读取Only
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

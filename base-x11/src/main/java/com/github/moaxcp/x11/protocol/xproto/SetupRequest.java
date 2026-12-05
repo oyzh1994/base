@@ -103,6 +103,8 @@ public final class SetupRequest implements XStruct {
     }
 
     /**
+     *
+     * @param byteOrder 字节Order
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -112,6 +114,8 @@ public final class SetupRequest implements XStruct {
     }
 
     /**
+     *
+     * @param protocolMajorVersion protocolMajor版本
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -121,6 +125,8 @@ public final class SetupRequest implements XStruct {
     }
 
     /**
+     *
+     * @param protocolMinorVersion protocolMinor版本
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -130,6 +136,8 @@ public final class SetupRequest implements XStruct {
     }
 
     /**
+     *
+     * @param authorizationProtocolName authorizationProtocol名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -142,6 +150,8 @@ public final class SetupRequest implements XStruct {
     }
 
     /**
+     *
+     * @param authorizationProtocolData authorizationProtocol数据
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

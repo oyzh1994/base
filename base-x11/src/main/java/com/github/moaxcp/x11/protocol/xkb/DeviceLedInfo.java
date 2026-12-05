@@ -131,6 +131,8 @@ public final class DeviceLedInfo implements XStruct {
     }
 
     /**
+     *
+     * @param ledID led标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -140,6 +142,8 @@ public final class DeviceLedInfo implements XStruct {
     }
 
     /**
+     *
+     * @param physIndicators physIndicators
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -149,6 +153,8 @@ public final class DeviceLedInfo implements XStruct {
     }
 
     /**
+     *
+     * @param state 状态
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -158,6 +164,8 @@ public final class DeviceLedInfo implements XStruct {
     }
 
     /**
+     *
+     * @param names 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -170,6 +178,8 @@ public final class DeviceLedInfo implements XStruct {
     }
 
     /**
+     *
+     * @param maps 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

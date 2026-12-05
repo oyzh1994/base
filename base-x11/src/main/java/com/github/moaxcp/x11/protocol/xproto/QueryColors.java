@@ -101,6 +101,8 @@ public final class QueryColors implements TwoWayRequest<QueryColorsReply> {
     }
 
     /**
+     *
+     * @param cmap 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -110,6 +112,8 @@ public final class QueryColors implements TwoWayRequest<QueryColorsReply> {
     }
 
     /**
+     *
+     * @param pixels 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

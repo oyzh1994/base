@@ -111,6 +111,8 @@ public final class SetInputFocus implements OneWayRequest {
     }
 
     /**
+     *
+     * @param focus 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -120,6 +122,8 @@ public final class SetInputFocus implements OneWayRequest {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

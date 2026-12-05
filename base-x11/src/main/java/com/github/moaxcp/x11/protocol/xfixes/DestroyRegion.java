@@ -79,6 +79,8 @@ public final class DestroyRegion implements OneWayRequest {
     }
 
     /**
+     *
+     * @param region 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

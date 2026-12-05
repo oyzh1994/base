@@ -127,6 +127,8 @@ public final class QueryBestSize implements TwoWayRequest<QueryBestSizeReply> {
     }
 
     /**
+     *
+     * @param drawable 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -136,6 +138,8 @@ public final class QueryBestSize implements TwoWayRequest<QueryBestSizeReply> {
     }
 
     /**
+     *
+     * @param width 宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -145,6 +149,8 @@ public final class QueryBestSize implements TwoWayRequest<QueryBestSizeReply> {
     }
 
     /**
+     *
+     * @param height 高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

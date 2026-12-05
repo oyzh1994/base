@@ -56,6 +56,7 @@ public final class PerClientFlagsReply implements XReply {
   /**
    * 判断是否为SupportedEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isSupportedEnabled(PerClientFlag... maskEnums) {
@@ -73,6 +74,7 @@ public final class PerClientFlagsReply implements XReply {
   /**
    * 判断是否为值Enabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isValueEnabled(PerClientFlag... maskEnums) {
@@ -90,6 +92,7 @@ public final class PerClientFlagsReply implements XReply {
   /**
    * 判断是否为AutoCtrlsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAutoCtrlsEnabled(BoolCtrl... maskEnums) {
@@ -107,6 +110,7 @@ public final class PerClientFlagsReply implements XReply {
   /**
    * 判断是否为AutoCtrls值列表Enabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAutoCtrlsValuesEnabled(BoolCtrl... maskEnums) {
@@ -153,6 +157,7 @@ public final class PerClientFlagsReply implements XReply {
     /**
      * 判断是否为SupportedEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isSupportedEnabled(PerClientFlag... maskEnums) {
@@ -170,6 +175,7 @@ public final class PerClientFlagsReply implements XReply {
     /**
      * 获取supportedEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public PerClientFlagsReply.PerClientFlagsReplyBuilder supportedEnable(PerClientFlag... maskEnums) {
@@ -182,6 +188,7 @@ public final class PerClientFlagsReply implements XReply {
     /**
      * 获取supportedDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public PerClientFlagsReply.PerClientFlagsReplyBuilder supportedDisable(PerClientFlag... maskEnums) {
@@ -194,6 +201,7 @@ public final class PerClientFlagsReply implements XReply {
     /**
      * 判断是否为值Enabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isValueEnabled(PerClientFlag... maskEnums) {
@@ -211,6 +219,7 @@ public final class PerClientFlagsReply implements XReply {
     /**
      * 获取值Enable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public PerClientFlagsReply.PerClientFlagsReplyBuilder valueEnable(PerClientFlag... maskEnums) {
@@ -223,6 +232,7 @@ public final class PerClientFlagsReply implements XReply {
     /**
      * 获取值Disable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public PerClientFlagsReply.PerClientFlagsReplyBuilder valueDisable(PerClientFlag... maskEnums) {
@@ -235,6 +245,7 @@ public final class PerClientFlagsReply implements XReply {
     /**
      * 判断是否为AutoCtrlsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAutoCtrlsEnabled(BoolCtrl... maskEnums) {
@@ -252,6 +263,7 @@ public final class PerClientFlagsReply implements XReply {
     /**
      * 获取autoCtrlsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public PerClientFlagsReply.PerClientFlagsReplyBuilder autoCtrlsEnable(BoolCtrl... maskEnums) {
@@ -264,6 +276,7 @@ public final class PerClientFlagsReply implements XReply {
     /**
      * 获取autoCtrlsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public PerClientFlagsReply.PerClientFlagsReplyBuilder autoCtrlsDisable(BoolCtrl... maskEnums) {
@@ -276,6 +289,7 @@ public final class PerClientFlagsReply implements XReply {
     /**
      * 判断是否为AutoCtrls值列表Enabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAutoCtrlsValuesEnabled(BoolCtrl... maskEnums) {
@@ -293,6 +307,7 @@ public final class PerClientFlagsReply implements XReply {
     /**
      * 获取autoCtrls值列表Enable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public PerClientFlagsReply.PerClientFlagsReplyBuilder autoCtrlsValuesEnable(BoolCtrl... maskEnums) {
@@ -305,6 +320,7 @@ public final class PerClientFlagsReply implements XReply {
     /**
      * 获取autoCtrls值列表Disable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public PerClientFlagsReply.PerClientFlagsReplyBuilder autoCtrlsValuesDisable(BoolCtrl... maskEnums) {
@@ -331,6 +347,8 @@ public final class PerClientFlagsReply implements XReply {
     }
 
     /**
+     *
+     * @param deviceID device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -340,6 +358,8 @@ public final class PerClientFlagsReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -349,6 +369,8 @@ public final class PerClientFlagsReply implements XReply {
     }
 
     /**
+     *
+     * @param supported 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -358,6 +380,8 @@ public final class PerClientFlagsReply implements XReply {
     }
 
     /**
+     *
+     * @param value 值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -367,6 +391,8 @@ public final class PerClientFlagsReply implements XReply {
     }
 
     /**
+     *
+     * @param autoCtrls autoCtrls
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -376,6 +402,8 @@ public final class PerClientFlagsReply implements XReply {
     }
 
     /**
+     *
+     * @param autoCtrlsValues autoCtrls值列表
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

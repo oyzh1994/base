@@ -85,6 +85,7 @@ public final class GetProviderInfoReply implements XReply {
   /**
    * 判断是否为CapabilitiesEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isCapabilitiesEnabled(ProviderCapability... maskEnums) {
@@ -137,6 +138,7 @@ public final class GetProviderInfoReply implements XReply {
     /**
      * 判断是否为CapabilitiesEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isCapabilitiesEnabled(ProviderCapability... maskEnums) {
@@ -154,6 +156,7 @@ public final class GetProviderInfoReply implements XReply {
     /**
      * 获取capabilitiesEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetProviderInfoReply.GetProviderInfoReplyBuilder capabilitiesEnable(ProviderCapability... maskEnums) {
@@ -166,6 +169,7 @@ public final class GetProviderInfoReply implements XReply {
     /**
      * 获取capabilitiesDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetProviderInfoReply.GetProviderInfoReplyBuilder capabilitiesDisable(ProviderCapability... maskEnums) {
@@ -192,6 +196,8 @@ public final class GetProviderInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param status 状态
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -201,6 +207,8 @@ public final class GetProviderInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -210,6 +218,8 @@ public final class GetProviderInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param timestamp 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -219,6 +229,8 @@ public final class GetProviderInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param capabilities 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -228,6 +240,8 @@ public final class GetProviderInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param crtcs 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -240,6 +254,8 @@ public final class GetProviderInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param outputs 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -252,6 +268,8 @@ public final class GetProviderInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param associatedProviders associatedProviders
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -264,6 +282,8 @@ public final class GetProviderInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param associatedCapability associatedCapability
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -276,6 +296,8 @@ public final class GetProviderInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param name 名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

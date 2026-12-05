@@ -89,6 +89,8 @@ public final class GetCursorName implements TwoWayRequest<GetCursorNameReply> {
     }
 
     /**
+     *
+     * @param cursor 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

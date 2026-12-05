@@ -93,7 +93,11 @@ class CsvInputArchive implements InputArchive {
         return new CsvInputArchive(strm);
     }
     
-    /** Creates a new instance of CsvInputArchive */
+    /**
+     * Creates a new instance of CsvInputArchive
+     *
+     * @param in 参数
+     */
     public CsvInputArchive(InputStream in)
     throws UnsupportedEncodingException {
         stream = new PushbackReader(new InputStreamReader(in, "UTF-8"));

@@ -11,6 +11,8 @@ public final class ClientMessageData32 implements ClientMessageDataUnion {
 
   /**
    * 构造ClientMessageData32实例
+   *
+   * @param data32 参数
    */
   public ClientMessageData32(int... data32) {
     if (data32.length > 5) {

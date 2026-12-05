@@ -139,6 +139,8 @@ public final class GetScreenSaverReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -148,6 +150,8 @@ public final class GetScreenSaverReply implements XReply {
     }
 
     /**
+     *
+     * @param timeout 超时时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -157,6 +161,8 @@ public final class GetScreenSaverReply implements XReply {
     }
 
     /**
+     *
+     * @param interval 间隔
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -91,6 +91,8 @@ public final class SetProviderOffloadSink implements OneWayRequest {
     }
 
     /**
+     *
+     * @param provider 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -100,6 +102,8 @@ public final class SetProviderOffloadSink implements OneWayRequest {
     }
 
     /**
+     *
+     * @param sinkProvider sinkProvider
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -109,6 +113,8 @@ public final class SetProviderOffloadSink implements OneWayRequest {
     }
 
     /**
+     *
+     * @param configTimestamp 配置Timestamp
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -240,6 +240,7 @@ public final class SetNames implements OneWayRequest {
   /**
    * 判断是否为WhichEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isWhichEnabled(NameDetail... maskEnums) {
@@ -318,6 +319,7 @@ public final class SetNames implements OneWayRequest {
     /**
      * 判断是否为WhichEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isWhichEnabled(NameDetail... maskEnums) {
@@ -335,6 +337,7 @@ public final class SetNames implements OneWayRequest {
     /**
      * 获取whichEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetNames.SetNamesBuilder whichEnable(NameDetail... maskEnums) {
@@ -347,6 +350,7 @@ public final class SetNames implements OneWayRequest {
     /**
      * 获取whichDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetNames.SetNamesBuilder whichDisable(NameDetail... maskEnums) {
@@ -553,6 +557,8 @@ public final class SetNames implements OneWayRequest {
     }
 
     /**
+     *
+     * @param deviceSpec deviceSpec
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -562,6 +568,8 @@ public final class SetNames implements OneWayRequest {
     }
 
     /**
+     *
+     * @param which 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -571,6 +579,8 @@ public final class SetNames implements OneWayRequest {
     }
 
     /**
+     *
+     * @param firstType first类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -580,6 +590,8 @@ public final class SetNames implements OneWayRequest {
     }
 
     /**
+     *
+     * @param firstKTLevelt firstKTLevelt
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -589,6 +601,8 @@ public final class SetNames implements OneWayRequest {
     }
 
     /**
+     *
+     * @param nKTLevels nKTLevels
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -598,6 +612,8 @@ public final class SetNames implements OneWayRequest {
     }
 
     /**
+     *
+     * @param firstKey first键
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -607,6 +623,8 @@ public final class SetNames implements OneWayRequest {
     }
 
     /**
+     *
+     * @param totalKTLevelNames 总数KT级别Names
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

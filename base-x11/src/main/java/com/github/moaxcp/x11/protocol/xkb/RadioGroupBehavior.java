@@ -70,6 +70,8 @@ public final class RadioGroupBehavior implements BehaviorUnion, XStruct {
     }
 
     /**
+     *
+     * @param type 类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -79,6 +81,8 @@ public final class RadioGroupBehavior implements BehaviorUnion, XStruct {
     }
 
     /**
+     *
+     * @param group 组
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

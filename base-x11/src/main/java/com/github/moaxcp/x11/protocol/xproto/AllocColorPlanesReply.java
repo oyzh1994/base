@@ -105,6 +105,8 @@ public final class AllocColorPlanesReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -114,6 +116,8 @@ public final class AllocColorPlanesReply implements XReply {
     }
 
     /**
+     *
+     * @param redMask redMask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -123,6 +127,8 @@ public final class AllocColorPlanesReply implements XReply {
     }
 
     /**
+     *
+     * @param greenMask greenMask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -132,6 +138,8 @@ public final class AllocColorPlanesReply implements XReply {
     }
 
     /**
+     *
+     * @param blueMask blueMask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -141,6 +149,8 @@ public final class AllocColorPlanesReply implements XReply {
     }
 
     /**
+     *
+     * @param pixels 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

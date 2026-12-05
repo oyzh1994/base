@@ -82,6 +82,8 @@ public final class Trapezoid implements XStruct {
     }
 
     /**
+     *
+     * @param top 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -91,6 +93,8 @@ public final class Trapezoid implements XStruct {
     }
 
     /**
+     *
+     * @param bottom 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -100,6 +104,8 @@ public final class Trapezoid implements XStruct {
     }
 
     /**
+     *
+     * @param left 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -112,6 +118,8 @@ public final class Trapezoid implements XStruct {
     }
 
     /**
+     *
+     * @param right 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

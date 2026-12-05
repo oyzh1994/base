@@ -91,6 +91,8 @@ public final class UnionRegion implements OneWayRequest {
     }
 
     /**
+     *
+     * @param source1 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -100,6 +102,8 @@ public final class UnionRegion implements OneWayRequest {
     }
 
     /**
+     *
+     * @param source2 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -109,6 +113,8 @@ public final class UnionRegion implements OneWayRequest {
     }
 
     /**
+     *
+     * @param destination 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

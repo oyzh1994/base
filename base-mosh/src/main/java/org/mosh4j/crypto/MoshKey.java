@@ -55,6 +55,8 @@ public final class MoshKey {
 
     /**
      * Create a key from raw 16-byte key material (e.g. for tests).
+     *
+     * @param keyBytes 键字节数组
      */
     public static MoshKey fromBytes(byte[] keyBytes) {
         if (keyBytes.length != KEY_BYTES) {

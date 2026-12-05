@@ -73,6 +73,8 @@ public final class ClientIdValue implements XStruct {
     }
 
     /**
+     *
+     * @param spec 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -85,6 +87,8 @@ public final class ClientIdValue implements XStruct {
     }
 
     /**
+     *
+     * @param value 值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

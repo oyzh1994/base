@@ -139,6 +139,8 @@ public final class GetCursorImageAndNameReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -148,6 +150,8 @@ public final class GetCursorImageAndNameReply implements XReply {
     }
 
     /**
+     *
+     * @param x 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -157,6 +161,8 @@ public final class GetCursorImageAndNameReply implements XReply {
     }
 
     /**
+     *
+     * @param y 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -166,6 +172,8 @@ public final class GetCursorImageAndNameReply implements XReply {
     }
 
     /**
+     *
+     * @param width 宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -175,6 +183,8 @@ public final class GetCursorImageAndNameReply implements XReply {
     }
 
     /**
+     *
+     * @param height 高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -184,6 +194,8 @@ public final class GetCursorImageAndNameReply implements XReply {
     }
 
     /**
+     *
+     * @param xhot 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -193,6 +205,8 @@ public final class GetCursorImageAndNameReply implements XReply {
     }
 
     /**
+     *
+     * @param yhot 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -202,6 +216,8 @@ public final class GetCursorImageAndNameReply implements XReply {
     }
 
     /**
+     *
+     * @param cursorSerial cursorSerial
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -211,6 +227,8 @@ public final class GetCursorImageAndNameReply implements XReply {
     }
 
     /**
+     *
+     * @param cursorAtom cursorAtom
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -220,6 +238,8 @@ public final class GetCursorImageAndNameReply implements XReply {
     }
 
     /**
+     *
+     * @param cursorImage cursor图片
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -232,6 +252,8 @@ public final class GetCursorImageAndNameReply implements XReply {
     }
 
     /**
+     *
+     * @param name 名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

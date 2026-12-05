@@ -89,6 +89,8 @@ public final class QueryInfo implements TwoWayRequest<QueryInfoReply> {
     }
 
     /**
+     *
+     * @param drawable 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

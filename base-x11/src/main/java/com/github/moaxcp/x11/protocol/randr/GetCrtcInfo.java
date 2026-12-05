@@ -95,6 +95,8 @@ public final class GetCrtcInfo implements TwoWayRequest<GetCrtcInfoReply> {
     }
 
     /**
+     *
+     * @param crtc 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -104,6 +106,8 @@ public final class GetCrtcInfo implements TwoWayRequest<GetCrtcInfoReply> {
     }
 
     /**
+     *
+     * @param configTimestamp 配置Timestamp
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

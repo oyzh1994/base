@@ -81,6 +81,8 @@ public final class ResourceSizeValue implements XStruct {
     }
 
     /**
+     *
+     * @param size 大小
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -93,6 +95,8 @@ public final class ResourceSizeValue implements XStruct {
     }
 
     /**
+     *
+     * @param crossReferences crossReferences
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

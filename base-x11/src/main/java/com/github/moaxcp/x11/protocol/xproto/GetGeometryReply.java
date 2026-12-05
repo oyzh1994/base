@@ -112,6 +112,8 @@ public final class GetGeometryReply implements XReply {
     }
 
     /**
+     *
+     * @param depth 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -121,6 +123,8 @@ public final class GetGeometryReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -130,6 +134,8 @@ public final class GetGeometryReply implements XReply {
     }
 
     /**
+     *
+     * @param root 根
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -139,6 +145,8 @@ public final class GetGeometryReply implements XReply {
     }
 
     /**
+     *
+     * @param x 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -148,6 +156,8 @@ public final class GetGeometryReply implements XReply {
     }
 
     /**
+     *
+     * @param y 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -157,6 +167,8 @@ public final class GetGeometryReply implements XReply {
     }
 
     /**
+     *
+     * @param width 宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -166,6 +178,8 @@ public final class GetGeometryReply implements XReply {
     }
 
     /**
+     *
+     * @param height 高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -175,6 +189,8 @@ public final class GetGeometryReply implements XReply {
     }
 
     /**
+     *
+     * @param borderWidth border宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

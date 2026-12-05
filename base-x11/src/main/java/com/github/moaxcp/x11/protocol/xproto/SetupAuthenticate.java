@@ -75,6 +75,8 @@ public final class SetupAuthenticate implements XStruct {
     }
 
     /**
+     *
+     * @param status 状态
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -84,6 +86,8 @@ public final class SetupAuthenticate implements XStruct {
     }
 
     /**
+     *
+     * @param reason 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

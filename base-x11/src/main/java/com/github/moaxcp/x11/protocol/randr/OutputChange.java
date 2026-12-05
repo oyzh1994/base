@@ -64,6 +64,7 @@ public final class OutputChange implements NotifyDataUnion, XStruct {
   /**
    * 判断是否为RotationEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isRotationEnabled(Rotation... maskEnums) {
@@ -116,6 +117,7 @@ public final class OutputChange implements NotifyDataUnion, XStruct {
     /**
      * 判断是否为RotationEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isRotationEnabled(Rotation... maskEnums) {
@@ -133,6 +135,7 @@ public final class OutputChange implements NotifyDataUnion, XStruct {
     /**
      * 获取rotationEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public OutputChange.OutputChangeBuilder rotationEnable(Rotation... maskEnums) {
@@ -145,6 +148,7 @@ public final class OutputChange implements NotifyDataUnion, XStruct {
     /**
      * 获取rotationDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public OutputChange.OutputChangeBuilder rotationDisable(Rotation... maskEnums) {
@@ -215,6 +219,8 @@ public final class OutputChange implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param timestamp 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -224,6 +230,8 @@ public final class OutputChange implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param configTimestamp 配置Timestamp
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -233,6 +241,8 @@ public final class OutputChange implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -242,6 +252,8 @@ public final class OutputChange implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param output 输出
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -251,6 +263,8 @@ public final class OutputChange implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param crtc 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -260,6 +274,8 @@ public final class OutputChange implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param mode 模式
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -269,6 +285,8 @@ public final class OutputChange implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param rotation 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

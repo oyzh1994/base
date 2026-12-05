@@ -97,6 +97,8 @@ public final class SetPictureClipRegion implements OneWayRequest {
     }
 
     /**
+     *
+     * @param picture 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -106,6 +108,8 @@ public final class SetPictureClipRegion implements OneWayRequest {
     }
 
     /**
+     *
+     * @param region 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -115,6 +119,8 @@ public final class SetPictureClipRegion implements OneWayRequest {
     }
 
     /**
+     *
+     * @param xOrigin x原始值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -124,6 +130,8 @@ public final class SetPictureClipRegion implements OneWayRequest {
     }
 
     /**
+     *
+     * @param yOrigin y原始值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

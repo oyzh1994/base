@@ -92,6 +92,7 @@ public class MBeanRegistry {
 
     /**
      * Registers a new MBean with the platform MBean server.
+     *
      * @param bean the bean being registered
      * @param parent if not null, the new bean will be registered as a child
      * node of this parent.
@@ -122,8 +123,9 @@ public class MBeanRegistry {
 
     /**
      * Unregister the MBean identified by the path.
-     * @param path
-     * @param bean
+     *
+     * @param path 路径
+     * @param bean 参数
      */
     private void unregister(String path,ZKMBeanInfo bean) throws JMException  {
         if(path==null)
@@ -140,6 +142,7 @@ public class MBeanRegistry {
     }
 
     /**
+     *
      * @return a {@link Collection} with the {@link ZKMBeanInfo} instances not
      *         unregistered. Mainly for testing purposes.
      */
@@ -149,7 +152,8 @@ public class MBeanRegistry {
 
     /**
      * Unregister MBean.
-     * @param bean
+     *
+     * @param bean 参数
      */
     public void unregister(ZKMBeanInfo bean) {
         if(bean==null)
@@ -166,6 +170,7 @@ public class MBeanRegistry {
 
     /**
      * Generate a filesystem-like path.
+     *
      * @param prefix path prefix
      * @param name path elements
      * @return absolute path
@@ -198,6 +203,10 @@ public class MBeanRegistry {
     /**
      * This takes a path, such as /a/b/c, and converts it to
      * name0=a,name1=b,name2=c
+     *
+     * @param sb 参数
+     * @param path 路径
+     * @param index 索引
      */
     private int tokenize(StringBuilder sb, String path, int index){
         String[] tokens = path.split("/");
@@ -211,6 +220,7 @@ public class MBeanRegistry {
     }
     /**
      * Builds an MBean path and creates an ObjectName instance using the path.
+     *
      * @param path MBean path
      * @param bean the MBean instance
      * @return ObjectName to be registered with the platform MBean server

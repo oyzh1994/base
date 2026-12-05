@@ -81,7 +81,7 @@ public class ObserverZooKeeperServer extends LearnerZooKeeperServer {
      * This method commits a request that has been unpacked by from an INFORM
      * received from the Leader.
      *
-     * @param request
+     * @param request 请求
      */
     public void commitRequest(Request request) {
         if (syncRequestProcessorEnabled) {
@@ -120,6 +120,9 @@ public class ObserverZooKeeperServer extends LearnerZooKeeperServer {
 
     /*
      * Process a sync request
+     */
+    /**
+     * 执行sync处理
      */
     synchronized public void sync(){
         if(pendingSyncs.size() ==0){

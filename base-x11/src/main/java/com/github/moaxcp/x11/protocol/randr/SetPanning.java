@@ -167,6 +167,8 @@ public final class SetPanning implements TwoWayRequest<SetPanningReply> {
     }
 
     /**
+     *
+     * @param crtc 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -176,6 +178,8 @@ public final class SetPanning implements TwoWayRequest<SetPanningReply> {
     }
 
     /**
+     *
+     * @param timestamp 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -185,6 +189,8 @@ public final class SetPanning implements TwoWayRequest<SetPanningReply> {
     }
 
     /**
+     *
+     * @param left 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -194,6 +200,8 @@ public final class SetPanning implements TwoWayRequest<SetPanningReply> {
     }
 
     /**
+     *
+     * @param top 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -203,6 +211,8 @@ public final class SetPanning implements TwoWayRequest<SetPanningReply> {
     }
 
     /**
+     *
+     * @param width 宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -212,6 +222,8 @@ public final class SetPanning implements TwoWayRequest<SetPanningReply> {
     }
 
     /**
+     *
+     * @param height 高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -221,6 +233,8 @@ public final class SetPanning implements TwoWayRequest<SetPanningReply> {
     }
 
     /**
+     *
+     * @param trackLeft trackLeft
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -230,6 +244,8 @@ public final class SetPanning implements TwoWayRequest<SetPanningReply> {
     }
 
     /**
+     *
+     * @param trackTop trackTop
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -239,6 +255,8 @@ public final class SetPanning implements TwoWayRequest<SetPanningReply> {
     }
 
     /**
+     *
+     * @param trackWidth track宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -248,6 +266,8 @@ public final class SetPanning implements TwoWayRequest<SetPanningReply> {
     }
 
     /**
+     *
+     * @param trackHeight track高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -257,6 +277,8 @@ public final class SetPanning implements TwoWayRequest<SetPanningReply> {
     }
 
     /**
+     *
+     * @param borderLeft borderLeft
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -266,6 +288,8 @@ public final class SetPanning implements TwoWayRequest<SetPanningReply> {
     }
 
     /**
+     *
+     * @param borderTop borderTop
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -275,6 +299,8 @@ public final class SetPanning implements TwoWayRequest<SetPanningReply> {
     }
 
     /**
+     *
+     * @param borderRight borderRight
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -284,6 +310,8 @@ public final class SetPanning implements TwoWayRequest<SetPanningReply> {
     }
 
     /**
+     *
+     * @param borderBottom borderBottom
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

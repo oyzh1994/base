@@ -202,6 +202,8 @@ public enum NativeArch {
     /**
      * 兜底匹配：处理带厂商后缀、版本后缀的取值，如 loongarch64v1.0、armv7a、riscv64gc、
      * sw_64-unknown-linux-gnu
+     *
+     * @param key 键
      */
     private static NativeArch matchLoosely(String key) {
         if (key.startsWith("loongarch") || key.startsWith("loong")) {

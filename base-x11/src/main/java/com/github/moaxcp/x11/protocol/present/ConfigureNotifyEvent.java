@@ -168,6 +168,8 @@ public final class ConfigureNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -177,6 +179,8 @@ public final class ConfigureNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -186,6 +190,8 @@ public final class ConfigureNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param extension 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -195,6 +201,8 @@ public final class ConfigureNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -204,6 +212,8 @@ public final class ConfigureNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param eventType 事件类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -213,6 +223,8 @@ public final class ConfigureNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param event 事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -222,6 +234,8 @@ public final class ConfigureNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -231,6 +245,8 @@ public final class ConfigureNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param x 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -240,6 +256,8 @@ public final class ConfigureNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param y 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -249,6 +267,8 @@ public final class ConfigureNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param width 宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -258,6 +278,8 @@ public final class ConfigureNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param height 高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -267,6 +289,8 @@ public final class ConfigureNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param offX offX
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -276,6 +300,8 @@ public final class ConfigureNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param offY offY
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -285,6 +311,8 @@ public final class ConfigureNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param pixmapWidth pixmap宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -294,6 +322,8 @@ public final class ConfigureNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param pixmapHeight pixmap高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -303,6 +333,8 @@ public final class ConfigureNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param pixmapFlags pixmapFlags
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

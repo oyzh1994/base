@@ -89,6 +89,8 @@ public final class GetAtomName implements TwoWayRequest<GetAtomNameReply> {
     }
 
     /**
+     *
+     * @param atom 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

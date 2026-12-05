@@ -89,6 +89,8 @@ public final class GetCrtcGammaSize implements TwoWayRequest<GetCrtcGammaSizeRep
     }
 
     /**
+     *
+     * @param crtc 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -52,7 +52,11 @@ public class JVector extends JCompType {
     
     private JType mElement;
     
-    /** Creates a new instance of JVector */
+    /**
+     * Creates a new instance of JVector
+     *
+     * @param t 参数
+     */
     public JVector(JType t) {
         super("struct " + extractVectorName(t), " ::std::vector<"+t.getCppType()+">", "System.Collections.Generic.List<" + t.getCsharpType() + ">", "java.util.List<" + t.getJavaType() + ">", "Vector",
                 "System.Collections.Generic.List<" + t.getCsharpType() + ">", "java.util.ArrayList<" + t.getJavaType() + ">");

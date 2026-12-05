@@ -60,6 +60,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
   /**
    * 判断是否为MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMaskEnabled(ModMask... maskEnums) {
@@ -77,6 +78,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
   /**
    * 判断是否为RealModifiersEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isRealModifiersEnabled(ModMask... maskEnums) {
@@ -94,6 +96,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
   /**
    * 判断是否为VmodsMaskHighEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isVmodsMaskHighEnabled(VModsHigh... maskEnums) {
@@ -111,6 +114,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
   /**
    * 判断是否为VmodsMaskLowEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isVmodsMaskLowEnabled(VModsLow... maskEnums) {
@@ -128,6 +132,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
   /**
    * 判断是否为VmodsHighEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isVmodsHighEnabled(VModsHigh... maskEnums) {
@@ -145,6 +150,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
   /**
    * 判断是否为VmodsLowEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isVmodsLowEnabled(VModsLow... maskEnums) {
@@ -217,6 +223,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     /**
      * 判断是否为MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMaskEnabled(ModMask... maskEnums) {
@@ -234,6 +241,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     /**
      * 获取maskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SARedirectKey.SARedirectKeyBuilder maskEnable(ModMask... maskEnums) {
@@ -246,6 +254,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     /**
      * 获取maskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SARedirectKey.SARedirectKeyBuilder maskDisable(ModMask... maskEnums) {
@@ -258,6 +267,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     /**
      * 判断是否为RealModifiersEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isRealModifiersEnabled(ModMask... maskEnums) {
@@ -275,6 +285,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     /**
      * 获取realModifiersEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SARedirectKey.SARedirectKeyBuilder realModifiersEnable(ModMask... maskEnums) {
@@ -287,6 +298,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     /**
      * 获取realModifiersDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SARedirectKey.SARedirectKeyBuilder realModifiersDisable(ModMask... maskEnums) {
@@ -299,6 +311,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     /**
      * 判断是否为VmodsMaskHighEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isVmodsMaskHighEnabled(VModsHigh... maskEnums) {
@@ -316,6 +329,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     /**
      * 获取vmodsMaskHighEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SARedirectKey.SARedirectKeyBuilder vmodsMaskHighEnable(VModsHigh... maskEnums) {
@@ -328,6 +342,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     /**
      * 获取vmodsMaskHighDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SARedirectKey.SARedirectKeyBuilder vmodsMaskHighDisable(VModsHigh... maskEnums) {
@@ -340,6 +355,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     /**
      * 判断是否为VmodsMaskLowEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isVmodsMaskLowEnabled(VModsLow... maskEnums) {
@@ -357,6 +373,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     /**
      * 获取vmodsMaskLowEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SARedirectKey.SARedirectKeyBuilder vmodsMaskLowEnable(VModsLow... maskEnums) {
@@ -369,6 +386,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     /**
      * 获取vmodsMaskLowDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SARedirectKey.SARedirectKeyBuilder vmodsMaskLowDisable(VModsLow... maskEnums) {
@@ -381,6 +399,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     /**
      * 判断是否为VmodsHighEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isVmodsHighEnabled(VModsHigh... maskEnums) {
@@ -398,6 +417,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     /**
      * 获取vmodsHighEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SARedirectKey.SARedirectKeyBuilder vmodsHighEnable(VModsHigh... maskEnums) {
@@ -410,6 +430,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     /**
      * 获取vmodsHighDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SARedirectKey.SARedirectKeyBuilder vmodsHighDisable(VModsHigh... maskEnums) {
@@ -422,6 +443,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     /**
      * 判断是否为VmodsLowEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isVmodsLowEnabled(VModsLow... maskEnums) {
@@ -439,6 +461,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     /**
      * 获取vmodsLowEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SARedirectKey.SARedirectKeyBuilder vmodsLowEnable(VModsLow... maskEnums) {
@@ -451,6 +474,7 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     /**
      * 获取vmodsLowDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SARedirectKey.SARedirectKeyBuilder vmodsLowDisable(VModsLow... maskEnums) {
@@ -477,6 +501,8 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param newkey 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -486,6 +512,8 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param mask 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -495,6 +523,8 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param realModifiers realModifiers
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -504,6 +534,8 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param vmodsMaskHigh vmodsMaskHigh
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -513,6 +545,8 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param vmodsMaskLow vmodsMaskLow
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -522,6 +556,8 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param vmodsHigh vmodsHigh
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -531,6 +567,8 @@ public final class SARedirectKey implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param vmodsLow vmodsLow
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

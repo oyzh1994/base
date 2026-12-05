@@ -103,6 +103,8 @@ public final class ChangePointerControl implements OneWayRequest {
     }
 
     /**
+     *
+     * @param accelerationNumerator accelerationNumerator
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -112,6 +114,8 @@ public final class ChangePointerControl implements OneWayRequest {
     }
 
     /**
+     *
+     * @param accelerationDenominator accelerationDenominator
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -121,6 +125,8 @@ public final class ChangePointerControl implements OneWayRequest {
     }
 
     /**
+     *
+     * @param threshold 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -130,6 +136,8 @@ public final class ChangePointerControl implements OneWayRequest {
     }
 
     /**
+     *
+     * @param doAcceleration doAcceleration
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -139,6 +147,8 @@ public final class ChangePointerControl implements OneWayRequest {
     }
 
     /**
+     *
+     * @param doThreshold doThreshold
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

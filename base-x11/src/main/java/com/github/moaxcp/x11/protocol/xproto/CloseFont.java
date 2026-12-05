@@ -79,6 +79,8 @@ public final class CloseFont implements OneWayRequest {
     }
 
     /**
+     *
+     * @param font 字体
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

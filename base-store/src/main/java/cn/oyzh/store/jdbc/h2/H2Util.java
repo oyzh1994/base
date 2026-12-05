@@ -125,6 +125,7 @@ public class H2Util {
 
     /**
      * 从 .mv.db 文件读取 MVStore 存储格式版本
+     *
      * @param filePath .mv.db 文件的完整路径
      * @return 格式版本号（例如 1, 2, 3），如果无法解析则返回 -1
      */

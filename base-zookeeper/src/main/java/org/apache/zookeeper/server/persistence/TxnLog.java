@@ -32,11 +32,13 @@ public interface TxnLog {
     /**
      * roll the current
      * log being appended to
+     *
      * @throws IOException
      */
     void rollLog() throws IOException;
     /**
      * Append a request to the transaction log
+     *
      * @param hdr the transaction header
      * @param r the transaction itself
      * returns true iff something appended, otw false
@@ -47,7 +49,8 @@ public interface TxnLog {
     /**
      * Start reading the transaction logs
      * from a given zxid
-     * @param zxid
+     *
+     * @param zxid ZXID
      * @return returns an iterator to read the
      * next transaction in the logs.
      * @throws IOException
@@ -56,6 +59,7 @@ public interface TxnLog {
 
     /**
      * the last zxid of the logged transactions.
+     *
      * @return the last zxid of the logged transactions.
      * @throws IOException
      */
@@ -64,6 +68,7 @@ public interface TxnLog {
     /**
      * truncate the log to get in sync with the
      * leader.
+     *
      * @param zxid the zxid to truncate at.
      * @throws IOException
      */
@@ -71,6 +76,7 @@ public interface TxnLog {
 
     /**
      * the dbid for this transaction log.
+     *
      * @return the dbid for this transaction log.
      * @throws IOException
      */
@@ -79,6 +85,7 @@ public interface TxnLog {
     /**
      * commmit the trasaction and make sure
      * they are persisted
+     *
      * @throws IOException
      */
     void commit() throws IOException;
@@ -94,18 +101,21 @@ public interface TxnLog {
     public interface TxnIterator {
         /**
          * return the transaction header.
+         *
          * @return return the transaction header.
          */
         TxnHeader getHeader();
 
         /**
          * return the transaction record.
+         *
          * @return return the transaction record.
          */
         Record getTxn();
 
         /**
          * go to the next transaction record.
+         *
          * @throws IOException
          */
         boolean next() throws IOException;
@@ -113,6 +123,7 @@ public interface TxnLog {
         /**
          * close files and release the
          * resources
+         *
          * @throws IOException
          */
         void close() throws IOException;
@@ -120,6 +131,7 @@ public interface TxnLog {
         /**
          * Get an estimated storage space used to store transaction records
          * that will return by this iterator
+         *
          * @throws IOException
          */
         long getStorageSize() throws IOException;

@@ -195,6 +195,8 @@ public final class Pixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -204,6 +206,8 @@ public final class Pixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param pixmap 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -213,6 +217,8 @@ public final class Pixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param serial 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -222,6 +228,8 @@ public final class Pixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param valid 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -231,6 +239,8 @@ public final class Pixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param update 更新
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -240,6 +250,8 @@ public final class Pixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param xOff xOff
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -249,6 +261,8 @@ public final class Pixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param yOff yOff
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -258,6 +272,8 @@ public final class Pixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param targetCrtc 目标Crtc
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -267,6 +283,8 @@ public final class Pixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param waitFence waitFence
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -276,6 +294,8 @@ public final class Pixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param idleFence idleFence
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -285,6 +305,8 @@ public final class Pixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param options 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -294,6 +316,8 @@ public final class Pixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param targetMsc 目标Msc
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -303,6 +327,8 @@ public final class Pixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param divisor 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -312,6 +338,8 @@ public final class Pixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param remainder 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -321,6 +349,8 @@ public final class Pixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param notifies 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

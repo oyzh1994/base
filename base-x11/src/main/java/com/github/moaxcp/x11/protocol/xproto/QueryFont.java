@@ -89,6 +89,8 @@ public final class QueryFont implements TwoWayRequest<QueryFontReply> {
     }
 
     /**
+     *
+     * @param font 字体
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

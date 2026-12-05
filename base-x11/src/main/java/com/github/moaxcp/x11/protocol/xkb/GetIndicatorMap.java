@@ -97,6 +97,8 @@ public final class GetIndicatorMap implements TwoWayRequest<GetIndicatorMapReply
     }
 
     /**
+     *
+     * @param deviceSpec deviceSpec
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -106,6 +108,8 @@ public final class GetIndicatorMap implements TwoWayRequest<GetIndicatorMapReply
     }
 
     /**
+     *
+     * @param which 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

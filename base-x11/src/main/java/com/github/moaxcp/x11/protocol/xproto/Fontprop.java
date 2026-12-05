@@ -70,6 +70,8 @@ public final class Fontprop implements XStruct {
     }
 
     /**
+     *
+     * @param name 名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -79,6 +81,8 @@ public final class Fontprop implements XStruct {
     }
 
     /**
+     *
+     * @param value 值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -59,6 +59,8 @@ public interface Framebuffer {
     /**
      * Apply host output bytes (e.g. ANSI sequences + plain text) to update the framebuffer.
      * This is the minimal "apply" for SSP: interpret bytes and mutate state.
+     *
+     * @param bytes 字节数组
      */
     void feedHostBytes(byte[] bytes);
 
@@ -71,6 +73,8 @@ public interface Framebuffer {
     /**
      * Replace state from bytes (inverse of toStateBytes). Used when applying a diff that references
      * a full state.
+     *
+     * @param bytes 字节数组
      */
     void fromStateBytes(byte[] bytes);
 }

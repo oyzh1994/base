@@ -112,6 +112,8 @@ public final class Transform implements XStruct {
     }
 
     /**
+     *
+     * @param matrix11 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -121,6 +123,8 @@ public final class Transform implements XStruct {
     }
 
     /**
+     *
+     * @param matrix12 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -130,6 +134,8 @@ public final class Transform implements XStruct {
     }
 
     /**
+     *
+     * @param matrix13 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -139,6 +145,8 @@ public final class Transform implements XStruct {
     }
 
     /**
+     *
+     * @param matrix21 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -148,6 +156,8 @@ public final class Transform implements XStruct {
     }
 
     /**
+     *
+     * @param matrix22 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -157,6 +167,8 @@ public final class Transform implements XStruct {
     }
 
     /**
+     *
+     * @param matrix23 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -166,6 +178,8 @@ public final class Transform implements XStruct {
     }
 
     /**
+     *
+     * @param matrix31 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -175,6 +189,8 @@ public final class Transform implements XStruct {
     }
 
     /**
+     *
+     * @param matrix32 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -184,6 +200,8 @@ public final class Transform implements XStruct {
     }
 
     /**
+     *
+     * @param matrix33 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

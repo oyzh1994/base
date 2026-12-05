@@ -25,16 +25,19 @@ import org.apache.zookeeper.server.ZooKeeperServerMXBean;
  */
 public interface FollowerMXBean extends ZooKeeperServerMXBean {
     /**
+     *
      * @return socket address
      */
     public String getQuorumAddress();
     
     /**
+     *
      * @return last queued zxid
      */
     public String getLastQueuedZxid();
     
     /**
+     *
      * @return count of pending revalidations
      */
     public int getPendingRevalidationCount();

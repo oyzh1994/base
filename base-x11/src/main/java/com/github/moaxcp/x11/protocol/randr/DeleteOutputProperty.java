@@ -85,6 +85,8 @@ public final class DeleteOutputProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param output 输出
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -94,6 +96,8 @@ public final class DeleteOutputProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param property 属性
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

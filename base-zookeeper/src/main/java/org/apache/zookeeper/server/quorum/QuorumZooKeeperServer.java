@@ -126,7 +126,7 @@ public abstract class QuorumZooKeeperServer extends ZooKeeperServer {
     /**
      * Implements the SessionUpgrader interface,
      *
-     * @param sessionId
+     * @param sessionId 会话标识
      */
     public void upgrade(long sessionId) {
         Request request = makeUpgradeRequest(sessionId);

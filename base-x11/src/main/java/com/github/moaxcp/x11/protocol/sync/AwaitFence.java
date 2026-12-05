@@ -84,6 +84,8 @@ public final class AwaitFence implements OneWayRequest {
     }
 
     /**
+     *
+     * @param fenceList fence列表
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

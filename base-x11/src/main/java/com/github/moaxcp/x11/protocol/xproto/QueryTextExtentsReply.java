@@ -138,6 +138,8 @@ public final class QueryTextExtentsReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -147,6 +149,8 @@ public final class QueryTextExtentsReply implements XReply {
     }
 
     /**
+     *
+     * @param fontAscent 字体Ascent
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -156,6 +160,8 @@ public final class QueryTextExtentsReply implements XReply {
     }
 
     /**
+     *
+     * @param fontDescent 字体Descent
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -165,6 +171,8 @@ public final class QueryTextExtentsReply implements XReply {
     }
 
     /**
+     *
+     * @param overallAscent overallAscent
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -174,6 +182,8 @@ public final class QueryTextExtentsReply implements XReply {
     }
 
     /**
+     *
+     * @param overallDescent overallDescent
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -183,6 +193,8 @@ public final class QueryTextExtentsReply implements XReply {
     }
 
     /**
+     *
+     * @param overallWidth overall宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -192,6 +204,8 @@ public final class QueryTextExtentsReply implements XReply {
     }
 
     /**
+     *
+     * @param overallLeft overallLeft
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -201,6 +215,8 @@ public final class QueryTextExtentsReply implements XReply {
     }
 
     /**
+     *
+     * @param overallRight overallRight
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

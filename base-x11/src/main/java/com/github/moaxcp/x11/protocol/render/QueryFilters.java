@@ -89,6 +89,8 @@ public final class QueryFilters implements TwoWayRequest<QueryFiltersReply> {
     }
 
     /**
+     *
+     * @param drawable 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

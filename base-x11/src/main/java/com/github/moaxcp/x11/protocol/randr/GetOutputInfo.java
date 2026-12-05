@@ -95,6 +95,8 @@ public final class GetOutputInfo implements TwoWayRequest<GetOutputInfoReply> {
     }
 
     /**
+     *
+     * @param output 输出
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -104,6 +106,8 @@ public final class GetOutputInfo implements TwoWayRequest<GetOutputInfoReply> {
     }
 
     /**
+     *
+     * @param configTimestamp 配置Timestamp
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -35,7 +35,7 @@ class JavaGenerator {
      * @param name possibly full pathname to the file
      * @param incl included files (as JFile)
      * @param records List of records defined within this file
-     * @param outputDirectory 
+     * @param outputDirectory 输出目录
      */
     JavaGenerator(String name, ArrayList<JFile> incl,
             ArrayList<JRecord> records, File outputDirectory)

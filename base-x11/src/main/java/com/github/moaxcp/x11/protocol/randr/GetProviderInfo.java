@@ -95,6 +95,8 @@ public final class GetProviderInfo implements TwoWayRequest<GetProviderInfoReply
     }
 
     /**
+     *
+     * @param provider 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -104,6 +106,8 @@ public final class GetProviderInfo implements TwoWayRequest<GetProviderInfoReply
     }
 
     /**
+     *
+     * @param configTimestamp 配置Timestamp
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -54,11 +54,17 @@ abstract public class Shell {
 
   /** a Unix command to get the current user's name */
   public final static String USER_NAME_COMMAND = "whoami";
-  /** a Unix command to get the current user's groups list */
+  /**
+   * a Unix command to get the current user's groups list
+   */
   public static String[] getGroupsCommand() {
     return new String[]{"bash", "-c", "groups"};
   }
-  /** a Unix command to get a given user's groups list */
+  /**
+   * a Unix command to get a given user's groups list
+   *
+   * @param user 用户
+   */
   public static String[] getGroupsForUserCommand(final String user) {
     //'groups username' command return is non-consistent across different unixes
     return new String [] {"bash", "-c", "id -Gn " + user};
@@ -68,7 +74,9 @@ abstract public class Shell {
   /** a Unix command to set owner */
   public static final String SET_OWNER_COMMAND = "chown";
   public static final String SET_GROUP_COMMAND = "chgrp";
-  /** Return a Unix command to get permission information. */
+  /**
+   * Return a Unix command to get permission information.
+   */
   public static String[] getGET_PERMISSION_COMMAND() {
     //force /bin/ls, except on windows.
     return new String[] {(WINDOWS ? "ls" : "/bin/ls"), "-ld"};
@@ -90,6 +98,7 @@ abstract public class Shell {
    *
    * It also checks to ensure that we are running on a *nix platform else
    * (e.g. in Cygwin/Windows) it returns <code>null</code>.
+   *
    * @param memoryLimit virtual memory limit
    * @return a <code>String[]</code> with the ulimit command arguments or
    *         <code>null</code> if we are running on a non *nix platform or
@@ -126,6 +135,7 @@ abstract public class Shell {
   }
 
   /**
+   *
    * @param interval the minimum duration to wait before re-executing the
    *        command.
    */
@@ -135,6 +145,7 @@ abstract public class Shell {
   }
 
   /** set the environment for the command
+   *
    * @param env Mapping of environment variables
    */
   protected void setEnvironment(Map<String, String> env) {
@@ -142,13 +153,16 @@ abstract public class Shell {
   }
 
   /** set the working directory
+   *
    * @param dir The directory where the command would be executed
    */
   protected void setWorkingDirectory(File dir) {
     this.dir = dir;
   }
 
-  /** check to see if a command needs to be executed and execute if needed */
+  /**
+   * check to see if a command needs to be executed and execute if needed
+   */
   protected void run() throws IOException {
     if (lastTime + interval > Time.currentElapsedTime())
       return;
@@ -156,7 +170,9 @@ abstract public class Shell {
     runCommand();
   }
 
-  /** Run a command */
+  /**
+   * Run a command
+   */
   private void runCommand() throws IOException {
     ProcessBuilder builder = new ProcessBuilder(getExecString());
     Timer timeOutTimer = null;
@@ -253,14 +269,21 @@ abstract public class Shell {
     }
   }
 
-  /** return an array containing the command name & its parameters */
+  /**
+   * return an array containing the command name & its parameters
+   */
   protected abstract String[] getExecString();
 
-  /** Parse the execution result */
+  /**
+   * Parse the execution result
+   *
+   * @param lines 参数
+   */
   protected abstract void parseExecResult(BufferedReader lines)
   throws IOException;
 
   /** get the current sub-process executing the given command
+   *
    * @return process executing the command
    */
   public Process getProcess() {
@@ -268,6 +291,7 @@ abstract public class Shell {
   }
 
   /** get the exit code
+   *
    * @return the exit code of the process
    */
   public int getExitCode() {
@@ -374,7 +398,9 @@ abstract public class Shell {
     }
 
 
-    /** Execute the shell command. */
+    /**
+     * Execute the shell command.
+     */
     public void execute() throws IOException {
       this.run();
     }
@@ -403,7 +429,9 @@ abstract public class Shell {
       }
     }
 
-    /** Get the output of the shell command.*/
+    /**
+     * Get the output of the shell command.
+     */
     public String getOutput() {
       return (output == null) ? "" : output.toString();
     }
@@ -452,6 +480,7 @@ abstract public class Shell {
    * Static method to execute a shell command.
    * Covers most of the simple cases without requiring the user to implement
    * the <code>Shell</code> interface.
+   *
    * @param cmd shell command to execute.
    * @return the output of the executed command.
    */
@@ -463,6 +492,7 @@ abstract public class Shell {
    * Static method to execute a shell command.
    * Covers most of the simple cases without requiring the user to implement
    * the <code>Shell</code> interface.
+   *
    * @param env the map of environment key=value
    * @param cmd shell command to execute.
    * @param timeout time in milliseconds after which script should be marked timeout
@@ -481,6 +511,7 @@ abstract public class Shell {
    * Static method to execute a shell command.
    * Covers most of the simple cases without requiring the user to implement
    * the <code>Shell</code> interface.
+   *
    * @param env the map of environment key=value
    * @param cmd shell command to execute.
    * @return the output of the executed command.

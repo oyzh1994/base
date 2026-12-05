@@ -28,6 +28,7 @@ public abstract class CommandBase implements Command {
     private final String doc;
 
     /**
+     *
      * @param names The possible names of this command, with the primary name first.
      */
     protected CommandBase(List<String> names) {
@@ -62,6 +63,7 @@ public abstract class CommandBase implements Command {
     }
 
     /**
+     *
      * @return A response with the command set to the primary name and the
      *         error set to null (these are the two entries that all command
      *         responses are required to include).

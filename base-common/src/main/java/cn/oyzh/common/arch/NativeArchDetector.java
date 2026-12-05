@@ -249,6 +249,8 @@ public final class NativeArchDetector {
      * <p>
      * 同一套指令集的大端/小端实现（如 mips64/mips64el、ppc64/ppc64le）共用同一个
      * e_machine，字长、字节序要靠 e_ident 中的 EI_CLASS、EI_DATA 区分，二者不同则不能互相加载。
+     *
+     * @param d 参数
      */
     private static NativeArch parseElf(byte[] d) {
         if (d.length < ELF_MACHINE_MIN_LENGTH) {
@@ -271,6 +273,10 @@ public final class NativeArchDetector {
 
     /**
      * 将 ELF 的 e_machine 与字长、字节序映射为架构，无法对应时返回 {@link NativeArch#UNKNOWN}
+     *
+     * @param machine 参数
+     * @param is64 参数
+     * @param little 参数
      */
     private static NativeArch elfMachineToArch(int machine, boolean is64, boolean little) {
         return switch (machine) {
@@ -312,6 +318,8 @@ public final class NativeArchDetector {
 
     /**
      * 解析 PE 文件的 machine 字段，非法时返回 null
+     *
+     * @param d 参数
      */
     private static NativeArch parsePe(byte[] d) {
         if (d.length < 0x40) {
@@ -331,6 +339,8 @@ public final class NativeArchDetector {
 
     /**
      * PE/COFF 强制小端，所以 MIPS 系列的 PE 库一律按小端处理
+     *
+     * @param machine 参数
      */
     private static NativeArch peMachineToArch(int machine) {
         return switch (machine) {
@@ -355,6 +365,8 @@ public final class NativeArchDetector {
 
     /**
      * 解析 Mach-O 头部的 cpu type，非法时返回 null
+     *
+     * @param d 参数
      */
     private static NativeArch parseMachO(byte[] d) {
         if (d.length < 8) {
@@ -375,6 +387,8 @@ public final class NativeArchDetector {
 
     /**
      * 解析通用二进制（Fat Mach-O）中包含的全部架构
+     *
+     * @param d 参数
      */
     private static List<NativeArch> parseFatMachO(byte[] d) {
         FatHeader header = readFatHeader(d);
@@ -406,6 +420,8 @@ public final class NativeArchDetector {
 
     /**
      * 读取 Fat Mach-O 头，非法时返回 null
+     *
+     * @param d 参数
      */
     private static FatHeader readFatHeader(byte[] d) {
         if (d.length < 8) {
@@ -438,6 +454,8 @@ public final class NativeArchDetector {
 
     /**
      * 将 Mach-O 的 cpu type 映射为架构，无法对应时返回 {@link NativeArch#UNKNOWN}
+     *
+     * @param cpuType cpu类型
      */
     private static NativeArch machoCpuToArch(int cpuType) {
         return switch (cpuType) {
@@ -457,6 +475,8 @@ public final class NativeArchDetector {
 
     /**
      * 将单个架构包装为列表，无法识别时返回空列表
+     *
+     * @param arch 参数
      */
     private static List<NativeArch> toArches(NativeArch arch) {
         if (arch == null || arch == NativeArch.UNKNOWN) {
@@ -467,6 +487,9 @@ public final class NativeArchDetector {
 
     /**
      * 按大端序读取 4 字节整数
+     *
+     * @param d 参数
+     * @param i 参数
      */
     private static int readIntBE(byte[] d, int i) {
         return ((d[i] & 0xFF) << 24) | ((d[i + 1] & 0xFF) << 16)
@@ -475,6 +498,9 @@ public final class NativeArchDetector {
 
     /**
      * 按小端序读取 4 字节整数
+     *
+     * @param d 参数
+     * @param i 参数
      */
     private static int readIntLE(byte[] d, int i) {
         return (d[i] & 0xFF) | ((d[i + 1] & 0xFF) << 8)
@@ -483,6 +509,10 @@ public final class NativeArchDetector {
 
     /**
      * 按指定字节序读取 4 字节整数
+     *
+     * @param d 参数
+     * @param i 参数
+     * @param o 参数
      */
     private static int readInt(byte[] d, int i, ByteOrder o) {
         return o == ByteOrder.BIG_ENDIAN ? readIntBE(d, i) : readIntLE(d, i);
@@ -490,6 +520,10 @@ public final class NativeArchDetector {
 
     /**
      * 按指定字节序读取 2 字节整数
+     *
+     * @param d 参数
+     * @param i 参数
+     * @param o 参数
      */
     private static int readShort(byte[] d, int i, ByteOrder o) {
         return o == ByteOrder.BIG_ENDIAN

@@ -89,6 +89,8 @@ public final class GetSelectionOwner implements TwoWayRequest<GetSelectionOwnerR
     }
 
     /**
+     *
+     * @param selection 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

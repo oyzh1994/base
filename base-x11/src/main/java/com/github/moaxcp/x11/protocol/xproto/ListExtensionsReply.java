@@ -91,6 +91,8 @@ public final class ListExtensionsReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -100,6 +102,8 @@ public final class ListExtensionsReply implements XReply {
     }
 
     /**
+     *
+     * @param names 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

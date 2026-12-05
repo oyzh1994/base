@@ -82,6 +82,8 @@ public final class Segment implements XStruct {
     }
 
     /**
+     *
+     * @param x1 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -91,6 +93,8 @@ public final class Segment implements XStruct {
     }
 
     /**
+     *
+     * @param y1 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -100,6 +104,8 @@ public final class Segment implements XStruct {
     }
 
     /**
+     *
+     * @param x2 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -109,6 +115,8 @@ public final class Segment implements XStruct {
     }
 
     /**
+     *
+     * @param y2 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

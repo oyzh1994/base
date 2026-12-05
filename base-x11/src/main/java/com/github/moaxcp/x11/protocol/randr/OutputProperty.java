@@ -113,6 +113,8 @@ public final class OutputProperty implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -122,6 +124,8 @@ public final class OutputProperty implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param output 输出
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -131,6 +135,8 @@ public final class OutputProperty implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param atom 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -140,6 +146,8 @@ public final class OutputProperty implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param timestamp 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

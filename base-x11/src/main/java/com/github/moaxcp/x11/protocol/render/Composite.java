@@ -169,6 +169,8 @@ public final class Composite implements OneWayRequest {
     }
 
     /**
+     *
+     * @param src 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -178,6 +180,8 @@ public final class Composite implements OneWayRequest {
     }
 
     /**
+     *
+     * @param mask 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -187,6 +191,8 @@ public final class Composite implements OneWayRequest {
     }
 
     /**
+     *
+     * @param dst 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -196,6 +202,8 @@ public final class Composite implements OneWayRequest {
     }
 
     /**
+     *
+     * @param srcX srcX
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -205,6 +213,8 @@ public final class Composite implements OneWayRequest {
     }
 
     /**
+     *
+     * @param srcY srcY
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -214,6 +224,8 @@ public final class Composite implements OneWayRequest {
     }
 
     /**
+     *
+     * @param maskX maskX
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -223,6 +235,8 @@ public final class Composite implements OneWayRequest {
     }
 
     /**
+     *
+     * @param maskY maskY
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -232,6 +246,8 @@ public final class Composite implements OneWayRequest {
     }
 
     /**
+     *
+     * @param dstX dstX
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -241,6 +257,8 @@ public final class Composite implements OneWayRequest {
     }
 
     /**
+     *
+     * @param dstY dstY
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -250,6 +268,8 @@ public final class Composite implements OneWayRequest {
     }
 
     /**
+     *
+     * @param width 宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -259,6 +279,8 @@ public final class Composite implements OneWayRequest {
     }
 
     /**
+     *
+     * @param height 高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

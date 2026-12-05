@@ -172,7 +172,9 @@ public class ServerStats {
         return provider.getState();
     }
     
-    /** The number of client connections alive to this server */
+    /**
+     * The number of client connections alive to this server
+     */
     public int getNumAliveClientConnections() {
     	return provider.getNumAliveConnections();
     }

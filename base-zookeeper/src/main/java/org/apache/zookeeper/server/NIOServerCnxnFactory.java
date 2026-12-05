@@ -299,6 +299,8 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
          * Mask off the listen socket interest ops and use select() to sleep
          * so that other threads can wake us up by calling wakeup() on the
          * selector.
+         *
+         * @param millisecs 参数
          */
         private void pauseAccept(long millisecs) {
             acceptKey.interestOps(0);
@@ -401,6 +403,8 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
          * Place new accepted connection onto a queue for adding. Do this
          * so only the selector thread modifies what keys are registered
          * with the selector.
+         *
+         * @param accepted 参数
          */
         public boolean addAcceptedConnection(SocketChannel accepted) {
             if (stopped || !acceptedQueue.offer(accepted)) {
@@ -415,6 +419,8 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
          * selector thread modifies interest ops, because interest ops
          * reads/sets are potentially blocking operations if other select
          * operations are happening.
+         *
+         * @param sk 参数
          */
         public boolean addInterestOpsUpdateRequest(SelectionKey sk) {
             if (stopped || !updateQueue.offer(sk)) {
@@ -502,6 +508,8 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
          * Schedule I/O for processing on the connection associated with
          * the given SelectionKey. If a worker thread pool is not being used,
          * I/O is run directly by this thread.
+         *
+         * @param key 键
          */
         private void handleIO(SelectionKey key) {
             IOWorkRequest workRequest = new IOWorkRequest(this, key);
@@ -800,12 +808,18 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
         }
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     public int getMaxClientCnxnsPerHost() {
         return maxClientCnxns;
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     *
+     * @param max 最大值
+     */
     public void setMaxClientCnxnsPerHost(int max) {
         maxClientCnxns = max;
     }
@@ -855,6 +869,8 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
     /**
      * De-registers the connection from the various mappings maintained
      * by the factory.
+     *
+     * @param cnxn 连接
      */
     public boolean removeCnxn(NIOServerCnxn cnxn) {
         // If the connection is not in the master list it's already been closed
@@ -885,7 +901,8 @@ public class NIOServerCnxnFactory extends ServerCnxnFactory {
 
     /**
      * Add or update cnxn in our cnxnExpiryQueue
-     * @param cnxn
+     *
+     * @param cnxn 连接
      */
     public void touchCnxn(NIOServerCnxn cnxn) {
         cnxnExpiryQueue.update(cnxn, cnxn.getSessionTimeout());

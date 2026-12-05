@@ -126,6 +126,8 @@ public final class SelectionRequestEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -135,6 +137,8 @@ public final class SelectionRequestEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -144,6 +148,8 @@ public final class SelectionRequestEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -153,6 +159,8 @@ public final class SelectionRequestEvent implements XEvent {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -162,6 +170,8 @@ public final class SelectionRequestEvent implements XEvent {
     }
 
     /**
+     *
+     * @param owner 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -171,6 +181,8 @@ public final class SelectionRequestEvent implements XEvent {
     }
 
     /**
+     *
+     * @param requestor 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -180,6 +192,8 @@ public final class SelectionRequestEvent implements XEvent {
     }
 
     /**
+     *
+     * @param selection 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -189,6 +203,8 @@ public final class SelectionRequestEvent implements XEvent {
     }
 
     /**
+     *
+     * @param target 目标
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -198,6 +214,8 @@ public final class SelectionRequestEvent implements XEvent {
     }
 
     /**
+     *
+     * @param property 属性
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

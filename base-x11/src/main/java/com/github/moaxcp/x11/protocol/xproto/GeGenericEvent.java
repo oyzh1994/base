@@ -102,6 +102,8 @@ public final class GeGenericEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -111,6 +113,8 @@ public final class GeGenericEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -120,6 +124,8 @@ public final class GeGenericEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param extension 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -129,6 +135,8 @@ public final class GeGenericEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -138,6 +146,8 @@ public final class GeGenericEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param eventType 事件类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

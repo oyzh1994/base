@@ -84,6 +84,8 @@ public final class LeaseNotify implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param timestamp 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -93,6 +95,8 @@ public final class LeaseNotify implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -102,6 +106,8 @@ public final class LeaseNotify implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param lease 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -111,6 +117,8 @@ public final class LeaseNotify implements NotifyDataUnion, XStruct {
     }
 
     /**
+     *
+     * @param created 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

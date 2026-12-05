@@ -74,6 +74,7 @@ public final class KeyType implements XStruct {
   /**
    * 判断是否为ModsMaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isModsMaskEnabled(ModMask... maskEnums) {
@@ -91,6 +92,7 @@ public final class KeyType implements XStruct {
   /**
    * 判断是否为ModsModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isModsModsEnabled(ModMask... maskEnums) {
@@ -108,6 +110,7 @@ public final class KeyType implements XStruct {
   /**
    * 判断是否为ModsVmodsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isModsVmodsEnabled(VMod... maskEnums) {
@@ -156,6 +159,7 @@ public final class KeyType implements XStruct {
     /**
      * 判断是否为ModsMaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isModsMaskEnabled(ModMask... maskEnums) {
@@ -173,6 +177,7 @@ public final class KeyType implements XStruct {
     /**
      * 获取modsMaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public KeyType.KeyTypeBuilder modsMaskEnable(ModMask... maskEnums) {
@@ -185,6 +190,7 @@ public final class KeyType implements XStruct {
     /**
      * 获取modsMaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public KeyType.KeyTypeBuilder modsMaskDisable(ModMask... maskEnums) {
@@ -197,6 +203,7 @@ public final class KeyType implements XStruct {
     /**
      * 判断是否为ModsModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isModsModsEnabled(ModMask... maskEnums) {
@@ -214,6 +221,7 @@ public final class KeyType implements XStruct {
     /**
      * 获取modsModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public KeyType.KeyTypeBuilder modsModsEnable(ModMask... maskEnums) {
@@ -226,6 +234,7 @@ public final class KeyType implements XStruct {
     /**
      * 获取modsModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public KeyType.KeyTypeBuilder modsModsDisable(ModMask... maskEnums) {
@@ -238,6 +247,7 @@ public final class KeyType implements XStruct {
     /**
      * 判断是否为ModsVmodsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isModsVmodsEnabled(VMod... maskEnums) {
@@ -255,6 +265,7 @@ public final class KeyType implements XStruct {
     /**
      * 获取modsVmodsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public KeyType.KeyTypeBuilder modsVmodsEnable(VMod... maskEnums) {
@@ -267,6 +278,7 @@ public final class KeyType implements XStruct {
     /**
      * 获取modsVmodsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public KeyType.KeyTypeBuilder modsVmodsDisable(VMod... maskEnums) {
@@ -293,6 +305,8 @@ public final class KeyType implements XStruct {
     }
 
     /**
+     *
+     * @param modsMask modsMask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -302,6 +316,8 @@ public final class KeyType implements XStruct {
     }
 
     /**
+     *
+     * @param modsMods modsMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -311,6 +327,8 @@ public final class KeyType implements XStruct {
     }
 
     /**
+     *
+     * @param modsVmods modsVmods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -320,6 +338,8 @@ public final class KeyType implements XStruct {
     }
 
     /**
+     *
+     * @param numLevels 数值Levels
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -329,6 +349,8 @@ public final class KeyType implements XStruct {
     }
 
     /**
+     *
+     * @param hasPreserve hasPreserve
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -338,6 +360,8 @@ public final class KeyType implements XStruct {
     }
 
     /**
+     *
+     * @param map 映射
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -350,6 +374,8 @@ public final class KeyType implements XStruct {
     }
 
     /**
+     *
+     * @param preserve 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

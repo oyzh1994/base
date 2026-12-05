@@ -45,77 +45,91 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
 
     /**
      * <code>optional uint32 protocol_version = 1;</code>
+     *
      * @return Whether the protocolVersion field is set.
      */
     boolean hasProtocolVersion();
     /**
      * <code>optional uint32 protocol_version = 1;</code>
+     *
      * @return The protocolVersion.
      */
     int getProtocolVersion();
 
     /**
      * <code>optional uint64 old_num = 2;</code>
+     *
      * @return Whether the oldNum field is set.
      */
     boolean hasOldNum();
     /**
      * <code>optional uint64 old_num = 2;</code>
+     *
      * @return The oldNum.
      */
     long getOldNum();
 
     /**
      * <code>optional uint64 new_num = 3;</code>
+     *
      * @return Whether the newNum field is set.
      */
     boolean hasNewNum();
     /**
      * <code>optional uint64 new_num = 3;</code>
+     *
      * @return The newNum.
      */
     long getNewNum();
 
     /**
      * <code>optional uint64 ack_num = 4;</code>
+     *
      * @return Whether the ackNum field is set.
      */
     boolean hasAckNum();
     /**
      * <code>optional uint64 ack_num = 4;</code>
+     *
      * @return The ackNum.
      */
     long getAckNum();
 
     /**
      * <code>optional uint64 throwaway_num = 5;</code>
+     *
      * @return Whether the throwawayNum field is set.
      */
     boolean hasThrowawayNum();
     /**
      * <code>optional uint64 throwaway_num = 5;</code>
+     *
      * @return The throwawayNum.
      */
     long getThrowawayNum();
 
     /**
      * <code>optional bytes diff = 6;</code>
+     *
      * @return Whether the diff field is set.
      */
     boolean hasDiff();
     /**
      * <code>optional bytes diff = 6;</code>
+     *
      * @return The diff.
      */
     com.google.protobuf.ByteString getDiff();
 
     /**
      * <code>optional bytes chaff = 7;</code>
+     *
      * @return Whether the chaff field is set.
      */
     boolean hasChaff();
     /**
      * <code>optional bytes chaff = 7;</code>
+     *
      * @return The chaff.
      */
     com.google.protobuf.ByteString getChaff();
@@ -887,6 +901,7 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
       /**
        * <code>optional uint32 protocol_version = 1;</code>
+       *
        * @param value The protocolVersion to set.
        * @return This builder for chaining.
        */
@@ -899,6 +914,7 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
       /**
        * <code>optional uint32 protocol_version = 1;</code>
+       *
        * @return This builder for chaining.
        */
       public Builder clearProtocolVersion() {
@@ -921,6 +937,7 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
       /**
        * <code>optional uint64 old_num = 2;</code>
+       *
        * @param value The oldNum to set.
        * @return This builder for chaining.
        */
@@ -933,6 +950,7 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
       /**
        * <code>optional uint64 old_num = 2;</code>
+       *
        * @return This builder for chaining.
        */
       public Builder clearOldNum() {
@@ -955,6 +973,7 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
       /**
        * <code>optional uint64 new_num = 3;</code>
+       *
        * @param value The newNum to set.
        * @return This builder for chaining.
        */
@@ -967,6 +986,7 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
       /**
        * <code>optional uint64 new_num = 3;</code>
+       *
        * @return This builder for chaining.
        */
       public Builder clearNewNum() {
@@ -989,6 +1009,7 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
       /**
        * <code>optional uint64 ack_num = 4;</code>
+       *
        * @param value The ackNum to set.
        * @return This builder for chaining.
        */
@@ -1001,6 +1022,7 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
       /**
        * <code>optional uint64 ack_num = 4;</code>
+       *
        * @return This builder for chaining.
        */
       public Builder clearAckNum() {
@@ -1023,6 +1045,7 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
       /**
        * <code>optional uint64 throwaway_num = 5;</code>
+       *
        * @param value The throwawayNum to set.
        * @return This builder for chaining.
        */
@@ -1035,6 +1058,7 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
       /**
        * <code>optional uint64 throwaway_num = 5;</code>
+       *
        * @return This builder for chaining.
        */
       public Builder clearThrowawayNum() {
@@ -1057,6 +1081,7 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
       /**
        * <code>optional bytes diff = 6;</code>
+       *
        * @param value The diff to set.
        * @return This builder for chaining.
        */
@@ -1069,6 +1094,7 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
       /**
        * <code>optional bytes diff = 6;</code>
+       *
        * @return This builder for chaining.
        */
       public Builder clearDiff() {
@@ -1091,6 +1117,7 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
       /**
        * <code>optional bytes chaff = 7;</code>
+       *
        * @param value The chaff to set.
        * @return This builder for chaining.
        */
@@ -1103,6 +1130,7 @@ public final class Transportinstruction extends com.google.protobuf.GeneratedFil
       }
       /**
        * <code>optional bytes chaff = 7;</code>
+       *
        * @return This builder for chaining.
        */
       public Builder clearChaff() {

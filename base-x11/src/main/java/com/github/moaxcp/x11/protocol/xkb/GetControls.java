@@ -91,6 +91,8 @@ public final class GetControls implements TwoWayRequest<GetControlsReply> {
     }
 
     /**
+     *
+     * @param deviceSpec deviceSpec
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

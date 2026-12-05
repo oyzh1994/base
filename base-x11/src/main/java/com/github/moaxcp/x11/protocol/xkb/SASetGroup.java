@@ -41,6 +41,7 @@ public final class SASetGroup implements ActionUnion, XStruct {
   /**
    * 判断是否为FlagsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isFlagsEnabled(Sa... maskEnums) {
@@ -103,6 +104,7 @@ public final class SASetGroup implements ActionUnion, XStruct {
     /**
      * 判断是否为FlagsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isFlagsEnabled(Sa... maskEnums) {
@@ -120,6 +122,7 @@ public final class SASetGroup implements ActionUnion, XStruct {
     /**
      * 获取flagsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SASetGroup.SASetGroupBuilder flagsEnable(Sa... maskEnums) {
@@ -132,6 +135,7 @@ public final class SASetGroup implements ActionUnion, XStruct {
     /**
      * 获取flagsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SASetGroup.SASetGroupBuilder flagsDisable(Sa... maskEnums) {
@@ -158,6 +162,8 @@ public final class SASetGroup implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param flags 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -167,6 +173,8 @@ public final class SASetGroup implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param group 组
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

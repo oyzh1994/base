@@ -117,6 +117,8 @@ public final class GetProperty implements TwoWayRequest<GetPropertyReply> {
     }
 
     /**
+     *
+     * @param delete 删除
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -126,6 +128,8 @@ public final class GetProperty implements TwoWayRequest<GetPropertyReply> {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -135,6 +139,8 @@ public final class GetProperty implements TwoWayRequest<GetPropertyReply> {
     }
 
     /**
+     *
+     * @param property 属性
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -144,6 +150,8 @@ public final class GetProperty implements TwoWayRequest<GetPropertyReply> {
     }
 
     /**
+     *
+     * @param type 类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -153,6 +161,8 @@ public final class GetProperty implements TwoWayRequest<GetPropertyReply> {
     }
 
     /**
+     *
+     * @param longOffset long偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -162,6 +172,8 @@ public final class GetProperty implements TwoWayRequest<GetPropertyReply> {
     }
 
     /**
+     *
+     * @param longLength long长度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

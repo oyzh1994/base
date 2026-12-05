@@ -23,7 +23,9 @@ package org.apache.jute.compiler;
  */
 public class JByte extends JType {
     
-    /** Creates a new instance of JByte */
+    /**
+     * Creates a new instance of JByte
+     */
     public JByte() {
         super("char", "int8_t", "byte", "byte", "Byte", "Byte", "byte", "toByte");
     }

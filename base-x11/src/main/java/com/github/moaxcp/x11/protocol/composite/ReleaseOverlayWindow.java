@@ -79,6 +79,8 @@ public final class ReleaseOverlayWindow implements OneWayRequest {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -54,6 +54,7 @@ public final class SASetMods implements ActionUnion, XStruct {
   /**
    * 判断是否为FlagsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isFlagsEnabled(Sa... maskEnums) {
@@ -71,6 +72,7 @@ public final class SASetMods implements ActionUnion, XStruct {
   /**
    * 判断是否为MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMaskEnabled(ModMask... maskEnums) {
@@ -88,6 +90,7 @@ public final class SASetMods implements ActionUnion, XStruct {
   /**
    * 判断是否为RealModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isRealModsEnabled(ModMask... maskEnums) {
@@ -105,6 +108,7 @@ public final class SASetMods implements ActionUnion, XStruct {
   /**
    * 判断是否为VmodsHighEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isVmodsHighEnabled(VModsHigh... maskEnums) {
@@ -122,6 +126,7 @@ public final class SASetMods implements ActionUnion, XStruct {
   /**
    * 判断是否为VmodsLowEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isVmodsLowEnabled(VModsLow... maskEnums) {
@@ -190,6 +195,7 @@ public final class SASetMods implements ActionUnion, XStruct {
     /**
      * 判断是否为FlagsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isFlagsEnabled(Sa... maskEnums) {
@@ -207,6 +213,7 @@ public final class SASetMods implements ActionUnion, XStruct {
     /**
      * 获取flagsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SASetMods.SASetModsBuilder flagsEnable(Sa... maskEnums) {
@@ -219,6 +226,7 @@ public final class SASetMods implements ActionUnion, XStruct {
     /**
      * 获取flagsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SASetMods.SASetModsBuilder flagsDisable(Sa... maskEnums) {
@@ -231,6 +239,7 @@ public final class SASetMods implements ActionUnion, XStruct {
     /**
      * 判断是否为MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMaskEnabled(ModMask... maskEnums) {
@@ -248,6 +257,7 @@ public final class SASetMods implements ActionUnion, XStruct {
     /**
      * 获取maskEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SASetMods.SASetModsBuilder maskEnable(ModMask... maskEnums) {
@@ -260,6 +270,7 @@ public final class SASetMods implements ActionUnion, XStruct {
     /**
      * 获取maskDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SASetMods.SASetModsBuilder maskDisable(ModMask... maskEnums) {
@@ -272,6 +283,7 @@ public final class SASetMods implements ActionUnion, XStruct {
     /**
      * 判断是否为RealModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isRealModsEnabled(ModMask... maskEnums) {
@@ -289,6 +301,7 @@ public final class SASetMods implements ActionUnion, XStruct {
     /**
      * 获取realModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SASetMods.SASetModsBuilder realModsEnable(ModMask... maskEnums) {
@@ -301,6 +314,7 @@ public final class SASetMods implements ActionUnion, XStruct {
     /**
      * 获取realModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SASetMods.SASetModsBuilder realModsDisable(ModMask... maskEnums) {
@@ -313,6 +327,7 @@ public final class SASetMods implements ActionUnion, XStruct {
     /**
      * 判断是否为VmodsHighEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isVmodsHighEnabled(VModsHigh... maskEnums) {
@@ -330,6 +345,7 @@ public final class SASetMods implements ActionUnion, XStruct {
     /**
      * 获取vmodsHighEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SASetMods.SASetModsBuilder vmodsHighEnable(VModsHigh... maskEnums) {
@@ -342,6 +358,7 @@ public final class SASetMods implements ActionUnion, XStruct {
     /**
      * 获取vmodsHighDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SASetMods.SASetModsBuilder vmodsHighDisable(VModsHigh... maskEnums) {
@@ -354,6 +371,7 @@ public final class SASetMods implements ActionUnion, XStruct {
     /**
      * 判断是否为VmodsLowEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isVmodsLowEnabled(VModsLow... maskEnums) {
@@ -371,6 +389,7 @@ public final class SASetMods implements ActionUnion, XStruct {
     /**
      * 获取vmodsLowEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SASetMods.SASetModsBuilder vmodsLowEnable(VModsLow... maskEnums) {
@@ -383,6 +402,7 @@ public final class SASetMods implements ActionUnion, XStruct {
     /**
      * 获取vmodsLowDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SASetMods.SASetModsBuilder vmodsLowDisable(VModsLow... maskEnums) {
@@ -409,6 +429,8 @@ public final class SASetMods implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param flags 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -418,6 +440,8 @@ public final class SASetMods implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param mask 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -427,6 +451,8 @@ public final class SASetMods implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param realMods realMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -436,6 +462,8 @@ public final class SASetMods implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param vmodsHigh vmodsHigh
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -445,6 +473,8 @@ public final class SASetMods implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param vmodsLow vmodsLow
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

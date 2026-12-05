@@ -80,7 +80,7 @@ public class Version implements org.apache.zookeeper.version.Info {
     /**
      * Prints the current version, revision and build date to the standard out.
      * 
-     * @param args
+     * @param args 参数
      *            <ul>
      *            <li> --short - prints a short version string "1.2.3"
      *            <li> --revision - prints a short version string with the SVN

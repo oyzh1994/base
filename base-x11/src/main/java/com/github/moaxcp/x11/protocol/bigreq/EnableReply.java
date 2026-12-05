@@ -76,6 +76,8 @@ public final class EnableReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -85,6 +87,8 @@ public final class EnableReply implements XReply {
     }
 
     /**
+     *
+     * @param maximumRequestLength maximum请求长度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

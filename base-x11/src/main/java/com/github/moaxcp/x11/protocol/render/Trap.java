@@ -70,6 +70,8 @@ public final class Trap implements XStruct {
     }
 
     /**
+     *
+     * @param top 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -82,6 +84,8 @@ public final class Trap implements XStruct {
     }
 
     /**
+     *
+     * @param bot 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

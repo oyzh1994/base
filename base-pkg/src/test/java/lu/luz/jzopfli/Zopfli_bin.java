@@ -36,6 +36,14 @@ public final class Zopfli_bin{
 /*
 Loads a file into a memory array.
 */
+/**
+ * 加载文件
+ *
+ * @param filename 文件名
+ * @param out 参数
+ * @param outsize 参数
+ * @throws IOException 异常
+ */
 private static void LoadFile(String filename,
                      byte[][] out, int[] outsize) throws IOException {
   File file;
@@ -67,6 +75,10 @@ private static void LoadFile(String filename,
 
 /**
 Saves a file from a memory array, overwriting the file if it existed.
+*
+* @param filename 文件名
+* @param in 参数
+* @param insize 参数
 */
 private static void SaveFile(String filename,
                      byte[][] in, int[] insize) throws IOException {
@@ -78,6 +90,11 @@ private static void SaveFile(String filename,
 
 /**
 outfilename: filename to write output to, or 0 to write to stdout instead
+*
+* @param options 参数
+* @param output_type 输出类型
+* @param infilename 参数
+* @param outfilename 参数
 */
 public static void CompressFile(ZopfliOptions options,
                          ZopfliFormat output_type,
@@ -111,6 +128,9 @@ public static void CompressFile(ZopfliOptions options,
 
 /**
 Add two strings together. Size does not matter. Result must be freed.
+*
+* @param str1 参数
+* @param str2 参数
 */
 private static String AddStrings(String str1, String str2) {
   int len = str1.length() + str2.length();

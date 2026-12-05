@@ -133,6 +133,7 @@ public class PurgeTxnLog {
     }
 
     /**
+     *
      * @param args dataLogDir [snapDir] -n count
      * dataLogDir -- path to the txn log directory
      * snapDir -- path to the snapshot directory
@@ -163,7 +164,7 @@ public class PurgeTxnLog {
     /**
      * validates file existence and returns the file
      *
-     * @param path
+     * @param path 路径
      * @return File
      */
     private static File validateAndGetFile(String path) {
@@ -180,7 +181,7 @@ public class PurgeTxnLog {
      * Returns integer if parsed successfully and it is valid otherwise prints
      * error and usage and then exits
      *
-     * @param number
+     * @param number 数值
      * @return count
      */
     private static int validateAndGetCount(String number) {

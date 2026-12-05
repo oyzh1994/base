@@ -141,7 +141,11 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
      * Creates a ZooKeeperServer instance. It sets everything up, but doesn't
      * actually start listening for clients until run() is invoked.
      *
-     * @param dataDir the directory to put the data
+     * @param txnLogFactory txn日志工厂
+     * @param tickTime tick时间
+     * @param minSessionTimeout 最小值会话超时时间
+     * @param maxSessionTimeout 最大值会话超时时间
+     * @param zkDb zk数据库
      */
     public ZooKeeperServer(FileTxnSnapLog txnLogFactory, int tickTime,
             int minSessionTimeout, int maxSessionTimeout, ZKDatabase zkDb) {
@@ -161,6 +165,7 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
 
     /**
      * creates a zookeeperserver instance.
+     *
      * @param txnLogFactory the file transaction snapshot logging class
      * @param tickTime the ticktime for the server
      * @throws IOException
@@ -230,6 +235,10 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
      * This constructor is for backward compatibility with the existing unit
      * test code.
      * It defaults to FileLogProvider persistence provider.
+     *
+     * @param snapDir snap目录
+     * @param logDir 日志目录
+     * @param tickTime tick时间
      */
     public ZooKeeperServer(File snapDir, File logDir, int tickTime)
             throws IOException {
@@ -240,6 +249,7 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
     /**
      * Default constructor, relies on the config for its agrument values
      *
+     * @param txnLogFactory txn日志工厂
      * @throws IOException
      */
     public ZooKeeperServer(FileTxnSnapLog txnLogFactory)
@@ -250,6 +260,7 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
 
     /**
      * get the zookeeper database for this server
+     *
      * @return the zookeeper database for this server
      */
     public ZKDatabase getZKDatabase() {
@@ -258,7 +269,8 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
 
     /**
      * set the zkdatabase for this zookeeper server
-     * @param zkDb
+     *
+     * @param zkDb zk数据库
      */
     public void setZKDatabase(ZKDatabase zkDb) {
        this.zkDb = zkDb;
@@ -771,6 +783,7 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
 
     /**
      * set the owner of this session as owner
+     *
      * @param id the session id
      * @param owner the owner of the session
      * @throws SessionExpiredException
@@ -903,7 +916,7 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
      * will set a isLocalSession to true if a request is associated with
      * a local session.
      *
-     * @param si
+     * @param si 参数
      */
     protected void setLocalSessionFlag(Request si) {
     }
@@ -1055,6 +1068,7 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
     /**
      * trunccate the log to get in sync with others
      * if in a quorum
+     *
      * @param zxid the zxid that it needs to get in sync
      * with others
      * @throws IOException
@@ -1138,7 +1152,9 @@ public class ZooKeeperServer implements SessionExpirer, ServerStats.Provider {
         return secureServerCnxnFactory != null ? secureServerCnxnFactory.getLocalPort() : -1;
     }
 
-    /** Maximum number of connections allowed from particular host (ip) */
+    /**
+     * Maximum number of connections allowed from particular host (ip)
+     */
     public int getMaxClientCnxnsPerHost() {
         if (serverCnxnFactory != null) {
             return serverCnxnFactory.getMaxClientCnxnsPerHost();

@@ -66,6 +66,8 @@ public final class DefaultBehavior implements BehaviorUnion, XStruct {
     }
 
     /**
+     *
+     * @param type 类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -14,6 +14,7 @@ public class X11ErrorException extends RuntimeException {
 
   /**
    * Creates an X11Error exception.
+   *
    * @param error from server. non-null
    */
   public X11ErrorException(XError error) {

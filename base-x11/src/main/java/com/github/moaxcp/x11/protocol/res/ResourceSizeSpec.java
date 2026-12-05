@@ -82,6 +82,8 @@ public final class ResourceSizeSpec implements XStruct {
     }
 
     /**
+     *
+     * @param spec 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -94,6 +96,8 @@ public final class ResourceSizeSpec implements XStruct {
     }
 
     /**
+     *
+     * @param bytes 字节数组
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -103,6 +107,8 @@ public final class ResourceSizeSpec implements XStruct {
     }
 
     /**
+     *
+     * @param refCount ref数量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -112,6 +118,8 @@ public final class ResourceSizeSpec implements XStruct {
     }
 
     /**
+     *
+     * @param useCount use数量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

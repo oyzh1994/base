@@ -120,6 +120,8 @@ public final class QueryTextExtents implements TwoWayRequest<QueryTextExtentsRep
     }
 
     /**
+     *
+     * @param font 字体
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -129,6 +131,8 @@ public final class QueryTextExtents implements TwoWayRequest<QueryTextExtentsRep
     }
 
     /**
+     *
+     * @param string 字符串
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -103,6 +103,8 @@ public final class CreateSegment implements TwoWayRequest<CreateSegmentReply> {
     }
 
     /**
+     *
+     * @param shmseg 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -112,6 +114,8 @@ public final class CreateSegment implements TwoWayRequest<CreateSegmentReply> {
     }
 
     /**
+     *
+     * @param size 大小
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -121,6 +125,8 @@ public final class CreateSegment implements TwoWayRequest<CreateSegmentReply> {
     }
 
     /**
+     *
+     * @param readOnly 读取Only
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

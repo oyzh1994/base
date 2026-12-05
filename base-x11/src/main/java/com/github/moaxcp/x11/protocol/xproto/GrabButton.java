@@ -78,6 +78,7 @@ public final class GrabButton implements OneWayRequest {
   /**
    * 判断是否为事件MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isEventMaskEnabled(EventMask... maskEnums) {
@@ -95,6 +96,7 @@ public final class GrabButton implements OneWayRequest {
   /**
    * 判断是否为ModifiersEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isModifiersEnabled(ModMask... maskEnums) {
@@ -147,6 +149,7 @@ public final class GrabButton implements OneWayRequest {
     /**
      * 判断是否为事件MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isEventMaskEnabled(EventMask... maskEnums) {
@@ -164,6 +167,7 @@ public final class GrabButton implements OneWayRequest {
     /**
      * 获取事件MaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GrabButton.GrabButtonBuilder eventMaskEnable(EventMask... maskEnums) {
@@ -176,6 +180,7 @@ public final class GrabButton implements OneWayRequest {
     /**
      * 获取事件MaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GrabButton.GrabButtonBuilder eventMaskDisable(EventMask... maskEnums) {
@@ -254,6 +259,7 @@ public final class GrabButton implements OneWayRequest {
     /**
      * 判断是否为ModifiersEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isModifiersEnabled(ModMask... maskEnums) {
@@ -271,6 +277,7 @@ public final class GrabButton implements OneWayRequest {
     /**
      * 获取modifiersEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GrabButton.GrabButtonBuilder modifiersEnable(ModMask... maskEnums) {
@@ -283,6 +290,7 @@ public final class GrabButton implements OneWayRequest {
     /**
      * 获取modifiersDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GrabButton.GrabButtonBuilder modifiersDisable(ModMask... maskEnums) {
@@ -309,6 +317,8 @@ public final class GrabButton implements OneWayRequest {
     }
 
     /**
+     *
+     * @param ownerEvents ownerEvents
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -318,6 +328,8 @@ public final class GrabButton implements OneWayRequest {
     }
 
     /**
+     *
+     * @param grabWindow grab窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -327,6 +339,8 @@ public final class GrabButton implements OneWayRequest {
     }
 
     /**
+     *
+     * @param eventMask 事件Mask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -336,6 +350,8 @@ public final class GrabButton implements OneWayRequest {
     }
 
     /**
+     *
+     * @param confineTo confineTo
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -345,6 +361,8 @@ public final class GrabButton implements OneWayRequest {
     }
 
     /**
+     *
+     * @param cursor 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -354,6 +372,8 @@ public final class GrabButton implements OneWayRequest {
     }
 
     /**
+     *
+     * @param modifiers 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

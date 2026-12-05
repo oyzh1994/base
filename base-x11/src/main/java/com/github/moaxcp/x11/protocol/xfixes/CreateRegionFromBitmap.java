@@ -85,6 +85,8 @@ public final class CreateRegionFromBitmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param region 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -94,6 +96,8 @@ public final class CreateRegionFromBitmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param bitmap 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

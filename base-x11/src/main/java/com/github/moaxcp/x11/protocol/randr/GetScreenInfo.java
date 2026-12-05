@@ -89,6 +89,8 @@ public final class GetScreenInfo implements TwoWayRequest<GetScreenInfoReply> {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

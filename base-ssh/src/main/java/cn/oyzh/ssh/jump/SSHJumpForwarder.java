@@ -33,6 +33,7 @@ public class SSHJumpForwarder extends SSHForwarder {
     /**
      * 初始化ssh会话
      *
+     * @param connect 参数
      * @throws JSchException 异常
      */
     public Session initSession(SSHConnect connect) throws JSchException, AgentProxyException {

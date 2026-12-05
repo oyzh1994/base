@@ -43,6 +43,8 @@ public class ZKUtil {
      *
      * See {@link #delete(String, int)} for more details.
      *
+     * @param zk 参数
+     * @param pathRoot 路径根
      * @throws IllegalArgumentException if an invalid path is specified
      */
     public static void deleteRecursive(ZooKeeper zk, final String pathRoot)
@@ -69,6 +71,7 @@ public class ZKUtil {
      * If there is an error with deleting one of the sub-nodes in the tree,
      * this operation would abort and would be the responsibility of the app to handle the same.
      * <p>
+     *
      * @param zk the zookeeper handle
      * @param pathRoot the path to be deleted
      * @param cb call back method

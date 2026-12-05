@@ -54,6 +54,7 @@ public final class CopyGC implements OneWayRequest {
   /**
    * 判断是否为值MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isValueMaskEnabled(Gc... maskEnums) {
@@ -105,6 +106,7 @@ public final class CopyGC implements OneWayRequest {
     /**
      * 判断是否为值MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isValueMaskEnabled(Gc... maskEnums) {
@@ -122,6 +124,7 @@ public final class CopyGC implements OneWayRequest {
     /**
      * 获取值MaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     private CopyGC.CopyGCBuilder valueMaskEnable(Gc... maskEnums) {
@@ -134,6 +137,7 @@ public final class CopyGC implements OneWayRequest {
     /**
      * 获取值MaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     private CopyGC.CopyGCBuilder valueMaskDisable(Gc... maskEnums) {
@@ -160,6 +164,8 @@ public final class CopyGC implements OneWayRequest {
     }
 
     /**
+     *
+     * @param srcGc srcGc
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -169,6 +175,8 @@ public final class CopyGC implements OneWayRequest {
     }
 
     /**
+     *
+     * @param dstGc dstGc
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

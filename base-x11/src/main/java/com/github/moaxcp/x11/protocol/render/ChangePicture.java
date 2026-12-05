@@ -170,6 +170,7 @@ public final class ChangePicture implements OneWayRequest {
   /**
    * 判断是否为值MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isValueMaskEnabled(Cp... maskEnums) {
@@ -245,6 +246,7 @@ public final class ChangePicture implements OneWayRequest {
     /**
      * 判断是否为值MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isValueMaskEnabled(Cp... maskEnums) {
@@ -262,6 +264,7 @@ public final class ChangePicture implements OneWayRequest {
     /**
      * 获取值MaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     private ChangePicture.ChangePictureBuilder valueMaskEnable(Cp... maskEnums) {
@@ -274,6 +277,7 @@ public final class ChangePicture implements OneWayRequest {
     /**
      * 获取值MaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     private ChangePicture.ChangePictureBuilder valueMaskDisable(Cp... maskEnums) {
@@ -504,6 +508,8 @@ public final class ChangePicture implements OneWayRequest {
     }
 
     /**
+     *
+     * @param picture 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

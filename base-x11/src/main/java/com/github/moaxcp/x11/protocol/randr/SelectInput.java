@@ -52,6 +52,7 @@ public final class SelectInput implements OneWayRequest {
   /**
    * 判断是否为EnableEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isEnableEnabled(NotifyMask... maskEnums) {
@@ -90,6 +91,7 @@ public final class SelectInput implements OneWayRequest {
     /**
      * 判断是否为EnableEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isEnableEnabled(NotifyMask... maskEnums) {
@@ -107,6 +109,7 @@ public final class SelectInput implements OneWayRequest {
     /**
      * 启用Enable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectInput.SelectInputBuilder enableEnable(NotifyMask... maskEnums) {
@@ -119,6 +122,7 @@ public final class SelectInput implements OneWayRequest {
     /**
      * 启用Disable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectInput.SelectInputBuilder enableDisable(NotifyMask... maskEnums) {
@@ -145,6 +149,8 @@ public final class SelectInput implements OneWayRequest {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -154,6 +160,8 @@ public final class SelectInput implements OneWayRequest {
     }
 
     /**
+     *
+     * @param enable 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

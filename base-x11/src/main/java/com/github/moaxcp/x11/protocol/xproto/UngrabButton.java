@@ -54,6 +54,7 @@ public final class UngrabButton implements OneWayRequest {
   /**
    * 判断是否为ModifiersEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isModifiersEnabled(ModMask... maskEnums) {
@@ -116,6 +117,7 @@ public final class UngrabButton implements OneWayRequest {
     /**
      * 判断是否为ModifiersEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isModifiersEnabled(ModMask... maskEnums) {
@@ -133,6 +135,7 @@ public final class UngrabButton implements OneWayRequest {
     /**
      * 获取modifiersEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public UngrabButton.UngrabButtonBuilder modifiersEnable(ModMask... maskEnums) {
@@ -145,6 +148,7 @@ public final class UngrabButton implements OneWayRequest {
     /**
      * 获取modifiersDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public UngrabButton.UngrabButtonBuilder modifiersDisable(ModMask... maskEnums) {
@@ -171,6 +175,8 @@ public final class UngrabButton implements OneWayRequest {
     }
 
     /**
+     *
+     * @param grabWindow grab窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -180,6 +186,8 @@ public final class UngrabButton implements OneWayRequest {
     }
 
     /**
+     *
+     * @param modifiers 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

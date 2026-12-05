@@ -70,6 +70,8 @@ public final class ResourceIdSpec implements XStruct {
     }
 
     /**
+     *
+     * @param resource 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -79,6 +81,8 @@ public final class ResourceIdSpec implements XStruct {
     }
 
     /**
+     *
+     * @param type 类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

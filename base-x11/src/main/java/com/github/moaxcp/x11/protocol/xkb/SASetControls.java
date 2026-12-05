@@ -43,6 +43,7 @@ public final class SASetControls implements ActionUnion, XStruct {
   /**
    * 判断是否为BoolCtrlsHighEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isBoolCtrlsHighEnabled(BoolCtrlsHigh... maskEnums) {
@@ -60,6 +61,7 @@ public final class SASetControls implements ActionUnion, XStruct {
   /**
    * 判断是否为BoolCtrlsLowEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isBoolCtrlsLowEnabled(BoolCtrlsLow... maskEnums) {
@@ -122,6 +124,7 @@ public final class SASetControls implements ActionUnion, XStruct {
     /**
      * 判断是否为BoolCtrlsHighEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isBoolCtrlsHighEnabled(BoolCtrlsHigh... maskEnums) {
@@ -139,6 +142,7 @@ public final class SASetControls implements ActionUnion, XStruct {
     /**
      * 获取boolCtrlsHighEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SASetControls.SASetControlsBuilder boolCtrlsHighEnable(BoolCtrlsHigh... maskEnums) {
@@ -151,6 +155,7 @@ public final class SASetControls implements ActionUnion, XStruct {
     /**
      * 获取boolCtrlsHighDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SASetControls.SASetControlsBuilder boolCtrlsHighDisable(BoolCtrlsHigh... maskEnums) {
@@ -163,6 +168,7 @@ public final class SASetControls implements ActionUnion, XStruct {
     /**
      * 判断是否为BoolCtrlsLowEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isBoolCtrlsLowEnabled(BoolCtrlsLow... maskEnums) {
@@ -180,6 +186,7 @@ public final class SASetControls implements ActionUnion, XStruct {
     /**
      * 获取boolCtrlsLowEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SASetControls.SASetControlsBuilder boolCtrlsLowEnable(BoolCtrlsLow... maskEnums) {
@@ -192,6 +199,7 @@ public final class SASetControls implements ActionUnion, XStruct {
     /**
      * 获取boolCtrlsLowDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SASetControls.SASetControlsBuilder boolCtrlsLowDisable(BoolCtrlsLow... maskEnums) {
@@ -218,6 +226,8 @@ public final class SASetControls implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param boolCtrlsHigh boolCtrlsHigh
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -227,6 +237,8 @@ public final class SASetControls implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param boolCtrlsLow boolCtrlsLow
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

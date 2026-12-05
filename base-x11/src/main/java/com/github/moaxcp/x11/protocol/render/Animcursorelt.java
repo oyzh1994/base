@@ -70,6 +70,8 @@ public final class Animcursorelt implements XStruct {
     }
 
     /**
+     *
+     * @param cursor 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -79,6 +81,8 @@ public final class Animcursorelt implements XStruct {
     }
 
     /**
+     *
+     * @param delay 延迟
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

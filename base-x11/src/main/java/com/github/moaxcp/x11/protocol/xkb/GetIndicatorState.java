@@ -91,6 +91,8 @@ public final class GetIndicatorState implements TwoWayRequest<GetIndicatorStateR
     }
 
     /**
+     *
+     * @param deviceSpec deviceSpec
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

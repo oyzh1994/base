@@ -54,6 +54,7 @@ public class PathTrie {
         /**
          * create a trienode with parent
          * as parameter
+         *
          * @param parent the parent of this trienode
          */
         private TrieNode(TrieNode parent) {
@@ -63,6 +64,7 @@ public class PathTrie {
 
         /**
          * get the parent of this node
+         *
          * @return the parent node
          */
         TrieNode getParent() {
@@ -71,6 +73,7 @@ public class PathTrie {
 
         /**
          * set the parent of this node
+         *
          * @param parent the parent to set to
          */
         void setParent(TrieNode parent) {
@@ -81,6 +84,8 @@ public class PathTrie {
          * a property that is set
          * for a node - making it
          * special.
+         *
+         * @param prop 参数
          */
         void setProperty(boolean prop) {
             this.property = prop;
@@ -88,6 +93,7 @@ public class PathTrie {
 
         /** the property of this
          * node
+         *
          * @return the property for this
          * node
          */
@@ -96,6 +102,7 @@ public class PathTrie {
         }
         /**
          * add a child to the existing node
+         *
          * @param childName the string name of the child
          * @param node the node that is the child
          */
@@ -110,6 +117,7 @@ public class PathTrie {
 
         /**
          * delete child from this node
+         *
          * @param childName the string name of the child to
          * be deleted
          */
@@ -135,6 +143,7 @@ public class PathTrie {
         /**
          * return the child of a node mapping
          * to the input childname
+         *
          * @param childName the name of the child
          * @return the child of a node
          */
@@ -152,7 +161,7 @@ public class PathTrie {
         /**
          * get the list of children of this
          * trienode.
-         * @param node to get its children
+         *
          * @return the string list of its children
          */
         String[] getChildren() {
@@ -187,7 +196,8 @@ public class PathTrie {
 
     /**
      * add a path to the path trie
-     * @param path
+     *
+     * @param path 路径
      */
     public void addPath(String path) {
         if (path == null) {
@@ -211,6 +221,7 @@ public class PathTrie {
 
     /**
      * delete a path from the trie
+     *
      * @param path the path to be deleted
      */
     public void deletePath(String path) {
@@ -238,6 +249,7 @@ public class PathTrie {
 
     /**
      * return the largest prefix for the input path.
+     *
      * @param path the input path
      * @return the largest prefix for the input path.
      */

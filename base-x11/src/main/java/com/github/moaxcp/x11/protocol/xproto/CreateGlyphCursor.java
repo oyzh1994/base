@@ -139,6 +139,8 @@ public final class CreateGlyphCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param cid 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -148,6 +150,8 @@ public final class CreateGlyphCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param sourceFont 来源字体
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -157,6 +161,8 @@ public final class CreateGlyphCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param maskFont mask字体
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -166,6 +172,8 @@ public final class CreateGlyphCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param sourceChar 来源字符
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -175,6 +183,8 @@ public final class CreateGlyphCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param maskChar mask字符
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -184,6 +194,8 @@ public final class CreateGlyphCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param foreRed foreRed
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -193,6 +205,8 @@ public final class CreateGlyphCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param foreGreen foreGreen
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -202,6 +216,8 @@ public final class CreateGlyphCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param foreBlue foreBlue
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -211,6 +227,8 @@ public final class CreateGlyphCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param backRed backRed
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -220,6 +238,8 @@ public final class CreateGlyphCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param backGreen backGreen
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -229,6 +249,8 @@ public final class CreateGlyphCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param backBlue backBlue
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

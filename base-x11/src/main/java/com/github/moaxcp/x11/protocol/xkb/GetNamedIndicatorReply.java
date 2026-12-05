@@ -97,6 +97,7 @@ public final class GetNamedIndicatorReply implements XReply {
   /**
    * 判断是否为映射FlagsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMapFlagsEnabled(IMFlag... maskEnums) {
@@ -114,6 +115,7 @@ public final class GetNamedIndicatorReply implements XReply {
   /**
    * 判断是否为映射WhichgroupsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMapWhichgroupsEnabled(IMGroupsWhich... maskEnums) {
@@ -131,6 +133,7 @@ public final class GetNamedIndicatorReply implements XReply {
   /**
    * 判断是否为映射GroupsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMapGroupsEnabled(SetOfGroups... maskEnums) {
@@ -148,6 +151,7 @@ public final class GetNamedIndicatorReply implements XReply {
   /**
    * 判断是否为映射WhichmodsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMapWhichmodsEnabled(IMModsWhich... maskEnums) {
@@ -165,6 +169,7 @@ public final class GetNamedIndicatorReply implements XReply {
   /**
    * 判断是否为映射ModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMapModsEnabled(ModMask... maskEnums) {
@@ -182,6 +187,7 @@ public final class GetNamedIndicatorReply implements XReply {
   /**
    * 判断是否为映射RealmodsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMapRealmodsEnabled(ModMask... maskEnums) {
@@ -199,6 +205,7 @@ public final class GetNamedIndicatorReply implements XReply {
   /**
    * 判断是否为映射VmodEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMapVmodEnabled(VMod... maskEnums) {
@@ -216,6 +223,7 @@ public final class GetNamedIndicatorReply implements XReply {
   /**
    * 判断是否为映射CtrlsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMapCtrlsEnabled(BoolCtrl... maskEnums) {
@@ -282,6 +290,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 判断是否为映射FlagsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMapFlagsEnabled(IMFlag... maskEnums) {
@@ -299,6 +308,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 获取映射FlagsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapFlagsEnable(IMFlag... maskEnums) {
@@ -311,6 +321,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 获取映射FlagsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapFlagsDisable(IMFlag... maskEnums) {
@@ -323,6 +334,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 判断是否为映射WhichgroupsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMapWhichgroupsEnabled(IMGroupsWhich... maskEnums) {
@@ -340,6 +352,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 获取映射WhichgroupsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapWhichgroupsEnable(IMGroupsWhich... maskEnums) {
@@ -352,6 +365,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 获取映射WhichgroupsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapWhichgroupsDisable(IMGroupsWhich... maskEnums) {
@@ -364,6 +378,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 判断是否为映射GroupsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMapGroupsEnabled(SetOfGroups... maskEnums) {
@@ -381,6 +396,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 获取映射GroupsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapGroupsEnable(SetOfGroups... maskEnums) {
@@ -393,6 +409,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 获取映射GroupsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapGroupsDisable(SetOfGroups... maskEnums) {
@@ -405,6 +422,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 判断是否为映射WhichmodsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMapWhichmodsEnabled(IMModsWhich... maskEnums) {
@@ -422,6 +440,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 获取映射WhichmodsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapWhichmodsEnable(IMModsWhich... maskEnums) {
@@ -434,6 +453,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 获取映射WhichmodsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapWhichmodsDisable(IMModsWhich... maskEnums) {
@@ -446,6 +466,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 判断是否为映射ModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMapModsEnabled(ModMask... maskEnums) {
@@ -463,6 +484,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 获取映射ModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapModsEnable(ModMask... maskEnums) {
@@ -475,6 +497,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 获取映射ModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapModsDisable(ModMask... maskEnums) {
@@ -487,6 +510,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 判断是否为映射RealmodsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMapRealmodsEnabled(ModMask... maskEnums) {
@@ -504,6 +528,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 获取映射RealmodsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapRealmodsEnable(ModMask... maskEnums) {
@@ -516,6 +541,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 获取映射RealmodsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapRealmodsDisable(ModMask... maskEnums) {
@@ -528,6 +554,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 判断是否为映射VmodEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMapVmodEnabled(VMod... maskEnums) {
@@ -545,6 +572,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 获取映射VmodEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapVmodEnable(VMod... maskEnums) {
@@ -557,6 +585,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 获取映射VmodDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapVmodDisable(VMod... maskEnums) {
@@ -569,6 +598,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 判断是否为映射CtrlsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMapCtrlsEnabled(BoolCtrl... maskEnums) {
@@ -586,6 +616,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 获取映射CtrlsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapCtrlsEnable(BoolCtrl... maskEnums) {
@@ -598,6 +629,7 @@ public final class GetNamedIndicatorReply implements XReply {
     /**
      * 获取映射CtrlsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetNamedIndicatorReply.GetNamedIndicatorReplyBuilder mapCtrlsDisable(BoolCtrl... maskEnums) {
@@ -624,6 +656,8 @@ public final class GetNamedIndicatorReply implements XReply {
     }
 
     /**
+     *
+     * @param deviceID device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -633,6 +667,8 @@ public final class GetNamedIndicatorReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -642,6 +678,8 @@ public final class GetNamedIndicatorReply implements XReply {
     }
 
     /**
+     *
+     * @param indicator 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -651,6 +689,8 @@ public final class GetNamedIndicatorReply implements XReply {
     }
 
     /**
+     *
+     * @param found 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -660,6 +700,8 @@ public final class GetNamedIndicatorReply implements XReply {
     }
 
     /**
+     *
+     * @param on 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -669,6 +711,8 @@ public final class GetNamedIndicatorReply implements XReply {
     }
 
     /**
+     *
+     * @param realIndicator realIndicator
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -678,6 +722,8 @@ public final class GetNamedIndicatorReply implements XReply {
     }
 
     /**
+     *
+     * @param ndx 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -687,6 +733,8 @@ public final class GetNamedIndicatorReply implements XReply {
     }
 
     /**
+     *
+     * @param mapFlags 映射Flags
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -696,6 +744,8 @@ public final class GetNamedIndicatorReply implements XReply {
     }
 
     /**
+     *
+     * @param mapWhichgroups 映射Whichgroups
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -705,6 +755,8 @@ public final class GetNamedIndicatorReply implements XReply {
     }
 
     /**
+     *
+     * @param mapGroups 映射Groups
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -714,6 +766,8 @@ public final class GetNamedIndicatorReply implements XReply {
     }
 
     /**
+     *
+     * @param mapWhichmods 映射Whichmods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -723,6 +777,8 @@ public final class GetNamedIndicatorReply implements XReply {
     }
 
     /**
+     *
+     * @param mapMods 映射Mods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -732,6 +788,8 @@ public final class GetNamedIndicatorReply implements XReply {
     }
 
     /**
+     *
+     * @param mapRealmods 映射Realmods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -741,6 +799,8 @@ public final class GetNamedIndicatorReply implements XReply {
     }
 
     /**
+     *
+     * @param mapVmod 映射Vmod
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -750,6 +810,8 @@ public final class GetNamedIndicatorReply implements XReply {
     }
 
     /**
+     *
+     * @param mapCtrls 映射Ctrls
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -759,6 +821,8 @@ public final class GetNamedIndicatorReply implements XReply {
     }
 
     /**
+     *
+     * @param supported 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -70,6 +70,8 @@ public final class Notify implements XStruct {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -79,6 +81,8 @@ public final class Notify implements XStruct {
     }
 
     /**
+     *
+     * @param serial 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

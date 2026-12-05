@@ -126,6 +126,8 @@ public final class GetCompatMapReply implements XReply {
     }
 
     /**
+     *
+     * @param deviceID device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -135,6 +137,8 @@ public final class GetCompatMapReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -144,6 +148,8 @@ public final class GetCompatMapReply implements XReply {
     }
 
     /**
+     *
+     * @param firstSIRtrn firstSIRtrn
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -153,6 +159,8 @@ public final class GetCompatMapReply implements XReply {
     }
 
     /**
+     *
+     * @param nTotalSI n总数SI
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -162,6 +170,8 @@ public final class GetCompatMapReply implements XReply {
     }
 
     /**
+     *
+     * @param siRtrn siRtrn
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -174,6 +184,8 @@ public final class GetCompatMapReply implements XReply {
     }
 
     /**
+     *
+     * @param groupRtrn 组Rtrn
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

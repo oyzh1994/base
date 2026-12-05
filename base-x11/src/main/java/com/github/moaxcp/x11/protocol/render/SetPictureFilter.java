@@ -109,6 +109,8 @@ public final class SetPictureFilter implements OneWayRequest {
     }
 
     /**
+     *
+     * @param picture 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -118,6 +120,8 @@ public final class SetPictureFilter implements OneWayRequest {
     }
 
     /**
+     *
+     * @param filter 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -130,6 +134,8 @@ public final class SetPictureFilter implements OneWayRequest {
     }
 
     /**
+     *
+     * @param values 值列表
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

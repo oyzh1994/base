@@ -37,6 +37,9 @@ public class JRecord extends JCompType {
 
     /**
      * Creates a new instance of JRecord
+     *
+     * @param name 名称
+     * @param flist 参数
      */
     public JRecord(String name, ArrayList<JField> flist) {
         super("struct " + name.substring(name.lastIndexOf('.')+1),

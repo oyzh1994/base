@@ -35,6 +35,7 @@ public final class SetExplicit implements XStruct {
   /**
    * 判断是否为ExplicitEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isExplicitEnabled(Explicit... maskEnums) {
@@ -73,6 +74,7 @@ public final class SetExplicit implements XStruct {
     /**
      * 判断是否为ExplicitEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isExplicitEnabled(Explicit... maskEnums) {
@@ -90,6 +92,7 @@ public final class SetExplicit implements XStruct {
     /**
      * 获取explicitEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetExplicit.SetExplicitBuilder explicitEnable(Explicit... maskEnums) {
@@ -102,6 +105,7 @@ public final class SetExplicit implements XStruct {
     /**
      * 获取explicitDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetExplicit.SetExplicitBuilder explicitDisable(Explicit... maskEnums) {
@@ -128,6 +132,8 @@ public final class SetExplicit implements XStruct {
     }
 
     /**
+     *
+     * @param keycode 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -137,6 +143,8 @@ public final class SetExplicit implements XStruct {
     }
 
     /**
+     *
+     * @param explicit 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

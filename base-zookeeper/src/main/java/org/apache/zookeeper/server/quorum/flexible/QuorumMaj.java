@@ -76,6 +76,7 @@ public class QuorumMaj implements QuorumVerifier {
     /**
      * Defines a majority to avoid computing it every time.
      *
+     * @param allMembers allMembers
      */
     public QuorumMaj(Map<Long, QuorumServer> allMembers) {
         this.allMembers = allMembers;
@@ -120,7 +121,7 @@ public class QuorumMaj implements QuorumVerifier {
     /**
      * Returns weight of 1 by default.
      *
-     * @param id
+     * @param id 标识
      */
     public long getWeight(long id) {
         return (long) 1;
@@ -151,6 +152,8 @@ public class QuorumMaj implements QuorumVerifier {
     /**
      * Verifies if a set is a majority. Assumes that ackSet contains acks only
      * from votingMembers
+     *
+     * @param ackSet ackSet
      */
     public boolean containsQuorum(Set<Long> ackSet) {
         return (ackSet.size() > half);

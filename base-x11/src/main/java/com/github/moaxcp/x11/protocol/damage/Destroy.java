@@ -79,6 +79,8 @@ public final class Destroy implements OneWayRequest {
     }
 
     /**
+     *
+     * @param damage 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

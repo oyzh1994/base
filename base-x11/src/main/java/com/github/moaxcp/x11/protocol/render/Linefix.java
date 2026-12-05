@@ -70,6 +70,8 @@ public final class Linefix implements XStruct {
     }
 
     /**
+     *
+     * @param p1 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -82,6 +84,8 @@ public final class Linefix implements XStruct {
     }
 
     /**
+     *
+     * @param p2 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

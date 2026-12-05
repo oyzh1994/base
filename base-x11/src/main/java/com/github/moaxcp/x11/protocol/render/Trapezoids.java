@@ -161,6 +161,8 @@ public final class Trapezoids implements OneWayRequest {
     }
 
     /**
+     *
+     * @param src 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -170,6 +172,8 @@ public final class Trapezoids implements OneWayRequest {
     }
 
     /**
+     *
+     * @param dst 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -179,6 +183,8 @@ public final class Trapezoids implements OneWayRequest {
     }
 
     /**
+     *
+     * @param maskFormat mask格式
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -188,6 +194,8 @@ public final class Trapezoids implements OneWayRequest {
     }
 
     /**
+     *
+     * @param srcX srcX
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -197,6 +205,8 @@ public final class Trapezoids implements OneWayRequest {
     }
 
     /**
+     *
+     * @param srcY srcY
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -206,6 +216,8 @@ public final class Trapezoids implements OneWayRequest {
     }
 
     /**
+     *
+     * @param traps 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

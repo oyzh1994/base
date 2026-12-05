@@ -138,6 +138,8 @@ public final class GetCrtcTransformReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -147,6 +149,8 @@ public final class GetCrtcTransformReply implements XReply {
     }
 
     /**
+     *
+     * @param pendingTransform pendingTransform
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -159,6 +163,8 @@ public final class GetCrtcTransformReply implements XReply {
     }
 
     /**
+     *
+     * @param hasTransforms hasTransforms
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -168,6 +174,8 @@ public final class GetCrtcTransformReply implements XReply {
     }
 
     /**
+     *
+     * @param currentTransform 当前Transform
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -180,6 +188,8 @@ public final class GetCrtcTransformReply implements XReply {
     }
 
     /**
+     *
+     * @param pendingFilterName pendingFilter名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -192,6 +202,8 @@ public final class GetCrtcTransformReply implements XReply {
     }
 
     /**
+     *
+     * @param pendingParams pending参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -204,6 +216,8 @@ public final class GetCrtcTransformReply implements XReply {
     }
 
     /**
+     *
+     * @param currentFilterName 当前Filter名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -216,6 +230,8 @@ public final class GetCrtcTransformReply implements XReply {
     }
 
     /**
+     *
+     * @param currentParams 当前参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

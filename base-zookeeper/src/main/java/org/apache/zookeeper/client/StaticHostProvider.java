@@ -63,7 +63,7 @@ public final class StaticHostProvider implements HostProvider {
     /**
      * Constructs a SimpleHostSet.
      *
-     * @param serverAddresses
+     * @param serverAddresses 服务端地址列表
      *            possibly unresolved ZooKeeper server addresses
      * @throws IllegalArgumentException
      *             if serverAddresses is empty or resolves to an empty list
@@ -84,7 +84,7 @@ public final class StaticHostProvider implements HostProvider {
      * Constructs a SimpleHostSet. This constructor is used from StaticHostProviderTest to produce deterministic test results
      * by initializing sourceOfRandomness with the same seed
      *
-     * @param serverAddresses
+     * @param serverAddresses 服务端地址列表
      *            possibly unresolved ZooKeeper server addresses
      * @param randomnessSeed a seed used to initialize sourceOfRandomnes
      * @throws IllegalArgumentException

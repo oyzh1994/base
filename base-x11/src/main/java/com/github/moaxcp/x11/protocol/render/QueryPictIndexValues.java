@@ -89,6 +89,8 @@ public final class QueryPictIndexValues implements TwoWayRequest<QueryPictIndexV
     }
 
     /**
+     *
+     * @param format 格式
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

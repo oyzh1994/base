@@ -53,6 +53,8 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
         getInstructionList();
     /**
      * <code>repeated .org.mosh4j.protocol.host.Instruction instruction = 1;</code>
+     *
+     * @param index 索引
      */
     Instruction getInstruction(int index);
     /**
@@ -66,6 +68,8 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
         getInstructionOrBuilderList();
     /**
      * <code>repeated .org.mosh4j.protocol.host.Instruction instruction = 1;</code>
+     *
+     * @param index 索引
      */
     InstructionOrBuilder getInstructionOrBuilder(
         int index);
@@ -683,6 +687,8 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <code>repeated .org.mosh4j.protocol.host.Instruction instruction = 1;</code>
+       *
+       * @param index 索引
        */
       public Instruction getInstruction(int index) {
         if (instructionBuilder_ == null) {
@@ -693,6 +699,9 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <code>repeated .org.mosh4j.protocol.host.Instruction instruction = 1;</code>
+       *
+       * @param index 索引
+       * @param value 值
        */
       public Builder setInstruction(
           int index, Instruction value) {
@@ -710,6 +719,9 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <code>repeated .org.mosh4j.protocol.host.Instruction instruction = 1;</code>
+       *
+       * @param index 索引
+       * @param builderForValue 构建器For值
        */
       public Builder setInstruction(
           int index, Instruction.Builder builderForValue) {
@@ -724,6 +736,8 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <code>repeated .org.mosh4j.protocol.host.Instruction instruction = 1;</code>
+       *
+       * @param value 值
        */
       public Builder addInstruction(Instruction value) {
         if (instructionBuilder_ == null) {
@@ -740,6 +754,9 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <code>repeated .org.mosh4j.protocol.host.Instruction instruction = 1;</code>
+       *
+       * @param index 索引
+       * @param value 值
        */
       public Builder addInstruction(
           int index, Instruction value) {
@@ -757,6 +774,8 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <code>repeated .org.mosh4j.protocol.host.Instruction instruction = 1;</code>
+       *
+       * @param builderForValue 构建器For值
        */
       public Builder addInstruction(
           Instruction.Builder builderForValue) {
@@ -771,6 +790,9 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <code>repeated .org.mosh4j.protocol.host.Instruction instruction = 1;</code>
+       *
+       * @param index 索引
+       * @param builderForValue 构建器For值
        */
       public Builder addInstruction(
           int index, Instruction.Builder builderForValue) {
@@ -785,6 +807,8 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <code>repeated .org.mosh4j.protocol.host.Instruction instruction = 1;</code>
+       *
+       * @param values 值列表
        */
       public Builder addAllInstruction(
           Iterable<? extends Instruction> values) {
@@ -813,6 +837,8 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <code>repeated .org.mosh4j.protocol.host.Instruction instruction = 1;</code>
+       *
+       * @param index 索引
        */
       public Builder removeInstruction(int index) {
         if (instructionBuilder_ == null) {
@@ -826,6 +852,8 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <code>repeated .org.mosh4j.protocol.host.Instruction instruction = 1;</code>
+       *
+       * @param index 索引
        */
       public Instruction.Builder getInstructionBuilder(
           int index) {
@@ -833,6 +861,8 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <code>repeated .org.mosh4j.protocol.host.Instruction instruction = 1;</code>
+       *
+       * @param index 索引
        */
       public InstructionOrBuilder getInstructionOrBuilder(
           int index) {
@@ -861,6 +891,8 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <code>repeated .org.mosh4j.protocol.host.Instruction instruction = 1;</code>
+       *
+       * @param index 索引
        */
       public Instruction.Builder addInstructionBuilder(
           int index) {
@@ -1347,6 +1379,7 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
        *
        * @param extension extension
        * @param value 值
+       * @param <Type> 泛型类型
        * @return 处理结果
        */
       public <Type> Builder setExtension(
@@ -1361,6 +1394,7 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
        * @param extension extension
        * @param index 索引
        * @param value 值
+       * @param <Type> 泛型类型
        * @return 处理结果
        */
       public <Type> Builder setExtension(
@@ -1374,6 +1408,7 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
        *
        * @param extension extension
        * @param value 值
+       * @param <Type> 泛型类型
        * @return 处理结果
        */
       public <Type> Builder addExtension(
@@ -1386,6 +1421,7 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
        * 清空Extension
        *
        * @param extension extension
+       * @param <Type> 泛型类型
        * @return 处理结果
        */
       public <Type> Builder clearExtension(
@@ -1524,11 +1560,13 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
 
     /**
      * <code>optional bytes hoststring = 4;</code>
+     *
      * @return Whether the hoststring field is set.
      */
     boolean hasHoststring();
     /**
      * <code>optional bytes hoststring = 4;</code>
+     *
      * @return The hoststring.
      */
     com.google.protobuf.ByteString getHoststring();
@@ -2043,6 +2081,7 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <code>optional bytes hoststring = 4;</code>
+       *
        * @param value The hoststring to set.
        * @return This builder for chaining.
        */
@@ -2055,6 +2094,7 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <code>optional bytes hoststring = 4;</code>
+       *
        * @return This builder for chaining.
        */
       public Builder clearHoststring() {
@@ -2131,22 +2171,26 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
 
     /**
      * <code>optional int32 width = 5;</code>
+     *
      * @return Whether the width field is set.
      */
     boolean hasWidth();
     /**
      * <code>optional int32 width = 5;</code>
+     *
      * @return The width.
      */
     int getWidth();
 
     /**
      * <code>optional int32 height = 6;</code>
+     *
      * @return Whether the height field is set.
      */
     boolean hasHeight();
     /**
      * <code>optional int32 height = 6;</code>
+     *
      * @return The height.
      */
     int getHeight();
@@ -2702,6 +2746,7 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <code>optional int32 width = 5;</code>
+       *
        * @param value The width to set.
        * @return This builder for chaining.
        */
@@ -2714,6 +2759,7 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <code>optional int32 width = 5;</code>
+       *
        * @return This builder for chaining.
        */
       public Builder clearWidth() {
@@ -2736,6 +2782,7 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <code>optional int32 height = 6;</code>
+       *
        * @param value The height to set.
        * @return This builder for chaining.
        */
@@ -2748,6 +2795,7 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <code>optional int32 height = 6;</code>
+       *
        * @return This builder for chaining.
        */
       public Builder clearHeight() {
@@ -2824,11 +2872,13 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
 
     /**
      * <code>optional uint64 echo_ack_num = 8;</code>
+     *
      * @return Whether the echoAckNum field is set.
      */
     boolean hasEchoAckNum();
     /**
      * <code>optional uint64 echo_ack_num = 8;</code>
+     *
      * @return The echoAckNum.
      */
     long getEchoAckNum();
@@ -3343,6 +3393,7 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <code>optional uint64 echo_ack_num = 8;</code>
+       *
        * @param value The echoAckNum to set.
        * @return This builder for chaining.
        */
@@ -3355,6 +3406,7 @@ public final class Hostinput extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <code>optional uint64 echo_ack_num = 8;</code>
+       *
        * @return This builder for chaining.
        */
       public Builder clearEchoAckNum() {

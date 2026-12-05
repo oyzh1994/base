@@ -81,6 +81,7 @@ public final class CreatePointerBarrier implements OneWayRequest {
   /**
    * 判断是否为DirectionsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isDirectionsEnabled(BarrierDirections... maskEnums) {
@@ -131,6 +132,7 @@ public final class CreatePointerBarrier implements OneWayRequest {
     /**
      * 判断是否为DirectionsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isDirectionsEnabled(BarrierDirections... maskEnums) {
@@ -148,6 +150,7 @@ public final class CreatePointerBarrier implements OneWayRequest {
     /**
      * 获取directionsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public CreatePointerBarrier.CreatePointerBarrierBuilder directionsEnable(BarrierDirections... maskEnums) {
@@ -160,6 +163,7 @@ public final class CreatePointerBarrier implements OneWayRequest {
     /**
      * 获取directionsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public CreatePointerBarrier.CreatePointerBarrierBuilder directionsDisable(BarrierDirections... maskEnums) {
@@ -186,6 +190,8 @@ public final class CreatePointerBarrier implements OneWayRequest {
     }
 
     /**
+     *
+     * @param barrier 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -195,6 +201,8 @@ public final class CreatePointerBarrier implements OneWayRequest {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -204,6 +212,8 @@ public final class CreatePointerBarrier implements OneWayRequest {
     }
 
     /**
+     *
+     * @param x1 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -213,6 +223,8 @@ public final class CreatePointerBarrier implements OneWayRequest {
     }
 
     /**
+     *
+     * @param y1 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -222,6 +234,8 @@ public final class CreatePointerBarrier implements OneWayRequest {
     }
 
     /**
+     *
+     * @param x2 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -231,6 +245,8 @@ public final class CreatePointerBarrier implements OneWayRequest {
     }
 
     /**
+     *
+     * @param y2 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -240,6 +256,8 @@ public final class CreatePointerBarrier implements OneWayRequest {
     }
 
     /**
+     *
+     * @param directions 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -249,6 +267,8 @@ public final class CreatePointerBarrier implements OneWayRequest {
     }
 
     /**
+     *
+     * @param devices 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

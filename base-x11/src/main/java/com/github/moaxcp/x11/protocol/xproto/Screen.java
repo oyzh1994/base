@@ -102,6 +102,7 @@ public final class Screen implements XStruct {
   /**
    * 判断是否为当前输入MasksEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isCurrentInputMasksEnabled(EventMask... maskEnums) {
@@ -168,6 +169,7 @@ public final class Screen implements XStruct {
     /**
      * 判断是否为当前输入MasksEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isCurrentInputMasksEnabled(EventMask... maskEnums) {
@@ -185,6 +187,7 @@ public final class Screen implements XStruct {
     /**
      * 获取当前输入MasksEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public Screen.ScreenBuilder currentInputMasksEnable(EventMask... maskEnums) {
@@ -197,6 +200,7 @@ public final class Screen implements XStruct {
     /**
      * 获取当前输入MasksDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public Screen.ScreenBuilder currentInputMasksDisable(EventMask... maskEnums) {
@@ -245,6 +249,8 @@ public final class Screen implements XStruct {
     }
 
     /**
+     *
+     * @param root 根
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -254,6 +260,8 @@ public final class Screen implements XStruct {
     }
 
     /**
+     *
+     * @param defaultColormap 默认值Colormap
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -263,6 +271,8 @@ public final class Screen implements XStruct {
     }
 
     /**
+     *
+     * @param whitePixel whitePixel
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -272,6 +282,8 @@ public final class Screen implements XStruct {
     }
 
     /**
+     *
+     * @param blackPixel blackPixel
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -281,6 +293,8 @@ public final class Screen implements XStruct {
     }
 
     /**
+     *
+     * @param currentInputMasks 当前输入Masks
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -290,6 +304,8 @@ public final class Screen implements XStruct {
     }
 
     /**
+     *
+     * @param widthInPixels 宽度InPixels
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -299,6 +315,8 @@ public final class Screen implements XStruct {
     }
 
     /**
+     *
+     * @param heightInPixels 高度InPixels
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -308,6 +326,8 @@ public final class Screen implements XStruct {
     }
 
     /**
+     *
+     * @param widthInMillimeters 宽度InMillimeters
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -317,6 +337,8 @@ public final class Screen implements XStruct {
     }
 
     /**
+     *
+     * @param heightInMillimeters 高度InMillimeters
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -326,6 +348,8 @@ public final class Screen implements XStruct {
     }
 
     /**
+     *
+     * @param minInstalledMaps 最小值InstalledMaps
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -335,6 +359,8 @@ public final class Screen implements XStruct {
     }
 
     /**
+     *
+     * @param maxInstalledMaps 最大值InstalledMaps
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -344,6 +370,8 @@ public final class Screen implements XStruct {
     }
 
     /**
+     *
+     * @param rootVisual 根Visual
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -353,6 +381,8 @@ public final class Screen implements XStruct {
     }
 
     /**
+     *
+     * @param saveUnders 保存Unders
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -362,6 +392,8 @@ public final class Screen implements XStruct {
     }
 
     /**
+     *
+     * @param rootDepth 根Depth
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -371,6 +403,8 @@ public final class Screen implements XStruct {
     }
 
     /**
+     *
+     * @param allowedDepths allowedDepths
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

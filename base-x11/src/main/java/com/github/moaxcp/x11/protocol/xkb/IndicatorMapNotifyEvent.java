@@ -120,6 +120,8 @@ public final class IndicatorMapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -129,6 +131,8 @@ public final class IndicatorMapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -138,6 +142,8 @@ public final class IndicatorMapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param xkbType xkb类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -147,6 +153,8 @@ public final class IndicatorMapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -156,6 +164,8 @@ public final class IndicatorMapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -165,6 +175,8 @@ public final class IndicatorMapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param deviceID device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -174,6 +186,8 @@ public final class IndicatorMapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param state 状态
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -183,6 +197,8 @@ public final class IndicatorMapNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param mapChanged 映射Changed
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

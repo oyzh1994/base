@@ -127,6 +127,9 @@ public class NIOServerCnxn extends ServerCnxn {
     /* Send close connection packet to the client, doIO will eventually
      * close the underlying machinery (like socket, selectorkey, etc...)
      */
+    /**
+     * 发送Close会话
+     */
     public void sendCloseSession() {
         sendBuffer(ServerCnxnFactory.closeConn);
     }
@@ -134,7 +137,8 @@ public class NIOServerCnxn extends ServerCnxn {
     /**
      * send buffer without using the asynchronous
      * calls to selector and then close the socket
-     * @param bb
+     *
+     * @param bb 参数
      */
     void sendBufferSync(ByteBuffer bb) {
        try {
@@ -157,6 +161,8 @@ public class NIOServerCnxn extends ServerCnxn {
     /**
      * sendBuffer pushes a byte buffer onto the outgoing buffer queue for
      * asynchronous writes.
+     *
+     * @param bb 参数
      */
     public void sendBuffer(ByteBuffer bb) {
         if (JulLog.isTraceEnabled()) {
@@ -167,7 +173,9 @@ public class NIOServerCnxn extends ServerCnxn {
         requestInterestOpsUpdate();
     }
 
-    /** Read the request payload (everything following the length prefix) */
+    /**
+     * Read the request payload (everything following the length prefix)
+     */
     private void readPayload() throws IOException, InterruptedException {
         if (incomingBuffer.remaining() != 0) { // have we read length bytes?
             int rc = sock.read(incomingBuffer); // sock is non-blocking, so ok
@@ -336,6 +344,8 @@ public class NIOServerCnxn extends ServerCnxn {
 
     /**
      * Handles read/write IO on connection.
+     *
+     * @param k 参数
      */
     void doIO(SelectionKey k) throws InterruptedException {
         try {
@@ -484,6 +494,7 @@ public class NIOServerCnxn extends ServerCnxn {
 
         /**
          * Check if we are ready to send another chunk.
+         *
          * @param force force sending, even if not a full chunk
          */
         private void checkFlush(boolean force) {
@@ -512,7 +523,12 @@ public class NIOServerCnxn extends ServerCnxn {
             checkFlush(false);
         }
     }
-    /** Return if four letter word found and responded to, otw false **/
+    /**
+     * Return if four letter word found and responded to, otw false *
+     *
+     * @param k 参数
+     * @param len 参数
+     */
     private boolean checkFourLetterWord(final SelectionKey k, final int len)
     throws IOException
     {
@@ -600,6 +616,11 @@ public class NIOServerCnxn extends ServerCnxn {
      *
      * @see org.apache.zookeeper.server.ServerCnxnIface#getSessionTimeout()
      */
+    /**
+     * 获取会话超时时间
+     *
+     * @return 获取到的会话超时时间
+     */
     public int getSessionTimeout() {
         return sessionTimeout;
     }
@@ -652,6 +673,8 @@ public class NIOServerCnxn extends ServerCnxn {
 
     /**
      * Close resources associated with a sock.
+     *
+     * @param sock 参数
      */
     public static void closeSock(SocketChannel sock) {
         if (sock.isOpen() == false) {

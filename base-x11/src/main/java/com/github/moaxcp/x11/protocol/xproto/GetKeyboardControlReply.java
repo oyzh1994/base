@@ -138,6 +138,8 @@ public final class GetKeyboardControlReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -147,6 +149,8 @@ public final class GetKeyboardControlReply implements XReply {
     }
 
     /**
+     *
+     * @param ledMask ledMask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -156,6 +160,8 @@ public final class GetKeyboardControlReply implements XReply {
     }
 
     /**
+     *
+     * @param keyClickPercent 键ClickPercent
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -165,6 +171,8 @@ public final class GetKeyboardControlReply implements XReply {
     }
 
     /**
+     *
+     * @param bellPercent bellPercent
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -174,6 +182,8 @@ public final class GetKeyboardControlReply implements XReply {
     }
 
     /**
+     *
+     * @param bellPitch bellPitch
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -183,6 +193,8 @@ public final class GetKeyboardControlReply implements XReply {
     }
 
     /**
+     *
+     * @param bellDuration bell时长
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -192,6 +204,8 @@ public final class GetKeyboardControlReply implements XReply {
     }
 
     /**
+     *
+     * @param autoRepeats autoRepeats
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

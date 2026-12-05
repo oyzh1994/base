@@ -132,6 +132,8 @@ public final class GetScreenResourcesReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -141,6 +143,8 @@ public final class GetScreenResourcesReply implements XReply {
     }
 
     /**
+     *
+     * @param timestamp 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -150,6 +154,8 @@ public final class GetScreenResourcesReply implements XReply {
     }
 
     /**
+     *
+     * @param configTimestamp 配置Timestamp
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -159,6 +165,8 @@ public final class GetScreenResourcesReply implements XReply {
     }
 
     /**
+     *
+     * @param crtcs 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -171,6 +179,8 @@ public final class GetScreenResourcesReply implements XReply {
     }
 
     /**
+     *
+     * @param outputs 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -183,6 +193,8 @@ public final class GetScreenResourcesReply implements XReply {
     }
 
     /**
+     *
+     * @param modes 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -195,6 +207,8 @@ public final class GetScreenResourcesReply implements XReply {
     }
 
     /**
+     *
+     * @param names 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -66,6 +66,9 @@ public class FileSnap implements SnapShot {
 
     /**
      * deserialize a data tree from the most recent snapshot
+     *
+     * @param dt 参数
+     * @param sessions 参数
      * @return the zxid of the snapshot
      */
     public long deserialize(DataTree dt, Map<Long, Integer> sessions)
@@ -114,6 +117,7 @@ public class FileSnap implements SnapShot {
 
     /**
      * deserialize the datatree from an inputarchive
+     *
      * @param dt the datatree to be serialized into
      * @param sessions the sessions to be filled up
      * @param ia the input archive to restore from
@@ -133,6 +137,7 @@ public class FileSnap implements SnapShot {
 
     /**
      * find the most recent snapshot in the database.
+     *
      * @return the file containing the most recent snapshot
      */
     public File findMostRecentSnapshot() throws IOException {
@@ -150,6 +155,7 @@ public class FileSnap implements SnapShot {
      * not mean that the snapshot is truly valid but is
      * valid with a high probability. also, the most recent
      * will be first on the list.
+     *
      * @param n the number of most recent snapshots
      * @return the last n snapshots (the number might be
      * less than n in case enough snapshots are not available).
@@ -181,7 +187,8 @@ public class FileSnap implements SnapShot {
     /**
      * find the last n snapshots. this does not have
      * any checks if the snapshot might be valid or not
-     * @param the number of most recent snapshots
+     *
+     * @param n 参数
      * @return the last n snapshots
      * @throws IOException
      */
@@ -200,6 +207,7 @@ public class FileSnap implements SnapShot {
 
     /**
      * serialize the datatree and sessions
+     *
      * @param dt the datatree to be serialized
      * @param sessions the sessions to be serialized
      * @param oa the output archive to serialize into
@@ -219,6 +227,7 @@ public class FileSnap implements SnapShot {
 
     /**
      * serialize the datatree and session into the file snapshot
+     *
      * @param dt the datatree to be serialized
      * @param sessions the sessions to be serialized
      * @param snapShot the file to store snapshot into

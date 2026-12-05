@@ -60,6 +60,8 @@ final class CacheRetentionManager {
 
     /**
      * 生成稳定的应用标识。应用版本更新时主类通常保持不变，因此可据此识别历史版本。
+     *
+     * @param startClass start类
      */
     static String applicationId(String startClass) {
         if (startClass == null || startClass.isBlank()) {
@@ -76,6 +78,8 @@ final class CacheRetentionManager {
     /**
      * 获取当前缓存的共享使用锁。锁文件位于缓存目录之外，缓存被重命名或删除时锁仍然有效。
      * 获取失败时不影响应用启动，只是本次进程无法阻止另一个清理任务并发执行。
+     *
+     * @param runtimeCache runtime缓存
      */
     static UsageLock acquire(Path runtimeCache) {
         FileChannel channel = null;
@@ -113,6 +117,9 @@ final class CacheRetentionManager {
     /**
      * 记录应用标识和最近使用时间。cache.ok 同时作为 last-used 的冗余时间标记，
      * 避免单个文件被手动删除后无法判断缓存是否仍在使用。任何失败都不会影响应用启动。
+     *
+     * @param runtimeCache runtime缓存
+     * @param applicationId application标识
      */
     static void markUsed(Path runtimeCache, String applicationId) {
         if (applicationId != null && !applicationId.isBlank()) {
@@ -132,6 +139,9 @@ final class CacheRetentionManager {
 
     /**
      * 在后台清理一次历史缓存。线程使用最低优先级，且不会阻塞应用启动或退出。
+     *
+     * @param currentCache 当前缓存
+     * @param applicationId application标识
      */
     static void cleanupAsync(Path currentCache, String applicationId) {
         if (applicationId == null || applicationId.isBlank()) {
@@ -163,6 +173,10 @@ final class CacheRetentionManager {
 
     /**
      * 同步执行一次清理，返回成功移入删除队列的缓存数量。该方法主要供测试和诊断使用。
+     *
+     * @param currentCache 当前缓存
+     * @param applicationId application标识
+     * @param now 参数
      */
     static int cleanupExpired(Path currentCache, String applicationId, Instant now) {
         if (currentCache == null || applicationId == null || applicationId.isBlank() || now == null) {
@@ -279,6 +293,8 @@ final class CacheRetentionManager {
 
     /**
      * 旧缓存没有 app-id 时从应用 JAR 清单推断身份；无法确定时保留缓存，避免误删其他应用。
+     *
+     * @param cache 缓存
      */
     private static String legacyApplicationId(Path cache) {
         Path applicationJar = cache.resolve(APPLICATION_JAR);
@@ -344,6 +360,8 @@ final class CacheRetentionManager {
      * last-used 缺失时递归检查缓存内容，取普通文件的最新修改时间或访问时间。
      * 应用启动时加载 JAR 通常会刷新访问时间，较新版本的 AOT 文件也会刷新修改时间。
      * 任一文件属性读取失败时返回 -1，调用方会保守保留缓存。
+     *
+     * @param cache 缓存
      */
     static long latestCacheTime(Path cache) {
         long[] latest = {-1};

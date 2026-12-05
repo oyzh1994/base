@@ -91,6 +91,8 @@ public final class GetState implements TwoWayRequest<GetStateReply> {
     }
 
     /**
+     *
+     * @param deviceSpec deviceSpec
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

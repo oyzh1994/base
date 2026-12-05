@@ -116,6 +116,8 @@ public final class CreateConicalGradient implements OneWayRequest {
     }
 
     /**
+     *
+     * @param picture 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -125,6 +127,8 @@ public final class CreateConicalGradient implements OneWayRequest {
     }
 
     /**
+     *
+     * @param center 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -137,6 +141,8 @@ public final class CreateConicalGradient implements OneWayRequest {
     }
 
     /**
+     *
+     * @param angle 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -146,6 +152,8 @@ public final class CreateConicalGradient implements OneWayRequest {
     }
 
     /**
+     *
+     * @param stops 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -158,6 +166,8 @@ public final class CreateConicalGradient implements OneWayRequest {
     }
 
     /**
+     *
+     * @param colors 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

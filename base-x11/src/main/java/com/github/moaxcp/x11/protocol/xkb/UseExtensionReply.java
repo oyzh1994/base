@@ -87,6 +87,8 @@ public final class UseExtensionReply implements XReply {
     }
 
     /**
+     *
+     * @param supported 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -96,6 +98,8 @@ public final class UseExtensionReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -105,6 +109,8 @@ public final class UseExtensionReply implements XReply {
     }
 
     /**
+     *
+     * @param serverMajor 服务端Major
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -114,6 +120,8 @@ public final class UseExtensionReply implements XReply {
     }
 
     /**
+     *
+     * @param serverMinor 服务端Minor
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

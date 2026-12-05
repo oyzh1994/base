@@ -514,6 +514,8 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
 
     /**
      * Sets the LearnerType
+     *
+     * @param p 参数
      */
     public void setLearnerType(LearnerType p) {
         learnerType = p;
@@ -786,6 +788,8 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
      * This method resolves hostname for a given server ID in both quorumVerifer
      * and lastSeenQuorumVerifier. If the server ID matches the local server ID,
      * it also updates myQuorumAddr and myElectionAddr.
+     *
+     * @param id 标识
      */
     public void recreateSocketAddresses(long id) {
         QuorumVerifier qv = getQuorumVerifier();
@@ -888,6 +892,16 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
 
     /**
      * For backward compatibility purposes, we instantiate QuorumMaj by default.
+     *
+     * @param quorumPeers quorumPeers
+     * @param dataDir 数据目录
+     * @param dataLogDir 数据日志目录
+     * @param electionType election类型
+     * @param myid 参数
+     * @param tickTime tick时间
+     * @param initLimit init限制
+     * @param syncLimit sync限制
+     * @param cnxnFactory 连接工厂
      */
 
     public QuorumPeer(Map<Long, QuorumServer> quorumPeers, File dataDir,
@@ -1048,7 +1062,8 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
 
     /**
      * Count the number of nodes in the map that could be followers.
-     * @param peers
+     *
+     * @param peers 参数
      * @return The number of followers in the map
      */
     protected static int countParticipants(Map<Long,QuorumServer> peers) {
@@ -1065,6 +1080,16 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
 
      * This constructor is only used by the existing unit test code.
      * It defaults to FileLogProvider persistence provider.
+     *
+     * @param quorumPeers quorumPeers
+     * @param snapDir snap目录
+     * @param logDir 日志目录
+     * @param clientPort 客户端端口
+     * @param electionAlg electionAlg
+     * @param myid 参数
+     * @param tickTime tick时间
+     * @param initLimit init限制
+     * @param syncLimit sync限制
      */
     public QuorumPeer(Map<Long,QuorumServer> quorumPeers, File snapDir,
             File logDir, int clientPort, int electionAlg,
@@ -1079,6 +1104,17 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
     /**
      * This constructor is only used by the existing unit test code.
      * It defaults to FileLogProvider persistence provider.
+     *
+     * @param quorumPeers quorumPeers
+     * @param snapDir snap目录
+     * @param logDir 日志目录
+     * @param clientPort 客户端端口
+     * @param electionAlg electionAlg
+     * @param myid 参数
+     * @param tickTime tick时间
+     * @param initLimit init限制
+     * @param syncLimit sync限制
+     * @param quorumConfig quorum配置
      */
     public QuorumPeer(Map<Long,QuorumServer> quorumPeers, File snapDir,
             File logDir, int clientPort, int electionAlg,
@@ -1529,6 +1565,8 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
      * Check if a node is in the current view. With static membership, the
      * result of this check will never change; only when dynamic membership
      * is introduced will this be more useful.
+     *
+     * @param sid 参数
      */
     public boolean viewContains(Long sid) {
         return this.getView().containsKey(sid);
@@ -1578,6 +1616,8 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
 
     /**
      * set the id of this quorum peer.
+     *
+     * @param myid 参数
      */
     public void setMyid(long myid) {
         this.myid = myid;
@@ -1592,13 +1632,17 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
 
     /**
      * Set the number of milliseconds of each tick
+     *
+     * @param tickTime tick时间
      */
     public void setTickTime(int tickTime) {
         JulLog.info("tickTime set to " + tickTime);
         this.tickTime = tickTime;
     }
 
-    /** Maximum number of connections allowed from particular host (ip) */
+    /**
+     * Maximum number of connections allowed from particular host (ip)
+     */
     public int getMaxClientCnxnsPerHost() {
         if (cnxnFactory != null) {
             return cnxnFactory.getMaxClientCnxnsPerHost();
@@ -1609,45 +1653,69 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
         return -1;
     }
 
-    /** Whether local sessions are enabled */
+    /**
+     * Whether local sessions are enabled
+     */
     public boolean areLocalSessionsEnabled() {
         return localSessionsEnabled;
     }
 
-    /** Whether to enable local sessions */
+    /**
+     * Whether to enable local sessions
+     *
+     * @param flag 标志
+     */
     public void enableLocalSessions(boolean flag) {
         JulLog.info("Local sessions " + (flag ? "enabled" : "disabled"));
         localSessionsEnabled = flag;
     }
 
-    /** Whether local sessions are allowed to upgrade to global sessions */
+    /**
+     * Whether local sessions are allowed to upgrade to global sessions
+     */
     public boolean isLocalSessionsUpgradingEnabled() {
         return localSessionsUpgradingEnabled;
     }
 
-    /** Whether to allow local sessions to upgrade to global sessions */
+    /**
+     * Whether to allow local sessions to upgrade to global sessions
+     *
+     * @param flag 标志
+     */
     public void enableLocalSessionsUpgrading(boolean flag) {
         JulLog.info("Local session upgrading " + (flag ? "enabled" : "disabled"));
         localSessionsUpgradingEnabled = flag;
     }
 
-    /** minimum session timeout in milliseconds */
+    /**
+     * minimum session timeout in milliseconds
+     */
     public int getMinSessionTimeout() {
         return minSessionTimeout;
     }
 
-    /** minimum session timeout in milliseconds */
+    /**
+     * minimum session timeout in milliseconds
+     *
+     * @param min 最小值
+     */
     public void setMinSessionTimeout(int min) {
         JulLog.info("minSessionTimeout set to " + min);
         this.minSessionTimeout = min;
     }
 
-    /** maximum session timeout in milliseconds */
+    /**
+     * maximum session timeout in milliseconds
+     */
     public int getMaxSessionTimeout() {
         return maxSessionTimeout;
     }
 
-    /** maximum session timeout in milliseconds */
+    /**
+     * maximum session timeout in milliseconds
+     *
+     * @param max 最大值
+     */
     public void setMaxSessionTimeout(int max) {
         JulLog.info("maxSessionTimeout set to " + max);
         this.maxSessionTimeout = max;
@@ -1662,6 +1730,8 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
 
     /**
      * Set the number of ticks that the initial synchronization phase can take
+     *
+     * @param initLimit init限制
      */
     public void setInitLimit(int initLimit) {
         JulLog.info("initLimit set to " + initLimit);
@@ -1862,6 +1932,8 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
 
     /**
      * Set the synclimit
+     *
+     * @param syncLimit sync限制
      */
     public void setSyncLimit(int syncLimit) {
         this.syncLimit = syncLimit;
@@ -1890,7 +1962,7 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
     /**
      * Set syncEnabled.
      *
-     * @param syncEnabled
+     * @param syncEnabled syncEnabled
      */
     public void setSyncEnabled(boolean syncEnabled) {
         this.syncEnabled = syncEnabled;
@@ -1905,6 +1977,8 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
 
     /**
      * Sets the election type
+     *
+     * @param electionType election类型
      */
     public void setElectionType(int electionType) {
         this.electionType = electionType;
@@ -2024,7 +2098,8 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
 
     /**
      * set zk database for this node
-     * @param database
+     *
+     * @param database 数据库
      */
     public void setZKDatabase(ZKDatabase database) {
         this.zkDb = database;
@@ -2101,6 +2176,7 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
 	/**
 	 * Write a long value to disk atomically. Either succeeds or an exception
 	 * is thrown.
+	 *
 	 * @param name file name to write the long to
 	 * @param value the long value to write to the named file
 	 * @throws IOException if the file cannot be written atomically
@@ -2324,6 +2400,7 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
      * Updates leader election info to avoid inconsistencies when
      * a new server tries to join the ensemble.
      *
+     * @param newEpoch new纪元
      * @see https://issues.apache.org/jira/browse/ZOOKEEPER-1732
      */
     protected void updateElectionVote(long newEpoch) {

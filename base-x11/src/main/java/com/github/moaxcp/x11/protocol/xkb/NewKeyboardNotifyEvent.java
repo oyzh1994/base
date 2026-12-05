@@ -95,6 +95,7 @@ public final class NewKeyboardNotifyEvent implements XEvent {
   /**
    * 判断是否为ChangedEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isChangedEnabled(NKNDetail... maskEnums) {
@@ -157,6 +158,7 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     /**
      * 判断是否为ChangedEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isChangedEnabled(NKNDetail... maskEnums) {
@@ -174,6 +176,7 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     /**
      * 获取changedEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public NewKeyboardNotifyEvent.NewKeyboardNotifyEventBuilder changedEnable(NKNDetail... maskEnums) {
@@ -186,6 +189,7 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     /**
      * 获取changedDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public NewKeyboardNotifyEvent.NewKeyboardNotifyEventBuilder changedDisable(NKNDetail... maskEnums) {
@@ -212,6 +216,8 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -221,6 +227,8 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -230,6 +238,8 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param xkbType xkb类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -239,6 +249,8 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -248,6 +260,8 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -257,6 +271,8 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param deviceID device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -266,6 +282,8 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param oldDeviceID 旧Device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -275,6 +293,8 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param minKeyCode 最小值键代码
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -284,6 +304,8 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param maxKeyCode 最大值键代码
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -293,6 +315,8 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param oldMinKeyCode 旧最小值键代码
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -302,6 +326,8 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param oldMaxKeyCode 旧最大值键代码
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -311,6 +337,8 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param requestMajor 请求Major
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -320,6 +348,8 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param requestMinor 请求Minor
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -329,6 +359,8 @@ public final class NewKeyboardNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param changed 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

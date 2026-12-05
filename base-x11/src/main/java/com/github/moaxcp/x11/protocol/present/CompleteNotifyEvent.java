@@ -186,6 +186,8 @@ public final class CompleteNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -195,6 +197,8 @@ public final class CompleteNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -204,6 +208,8 @@ public final class CompleteNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param extension 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -213,6 +219,8 @@ public final class CompleteNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -222,6 +230,8 @@ public final class CompleteNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param eventType 事件类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -231,6 +241,8 @@ public final class CompleteNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param event 事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -240,6 +252,8 @@ public final class CompleteNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -249,6 +263,8 @@ public final class CompleteNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param serial 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -258,6 +274,8 @@ public final class CompleteNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param ust 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -267,6 +285,8 @@ public final class CompleteNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param msc 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -89,6 +89,8 @@ public final class FetchRegion implements TwoWayRequest<FetchRegionReply> {
     }
 
     /**
+     *
+     * @param region 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -34,6 +34,7 @@ public interface SnapShot {
     /**
      * deserialize a data tree from the last valid snapshot and
      * return the last zxid that was deserialized
+     *
      * @param dt the datatree to be deserialized into
      * @param sessions the sessions to be deserialized into
      * @return the last zxid that was deserialized from the snapshot
@@ -44,8 +45,10 @@ public interface SnapShot {
 
     /**
      * persist the datatree and the sessions into a persistence storage
+     *
      * @param dt the datatree to be serialized
-     * @param sessions
+     * @param sessions 参数
+     * @param name 名称
      * @throws IOException
      */
     void serialize(DataTree dt, Map<Long, Integer> sessions,
@@ -54,6 +57,7 @@ public interface SnapShot {
 
     /**
      * find the most recent snapshot file
+     *
      * @return the most recent snapshot file
      * @throws IOException
      */
@@ -61,6 +65,7 @@ public interface SnapShot {
 
     /**
      * free resources from this snapshot immediately
+     *
      * @throws IOException
      */
     void close() throws IOException;

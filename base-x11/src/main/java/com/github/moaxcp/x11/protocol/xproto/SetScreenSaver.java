@@ -143,6 +143,8 @@ public final class SetScreenSaver implements OneWayRequest {
     }
 
     /**
+     *
+     * @param timeout 超时时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -152,6 +154,8 @@ public final class SetScreenSaver implements OneWayRequest {
     }
 
     /**
+     *
+     * @param interval 间隔
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

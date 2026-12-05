@@ -87,6 +87,8 @@ public final class SetMonitor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -96,6 +98,8 @@ public final class SetMonitor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param monitorinfo 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

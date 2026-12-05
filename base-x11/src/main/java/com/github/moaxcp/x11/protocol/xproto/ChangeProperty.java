@@ -139,6 +139,8 @@ public final class ChangeProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -148,6 +150,8 @@ public final class ChangeProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param property 属性
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -157,6 +161,8 @@ public final class ChangeProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param type 类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -166,6 +172,8 @@ public final class ChangeProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param format 格式
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -175,6 +183,8 @@ public final class ChangeProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param dataLen 数据Len
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -184,6 +194,8 @@ public final class ChangeProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param data 数据
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

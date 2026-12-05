@@ -67,7 +67,11 @@ public class CsvOutputArchive implements OutputArchive {
         isFirst = false;
     }
     
-    /** Creates a new instance of CsvOutputArchive */
+    /**
+     * Creates a new instance of CsvOutputArchive
+     *
+     * @param out 参数
+     */
     public CsvOutputArchive(OutputStream out)
     throws UnsupportedEncodingException {
         stream = new PrintStream(out, true, "UTF-8");

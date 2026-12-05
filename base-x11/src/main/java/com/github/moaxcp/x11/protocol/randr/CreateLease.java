@@ -115,6 +115,8 @@ public final class CreateLease implements TwoWayRequest<CreateLeaseReply> {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -124,6 +126,8 @@ public final class CreateLease implements TwoWayRequest<CreateLeaseReply> {
     }
 
     /**
+     *
+     * @param lid 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -133,6 +137,8 @@ public final class CreateLease implements TwoWayRequest<CreateLeaseReply> {
     }
 
     /**
+     *
+     * @param crtcs 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -145,6 +151,8 @@ public final class CreateLease implements TwoWayRequest<CreateLeaseReply> {
     }
 
     /**
+     *
+     * @param outputs 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

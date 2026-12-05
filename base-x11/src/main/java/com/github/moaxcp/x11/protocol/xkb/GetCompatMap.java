@@ -72,6 +72,7 @@ public final class GetCompatMap implements TwoWayRequest<GetCompatMapReply> {
   /**
    * 判断是否为GroupsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isGroupsEnabled(SetOfGroup... maskEnums) {
@@ -116,6 +117,7 @@ public final class GetCompatMap implements TwoWayRequest<GetCompatMapReply> {
     /**
      * 判断是否为GroupsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isGroupsEnabled(SetOfGroup... maskEnums) {
@@ -133,6 +135,7 @@ public final class GetCompatMap implements TwoWayRequest<GetCompatMapReply> {
     /**
      * 获取groupsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public GetCompatMap.GetCompatMapBuilder groupsEnable(SetOfGroup... maskEnums) {
@@ -145,6 +148,7 @@ public final class GetCompatMap implements TwoWayRequest<GetCompatMapReply> {
     /**
      * 获取groupsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public GetCompatMap.GetCompatMapBuilder groupsDisable(SetOfGroup... maskEnums) {
@@ -171,6 +175,8 @@ public final class GetCompatMap implements TwoWayRequest<GetCompatMapReply> {
     }
 
     /**
+     *
+     * @param deviceSpec deviceSpec
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -180,6 +186,8 @@ public final class GetCompatMap implements TwoWayRequest<GetCompatMapReply> {
     }
 
     /**
+     *
+     * @param groups 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -189,6 +197,8 @@ public final class GetCompatMap implements TwoWayRequest<GetCompatMapReply> {
     }
 
     /**
+     *
+     * @param getAllSI getAllSI
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -198,6 +208,8 @@ public final class GetCompatMap implements TwoWayRequest<GetCompatMapReply> {
     }
 
     /**
+     *
+     * @param firstSI firstSI
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -207,6 +219,8 @@ public final class GetCompatMap implements TwoWayRequest<GetCompatMapReply> {
     }
 
     /**
+     *
+     * @param nSI nSI
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

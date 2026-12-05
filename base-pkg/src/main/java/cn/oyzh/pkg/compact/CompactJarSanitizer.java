@@ -78,6 +78,8 @@ final class CompactJarSanitizer {
 
     /**
      * 仅保留 manifest 主节，删除逐条目签名节和主节中的摘要属性。
+     *
+     * @param data 数据
      */
     static byte[] sanitizeManifest(byte[] data) {
         String text = new String(data, StandardCharsets.UTF_8);

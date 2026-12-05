@@ -88,6 +88,7 @@ public class RecordWriter {
     }
     /**
      * Creates a new instance of RecordWriter
+     *
      * @param out Output stream where the records will be serialized
      * @param format Serialization format ("binary", "xml", or "csv")
      */
@@ -98,6 +99,7 @@ public class RecordWriter {
     
     /**
      * Serialize a record
+     *
      * @param r record to be serialized
      */
     public void write(Record r) throws IOException {

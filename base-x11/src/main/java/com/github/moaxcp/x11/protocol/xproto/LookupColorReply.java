@@ -106,6 +106,8 @@ public final class LookupColorReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -115,6 +117,8 @@ public final class LookupColorReply implements XReply {
     }
 
     /**
+     *
+     * @param exactRed exactRed
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -124,6 +128,8 @@ public final class LookupColorReply implements XReply {
     }
 
     /**
+     *
+     * @param exactGreen exactGreen
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -133,6 +139,8 @@ public final class LookupColorReply implements XReply {
     }
 
     /**
+     *
+     * @param exactBlue exactBlue
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -142,6 +150,8 @@ public final class LookupColorReply implements XReply {
     }
 
     /**
+     *
+     * @param visualRed visualRed
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -151,6 +161,8 @@ public final class LookupColorReply implements XReply {
     }
 
     /**
+     *
+     * @param visualGreen visualGreen
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -160,6 +172,8 @@ public final class LookupColorReply implements XReply {
     }
 
     /**
+     *
+     * @param visualBlue visualBlue
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

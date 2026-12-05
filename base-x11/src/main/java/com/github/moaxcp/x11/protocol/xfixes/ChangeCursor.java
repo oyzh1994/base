@@ -85,6 +85,8 @@ public final class ChangeCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param source 来源
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -94,6 +96,8 @@ public final class ChangeCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param destination 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

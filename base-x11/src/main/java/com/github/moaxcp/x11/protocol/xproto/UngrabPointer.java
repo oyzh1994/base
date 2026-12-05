@@ -79,6 +79,8 @@ public final class UngrabPointer implements OneWayRequest {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

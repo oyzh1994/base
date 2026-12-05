@@ -132,6 +132,8 @@ public final class MappingNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -141,6 +143,8 @@ public final class MappingNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -150,6 +154,8 @@ public final class MappingNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -159,6 +165,8 @@ public final class MappingNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstKeycode firstKeycode
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -168,6 +176,8 @@ public final class MappingNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param count 数量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

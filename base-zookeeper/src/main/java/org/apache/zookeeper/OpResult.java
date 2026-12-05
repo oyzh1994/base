@@ -39,6 +39,7 @@ public abstract class OpResult {
      * Encodes the return type as from ZooDefs.OpCode.  Can be used
      * to dispatch to the correct cast needed for getting the desired
      * additional result data.
+     *
      * @see ZooDefs.OpCode
      * @return an integer identifying what kind of operation this result came from.
      */

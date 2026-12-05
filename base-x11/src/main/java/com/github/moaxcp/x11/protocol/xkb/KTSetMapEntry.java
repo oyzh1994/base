@@ -40,6 +40,7 @@ public final class KTSetMapEntry implements XStruct {
   /**
    * 判断是否为RealModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isRealModsEnabled(ModMask... maskEnums) {
@@ -57,6 +58,7 @@ public final class KTSetMapEntry implements XStruct {
   /**
    * 判断是否为VirtualModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isVirtualModsEnabled(VMod... maskEnums) {
@@ -97,6 +99,7 @@ public final class KTSetMapEntry implements XStruct {
     /**
      * 判断是否为RealModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isRealModsEnabled(ModMask... maskEnums) {
@@ -114,6 +117,7 @@ public final class KTSetMapEntry implements XStruct {
     /**
      * 获取realModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public KTSetMapEntry.KTSetMapEntryBuilder realModsEnable(ModMask... maskEnums) {
@@ -126,6 +130,7 @@ public final class KTSetMapEntry implements XStruct {
     /**
      * 获取realModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public KTSetMapEntry.KTSetMapEntryBuilder realModsDisable(ModMask... maskEnums) {
@@ -138,6 +143,7 @@ public final class KTSetMapEntry implements XStruct {
     /**
      * 判断是否为VirtualModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isVirtualModsEnabled(VMod... maskEnums) {
@@ -155,6 +161,7 @@ public final class KTSetMapEntry implements XStruct {
     /**
      * 获取virtualModsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public KTSetMapEntry.KTSetMapEntryBuilder virtualModsEnable(VMod... maskEnums) {
@@ -167,6 +174,7 @@ public final class KTSetMapEntry implements XStruct {
     /**
      * 获取virtualModsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public KTSetMapEntry.KTSetMapEntryBuilder virtualModsDisable(VMod... maskEnums) {
@@ -193,6 +201,8 @@ public final class KTSetMapEntry implements XStruct {
     }
 
     /**
+     *
+     * @param level 级别
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -202,6 +212,8 @@ public final class KTSetMapEntry implements XStruct {
     }
 
     /**
+     *
+     * @param realMods realMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -211,6 +223,8 @@ public final class KTSetMapEntry implements XStruct {
     }
 
     /**
+     *
+     * @param virtualMods virtualMods
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

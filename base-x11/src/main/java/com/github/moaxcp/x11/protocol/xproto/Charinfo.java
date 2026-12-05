@@ -94,6 +94,8 @@ public final class Charinfo implements XStruct {
     }
 
     /**
+     *
+     * @param leftSideBearing leftSideBearing
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -103,6 +105,8 @@ public final class Charinfo implements XStruct {
     }
 
     /**
+     *
+     * @param rightSideBearing rightSideBearing
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -112,6 +116,8 @@ public final class Charinfo implements XStruct {
     }
 
     /**
+     *
+     * @param characterWidth character宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -121,6 +127,8 @@ public final class Charinfo implements XStruct {
     }
 
     /**
+     *
+     * @param ascent 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -130,6 +138,8 @@ public final class Charinfo implements XStruct {
     }
 
     /**
+     *
+     * @param descent 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -139,6 +149,8 @@ public final class Charinfo implements XStruct {
     }
 
     /**
+     *
+     * @param attributes 属性
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

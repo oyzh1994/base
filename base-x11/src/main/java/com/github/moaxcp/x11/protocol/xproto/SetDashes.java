@@ -96,6 +96,8 @@ public final class SetDashes implements OneWayRequest {
     }
 
     /**
+     *
+     * @param gc 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -105,6 +107,8 @@ public final class SetDashes implements OneWayRequest {
     }
 
     /**
+     *
+     * @param dashOffset dash偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -114,6 +118,8 @@ public final class SetDashes implements OneWayRequest {
     }
 
     /**
+     *
+     * @param dashes 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

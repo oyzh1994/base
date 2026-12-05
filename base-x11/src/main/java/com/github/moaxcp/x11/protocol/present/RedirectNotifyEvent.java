@@ -261,6 +261,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -270,6 +272,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -279,6 +283,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param extension 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -288,6 +294,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -297,6 +305,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param eventType 事件类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -306,6 +316,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param updateWindow 更新窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -315,6 +327,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param event 事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -324,6 +338,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param eventWindow 事件窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -333,6 +349,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -342,6 +360,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param pixmap 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -351,6 +371,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param serial 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -360,6 +382,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param validRegion validRegion
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -369,6 +393,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param updateRegion 更新Region
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -378,6 +404,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param validRect validRect
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -390,6 +418,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param updateRect 更新Rect
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -402,6 +432,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param xOff xOff
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -411,6 +443,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param yOff yOff
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -420,6 +454,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param targetCrtc 目标Crtc
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -429,6 +465,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param waitFence waitFence
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -438,6 +476,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param idleFence idleFence
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -447,6 +487,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param options 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -456,6 +498,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param targetMsc 目标Msc
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -465,6 +509,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param divisor 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -474,6 +520,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param remainder 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -483,6 +531,8 @@ public final class RedirectNotifyEvent implements XGenericEvent {
     }
 
     /**
+     *
+     * @param notifies 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

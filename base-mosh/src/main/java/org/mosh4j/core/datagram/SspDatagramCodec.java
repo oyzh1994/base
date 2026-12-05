@@ -36,6 +36,12 @@ public final class SspDatagramCodec {
      * zero-length array and produces a header-only (keepalive) datagram containing only
      * the timestamp fields. When non-null, the payload must already include the 10-byte
      * fragment header produced by {@link FragmentCodec}.
+     *
+     * @param serverToClient 服务端To客户端
+     * @param seq 参数
+     * @param timestamp 参数
+     * @param timestampReply timestampReply
+     * @param fragmentPayload fragment负载
      */
     public byte[] encode(boolean serverToClient, long seq, int timestamp, int timestampReply, byte[] fragmentPayload) {
         byte[] nonce = Nonce.create(serverToClient, seq);
@@ -56,6 +62,8 @@ public final class SspDatagramCodec {
      * Decode a received datagram. The returned payload contains the raw fragment
      * data (fragment header + zlib chunk); use {@link FragmentCodec#decode} to
      * reassemble and decompress.
+     *
+     * @param packet 数据包
      */
     public DatagramPayload decode(byte[] packet) throws AEADBadTagException {
         if (packet == null || packet.length <= Nonce.length()) {

@@ -80,6 +80,8 @@ public final class GetStateReply implements XReply {
     }
 
     /**
+     *
+     * @param state 状态
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -89,6 +91,8 @@ public final class GetStateReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -98,6 +102,8 @@ public final class GetStateReply implements XReply {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

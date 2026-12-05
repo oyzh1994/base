@@ -108,6 +108,8 @@ public final class SelectionClearEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -117,6 +119,8 @@ public final class SelectionClearEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -126,6 +130,8 @@ public final class SelectionClearEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -135,6 +141,8 @@ public final class SelectionClearEvent implements XEvent {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -144,6 +152,8 @@ public final class SelectionClearEvent implements XEvent {
     }
 
     /**
+     *
+     * @param owner 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -153,6 +163,8 @@ public final class SelectionClearEvent implements XEvent {
     }
 
     /**
+     *
+     * @param selection 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

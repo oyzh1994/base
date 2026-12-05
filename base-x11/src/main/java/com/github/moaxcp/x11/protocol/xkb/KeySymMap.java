@@ -85,6 +85,8 @@ public final class KeySymMap implements XStruct {
     }
 
     /**
+     *
+     * @param ktIndex kt索引
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -97,6 +99,8 @@ public final class KeySymMap implements XStruct {
     }
 
     /**
+     *
+     * @param groupInfo 组信息
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -106,6 +110,8 @@ public final class KeySymMap implements XStruct {
     }
 
     /**
+     *
+     * @param width 宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -115,6 +121,8 @@ public final class KeySymMap implements XStruct {
     }
 
     /**
+     *
+     * @param syms 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

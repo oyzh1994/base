@@ -79,6 +79,8 @@ public final class DestroyMode implements OneWayRequest {
     }
 
     /**
+     *
+     * @param mode 模式
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

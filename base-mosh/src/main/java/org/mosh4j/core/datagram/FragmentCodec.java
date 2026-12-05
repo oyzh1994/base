@@ -87,6 +87,9 @@ public final class FragmentCodec {
 
     /**
      * Convenience: encode as a single fragment (most common case for small instructions).
+     *
+     * @param instructionId instruction标识
+     * @param protobufBytes protobuf字节数组
      */
     public static byte[] encodeSingle(long instructionId, byte[] protobufBytes) {
         byte[] compressed = zlibCompress(protobufBytes);
@@ -101,6 +104,8 @@ public final class FragmentCodec {
     /**
      * Decode a fragment payload. Returns the reassembled protobuf bytes when all
      * fragments for an instruction have arrived, or null if still waiting.
+     *
+     * @param fragmentPayload fragment负载
      */
     public byte[] decode(byte[] fragmentPayload) {
         if (fragmentPayload == null || fragmentPayload.length < HEADER_SIZE) {

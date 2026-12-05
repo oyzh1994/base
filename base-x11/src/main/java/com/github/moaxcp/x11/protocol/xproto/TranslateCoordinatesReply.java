@@ -92,6 +92,8 @@ public final class TranslateCoordinatesReply implements XReply {
     }
 
     /**
+     *
+     * @param sameScreen sameScreen
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -101,6 +103,8 @@ public final class TranslateCoordinatesReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -110,6 +114,8 @@ public final class TranslateCoordinatesReply implements XReply {
     }
 
     /**
+     *
+     * @param child 子级
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -119,6 +125,8 @@ public final class TranslateCoordinatesReply implements XReply {
     }
 
     /**
+     *
+     * @param dstX dstX
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -128,6 +136,8 @@ public final class TranslateCoordinatesReply implements XReply {
     }
 
     /**
+     *
+     * @param dstY dstY
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

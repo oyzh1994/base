@@ -79,6 +79,8 @@ public final class FreeCursor implements OneWayRequest {
     }
 
     /**
+     *
+     * @param cursor 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -23,7 +23,9 @@ package org.apache.jute.compiler;
  */
 public class JFloat extends JType {
     
-    /** Creates a new instance of JFloat */
+    /**
+     * Creates a new instance of JFloat
+     */
     public JFloat() {
         super("float", "float", "float", "float", "Float", "Float", "float", "toFloat");
     }

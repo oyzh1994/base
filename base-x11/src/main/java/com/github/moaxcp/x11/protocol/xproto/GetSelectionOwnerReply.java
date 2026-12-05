@@ -76,6 +76,8 @@ public final class GetSelectionOwnerReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -85,6 +87,8 @@ public final class GetSelectionOwnerReply implements XReply {
     }
 
     /**
+     *
+     * @param owner 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

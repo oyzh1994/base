@@ -103,6 +103,8 @@ public final class ConvertSelection implements OneWayRequest {
     }
 
     /**
+     *
+     * @param requestor 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -112,6 +114,8 @@ public final class ConvertSelection implements OneWayRequest {
     }
 
     /**
+     *
+     * @param selection 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -121,6 +125,8 @@ public final class ConvertSelection implements OneWayRequest {
     }
 
     /**
+     *
+     * @param target 目标
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -130,6 +136,8 @@ public final class ConvertSelection implements OneWayRequest {
     }
 
     /**
+     *
+     * @param property 属性
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -139,6 +147,8 @@ public final class ConvertSelection implements OneWayRequest {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

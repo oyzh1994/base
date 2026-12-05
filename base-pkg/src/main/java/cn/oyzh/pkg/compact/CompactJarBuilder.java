@@ -180,6 +180,11 @@ public final class CompactJarBuilder {
 
     /**
      * 校验输入文件和压缩参数，避免输出文件覆盖输入文件。
+     *
+     * @param executableJar executableJar
+     * @param applicationJar applicationJar
+     * @param outputJar 输出Jar
+     * @param xzPreset xzPreset
      */
     private static void validateArguments(Path executableJar, Path applicationJar, Path outputJar, int xzPreset) throws IOException {
         if (xzPreset < 0 || xzPreset > 9) {
@@ -207,6 +212,11 @@ public final class CompactJarBuilder {
      * <p>
      * 每个流都包含完整 ZIP 条目和依赖索引。原始块生成和 XZ 压缩均并行执行，
      * 启动阶段也可并行解压，从而缩短打包和首次缓存创建时间。
+     *
+     * @param executableJar executableJar
+     * @param applicationJar applicationJar
+     * @param payload 负载
+     * @param xzPreset xzPreset
      */
     private static PayloadInfo writePayload(Path executableJar, Path applicationJar, Path payload, int xzPreset) throws Exception {
         List<String> dependencies = readDependencyNames(executableJar);
@@ -253,6 +263,10 @@ public final class CompactJarBuilder {
      * 依赖列表来自 classpath 索引，连续切分可保持类路径相邻依赖位于同一 XZ 字典中。
      * 低并行度机器默认只切两个依赖块以保持压缩率；增加分块数可提高压缩和解压并行度，但会降低
      * 跨依赖的字典复用，属于速度与体积之间的显式取舍。
+     *
+     * @param dependencies 参数
+     * @param dependencySizes dependencySizes
+     * @param requestedChunkCount requested数据块数量
      */
     private static List<List<String>> splitDependencies(List<String> dependencies, List<Long> dependencySizes,
                                                         int requestedChunkCount) {
@@ -306,6 +320,11 @@ public final class CompactJarBuilder {
      * <p>
      * 字典大小由 {@link CompressionConfig} 按可用堆内存计算，避免 preset 9 默认的
      * 64 MiB 字典被多个编码器同时放大。
+     *
+     * @param rawChunk raw数据块
+     * @param directory 目录
+     * @param xzPreset xzPreset
+     * @param dictSize dict大小
      */
     private static Path compressChunk(Path rawChunk, Path directory, int xzPreset, int dictSize) throws Exception {
         Path compressedChunk = Files.createTempFile(directory, "compact-xz-", ".xz");
@@ -335,6 +354,9 @@ public final class CompactJarBuilder {
 
     /**
      * 创建统一的 LZMA2 参数；preset 9 使用更长的匹配长度，优化最终产物大小。
+     *
+     * @param preset 参数
+     * @param dictSize dict大小
      */
     private static LZMA2Options createLzma2Options(int preset, int dictSize) throws Exception {
         LZMA2Options options = new LZMA2Options(preset);
@@ -349,6 +371,10 @@ public final class CompactJarBuilder {
 
     /**
      * 创建应用 JAR 的原始 ZIP 块；每次任务使用独立 JarFile，允许与依赖块并行读取。
+     *
+     * @param applicationJar applicationJar
+     * @param directory 目录
+     * @param index 索引
      */
     private static Path createApplicationChunk(Path applicationJar, Path directory, byte[] index) throws Exception {
         Path rawChunk = Files.createTempFile(directory, "compact-raw-", ".zip");
@@ -364,6 +390,12 @@ public final class CompactJarBuilder {
 
     /**
      * 创建一组依赖 JAR 的原始 ZIP 块；每次任务使用独立 JarFile，保证并发读取互不干扰。
+     *
+     * @param executableJar executableJar
+     * @param directory 目录
+     * @param index 索引
+     * @param dependencies 参数
+     * @param dependencyGroup dependency组
      */
     private static Path createDependencyChunk(Path executableJar, Path directory, byte[] index, List<String> dependencies, List<String> dependencyGroup) throws Exception {
         Path rawChunk = Files.createTempFile(directory, "compact-raw-", ".zip");
@@ -397,6 +429,9 @@ public final class CompactJarBuilder {
      * {@code compact.jar.xz.dict.size} 是字节数上限，默认值随 CPU 在 32-64 MiB 间调整；
      * {@code compact.jar.xz.compress.threads} 是压缩线程上限，默认值随 CPU 在 2-6 间调整。
      * 两者都会继续按空闲堆自动下调，避免在 EasyShell 等长驻 JVM 内打包时挤压业务内存。
+     *
+     * @param xzPreset xzPreset
+     * @param taskCount 任务数量
      */
     private static CompressionConfig createCompressionConfig(int xzPreset, int taskCount) throws Exception {
         // 判断机器可能的性能，动态分配内存大小
@@ -446,6 +481,11 @@ public final class CompactJarBuilder {
 
     /**
      * 读取并校验整数系统属性；值非法时立即失败，避免静默使用与调用方预期不同的配置。
+     *
+     * @param name 名称
+     * @param defaultValue 默认值值
+     * @param minimum 参数
+     * @param maximum 参数
      */
     private static int readIntProperty(String name, int defaultValue, int minimum, int maximum) {
         String value = System.getProperty(name);
@@ -476,6 +516,8 @@ public final class CompactJarBuilder {
 
     /**
      * xz-java 的内存估算单位是 KiB，这里统一换算为字节。
+     *
+     * @param options 参数
      */
     private static long encoderMemoryUsage(LZMA2Options options) {
         return options.getEncoderMemoryUsage() * 1024L;
@@ -496,6 +538,10 @@ public final class CompactJarBuilder {
      * 这里使用 {@link ThreadUtil#newThread(Runnable)} 创建一次性工作线程，
      * 不使用其共享缓存线程池，避免打包命令结束后因空闲线程等待而延迟退出。
      * 工作线程从同一任务队列取任务，因此压缩并发不会随着块数量无限增长。
+     *
+     * @param <T> 泛型类型
+     * @param tasks 参数
+     * @param maxParallelism 最大值Parallelism
      */
     private static <T> List<T> invokeParallel(List<Callable<T>> tasks, int maxParallelism) throws Exception {
         if (maxParallelism < MIN_PARALLELISM || maxParallelism > MAX_PARALLELISM) {
@@ -538,6 +584,9 @@ public final class CompactJarBuilder {
 
     /**
      * 并行任务失败时，清理已经成功生成的临时文件，避免异常构建在输出目录留下垃圾。
+     *
+     * @param <T> 泛型类型
+     * @param futures 参数
      */
     private static <T> void deleteSuccessfulPathResults(List<FutureTask<T>> futures) {
         for (FutureTask<T> future : futures) {
@@ -556,6 +605,11 @@ public final class CompactJarBuilder {
 
     /**
      * 展开一个嵌套依赖 JAR，并为条目添加稳定的依赖序号前缀。
+     *
+     * @param output 输出
+     * @param executable 参数
+     * @param dependencyName dependency名称
+     * @param index 索引
      */
     private static void writeDependency(ZipOutputStream output, JarFile executable, String dependencyName, int index) throws IOException {
         JarEntry dependencyEntry = executable.getJarEntry(dependencyName);
@@ -585,6 +639,9 @@ public final class CompactJarBuilder {
 
     /**
      * 展开不包含外部依赖的应用 JAR。
+     *
+     * @param output 输出
+     * @param application 参数
      */
     private static void writeApplication(ZipOutputStream output, JarFile application) throws IOException {
         Enumeration<JarEntry> entries = application.entries();
@@ -600,6 +657,8 @@ public final class CompactJarBuilder {
      * 从 Spring Boot 的 classpath 索引读取依赖顺序。
      * <p>
      * 索引和依赖目录优先读取 Manifest，以兼容不同 Spring Boot 版本或自定义布局。
+     *
+     * @param executableJar executableJar
      */
     private static List<String> readDependencyNames(Path executableJar) throws IOException {
         try (JarFile jarFile = new JarFile(executableJar.toFile())) {
@@ -639,6 +698,9 @@ public final class CompactJarBuilder {
      * 读取嵌套依赖 JAR 的存储大小，用作两个 XZ 块的近似负载权重。
      * <p>
      * 这里不展开依赖内容统计解压后大小，避免为了选择切分点重复扫描全部 ZIP 条目。
+     *
+     * @param executableJar executableJar
+     * @param dependencies 参数
      */
     private static List<Long> readDependencySizes(Path executableJar, List<String> dependencies) throws IOException {
         List<Long> sizes = new ArrayList<>(dependencies.size());
@@ -669,6 +731,9 @@ public final class CompactJarBuilder {
 
     /**
      * 优先使用 Spring Boot 的 Start-Class，也支持应用 JAR Manifest 中的 Main-Class。
+     *
+     * @param executableJar executableJar
+     * @param applicationJar applicationJar
      */
     private static String resolveStartClass(Path executableJar, Path applicationJar) throws IOException {
         try (JarFile executable = new JarFile(executableJar.toFile())) {
@@ -719,6 +784,11 @@ public final class CompactJarBuilder {
 
     /**
      * 以 STORED 方式写入原始条目，把实际压缩交给外层 XZ 流完成。
+     *
+     * @param output 输出
+     * @param name 名称
+     * @param data 数据
+     * @param time 时间
      */
     private static void writeStoredEntry(ZipOutputStream output, String name, byte[] data, long time) throws IOException {
         try (InputStream input = new java.io.ByteArrayInputStream(data)) {
@@ -729,6 +799,11 @@ public final class CompactJarBuilder {
     /**
      * 以 STORED 方式流式写入条目。优先使用 ZIP 元数据中的长度和 CRC，
      * 未知元数据时先写临时文件，避免把超大条目完整载入堆内存。
+     *
+     * @param output 输出
+     * @param name 名称
+     * @param input 输入
+     * @param sourceEntry 来源条目
      */
     private static void writeStoredEntry(ZipOutputStream output, String name, InputStream input, ZipEntry sourceEntry) throws IOException {
         long size = sourceEntry.getSize();
@@ -867,6 +942,8 @@ public final class CompactJarBuilder {
 
     /**
      * 从当前运行时 ClassPath 自动收集启动器和 XZ 解压所需类，无需调用方手工准备类目录。
+     *
+     * @param output 输出
      */
     private static void addRuntimeClasses(JarOutputStream output) throws Exception {
         addClassSource(output, CompressedJarLauncher.class,
@@ -893,6 +970,10 @@ public final class CompactJarBuilder {
 
     /**
      * 从类所在目录或 JAR 中复制符合条件的 class 文件。
+     *
+     * @param output 输出
+     * @param type 类型
+     * @param filter 参数
      */
     private static void addClassSource(JarOutputStream output, Class<?> type, Predicate<String> filter) throws Exception {
         Path source = codeSourcePath(type);
@@ -1027,6 +1108,9 @@ public final class CompactJarBuilder {
 
     /**
      * 使用工作线程私有的大缓冲区复制流，避免 JDK 默认小缓冲区造成大量读写调用。
+     *
+     * @param input 输入
+     * @param output 输出
      */
     private static void copy(InputStream input, OutputStream output) throws IOException {
         byte[] buffer = COPY_BUFFERS.get();

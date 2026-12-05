@@ -122,6 +122,8 @@ public final class CompletionEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -131,6 +133,8 @@ public final class CompletionEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -140,6 +144,8 @@ public final class CompletionEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -149,6 +155,8 @@ public final class CompletionEvent implements XEvent {
     }
 
     /**
+     *
+     * @param drawable 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -158,6 +166,8 @@ public final class CompletionEvent implements XEvent {
     }
 
     /**
+     *
+     * @param minorEvent minor事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -167,6 +177,8 @@ public final class CompletionEvent implements XEvent {
     }
 
     /**
+     *
+     * @param majorEvent major事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -176,6 +188,8 @@ public final class CompletionEvent implements XEvent {
     }
 
     /**
+     *
+     * @param shmseg 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -185,6 +199,8 @@ public final class CompletionEvent implements XEvent {
     }
 
     /**
+     *
+     * @param offset 偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

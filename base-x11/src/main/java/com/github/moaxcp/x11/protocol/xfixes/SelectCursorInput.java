@@ -50,6 +50,7 @@ public final class SelectCursorInput implements OneWayRequest {
   /**
    * 判断是否为事件MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isEventMaskEnabled(CursorNotifyMask... maskEnums) {
@@ -88,6 +89,7 @@ public final class SelectCursorInput implements OneWayRequest {
     /**
      * 判断是否为事件MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isEventMaskEnabled(CursorNotifyMask... maskEnums) {
@@ -105,6 +107,7 @@ public final class SelectCursorInput implements OneWayRequest {
     /**
      * 获取事件MaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectCursorInput.SelectCursorInputBuilder eventMaskEnable(CursorNotifyMask... maskEnums) {
@@ -117,6 +120,7 @@ public final class SelectCursorInput implements OneWayRequest {
     /**
      * 获取事件MaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SelectCursorInput.SelectCursorInputBuilder eventMaskDisable(CursorNotifyMask... maskEnums) {
@@ -143,6 +147,8 @@ public final class SelectCursorInput implements OneWayRequest {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -152,6 +158,8 @@ public final class SelectCursorInput implements OneWayRequest {
     }
 
     /**
+     *
+     * @param eventMask 事件Mask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

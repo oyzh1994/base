@@ -80,6 +80,8 @@ public final class GetScreenCountReply implements XReply {
     }
 
     /**
+     *
+     * @param screenCount screen数量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -89,6 +91,8 @@ public final class GetScreenCountReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -98,6 +102,8 @@ public final class GetScreenCountReply implements XReply {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

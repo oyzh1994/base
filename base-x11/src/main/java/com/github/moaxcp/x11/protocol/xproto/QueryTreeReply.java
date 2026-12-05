@@ -97,6 +97,8 @@ public final class QueryTreeReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -106,6 +108,8 @@ public final class QueryTreeReply implements XReply {
     }
 
     /**
+     *
+     * @param root 根
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -115,6 +119,8 @@ public final class QueryTreeReply implements XReply {
     }
 
     /**
+     *
+     * @param parent 父级
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -124,6 +130,8 @@ public final class QueryTreeReply implements XReply {
     }
 
     /**
+     *
+     * @param children 子级
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

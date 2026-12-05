@@ -105,6 +105,8 @@ public final class AllocColorCells implements TwoWayRequest<AllocColorCellsReply
     }
 
     /**
+     *
+     * @param contiguous 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -114,6 +116,8 @@ public final class AllocColorCells implements TwoWayRequest<AllocColorCellsReply
     }
 
     /**
+     *
+     * @param cmap 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -123,6 +127,8 @@ public final class AllocColorCells implements TwoWayRequest<AllocColorCellsReply
     }
 
     /**
+     *
+     * @param colors 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -132,6 +138,8 @@ public final class AllocColorCells implements TwoWayRequest<AllocColorCellsReply
     }
 
     /**
+     *
+     * @param planes 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

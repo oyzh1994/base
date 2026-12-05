@@ -47,6 +47,7 @@ public class Quotas {
     /**
      * return the quota path associated with this
      * prefix
+     *
      * @param path the actual path in zookeeper.
      * @return the limit quota path
      */
@@ -58,6 +59,7 @@ public class Quotas {
     /**
      * return the stat quota path associated with this
      * prefix.
+     *
      * @param path the actual path in zookeeper
      * @return the stat quota path
      */

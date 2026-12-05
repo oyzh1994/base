@@ -243,6 +243,7 @@ public class Util {
 
     /**
      * Reads a transaction entry from the input archive.
+     *
      * @param ia archive to read from
      * @return null if the entry is corrupted or EOF has been reached; a buffer
      * (possible empty) containing serialized transaction record.

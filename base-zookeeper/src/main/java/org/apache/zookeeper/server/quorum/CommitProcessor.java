@@ -224,6 +224,9 @@ public class CommitProcessor extends ZooKeeperCriticalThread implements
      * Separated this method from the main run loop
      * for test purposes (ZOOKEEPER-1863)
      */
+    /**
+     * 处理Committed
+     */
     protected void processCommitted() {
         Request request;
 
@@ -292,6 +295,8 @@ public class CommitProcessor extends ZooKeeperCriticalThread implements
     /**
      * Schedule final request processing; if a worker thread pool is not being
      * used, processing is done directly by this thread.
+     *
+     * @param request 请求
      */
     private void sendToNextProcessor(Request request) {
         numRequestsProcessing.incrementAndGet();

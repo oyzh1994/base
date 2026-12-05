@@ -58,7 +58,7 @@ public interface Command {
      * Errors should be reported by setting the "error" entry of the returned
      * map with an appropriate message rather than throwing an exception.
      *
-     * @param zkServer
+     * @param zkServer zk服务端
      * @param kwargs keyword -> argument value mapping
      * @return Map representing response to command containing at minimum:
      *    - "command" key containing the command's primary name

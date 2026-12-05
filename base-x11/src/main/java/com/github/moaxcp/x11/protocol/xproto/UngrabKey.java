@@ -54,6 +54,7 @@ public final class UngrabKey implements OneWayRequest {
   /**
    * 判断是否为ModifiersEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isModifiersEnabled(ModMask... maskEnums) {
@@ -94,6 +95,7 @@ public final class UngrabKey implements OneWayRequest {
     /**
      * 判断是否为ModifiersEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isModifiersEnabled(ModMask... maskEnums) {
@@ -111,6 +113,7 @@ public final class UngrabKey implements OneWayRequest {
     /**
      * 获取modifiersEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public UngrabKey.UngrabKeyBuilder modifiersEnable(ModMask... maskEnums) {
@@ -123,6 +126,7 @@ public final class UngrabKey implements OneWayRequest {
     /**
      * 获取modifiersDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public UngrabKey.UngrabKeyBuilder modifiersDisable(ModMask... maskEnums) {
@@ -149,6 +153,8 @@ public final class UngrabKey implements OneWayRequest {
     }
 
     /**
+     *
+     * @param key 键
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -158,6 +164,8 @@ public final class UngrabKey implements OneWayRequest {
     }
 
     /**
+     *
+     * @param grabWindow grab窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -167,6 +175,8 @@ public final class UngrabKey implements OneWayRequest {
     }
 
     /**
+     *
+     * @param modifiers 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

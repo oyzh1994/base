@@ -89,6 +89,8 @@ public final class QueryExtents implements TwoWayRequest<QueryExtentsReply> {
     }
 
     /**
+     *
+     * @param destinationWindow destination窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

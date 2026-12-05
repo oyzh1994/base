@@ -1533,6 +1533,7 @@ public class ConnectionString {
 
     /**
      * Gets the read preference specified in the connection string.
+     *
      * @return the read preference
      */
     @Nullable
@@ -1542,6 +1543,7 @@ public class ConnectionString {
 
     /**
      * Gets the read concern specified in the connection string.
+     *
      * @return the read concern
      */
     @Nullable
@@ -1551,6 +1553,7 @@ public class ConnectionString {
 
     /**
      * Gets the write concern specified in the connection string.
+     *
      * @return the write concern
      */
     @Nullable
@@ -1588,6 +1591,7 @@ public class ConnectionString {
 
     /**
      * Gets the minimum connection pool size specified in the connection string.
+     *
      * @return the minimum connection pool size
      */
     @Nullable
@@ -1597,6 +1601,7 @@ public class ConnectionString {
 
     /**
      * Gets the maximum connection pool size specified in the connection string.
+     *
      * @return the maximum connection pool size
      * @see ConnectionPoolSettings#getMaxSize()
      */
@@ -1642,6 +1647,7 @@ public class ConnectionString {
 
     /**
      * Gets the maximum connection idle time specified in the connection string.
+     *
      * @return the maximum connection idle time
      */
     @Nullable
@@ -1661,6 +1667,7 @@ public class ConnectionString {
 
     /**
      * Gets the maximum number of connections a pool may be establishing concurrently specified in the connection string.
+     *
      * @return The maximum number of connections a pool may be establishing concurrently
      * if the {@code maxConnecting} option is specified in the connection string, or {@code null} otherwise.
      * @see ConnectionPoolSettings#getMaxConnecting()
@@ -1673,6 +1680,7 @@ public class ConnectionString {
 
     /**
      * Gets the socket connect timeout specified in the connection string.
+     *
      * @return the socket connect timeout
      */
     @Nullable
@@ -1682,6 +1690,7 @@ public class ConnectionString {
 
     /**
      * Gets the socket timeout specified in the connection string.
+     *
      * @return the socket timeout
      */
     @Nullable
@@ -1691,6 +1700,7 @@ public class ConnectionString {
 
     /**
      * Gets the SSL enabled value specified in the connection string.
+     *
      * @return the SSL enabled value
      */
     @Nullable
@@ -1754,6 +1764,7 @@ public class ConnectionString {
 
     /**
      * Gets the required replica set name specified in the connection string.
+     *
      * @return the required replica set name
      */
     @Nullable

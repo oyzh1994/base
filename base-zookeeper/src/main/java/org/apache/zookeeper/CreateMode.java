@@ -112,6 +112,8 @@ public enum CreateMode {
 
     /**
      * Map an integer value to a CreateMode value
+     *
+     * @param flag 标志
      */
     static public CreateMode fromFlag(int flag) throws KeeperException {
         switch(flag) {
@@ -135,6 +137,9 @@ public enum CreateMode {
 
     /**
      * Map an integer value to a CreateMode value
+     *
+     * @param flag 标志
+     * @param defaultMode 默认值模式
      */
     static public CreateMode fromFlag(int flag, CreateMode defaultMode) {
         switch(flag) {

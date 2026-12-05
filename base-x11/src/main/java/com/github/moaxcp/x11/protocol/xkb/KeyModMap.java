@@ -36,6 +36,7 @@ public final class KeyModMap implements XStruct {
   /**
    * 判断是否为ModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isModsEnabled(ModMask... maskEnums) {
@@ -74,6 +75,7 @@ public final class KeyModMap implements XStruct {
     /**
      * 判断是否为ModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isModsEnabled(ModMask... maskEnums) {
@@ -91,6 +93,7 @@ public final class KeyModMap implements XStruct {
     /**
      * 获取modsEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public KeyModMap.KeyModMapBuilder modsEnable(ModMask... maskEnums) {
@@ -103,6 +106,7 @@ public final class KeyModMap implements XStruct {
     /**
      * 获取modsDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public KeyModMap.KeyModMapBuilder modsDisable(ModMask... maskEnums) {
@@ -129,6 +133,8 @@ public final class KeyModMap implements XStruct {
     }
 
     /**
+     *
+     * @param keycode 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -138,6 +144,8 @@ public final class KeyModMap implements XStruct {
     }
 
     /**
+     *
+     * @param mods 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -23,25 +23,30 @@ package org.apache.zookeeper.server.quorum;
  */
 public interface RemotePeerMXBean {
     /**
+     *
      * @return name of the peer
      */
     public String getName();
     /**
+     *
      * @return IP address of the quorum peer 
      */
     public String getQuorumAddress();
 
     /**
+     *
      * @return the election address
      */
     public String getElectionAddress();
 
     /**
+     *
      * @return the client address
      */
     public String getClientAddress();
 
     /**
+     *
      * @return the learner type
      */
     public String getLearnerType();

@@ -100,6 +100,8 @@ public final class SASwitchScreen implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param flags 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -109,6 +111,8 @@ public final class SASwitchScreen implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param newScreen newScreen
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

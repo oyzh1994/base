@@ -699,9 +699,9 @@ public class LearnerHandler extends ZooKeeperThread {
      * Determine if we need to sync with follower using DIFF/TRUNC/SNAP
      * and setup follower to receive packets from commit processor
      *
-     * @param peerLastZxid
-     * @param db
-     * @param leader
+     * @param peerLastZxid peerLastZXID
+     * @param db 数据库
+     * @param leader 参数
      * @return true if snapshot transfer is needed.
      */
     public boolean syncFollower(long peerLastZxid, ZKDatabase db, Leader leader) {
@@ -998,8 +998,9 @@ public class LearnerHandler extends ZooKeeperThread {
 
     /**
      * Queue leader packet of a given type
-     * @param type
-     * @param zxid
+     *
+     * @param type 类型
+     * @param zxid ZXID
      */
     private void queueOpPacket(int type, long zxid) {
         QuorumPacket packet = new QuorumPacket(type, zxid, null, null);
@@ -1027,6 +1028,7 @@ public class LearnerHandler extends ZooKeeperThread {
 
     /**
      * For testing, return packet queue
+     *
      * @return
      */
     public Queue<QuorumPacket> getQueuedPackets() {
@@ -1035,6 +1037,8 @@ public class LearnerHandler extends ZooKeeperThread {
 
     /**
      * For testing, we need to reset this value
+     *
+     * @param value 值
      */
     public void setFirstPacket(boolean value) {
         needOpPacket = value;

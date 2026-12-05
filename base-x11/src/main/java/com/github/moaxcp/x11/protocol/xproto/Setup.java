@@ -238,6 +238,8 @@ public final class Setup implements XStruct {
     }
 
     /**
+     *
+     * @param status 状态
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -247,6 +249,8 @@ public final class Setup implements XStruct {
     }
 
     /**
+     *
+     * @param protocolMajorVersion protocolMajor版本
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -256,6 +260,8 @@ public final class Setup implements XStruct {
     }
 
     /**
+     *
+     * @param protocolMinorVersion protocolMinor版本
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -265,6 +271,8 @@ public final class Setup implements XStruct {
     }
 
     /**
+     *
+     * @param length 长度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -274,6 +282,8 @@ public final class Setup implements XStruct {
     }
 
     /**
+     *
+     * @param releaseNumber release数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -283,6 +293,8 @@ public final class Setup implements XStruct {
     }
 
     /**
+     *
+     * @param resourceIdBase resource标识Base
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -292,6 +304,8 @@ public final class Setup implements XStruct {
     }
 
     /**
+     *
+     * @param resourceIdMask resource标识Mask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -301,6 +315,8 @@ public final class Setup implements XStruct {
     }
 
     /**
+     *
+     * @param motionBufferSize motion缓冲区大小
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -310,6 +326,8 @@ public final class Setup implements XStruct {
     }
 
     /**
+     *
+     * @param maximumRequestLength maximum请求长度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -319,6 +337,8 @@ public final class Setup implements XStruct {
     }
 
     /**
+     *
+     * @param bitmapFormatScanlineUnit bitmap格式ScanlineUnit
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -328,6 +348,8 @@ public final class Setup implements XStruct {
     }
 
     /**
+     *
+     * @param bitmapFormatScanlinePad bitmap格式ScanlinePad
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -337,6 +359,8 @@ public final class Setup implements XStruct {
     }
 
     /**
+     *
+     * @param minKeycode 最小值Keycode
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -346,6 +370,8 @@ public final class Setup implements XStruct {
     }
 
     /**
+     *
+     * @param maxKeycode 最大值Keycode
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -355,6 +381,8 @@ public final class Setup implements XStruct {
     }
 
     /**
+     *
+     * @param vendor 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -367,6 +395,8 @@ public final class Setup implements XStruct {
     }
 
     /**
+     *
+     * @param pixmapFormats pixmapFormats
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -379,6 +409,8 @@ public final class Setup implements XStruct {
     }
 
     /**
+     *
+     * @param roots 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

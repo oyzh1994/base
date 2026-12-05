@@ -27,80 +27,97 @@ package org.apache.zookeeper.server.quorum;
 public interface LocalPeerMXBean extends ServerMXBean {
     
     /**
+     *
      * @return the number of milliseconds of each tick
      */
     public int getTickTime();
     
-    /** Current maxClientCnxns allowed from a particular host */
+    /**
+     * Current maxClientCnxns allowed from a particular host
+     */
     public int getMaxClientCnxnsPerHost();
 
     /**
+     *
      * @return the minimum number of milliseconds allowed for a session timeout
      */
     public int getMinSessionTimeout();
     
     /**
+     *
      * @return the maximum number of milliseconds allowed for a session timeout
      */
     public int getMaxSessionTimeout();
     
     /**
+     *
      * @return the number of ticks that the initial sync phase can take
      */
     public int getInitLimit();
     
     /**
+     *
      * @return the number of ticks that can pass between sending a request
      * and getting a acknowledgment
      */
     public int getSyncLimit();
     
     /**
+     *
      * @return the current tick
      */
     public int getTick();
     
     /**
+     *
      * @return the current server state
      */
     public String getState();
     
     /**
+     *
      * @return the quorum address
      */
     public String getQuorumAddress();
     
     /**
+     *
      * @return the election type
      */
     public int getElectionType();
 
     /**
+     *
      * @return the election address
      */
     public String getElectionAddress();
 
     /**
+     *
      * @return the client address
      */
     public String getClientAddress();
 
     /**
+     *
      * @return the learner type
      */
     public String getLearnerType();
 
     /**
+     *
      * @return the config version
      */
     public long getConfigVersion();
 
     /**
+     *
      * @return the quorum system information
      */
     public String getQuorumSystemInfo();
 
     /**
+     *
      * @return true if quorum peer is part of the ensemble, false otherwise
      */
     public boolean isPartOfEnsemble();

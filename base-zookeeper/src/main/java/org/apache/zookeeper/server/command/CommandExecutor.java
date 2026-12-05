@@ -27,6 +27,12 @@ import java.io.PrintWriter;
 public class CommandExecutor {
     /**
      * This class decides which command to be executed and then executes
+     *
+     * @param serverCnxn 服务端连接
+     * @param pwriter 打印写入器
+     * @param commandCode 命令代码
+     * @param zkServer zk服务端
+     * @param factory 工厂
      */
     public boolean execute(ServerCnxn serverCnxn, PrintWriter pwriter,
             final int commandCode, ZooKeeperServer zkServer, ServerCnxnFactory factory) {

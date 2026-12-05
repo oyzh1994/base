@@ -97,6 +97,8 @@ public final class ReparentWindow implements OneWayRequest {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -106,6 +108,8 @@ public final class ReparentWindow implements OneWayRequest {
     }
 
     /**
+     *
+     * @param parent 父级
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -115,6 +119,8 @@ public final class ReparentWindow implements OneWayRequest {
     }
 
     /**
+     *
+     * @param x 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -124,6 +130,8 @@ public final class ReparentWindow implements OneWayRequest {
     }
 
     /**
+     *
+     * @param y 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

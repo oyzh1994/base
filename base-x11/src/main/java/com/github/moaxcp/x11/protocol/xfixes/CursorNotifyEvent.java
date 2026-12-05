@@ -140,6 +140,8 @@ public final class CursorNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -149,6 +151,8 @@ public final class CursorNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -158,6 +162,8 @@ public final class CursorNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -167,6 +173,8 @@ public final class CursorNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -176,6 +184,8 @@ public final class CursorNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param cursorSerial cursorSerial
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -185,6 +195,8 @@ public final class CursorNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param timestamp 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -194,6 +206,8 @@ public final class CursorNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param name 名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

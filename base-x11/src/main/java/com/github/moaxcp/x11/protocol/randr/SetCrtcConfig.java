@@ -99,6 +99,7 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
   /**
    * 判断是否为RotationEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isRotationEnabled(Rotation... maskEnums) {
@@ -149,6 +150,7 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
     /**
      * 判断是否为RotationEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isRotationEnabled(Rotation... maskEnums) {
@@ -166,6 +168,7 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
     /**
      * 获取rotationEnable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetCrtcConfig.SetCrtcConfigBuilder rotationEnable(Rotation... maskEnums) {
@@ -178,6 +181,7 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
     /**
      * 获取rotationDisable
      *
+     * @param maskEnums maskEnums
      * @return 结果集合
      */
     public SetCrtcConfig.SetCrtcConfigBuilder rotationDisable(Rotation... maskEnums) {
@@ -204,6 +208,8 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
     }
 
     /**
+     *
+     * @param crtc 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -213,6 +219,8 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
     }
 
     /**
+     *
+     * @param timestamp 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -222,6 +230,8 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
     }
 
     /**
+     *
+     * @param configTimestamp 配置Timestamp
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -231,6 +241,8 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
     }
 
     /**
+     *
+     * @param x 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -240,6 +252,8 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
     }
 
     /**
+     *
+     * @param y 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -249,6 +263,8 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
     }
 
     /**
+     *
+     * @param mode 模式
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -258,6 +274,8 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
     }
 
     /**
+     *
+     * @param rotation 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -267,6 +285,8 @@ public final class SetCrtcConfig implements TwoWayRequest<SetCrtcConfigReply> {
     }
 
     /**
+     *
+     * @param outputs 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

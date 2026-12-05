@@ -125,7 +125,8 @@ public class PrepRequestProcessor extends ZooKeeperCriticalThread implements
 
     /**
      * method for tests to set failCreate
-     * @param b
+     *
+     * @param b 参数
      */
     public static void setFailCreate(boolean b) {
         failCreate = b;
@@ -218,7 +219,7 @@ public class PrepRequestProcessor extends ZooKeeperCriticalThread implements
      * This is used inside MultiOp error code path to rollback in the event
      * of a failed multi-op.
      *
-     * @param multiRequest
+     * @param multiRequest multi请求
      * @return a map that contains previously existed records that probably need to be
      *         rolled back in any failure.
      */
@@ -263,8 +264,8 @@ public class PrepRequestProcessor extends ZooKeeperCriticalThread implements
      * around. We also need to restore their prior value (if any) if their prior
      * value is still valid.
      *
-     * @param zxid
-     * @param pendingChangeRecords
+     * @param zxid ZXID
+     * @param pendingChangeRecords pendingChangeRecords
      */
     void rollbackPendingChanges(long zxid, Map<String, ChangeRecord>pendingChangeRecords) {
         synchronized (zks.outstandingChanges) {
@@ -354,6 +355,9 @@ public class PrepRequestProcessor extends ZooKeeperCriticalThread implements
     /**
      * Performs basic validation of a path for a create request.
      * Throws if the path is not valid and returns the parent path.
+     *
+     * @param path 路径
+     * @param sessionId 会话标识
      * @throws BadArgumentsException
      */
     private String validatePathForCreate(String path, long sessionId)
@@ -371,10 +375,11 @@ public class PrepRequestProcessor extends ZooKeeperCriticalThread implements
      * This method will be called inside the ProcessRequestThread, which is a
      * singleton, so there will be a single thread calling this code.
      *
-     * @param type
-     * @param zxid
-     * @param request
-     * @param record
+     * @param type 类型
+     * @param zxid ZXID
+     * @param request 请求
+     * @param record 记录
+     * @param deserialize 参数
      */
     protected void pRequest2Txn(int type, long zxid, Request request,
                                 Record record, boolean deserialize)
@@ -742,7 +747,7 @@ public class PrepRequestProcessor extends ZooKeeperCriticalThread implements
      * This method will be called inside the ProcessRequestThread, which is a
      * singleton, so there will be a single thread calling this code.
      *
-     * @param request
+     * @param request 请求
      */
     protected void pRequest(Request request) throws RequestProcessorException {
         // JulLog.info("Prep>>> cxid = " + request.cxid + " type = " +
@@ -963,6 +968,7 @@ public class PrepRequestProcessor extends ZooKeeperCriticalThread implements
      *
      * @param authInfo list of ACL IDs associated with the client connection
      * @param acls list of ACLs being assigned to the node (create or setACL operation)
+     * @param path 路径
      * @return verified and expanded ACLs
      * @throws KeeperException.InvalidACLException
      */

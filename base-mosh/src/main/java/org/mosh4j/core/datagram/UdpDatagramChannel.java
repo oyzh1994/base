@@ -27,6 +27,8 @@ public final class UdpDatagramChannel implements DatagramChannel {
     /**
      * Configure UDP receive timeout in milliseconds.
      * A timeout converts blocking receive() into a periodic poll loop.
+     *
+     * @param timeoutMillis 超时时间Millis
      */
     public void setReceiveTimeoutMillis(int timeoutMillis) {
         try {

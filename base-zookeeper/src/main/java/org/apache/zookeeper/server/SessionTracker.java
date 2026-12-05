@@ -79,6 +79,7 @@ public interface SessionTracker {
 
     /**
      * Add a global session to those being tracked.
+     *
      * @param id sessionId
      * @param to sessionTimeout
      * @return whether the session was newly added (if false, already existed)
@@ -88,6 +89,7 @@ public interface SessionTracker {
     /**
      * Add a session to those being tracked. The session is added as a local
      * session if they are enabled, otherwise as global.
+     *
      * @param id sessionId
      * @param to sessionTimeout
      * @return whether the session was newly added (if false, already existed)
@@ -95,15 +97,17 @@ public interface SessionTracker {
     boolean addSession(long id, int to);
 
     /**
-     * @param sessionId
-     * @param sessionTimeout
+     *
+     * @param sessionId 会话标识
+     * @param sessionTimeout 会话超时时间
      * @return false if session is no longer active
      */
     boolean touchSession(long sessionId, int sessionTimeout);
 
     /**
      * Mark that the session is in the process of closing.
-     * @param sessionId
+     *
+     * @param sessionId 会话标识
      */
     void setSessionClosing(long sessionId);
 
@@ -113,12 +117,14 @@ public interface SessionTracker {
     void shutdown();
 
     /**
-     * @param sessionId
+     *
+     * @param sessionId 会话标识
      */
     void removeSession(long sessionId);
 
     /**
-     * @param sessionId
+     *
+     * @param sessionId 会话标识
      * @return whether or not the SessionTracker is aware of this session
      */
     boolean isTrackingSession(long sessionId);
@@ -132,8 +138,8 @@ public interface SessionTracker {
      * only used internally to deal with possible local session from other
      * machine
      *
-     * @param sessionId
-     * @param owner
+     * @param sessionId 会话标识
+     * @param owner 参数
      */
     public void checkSession(long sessionId, Object owner)
             throws SessionExpiredException,
@@ -142,8 +148,9 @@ public interface SessionTracker {
 
     /**
      * Strictly check that a given session is a global session or not
-     * @param sessionId
-     * @param owner
+     *
+     * @param sessionId 会话标识
+     * @param owner 参数
      * @throws SessionExpiredException
      * @throws SessionMovedException
      */
@@ -162,6 +169,7 @@ public interface SessionTracker {
 
     /**
      * Text dump of session information, suitable for debugging.
+     *
      * @param pwriter the output writer
      */
     void dumpSessions(PrintWriter pwriter);

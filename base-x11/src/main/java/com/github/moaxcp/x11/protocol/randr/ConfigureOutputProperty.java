@@ -115,6 +115,8 @@ public final class ConfigureOutputProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param output 输出
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -124,6 +126,8 @@ public final class ConfigureOutputProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param property 属性
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -133,6 +137,8 @@ public final class ConfigureOutputProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param pending 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -142,6 +148,8 @@ public final class ConfigureOutputProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param range 范围
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -151,6 +159,8 @@ public final class ConfigureOutputProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param values 值列表
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -102,6 +102,8 @@ public final class AllocNamedColor implements TwoWayRequest<AllocNamedColorReply
     }
 
     /**
+     *
+     * @param cmap 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -111,6 +113,8 @@ public final class AllocNamedColor implements TwoWayRequest<AllocNamedColorReply
     }
 
     /**
+     *
+     * @param name 名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -96,6 +96,7 @@ public final class GetWindowAttributesReply implements XReply {
   /**
    * 判断是否为All事件MasksEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAllEventMasksEnabled(EventMask... maskEnums) {
@@ -113,6 +114,7 @@ public final class GetWindowAttributesReply implements XReply {
   /**
    * 判断是否为Your事件MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isYourEventMaskEnabled(EventMask... maskEnums) {
@@ -130,6 +132,7 @@ public final class GetWindowAttributesReply implements XReply {
   /**
    * 判断是否为DoNotPropagateMaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isDoNotPropagateMaskEnabled(EventMask... maskEnums) {
@@ -306,6 +309,7 @@ public final class GetWindowAttributesReply implements XReply {
     /**
      * 判断是否为All事件MasksEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAllEventMasksEnabled(EventMask... maskEnums) {
@@ -323,6 +327,7 @@ public final class GetWindowAttributesReply implements XReply {
     /**
      * 获取all事件MasksEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetWindowAttributesReply.GetWindowAttributesReplyBuilder allEventMasksEnable(EventMask... maskEnums) {
@@ -335,6 +340,7 @@ public final class GetWindowAttributesReply implements XReply {
     /**
      * 获取all事件MasksDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetWindowAttributesReply.GetWindowAttributesReplyBuilder allEventMasksDisable(EventMask... maskEnums) {
@@ -347,6 +353,7 @@ public final class GetWindowAttributesReply implements XReply {
     /**
      * 判断是否为Your事件MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isYourEventMaskEnabled(EventMask... maskEnums) {
@@ -364,6 +371,7 @@ public final class GetWindowAttributesReply implements XReply {
     /**
      * 获取your事件MaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetWindowAttributesReply.GetWindowAttributesReplyBuilder yourEventMaskEnable(EventMask... maskEnums) {
@@ -376,6 +384,7 @@ public final class GetWindowAttributesReply implements XReply {
     /**
      * 获取your事件MaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetWindowAttributesReply.GetWindowAttributesReplyBuilder yourEventMaskDisable(EventMask... maskEnums) {
@@ -388,6 +397,7 @@ public final class GetWindowAttributesReply implements XReply {
     /**
      * 判断是否为DoNotPropagateMaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isDoNotPropagateMaskEnabled(EventMask... maskEnums) {
@@ -405,6 +415,7 @@ public final class GetWindowAttributesReply implements XReply {
     /**
      * 执行NotPropagateMaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetWindowAttributesReply.GetWindowAttributesReplyBuilder doNotPropagateMaskEnable(EventMask... maskEnums) {
@@ -417,6 +428,7 @@ public final class GetWindowAttributesReply implements XReply {
     /**
      * 执行NotPropagateMaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetWindowAttributesReply.GetWindowAttributesReplyBuilder doNotPropagateMaskDisable(EventMask... maskEnums) {
@@ -443,6 +455,8 @@ public final class GetWindowAttributesReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -452,6 +466,8 @@ public final class GetWindowAttributesReply implements XReply {
     }
 
     /**
+     *
+     * @param visual 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -461,6 +477,8 @@ public final class GetWindowAttributesReply implements XReply {
     }
 
     /**
+     *
+     * @param backingPlanes backingPlanes
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -470,6 +488,8 @@ public final class GetWindowAttributesReply implements XReply {
     }
 
     /**
+     *
+     * @param backingPixel backingPixel
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -479,6 +499,8 @@ public final class GetWindowAttributesReply implements XReply {
     }
 
     /**
+     *
+     * @param saveUnder 保存Under
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -488,6 +510,8 @@ public final class GetWindowAttributesReply implements XReply {
     }
 
     /**
+     *
+     * @param mapIsInstalled 映射IsInstalled
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -497,6 +521,8 @@ public final class GetWindowAttributesReply implements XReply {
     }
 
     /**
+     *
+     * @param overrideRedirect overrideRedirect
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -506,6 +532,8 @@ public final class GetWindowAttributesReply implements XReply {
     }
 
     /**
+     *
+     * @param colormap 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -515,6 +543,8 @@ public final class GetWindowAttributesReply implements XReply {
     }
 
     /**
+     *
+     * @param allEventMasks all事件Masks
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -524,6 +554,8 @@ public final class GetWindowAttributesReply implements XReply {
     }
 
     /**
+     *
+     * @param yourEventMask your事件Mask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -533,6 +565,8 @@ public final class GetWindowAttributesReply implements XReply {
     }
 
     /**
+     *
+     * @param doNotPropagateMask doNotPropagateMask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

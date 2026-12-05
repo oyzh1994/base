@@ -97,6 +97,8 @@ public final class GetCrtcGammaReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -106,6 +108,8 @@ public final class GetCrtcGammaReply implements XReply {
     }
 
     /**
+     *
+     * @param red 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -118,6 +122,8 @@ public final class GetCrtcGammaReply implements XReply {
     }
 
     /**
+     *
+     * @param green 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -130,6 +136,8 @@ public final class GetCrtcGammaReply implements XReply {
     }
 
     /**
+     *
+     * @param blue 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

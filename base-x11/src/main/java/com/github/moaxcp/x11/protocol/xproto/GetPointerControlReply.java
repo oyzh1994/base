@@ -89,6 +89,8 @@ public final class GetPointerControlReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -98,6 +100,8 @@ public final class GetPointerControlReply implements XReply {
     }
 
     /**
+     *
+     * @param accelerationNumerator accelerationNumerator
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -107,6 +111,8 @@ public final class GetPointerControlReply implements XReply {
     }
 
     /**
+     *
+     * @param accelerationDenominator accelerationDenominator
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -116,6 +122,8 @@ public final class GetPointerControlReply implements XReply {
     }
 
     /**
+     *
+     * @param threshold 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

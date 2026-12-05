@@ -49,6 +49,7 @@ public final class Coloritem implements XStruct {
   /**
    * 判断是否为FlagsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isFlagsEnabled(ColorFlag... maskEnums) {
@@ -93,6 +94,7 @@ public final class Coloritem implements XStruct {
     /**
      * 判断是否为FlagsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isFlagsEnabled(ColorFlag... maskEnums) {
@@ -110,6 +112,7 @@ public final class Coloritem implements XStruct {
     /**
      * 获取flagsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public Coloritem.ColoritemBuilder flagsEnable(ColorFlag... maskEnums) {
@@ -122,6 +125,7 @@ public final class Coloritem implements XStruct {
     /**
      * 获取flagsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public Coloritem.ColoritemBuilder flagsDisable(ColorFlag... maskEnums) {
@@ -148,6 +152,8 @@ public final class Coloritem implements XStruct {
     }
 
     /**
+     *
+     * @param pixel 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -157,6 +163,8 @@ public final class Coloritem implements XStruct {
     }
 
     /**
+     *
+     * @param red 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -166,6 +174,8 @@ public final class Coloritem implements XStruct {
     }
 
     /**
+     *
+     * @param green 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -175,6 +185,8 @@ public final class Coloritem implements XStruct {
     }
 
     /**
+     *
+     * @param blue 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -184,6 +196,8 @@ public final class Coloritem implements XStruct {
     }
 
     /**
+     *
+     * @param flags 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

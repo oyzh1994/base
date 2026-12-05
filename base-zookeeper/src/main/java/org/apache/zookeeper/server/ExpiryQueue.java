@@ -69,6 +69,7 @@ public class ExpiryQueue<E> {
 
     /**
      * Removes element from the queue.
+     *
      * @param elem  element to remove
      * @return      time at which the element was set to expire, or null if
      *              it wasn't present
@@ -89,6 +90,7 @@ public class ExpiryQueue<E> {
     /**
      * Adds or updates expiration time for element in queue, rounding the
      * timeout to the expiry interval bucketed used by this queue.
+     *
      * @param elem     element to add/update
      * @param timeout  timout in milliseconds
      * @return         time at which the element is now set to expire if
@@ -132,6 +134,7 @@ public class ExpiryQueue<E> {
     }
 
     /**
+     *
      * @return milliseconds until next expiration time, or 0 if has already past
      */
     public long getWaitTime() {

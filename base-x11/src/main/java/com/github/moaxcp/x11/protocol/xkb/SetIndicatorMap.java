@@ -101,6 +101,8 @@ public final class SetIndicatorMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param deviceSpec deviceSpec
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -110,6 +112,8 @@ public final class SetIndicatorMap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param maps 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

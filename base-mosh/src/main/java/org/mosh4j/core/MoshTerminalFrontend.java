@@ -86,6 +86,8 @@ public final class MoshTerminalFrontend implements Closeable {
 
     /**
      * Send user input bytes to the remote mosh-server.
+     *
+     * @param bytes 字节数组
      */
     public void sendUserInput(byte[] bytes) {
         session.sendUserInput(bytes);
@@ -93,6 +95,9 @@ public final class MoshTerminalFrontend implements Closeable {
 
     /**
      * Send terminal resize event to remote mosh-server.
+     *
+     * @param width 宽度
+     * @param height 高度
      */
     public void sendResize(int width, int height) {
         session.sendResize(width, height);
@@ -117,6 +122,7 @@ public final class MoshTerminalFrontend implements Closeable {
     /**
      * Blocking output poll with timeout.
      *
+     * @param timeoutMs 超时时间Ms
      * @return rendered ANSI frame or null on timeout
      */
     public String takeRenderedOutput(long timeoutMs) throws InterruptedException {
@@ -132,6 +138,8 @@ public final class MoshTerminalFrontend implements Closeable {
 
     /**
      * Blocking poll for raw host byte chunks from the session.
+     *
+     * @param timeoutMs 超时时间Ms
      */
     public byte[] takeHostBytes(long timeoutMs) throws InterruptedException {
         return session.takeHostBytes(timeoutMs);

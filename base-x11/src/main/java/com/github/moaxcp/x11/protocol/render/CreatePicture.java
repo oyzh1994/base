@@ -178,6 +178,7 @@ public final class CreatePicture implements OneWayRequest {
   /**
    * 判断是否为值MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isValueMaskEnabled(Cp... maskEnums) {
@@ -257,6 +258,7 @@ public final class CreatePicture implements OneWayRequest {
     /**
      * 判断是否为值MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isValueMaskEnabled(Cp... maskEnums) {
@@ -274,6 +276,7 @@ public final class CreatePicture implements OneWayRequest {
     /**
      * 获取值MaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     private CreatePicture.CreatePictureBuilder valueMaskEnable(Cp... maskEnums) {
@@ -286,6 +289,7 @@ public final class CreatePicture implements OneWayRequest {
     /**
      * 获取值MaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     private CreatePicture.CreatePictureBuilder valueMaskDisable(Cp... maskEnums) {
@@ -516,6 +520,8 @@ public final class CreatePicture implements OneWayRequest {
     }
 
     /**
+     *
+     * @param pid 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -525,6 +531,8 @@ public final class CreatePicture implements OneWayRequest {
     }
 
     /**
+     *
+     * @param drawable 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -534,6 +542,8 @@ public final class CreatePicture implements OneWayRequest {
     }
 
     /**
+     *
+     * @param format 格式
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

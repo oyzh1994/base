@@ -117,6 +117,8 @@ public final class SetCrtcTransform implements OneWayRequest {
     }
 
     /**
+     *
+     * @param crtc 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -126,6 +128,8 @@ public final class SetCrtcTransform implements OneWayRequest {
     }
 
     /**
+     *
+     * @param transform 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -138,6 +142,8 @@ public final class SetCrtcTransform implements OneWayRequest {
     }
 
     /**
+     *
+     * @param filterName filter名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -150,6 +156,8 @@ public final class SetCrtcTransform implements OneWayRequest {
     }
 
     /**
+     *
+     * @param filterParams filter参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

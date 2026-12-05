@@ -53,16 +53,17 @@ public abstract class Op {
 
     /**
      * Constructs a create operation.  Arguments are as for the ZooKeeper method of the same name.
+     *
      * @see ZooKeeper#create(String, byte[], List, CreateMode)
      * @see CreateMode#fromFlag(int)
      *
-     * @param path
+     * @param path 路径
      *                the path for the node
-     * @param data
+     * @param data 数据
      *                the initial data for the node
-     * @param acl
+     * @param acl 参数
      *                the acl for the node
-     * @param flags
+     * @param flags 参数
      *                specifying whether the node to be created is ephemeral
      *                and/or sequential but using the integer encoding.
      */
@@ -72,15 +73,16 @@ public abstract class Op {
 
     /**
      * Constructs a create operation.  Arguments are as for the ZooKeeper method of the same name.
+     *
      * @see ZooKeeper#create(String, byte[], List, CreateMode)
      *
-     * @param path
+     * @param path 路径
      *                the path for the node
-     * @param data
+     * @param data 数据
      *                the initial data for the node
-     * @param acl
+     * @param acl 参数
      *                the acl for the node
-     * @param createMode
+     * @param createMode 创建模式
      *                specifying whether the node to be created is ephemeral
      *                and/or sequential
      */
@@ -90,11 +92,12 @@ public abstract class Op {
 
     /**
      * Constructs a delete operation.  Arguments are as for the ZooKeeper method of the same name.
+     *
      * @see ZooKeeper#delete(String, int)
      *
-     * @param path
+     * @param path 路径
      *                the path of the node to be deleted.
-     * @param version
+     * @param version 版本
      *                the expected node version.
      */
     public static Op delete(String path, int version) {
@@ -103,13 +106,14 @@ public abstract class Op {
 
     /**
      * Constructs an update operation.  Arguments are as for the ZooKeeper method of the same name.
+     *
      * @see ZooKeeper#setData(String, byte[], int)
      *
-     * @param path
+     * @param path 路径
      *                the path of the node
-     * @param data
+     * @param data 数据
      *                the data to set
-     * @param version
+     * @param version 版本
      *                the expected matching version
      */
     public static Op setData(String path, byte[] data, int version) {
@@ -124,9 +128,9 @@ public abstract class Op {
      * not the write.  A similar effect could be achieved by writing the same data back, but that leads to
      * way more version updates than are necessary and more writing in general.
      *
-     * @param path
+     * @param path 路径
      *                the path of the node
-     * @param version
+     * @param version 版本
      *                the expected matching version
      */
     public static Op check(String path, int version) {
@@ -135,6 +139,7 @@ public abstract class Op {
 
     /**
      * Gets the integer type code for an Op.  This code should be as from ZooDefs.OpCode
+     *
      * @see ZooDefs.OpCode
      * @return  The type code.
      */
@@ -144,6 +149,7 @@ public abstract class Op {
 
     /**
      * Gets the path for an Op.
+     *
      * @return  The path.
      */
     public String getPath() {
@@ -152,12 +158,15 @@ public abstract class Op {
 
     /**
      * Encodes an op for wire transmission.
+     *
      * @return An appropriate Record structure.
      */
     public abstract Record toRequestRecord() ;
 
     /**
      * Reconstructs the transaction with the chroot prefix.
+     *
+     * @param addRootPrefix 添加根前缀
      * @return transaction with chroot.
      */
     abstract Op withChroot(String addRootPrefix);

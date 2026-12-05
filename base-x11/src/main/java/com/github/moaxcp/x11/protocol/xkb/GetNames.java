@@ -62,6 +62,7 @@ public final class GetNames implements TwoWayRequest<GetNamesReply> {
   /**
    * 判断是否为WhichEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isWhichEnabled(NameDetail... maskEnums) {
@@ -100,6 +101,7 @@ public final class GetNames implements TwoWayRequest<GetNamesReply> {
     /**
      * 判断是否为WhichEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isWhichEnabled(NameDetail... maskEnums) {
@@ -117,6 +119,7 @@ public final class GetNames implements TwoWayRequest<GetNamesReply> {
     /**
      * 获取whichEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetNames.GetNamesBuilder whichEnable(NameDetail... maskEnums) {
@@ -129,6 +132,7 @@ public final class GetNames implements TwoWayRequest<GetNamesReply> {
     /**
      * 获取whichDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetNames.GetNamesBuilder whichDisable(NameDetail... maskEnums) {
@@ -155,6 +159,8 @@ public final class GetNames implements TwoWayRequest<GetNamesReply> {
     }
 
     /**
+     *
+     * @param deviceSpec deviceSpec
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -164,6 +170,8 @@ public final class GetNames implements TwoWayRequest<GetNamesReply> {
     }
 
     /**
+     *
+     * @param which 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

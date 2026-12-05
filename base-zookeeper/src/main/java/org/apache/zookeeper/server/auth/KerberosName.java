@@ -105,7 +105,8 @@ public class KerberosName {
 
   /**
    * Create a name from the full Kerberos principal name.
-   * @param name
+   *
+   * @param name 名称
    */
   public KerberosName(String name) {
     Matcher match = nameParser.matcher(name);
@@ -126,6 +127,7 @@ public class KerberosName {
 
   /**
    * Get the configured default realm.
+   *
    * @return the default realm from the krb5.conf
    */
   public String getDefaultRealm() {
@@ -149,6 +151,7 @@ public class KerberosName {
 
   /**
    * Get the first component of the name.
+   *
    * @return the first section of the Kerberos principal name
    */
   public String getServiceName() {
@@ -157,6 +160,7 @@ public class KerberosName {
 
   /**
    * Get the second component of the name.
+   *
    * @return the second section of the Kerberos principal name, and may be null
    */
   public String getHostName() {
@@ -165,6 +169,7 @@ public class KerberosName {
 
   /**
    * Get the realm of the name.
+   *
    * @return the realm of the name, may be null
    */
   public String getRealm() {
@@ -252,6 +257,7 @@ public class KerberosName {
      * Replace the numbered parameters of the form $n where n is from 1 to
      * the length of params. Normal text is copied directly and $n is replaced
      * by the corresponding parameter.
+     *
      * @param format the string to replace parameters again
      * @param params the list of parameters
      * @return the generated string with the parameter references replaced.
@@ -288,6 +294,7 @@ public class KerberosName {
     /**
      * Replace the matches of the from pattern in the base string with the value
      * of the to string.
+     *
      * @param base the string to transform
      * @param from the pattern to look for in the base string
      * @param to the string to replace matches of the pattern with
@@ -307,6 +314,7 @@ public class KerberosName {
     /**
      * Try to apply this rule to the given name represented as a parameter
      * array.
+     *
      * @param params first element is the realm, second and later elements are
      *        are the components of the name "a/b@FOO" -> {"FOO", "a", "b"}
      * @return the short name if this rule applies or null
@@ -367,7 +375,7 @@ public class KerberosName {
 
   /**
    * Set the static configuration to get the rules.
-   * @param conf the new configuration
+   *
    * @throws IOException
    */
   public static void setConfiguration() throws IOException {
@@ -411,6 +419,7 @@ public class KerberosName {
   /**
    * Get the translation of the principal name into an operating system
    * user name.
+   *
    * @return the short name
    * @throws IOException
    */

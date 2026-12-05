@@ -117,6 +117,8 @@ public final class AddGlyphs implements OneWayRequest {
     }
 
     /**
+     *
+     * @param glyphset 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -126,6 +128,8 @@ public final class AddGlyphs implements OneWayRequest {
     }
 
     /**
+     *
+     * @param glyphids 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -138,6 +142,8 @@ public final class AddGlyphs implements OneWayRequest {
     }
 
     /**
+     *
+     * @param glyphs 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -150,6 +156,8 @@ public final class AddGlyphs implements OneWayRequest {
     }
 
     /**
+     *
+     * @param data 数据
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

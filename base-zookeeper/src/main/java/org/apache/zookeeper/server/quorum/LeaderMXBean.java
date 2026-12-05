@@ -30,6 +30,7 @@ public interface LeaderMXBean extends ZooKeeperServerMXBean {
     public String getCurrentZxid();
 
     /**
+     *
      * @return information on current followers
      */
     public String followerInfo();

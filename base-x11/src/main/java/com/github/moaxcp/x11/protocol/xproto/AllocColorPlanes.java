@@ -117,6 +117,8 @@ public final class AllocColorPlanes implements TwoWayRequest<AllocColorPlanesRep
     }
 
     /**
+     *
+     * @param contiguous 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -126,6 +128,8 @@ public final class AllocColorPlanes implements TwoWayRequest<AllocColorPlanesRep
     }
 
     /**
+     *
+     * @param cmap 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -135,6 +139,8 @@ public final class AllocColorPlanes implements TwoWayRequest<AllocColorPlanesRep
     }
 
     /**
+     *
+     * @param colors 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -144,6 +150,8 @@ public final class AllocColorPlanes implements TwoWayRequest<AllocColorPlanesRep
     }
 
     /**
+     *
+     * @param reds 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -153,6 +161,8 @@ public final class AllocColorPlanes implements TwoWayRequest<AllocColorPlanesRep
     }
 
     /**
+     *
+     * @param greens 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -162,6 +172,8 @@ public final class AllocColorPlanes implements TwoWayRequest<AllocColorPlanesRep
     }
 
     /**
+     *
+     * @param blues 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

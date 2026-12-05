@@ -223,6 +223,8 @@ public final class GetOutputInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -232,6 +234,8 @@ public final class GetOutputInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param timestamp 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -241,6 +245,8 @@ public final class GetOutputInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param crtc 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -250,6 +256,8 @@ public final class GetOutputInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param mmWidth mm宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -259,6 +267,8 @@ public final class GetOutputInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param mmHeight mm高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -268,6 +278,8 @@ public final class GetOutputInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param numPreferred 数值Preferred
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -277,6 +289,8 @@ public final class GetOutputInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param crtcs 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -289,6 +303,8 @@ public final class GetOutputInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param modes 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -301,6 +317,8 @@ public final class GetOutputInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param clones 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -313,6 +331,8 @@ public final class GetOutputInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param name 名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

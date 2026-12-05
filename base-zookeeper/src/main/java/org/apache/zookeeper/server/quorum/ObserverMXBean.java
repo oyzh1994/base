@@ -26,11 +26,13 @@ import org.apache.zookeeper.server.ZooKeeperServerMXBean;
  */
 public interface ObserverMXBean extends ZooKeeperServerMXBean {
     /**
+     *
      * @return count of pending revalidations
      */
     public int getPendingRevalidationCount();
     
     /**
+     *
      * @return socket address
      */
     public String getQuorumAddress();

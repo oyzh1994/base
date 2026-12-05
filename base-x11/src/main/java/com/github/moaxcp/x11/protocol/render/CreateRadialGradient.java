@@ -128,6 +128,8 @@ public final class CreateRadialGradient implements OneWayRequest {
     }
 
     /**
+     *
+     * @param picture 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -137,6 +139,8 @@ public final class CreateRadialGradient implements OneWayRequest {
     }
 
     /**
+     *
+     * @param inner 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -149,6 +153,8 @@ public final class CreateRadialGradient implements OneWayRequest {
     }
 
     /**
+     *
+     * @param outer 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -161,6 +167,8 @@ public final class CreateRadialGradient implements OneWayRequest {
     }
 
     /**
+     *
+     * @param innerRadius innerRadius
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -170,6 +178,8 @@ public final class CreateRadialGradient implements OneWayRequest {
     }
 
     /**
+     *
+     * @param outerRadius outerRadius
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -179,6 +189,8 @@ public final class CreateRadialGradient implements OneWayRequest {
     }
 
     /**
+     *
+     * @param stops 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -191,6 +203,8 @@ public final class CreateRadialGradient implements OneWayRequest {
     }
 
     /**
+     *
+     * @param colors 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

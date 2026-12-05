@@ -65,7 +65,11 @@ public class BinaryInputArchive implements InputArchive {
             nelems--;
         }
     }
-    /** Creates a new instance of BinaryInputArchive */
+    /**
+     * Creates a new instance of BinaryInputArchive
+     *
+     * @param in 参数
+     */
     public BinaryInputArchive(DataInput in) {
         this.in = in;
     }

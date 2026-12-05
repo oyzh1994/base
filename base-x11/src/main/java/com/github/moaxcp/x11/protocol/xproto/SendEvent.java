@@ -58,6 +58,7 @@ public final class SendEvent implements OneWayRequest {
   /**
    * 判断是否为事件MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isEventMaskEnabled(EventMask... maskEnums) {
@@ -100,6 +101,7 @@ public final class SendEvent implements OneWayRequest {
     /**
      * 判断是否为事件MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isEventMaskEnabled(EventMask... maskEnums) {
@@ -117,6 +119,7 @@ public final class SendEvent implements OneWayRequest {
     /**
      * 获取事件MaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SendEvent.SendEventBuilder eventMaskEnable(EventMask... maskEnums) {
@@ -129,6 +132,7 @@ public final class SendEvent implements OneWayRequest {
     /**
      * 获取事件MaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SendEvent.SendEventBuilder eventMaskDisable(EventMask... maskEnums) {
@@ -155,6 +159,8 @@ public final class SendEvent implements OneWayRequest {
     }
 
     /**
+     *
+     * @param propagate 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -164,6 +170,8 @@ public final class SendEvent implements OneWayRequest {
     }
 
     /**
+     *
+     * @param destination 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -173,6 +181,8 @@ public final class SendEvent implements OneWayRequest {
     }
 
     /**
+     *
+     * @param eventMask 事件Mask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -182,6 +192,8 @@ public final class SendEvent implements OneWayRequest {
     }
 
     /**
+     *
+     * @param event 事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

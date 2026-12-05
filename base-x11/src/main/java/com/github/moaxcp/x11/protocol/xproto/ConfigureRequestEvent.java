@@ -91,6 +91,7 @@ public final class ConfigureRequestEvent implements XEvent {
   /**
    * 判断是否为值MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isValueMaskEnabled(ConfigWindow... maskEnums) {
@@ -184,6 +185,7 @@ public final class ConfigureRequestEvent implements XEvent {
     /**
      * 判断是否为值MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isValueMaskEnabled(ConfigWindow... maskEnums) {
@@ -201,6 +203,7 @@ public final class ConfigureRequestEvent implements XEvent {
     /**
      * 获取值MaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     private ConfigureRequestEvent.ConfigureRequestEventBuilder valueMaskEnable(ConfigWindow... maskEnums) {
@@ -213,6 +216,7 @@ public final class ConfigureRequestEvent implements XEvent {
     /**
      * 获取值MaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     private ConfigureRequestEvent.ConfigureRequestEventBuilder valueMaskDisable(ConfigWindow... maskEnums) {
@@ -239,6 +243,8 @@ public final class ConfigureRequestEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -248,6 +254,8 @@ public final class ConfigureRequestEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -257,6 +265,8 @@ public final class ConfigureRequestEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -266,6 +276,8 @@ public final class ConfigureRequestEvent implements XEvent {
     }
 
     /**
+     *
+     * @param parent 父级
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -275,6 +287,8 @@ public final class ConfigureRequestEvent implements XEvent {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -284,6 +298,8 @@ public final class ConfigureRequestEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sibling 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -293,6 +309,8 @@ public final class ConfigureRequestEvent implements XEvent {
     }
 
     /**
+     *
+     * @param x 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -302,6 +320,8 @@ public final class ConfigureRequestEvent implements XEvent {
     }
 
     /**
+     *
+     * @param y 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -311,6 +331,8 @@ public final class ConfigureRequestEvent implements XEvent {
     }
 
     /**
+     *
+     * @param width 宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -320,6 +342,8 @@ public final class ConfigureRequestEvent implements XEvent {
     }
 
     /**
+     *
+     * @param height 高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -329,6 +353,8 @@ public final class ConfigureRequestEvent implements XEvent {
     }
 
     /**
+     *
+     * @param borderWidth border宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -94,6 +94,8 @@ public final class SetFontPath implements OneWayRequest {
     }
 
     /**
+     *
+     * @param font 字体
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

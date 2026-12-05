@@ -78,6 +78,7 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
   /**
    * 判断是否为ChangeEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isChangeEnabled(PerClientFlag... maskEnums) {
@@ -95,6 +96,7 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
   /**
    * 判断是否为值Enabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isValueEnabled(PerClientFlag... maskEnums) {
@@ -112,6 +114,7 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
   /**
    * 判断是否为CtrlsToChangeEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isCtrlsToChangeEnabled(BoolCtrl... maskEnums) {
@@ -129,6 +132,7 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
   /**
    * 判断是否为AutoCtrlsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAutoCtrlsEnabled(BoolCtrl... maskEnums) {
@@ -146,6 +150,7 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
   /**
    * 判断是否为AutoCtrls值列表Enabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isAutoCtrlsValuesEnabled(BoolCtrl... maskEnums) {
@@ -192,6 +197,7 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     /**
      * 判断是否为ChangeEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isChangeEnabled(PerClientFlag... maskEnums) {
@@ -209,6 +215,7 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     /**
      * 获取changeEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public PerClientFlags.PerClientFlagsBuilder changeEnable(PerClientFlag... maskEnums) {
@@ -221,6 +228,7 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     /**
      * 获取changeDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public PerClientFlags.PerClientFlagsBuilder changeDisable(PerClientFlag... maskEnums) {
@@ -233,6 +241,7 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     /**
      * 判断是否为值Enabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isValueEnabled(PerClientFlag... maskEnums) {
@@ -250,6 +259,7 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     /**
      * 获取值Enable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public PerClientFlags.PerClientFlagsBuilder valueEnable(PerClientFlag... maskEnums) {
@@ -262,6 +272,7 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     /**
      * 获取值Disable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public PerClientFlags.PerClientFlagsBuilder valueDisable(PerClientFlag... maskEnums) {
@@ -274,6 +285,7 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     /**
      * 判断是否为CtrlsToChangeEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isCtrlsToChangeEnabled(BoolCtrl... maskEnums) {
@@ -291,6 +303,7 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     /**
      * 将ctrls转换为ChangeEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public PerClientFlags.PerClientFlagsBuilder ctrlsToChangeEnable(BoolCtrl... maskEnums) {
@@ -303,6 +316,7 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     /**
      * 将ctrls转换为ChangeDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public PerClientFlags.PerClientFlagsBuilder ctrlsToChangeDisable(BoolCtrl... maskEnums) {
@@ -315,6 +329,7 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     /**
      * 判断是否为AutoCtrlsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAutoCtrlsEnabled(BoolCtrl... maskEnums) {
@@ -332,6 +347,7 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     /**
      * 获取autoCtrlsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public PerClientFlags.PerClientFlagsBuilder autoCtrlsEnable(BoolCtrl... maskEnums) {
@@ -344,6 +360,7 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     /**
      * 获取autoCtrlsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public PerClientFlags.PerClientFlagsBuilder autoCtrlsDisable(BoolCtrl... maskEnums) {
@@ -356,6 +373,7 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     /**
      * 判断是否为AutoCtrls值列表Enabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isAutoCtrlsValuesEnabled(BoolCtrl... maskEnums) {
@@ -373,6 +391,7 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     /**
      * 获取autoCtrls值列表Enable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public PerClientFlags.PerClientFlagsBuilder autoCtrlsValuesEnable(BoolCtrl... maskEnums) {
@@ -385,6 +404,7 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     /**
      * 获取autoCtrls值列表Disable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public PerClientFlags.PerClientFlagsBuilder autoCtrlsValuesDisable(BoolCtrl... maskEnums) {
@@ -411,6 +431,8 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     }
 
     /**
+     *
+     * @param deviceSpec deviceSpec
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -420,6 +442,8 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     }
 
     /**
+     *
+     * @param change 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -429,6 +453,8 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     }
 
     /**
+     *
+     * @param value 值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -438,6 +464,8 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     }
 
     /**
+     *
+     * @param ctrlsToChange ctrlsToChange
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -447,6 +475,8 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     }
 
     /**
+     *
+     * @param autoCtrls autoCtrls
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -456,6 +486,8 @@ public final class PerClientFlags implements TwoWayRequest<PerClientFlagsReply> 
     }
 
     /**
+     *
+     * @param autoCtrlsValues autoCtrls值列表
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

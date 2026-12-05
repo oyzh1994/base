@@ -89,6 +89,8 @@ public final class GetProviders implements TwoWayRequest<GetProvidersReply> {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

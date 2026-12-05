@@ -89,6 +89,8 @@ public final class GetOutputPrimary implements TwoWayRequest<GetOutputPrimaryRep
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

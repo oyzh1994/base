@@ -11,6 +11,8 @@ public final class Nonce {
     /**
      * Direction flag: false = client to server, true = server to client.
      * Stored as high bit of the nonce.
+     *
+     * @param nonce 参数
      */
     public static boolean directionServerToClient(byte[] nonce) {
         if (nonce == null || nonce.length < NONCE_BYTES) {
@@ -44,6 +46,8 @@ public final class Nonce {
 
     /**
      * Extract 63-bit sequence number from nonce bytes.
+     *
+     * @param nonce 参数
      */
     public static long getSequence(byte[] nonce) {
         if (nonce == null || nonce.length < NONCE_BYTES) {

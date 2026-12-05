@@ -95,6 +95,7 @@ public final class ButtonReleaseEvent implements XEvent {
   /**
    * 判断是否为状态Enabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isStateEnabled(KeyButMask... maskEnums) {
@@ -157,6 +158,7 @@ public final class ButtonReleaseEvent implements XEvent {
     /**
      * 判断是否为状态Enabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isStateEnabled(KeyButMask... maskEnums) {
@@ -174,6 +176,7 @@ public final class ButtonReleaseEvent implements XEvent {
     /**
      * 获取状态Enable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ButtonReleaseEvent.ButtonReleaseEventBuilder stateEnable(KeyButMask... maskEnums) {
@@ -186,6 +189,7 @@ public final class ButtonReleaseEvent implements XEvent {
     /**
      * 获取状态Disable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ButtonReleaseEvent.ButtonReleaseEventBuilder stateDisable(KeyButMask... maskEnums) {
@@ -212,6 +216,8 @@ public final class ButtonReleaseEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -221,6 +227,8 @@ public final class ButtonReleaseEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -230,6 +238,8 @@ public final class ButtonReleaseEvent implements XEvent {
     }
 
     /**
+     *
+     * @param detail 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -239,6 +249,8 @@ public final class ButtonReleaseEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -248,6 +260,8 @@ public final class ButtonReleaseEvent implements XEvent {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -257,6 +271,8 @@ public final class ButtonReleaseEvent implements XEvent {
     }
 
     /**
+     *
+     * @param root 根
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -266,6 +282,8 @@ public final class ButtonReleaseEvent implements XEvent {
     }
 
     /**
+     *
+     * @param event 事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -275,6 +293,8 @@ public final class ButtonReleaseEvent implements XEvent {
     }
 
     /**
+     *
+     * @param child 子级
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -284,6 +304,8 @@ public final class ButtonReleaseEvent implements XEvent {
     }
 
     /**
+     *
+     * @param rootX 根X
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -293,6 +315,8 @@ public final class ButtonReleaseEvent implements XEvent {
     }
 
     /**
+     *
+     * @param rootY 根Y
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -302,6 +326,8 @@ public final class ButtonReleaseEvent implements XEvent {
     }
 
     /**
+     *
+     * @param eventX 事件X
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -311,6 +337,8 @@ public final class ButtonReleaseEvent implements XEvent {
     }
 
     /**
+     *
+     * @param eventY 事件Y
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -320,6 +348,8 @@ public final class ButtonReleaseEvent implements XEvent {
     }
 
     /**
+     *
+     * @param state 状态
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -329,6 +359,8 @@ public final class ButtonReleaseEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sameScreen sameScreen
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

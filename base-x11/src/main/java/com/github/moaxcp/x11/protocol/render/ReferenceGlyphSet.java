@@ -85,6 +85,8 @@ public final class ReferenceGlyphSet implements OneWayRequest {
     }
 
     /**
+     *
+     * @param gsid 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -94,6 +96,8 @@ public final class ReferenceGlyphSet implements OneWayRequest {
     }
 
     /**
+     *
+     * @param existing 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

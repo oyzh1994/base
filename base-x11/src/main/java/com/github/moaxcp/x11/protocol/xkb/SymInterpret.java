@@ -52,6 +52,7 @@ public final class SymInterpret implements XStruct {
   /**
    * 判断是否为ModsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isModsEnabled(ModMask... maskEnums) {
@@ -69,6 +70,7 @@ public final class SymInterpret implements XStruct {
   /**
    * 判断是否为VirtualModEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isVirtualModEnabled(VModsLow... maskEnums) {
@@ -115,6 +117,7 @@ public final class SymInterpret implements XStruct {
     /**
      * 判断是否为ModsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isModsEnabled(ModMask... maskEnums) {
@@ -132,6 +135,7 @@ public final class SymInterpret implements XStruct {
     /**
      * 获取modsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SymInterpret.SymInterpretBuilder modsEnable(ModMask... maskEnums) {
@@ -144,6 +148,7 @@ public final class SymInterpret implements XStruct {
     /**
      * 获取modsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SymInterpret.SymInterpretBuilder modsDisable(ModMask... maskEnums) {
@@ -156,6 +161,7 @@ public final class SymInterpret implements XStruct {
     /**
      * 判断是否为VirtualModEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isVirtualModEnabled(VModsLow... maskEnums) {
@@ -173,6 +179,7 @@ public final class SymInterpret implements XStruct {
     /**
      * 获取virtualModEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SymInterpret.SymInterpretBuilder virtualModEnable(VModsLow... maskEnums) {
@@ -185,6 +192,7 @@ public final class SymInterpret implements XStruct {
     /**
      * 获取virtualModDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SymInterpret.SymInterpretBuilder virtualModDisable(VModsLow... maskEnums) {
@@ -211,6 +219,8 @@ public final class SymInterpret implements XStruct {
     }
 
     /**
+     *
+     * @param sym 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -220,6 +230,8 @@ public final class SymInterpret implements XStruct {
     }
 
     /**
+     *
+     * @param mods 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -229,6 +241,8 @@ public final class SymInterpret implements XStruct {
     }
 
     /**
+     *
+     * @param match 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -238,6 +252,8 @@ public final class SymInterpret implements XStruct {
     }
 
     /**
+     *
+     * @param virtualMod virtualMod
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -247,6 +263,8 @@ public final class SymInterpret implements XStruct {
     }
 
     /**
+     *
+     * @param flags 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -256,6 +274,8 @@ public final class SymInterpret implements XStruct {
     }
 
     /**
+     *
+     * @param action 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

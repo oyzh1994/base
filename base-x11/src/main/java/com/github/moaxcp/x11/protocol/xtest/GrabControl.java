@@ -81,6 +81,8 @@ public final class GrabControl implements OneWayRequest {
     }
 
     /**
+     *
+     * @param impervious 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

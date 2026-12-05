@@ -83,6 +83,8 @@ public final class GetModifierMappingReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -92,6 +94,8 @@ public final class GetModifierMappingReply implements XReply {
     }
 
     /**
+     *
+     * @param keycodes 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

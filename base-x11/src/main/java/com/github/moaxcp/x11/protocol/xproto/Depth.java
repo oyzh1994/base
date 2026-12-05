@@ -85,6 +85,8 @@ public final class Depth implements XStruct {
     }
 
     /**
+     *
+     * @param depth 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -94,6 +96,8 @@ public final class Depth implements XStruct {
     }
 
     /**
+     *
+     * @param visuals 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

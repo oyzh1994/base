@@ -225,6 +225,7 @@ public class ZooKeeperSaslClient {
     }
 
     /**
+     *
      * @return informational message indicating the current configuration status.
      */
     public String getConfigStatus() {

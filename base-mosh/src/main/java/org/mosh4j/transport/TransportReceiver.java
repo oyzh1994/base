@@ -19,6 +19,7 @@ public class TransportReceiver {
     private final Consumer<byte[]> onNewState;
 
     /**
+     *
      * @param applyDiff  (baseState, diff) -> newState; baseState may be null for old_num 0
      * @param onNewState called when we have a new latest state
      */
@@ -32,6 +33,8 @@ public class TransportReceiver {
 
     /**
      * Process an incoming Instruction. Returns the ack_num we should send back (latest state we have).
+     *
+     * @param instruction 参数
      */
     public long receive(Transportinstruction.Instruction instruction) {
         long oldNum = instruction.hasOldNum() ? instruction.getOldNum() : 0;

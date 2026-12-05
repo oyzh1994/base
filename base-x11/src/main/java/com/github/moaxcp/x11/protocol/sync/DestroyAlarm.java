@@ -79,6 +79,8 @@ public final class DestroyAlarm implements OneWayRequest {
     }
 
     /**
+     *
+     * @param alarm 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -116,6 +116,8 @@ public final class CreateLinearGradient implements OneWayRequest {
     }
 
     /**
+     *
+     * @param picture 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -125,6 +127,8 @@ public final class CreateLinearGradient implements OneWayRequest {
     }
 
     /**
+     *
+     * @param p1 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -137,6 +141,8 @@ public final class CreateLinearGradient implements OneWayRequest {
     }
 
     /**
+     *
+     * @param p2 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -149,6 +155,8 @@ public final class CreateLinearGradient implements OneWayRequest {
     }
 
     /**
+     *
+     * @param stops 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -161,6 +169,8 @@ public final class CreateLinearGradient implements OneWayRequest {
     }
 
     /**
+     *
+     * @param colors 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

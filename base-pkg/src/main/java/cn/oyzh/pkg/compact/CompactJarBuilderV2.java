@@ -144,6 +144,11 @@ public final class CompactJarBuilderV2 {
 
     /**
      * 校验输入文件和压缩参数，避免输出文件覆盖输入文件。
+     *
+     * @param executableJar executableJar
+     * @param applicationJar applicationJar
+     * @param outputJar 输出Jar
+     * @param level 级别
      */
     private static void validateArguments(Path executableJar, Path applicationJar, Path outputJar, int level) throws IOException {
         if (level < Zstd.minCompressionLevel() || level > Zstd.maxCompressionLevel()) {
@@ -173,6 +178,11 @@ public final class CompactJarBuilderV2 {
      * <p>
      * 每个流都包含完整 ZIP 条目和依赖索引。原始块生成和 Zstd 压缩均并行执行，
      * 启动阶段也可并行解压，从而缩短打包和首次缓存创建时间。
+     *
+     * @param executableJar executableJar
+     * @param applicationJar applicationJar
+     * @param payload 负载
+     * @param level 级别
      */
     private static PayloadInfo writePayload(Path executableJar, Path applicationJar, Path payload, int level) throws Exception {
         List<String> dependencies = readDependencyNames(executableJar);
@@ -217,6 +227,8 @@ public final class CompactJarBuilderV2 {
      * <p>
      * 依赖列表来自 classpath 索引，连续切分可保持类路径相邻依赖位于同一 Zstd 字典中。
      * 实测比按文件大小切分略好，同时三个块通常也足够均衡。
+     *
+     * @param dependencies 参数
      */
     private static List<List<String>> splitDependencies(List<String> dependencies) {
         if (dependencies.size() <= 1) {
@@ -231,6 +243,11 @@ public final class CompactJarBuilderV2 {
      * <p>
      * 每个块都是自包含的 Zstd Frame，并启用内容校验；启动器只按 Manifest 长度切块，
      * 因此不会为了定位下一帧而扫描或整段缓存 payload。
+     *
+     * @param rawChunk raw数据块
+     * @param directory 目录
+     * @param level 级别
+     * @param windowLog 窗口日志
      */
     private static Path compressChunk(Path rawChunk, Path directory, int level, int windowLog) throws Exception {
         Path compressedChunk = Files.createTempFile(directory, "compact-zstd-", ".zst");
@@ -263,6 +280,10 @@ public final class CompactJarBuilderV2 {
 
     /**
      * 创建应用 JAR 的原始 ZIP 块；每次任务使用独立 JarFile，允许与依赖块并行读取。
+     *
+     * @param applicationJar applicationJar
+     * @param directory 目录
+     * @param index 索引
      */
     private static Path createApplicationChunk(Path applicationJar, Path directory, byte[] index) throws Exception {
         Path rawChunk = Files.createTempFile(directory, "compact-raw-", ".zip");
@@ -279,6 +300,12 @@ public final class CompactJarBuilderV2 {
 
     /**
      * 创建一组依赖 JAR 的原始 ZIP 块；每次任务使用独立 JarFile，保证并发读取互不干扰。
+     *
+     * @param executableJar executableJar
+     * @param directory 目录
+     * @param index 索引
+     * @param dependencies 参数
+     * @param dependencyGroup dependency组
      */
     private static Path createDependencyChunk(Path executableJar, Path directory, byte[] index,
                                               List<String> dependencies, List<String> dependencyGroup) throws Exception {
@@ -314,6 +341,8 @@ public final class CompactJarBuilderV2 {
      * {@code compact.jar.zstd.window.log} 控制搜索窗口，默认 24（16 MiB）；
      * {@code compact.jar.zstd.compress.threads} 控制块级并发，默认 2。
      * Zstd 主要使用本机内存，较小窗口和受控并发可以降低长驻 JVM 打包时的 RSS 峰值。
+     *
+     * @param taskCount 任务数量
      */
     private static CompressionConfig createCompressionConfig(int taskCount) {
         int defaultWindowLog = RuntimeUtil.processorCount() >= 16 ? 25 : DEFAULT_ZSTD_WINDOW_LOG;
@@ -337,6 +366,11 @@ public final class CompactJarBuilderV2 {
 
     /**
      * 读取并校验整数系统属性；值非法时立即失败，避免静默使用与调用方预期不同的配置。
+     *
+     * @param name 名称
+     * @param defaultValue 默认值值
+     * @param minimum 参数
+     * @param maximum 参数
      */
     private static int readIntProperty(String name, int defaultValue, int minimum, int maximum) {
         String value = System.getProperty(name);
@@ -371,6 +405,10 @@ public final class CompactJarBuilderV2 {
      * 这里使用 {@link ThreadUtil#newThread(Runnable)} 创建一次性工作线程，
      * 不使用其共享缓存线程池，避免打包命令结束后因空闲线程等待而延迟退出。
      * 工作线程从同一任务队列取任务，因此压缩并发不会随着块数量无限增长。
+     *
+     * @param <T> 泛型类型
+     * @param tasks 参数
+     * @param maxParallelism 最大值Parallelism
      */
     private static <T> List<T> invokeParallel(List<Callable<T>> tasks, int maxParallelism) throws Exception {
         if (maxParallelism < MIN_PARALLELISM || maxParallelism > MAX_PARALLELISM) {
@@ -414,6 +452,9 @@ public final class CompactJarBuilderV2 {
 
     /**
      * 并行任务失败时，清理已经成功生成的临时文件，避免异常构建在输出目录留下垃圾。
+     *
+     * @param <T> 泛型类型
+     * @param futures 参数
      */
     private static <T> void deleteSuccessfulPathResults(List<FutureTask<T>> futures) {
         for (FutureTask<T> future : futures) {
@@ -432,6 +473,11 @@ public final class CompactJarBuilderV2 {
 
     /**
      * 展开一个嵌套依赖 JAR，并为条目添加稳定的依赖序号前缀。
+     *
+     * @param output 输出
+     * @param executable 参数
+     * @param dependencyName dependency名称
+     * @param index 索引
      */
     private static void writeDependency(ZipOutputStream output, JarFile executable, String dependencyName, int index) throws IOException {
         JarEntry dependencyEntry = executable.getJarEntry(dependencyName);
@@ -462,6 +508,9 @@ public final class CompactJarBuilderV2 {
 
     /**
      * 展开不包含外部依赖的应用 JAR。
+     *
+     * @param output 输出
+     * @param application 参数
      */
     private static void writeApplication(ZipOutputStream output, JarFile application) throws IOException {
         Enumeration<JarEntry> entries = application.entries();
@@ -477,6 +526,8 @@ public final class CompactJarBuilderV2 {
      * 从 Spring Boot 的 classpath 索引读取依赖顺序。
      * <p>
      * 索引和依赖目录优先读取 Manifest，以兼容不同 Spring Boot 版本或自定义布局。
+     *
+     * @param executableJar executableJar
      */
     private static List<String> readDependencyNames(Path executableJar) throws IOException {
         try (JarFile jarFile = new JarFile(executableJar.toFile())) {
@@ -529,6 +580,9 @@ public final class CompactJarBuilderV2 {
 
     /**
      * 优先使用 Spring Boot 的 Start-Class，也支持应用 JAR Manifest 中的 Main-Class。
+     *
+     * @param executableJar executableJar
+     * @param applicationJar applicationJar
      */
     private static String resolveStartClass(Path executableJar, Path applicationJar) throws IOException {
         try (JarFile executable = new JarFile(executableJar.toFile())) {
@@ -579,6 +633,11 @@ public final class CompactJarBuilderV2 {
 
     /**
      * 以 STORED 方式写入原始条目，把实际压缩交给外层 Zstd 流完成。
+     *
+     * @param output 输出
+     * @param name 名称
+     * @param data 数据
+     * @param time 时间
      */
     private static void writeStoredEntry(ZipOutputStream output, String name, byte[] data, long time) throws IOException {
         try (InputStream input = new java.io.ByteArrayInputStream(data)) {
@@ -589,6 +648,11 @@ public final class CompactJarBuilderV2 {
     /**
      * 以 STORED 方式流式写入条目。优先使用 ZIP 元数据中的长度和 CRC，
      * 未知元数据时先写临时文件，避免把超大条目完整载入堆内存。
+     *
+     * @param output 输出
+     * @param name 名称
+     * @param input 输入
+     * @param sourceEntry 来源条目
      */
     private static void writeStoredEntry(ZipOutputStream output, String name, InputStream input, ZipEntry sourceEntry) throws IOException {
         long size = sourceEntry.getSize();
@@ -730,6 +794,8 @@ public final class CompactJarBuilderV2 {
      * 从当前运行时 ClassPath 自动收集启动器、Zstd Java 类及各平台原生库。
      * <p>
      * 原生库必须与 Java 类一起嵌入，否则压缩 JAR 在未安装 zstd-jni 的环境中无法启动。
+     *
+     * @param output 输出
      */
     private static void addRuntimeClasses(JarOutputStream output) throws Exception {
         addClassSource(output, CompressedJarLauncherV2.class,
@@ -757,6 +823,8 @@ public final class CompactJarBuilderV2 {
 
     /**
      * 判断条目是否属于 zstd-jni 随附的平台原生库。
+     *
+     * @param name 名称
      */
     private static boolean isZstdNativeResource(String name) {
         return name.startsWith("aix/") || name.startsWith("darwin/")
@@ -766,6 +834,10 @@ public final class CompactJarBuilderV2 {
 
     /**
      * 从类所在目录或 JAR 中复制符合条件的 class 文件。
+     *
+     * @param output 输出
+     * @param type 类型
+     * @param filter 参数
      */
     private static void addClassSource(JarOutputStream output, Class<?> type, Predicate<String> filter) throws Exception {
         Path source = codeSourcePath(type);

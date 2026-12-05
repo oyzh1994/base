@@ -97,6 +97,8 @@ public final class CounterError implements XError {
     }
 
     /**
+     *
+     * @param firstErrorOffset first错误偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -106,6 +108,8 @@ public final class CounterError implements XError {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -115,6 +119,8 @@ public final class CounterError implements XError {
     }
 
     /**
+     *
+     * @param badCounter bad计数器
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -124,6 +130,8 @@ public final class CounterError implements XError {
     }
 
     /**
+     *
+     * @param minorOpcode minorOpcode
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -133,6 +141,8 @@ public final class CounterError implements XError {
     }
 
     /**
+     *
+     * @param majorOpcode majorOpcode
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

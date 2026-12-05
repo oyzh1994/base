@@ -85,6 +85,8 @@ public final class NameWindowPixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -94,6 +96,8 @@ public final class NameWindowPixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param pixmap 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

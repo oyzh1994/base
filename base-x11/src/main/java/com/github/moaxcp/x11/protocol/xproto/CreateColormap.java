@@ -117,6 +117,8 @@ public final class CreateColormap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param mid 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -126,6 +128,8 @@ public final class CreateColormap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -135,6 +139,8 @@ public final class CreateColormap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param visual 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

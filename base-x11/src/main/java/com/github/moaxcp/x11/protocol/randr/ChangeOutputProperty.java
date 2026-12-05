@@ -142,6 +142,8 @@ public final class ChangeOutputProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param output 输出
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -151,6 +153,8 @@ public final class ChangeOutputProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param property 属性
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -160,6 +164,8 @@ public final class ChangeOutputProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param type 类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -169,6 +175,8 @@ public final class ChangeOutputProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param format 格式
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -178,6 +186,8 @@ public final class ChangeOutputProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param numUnits 数值Units
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -187,6 +197,8 @@ public final class ChangeOutputProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param data 数据
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

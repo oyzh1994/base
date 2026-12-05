@@ -157,7 +157,7 @@ public class VerGen {
      * Usage: java org.apache.zookeeper.version.util.VerGen maj.min.micro[-qualifier]
      * rev buildDate
      *
-     * @param args
+     * @param args 参数
      *            <ul>
      *            <li>maj - major version number
      *            <li>min - minor version number

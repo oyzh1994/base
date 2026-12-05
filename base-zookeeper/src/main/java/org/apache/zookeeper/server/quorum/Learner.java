@@ -69,6 +69,7 @@ public class Learner {
 
     /**
      * Socket getter
+     *
      * @return
      */
     public Socket getSocket() {
@@ -100,11 +101,11 @@ public class Learner {
     /**
      * validate a session for a client
      *
-     * @param clientId
+     * @param clientId 客户端标识
      *                the client to be revalidated
-     * @param timeout
+     * @param timeout 超时时间
      *                the timeout for which the session is valid
-     * @return
+     * @param cnxn 连接
      * @throws IOException
      */
     void validateSession(ServerCnxn cnxn, long clientId, int timeout)
@@ -130,8 +131,9 @@ public class Learner {
     /**
      * write a packet to the leader
      *
-     * @param pp
+     * @param pp 参数
      *                the proposal packet to be sent to the leader
+     * @param flush 参数
      * @throws IOException
      */
     void writePacket(QuorumPacket pp, boolean flush) throws IOException {
@@ -148,7 +150,7 @@ public class Learner {
     /**
      * read a packet from the leader
      *
-     * @param pp
+     * @param pp 参数
      *                the packet to be instantiated
      * @throws IOException
      */
@@ -168,7 +170,7 @@ public class Learner {
     /**
      * send a request packet to the leader
      *
-     * @param request
+     * @param request 请求
      *                the request from the client
      * @throws IOException
      */
@@ -223,6 +225,10 @@ public class Learner {
     /**
      * Overridable helper method to simply call sock.connect(). This can be
      * overriden in tests to fake connection success/failure for connectToLeader.
+     *
+     * @param sock 参数
+     * @param addr 参数
+     * @param timeout 超时时间
      */
     protected void sockConnect(Socket sock, InetSocketAddress addr, int timeout)
     throws IOException {
@@ -232,6 +238,7 @@ public class Learner {
     /**
      * Establish a connection with the Leader found by findLeader. Retries
      * until either initLimit time has elapsed or 5 tries have happened.
+     *
      * @param addr - the address of the Leader to connect to.
      * @throws IOException - if the socket connection fails on the 5th attempt
      * @throws ConnectException
@@ -290,7 +297,8 @@ public class Learner {
     /**
      * Once connected to the leader, perform the handshake protocol to
      * establish a following / observing connection.
-     * @param pktType
+     *
+     * @param pktType pkt类型
      * @return the zxid the Leader sends for synchronization purposes.
      * @throws IOException
      */
@@ -349,7 +357,8 @@ public class Learner {
 
     /**
      * Finally, synchronize our history with the Leader.
-     * @param newLeaderZxid
+     *
+     * @param newLeaderZxid newLeaderZXID
      * @throws IOException
      * @throws InterruptedException
      */

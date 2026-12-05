@@ -101,6 +101,7 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
   /**
    * 判断是否为ReasonEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isReasonEnabled(XIFeature... maskEnums) {
@@ -118,6 +119,7 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
   /**
    * 判断是否为SupportedEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isSupportedEnabled(XIFeature... maskEnums) {
@@ -135,6 +137,7 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
   /**
    * 判断是否为UnsupportedEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isUnsupportedEnabled(XIFeature... maskEnums) {
@@ -199,6 +202,7 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     /**
      * 判断是否为ReasonEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isReasonEnabled(XIFeature... maskEnums) {
@@ -216,6 +220,7 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     /**
      * 获取reasonEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ExtensionDeviceNotifyEvent.ExtensionDeviceNotifyEventBuilder reasonEnable(XIFeature... maskEnums) {
@@ -228,6 +233,7 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     /**
      * 获取reasonDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ExtensionDeviceNotifyEvent.ExtensionDeviceNotifyEventBuilder reasonDisable(XIFeature... maskEnums) {
@@ -262,6 +268,7 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     /**
      * 判断是否为SupportedEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isSupportedEnabled(XIFeature... maskEnums) {
@@ -279,6 +286,7 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     /**
      * 获取supportedEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ExtensionDeviceNotifyEvent.ExtensionDeviceNotifyEventBuilder supportedEnable(XIFeature... maskEnums) {
@@ -291,6 +299,7 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     /**
      * 获取supportedDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ExtensionDeviceNotifyEvent.ExtensionDeviceNotifyEventBuilder supportedDisable(XIFeature... maskEnums) {
@@ -303,6 +312,7 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     /**
      * 判断是否为UnsupportedEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isUnsupportedEnabled(XIFeature... maskEnums) {
@@ -320,6 +330,7 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     /**
      * 获取unsupportedEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ExtensionDeviceNotifyEvent.ExtensionDeviceNotifyEventBuilder unsupportedEnable(XIFeature... maskEnums) {
@@ -332,6 +343,7 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     /**
      * 获取unsupportedDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ExtensionDeviceNotifyEvent.ExtensionDeviceNotifyEventBuilder unsupportedDisable(XIFeature... maskEnums) {
@@ -358,6 +370,8 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstEventOffset first事件偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -367,6 +381,8 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sentEvent sent事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -376,6 +392,8 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param xkbType xkb类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -385,6 +403,8 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -394,6 +414,8 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param time 时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -403,6 +425,8 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param deviceID device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -412,6 +436,8 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param reason 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -421,6 +447,8 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param ledID led标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -430,6 +458,8 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param ledsDefined ledsDefined
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -439,6 +469,8 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param ledState led状态
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -448,6 +480,8 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param firstButton firstButton
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -457,6 +491,8 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param nButtons nButtons
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -466,6 +502,8 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param supported 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -475,6 +513,8 @@ public final class ExtensionDeviceNotifyEvent implements XEvent {
     }
 
     /**
+     *
+     * @param unsupported 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

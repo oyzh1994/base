@@ -134,6 +134,7 @@ public class JschUtil {
      *
      * @param session 会话
      * @param key 键
+     * @param algorithms 参数
      */
     private static void appendConfig(Session session, String key, String... algorithms) {
         String current = session.getConfig(key);

@@ -89,6 +89,8 @@ public final class QueryAlarm implements TwoWayRequest<QueryAlarmReply> {
     }
 
     /**
+     *
+     * @param alarm 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

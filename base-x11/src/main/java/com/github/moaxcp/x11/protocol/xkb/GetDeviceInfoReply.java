@@ -125,6 +125,7 @@ public final class GetDeviceInfoReply implements XReply {
   /**
    * 判断是否为PresentEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isPresentEnabled(XIFeature... maskEnums) {
@@ -142,6 +143,7 @@ public final class GetDeviceInfoReply implements XReply {
   /**
    * 判断是否为SupportedEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isSupportedEnabled(XIFeature... maskEnums) {
@@ -159,6 +161,7 @@ public final class GetDeviceInfoReply implements XReply {
   /**
    * 判断是否为UnsupportedEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isUnsupportedEnabled(XIFeature... maskEnums) {
@@ -225,6 +228,7 @@ public final class GetDeviceInfoReply implements XReply {
     /**
      * 判断是否为PresentEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isPresentEnabled(XIFeature... maskEnums) {
@@ -242,6 +246,7 @@ public final class GetDeviceInfoReply implements XReply {
     /**
      * 获取presentEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetDeviceInfoReply.GetDeviceInfoReplyBuilder presentEnable(XIFeature... maskEnums) {
@@ -254,6 +259,7 @@ public final class GetDeviceInfoReply implements XReply {
     /**
      * 获取presentDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetDeviceInfoReply.GetDeviceInfoReplyBuilder presentDisable(XIFeature... maskEnums) {
@@ -266,6 +272,7 @@ public final class GetDeviceInfoReply implements XReply {
     /**
      * 判断是否为SupportedEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isSupportedEnabled(XIFeature... maskEnums) {
@@ -283,6 +290,7 @@ public final class GetDeviceInfoReply implements XReply {
     /**
      * 获取supportedEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetDeviceInfoReply.GetDeviceInfoReplyBuilder supportedEnable(XIFeature... maskEnums) {
@@ -295,6 +303,7 @@ public final class GetDeviceInfoReply implements XReply {
     /**
      * 获取supportedDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetDeviceInfoReply.GetDeviceInfoReplyBuilder supportedDisable(XIFeature... maskEnums) {
@@ -307,6 +316,7 @@ public final class GetDeviceInfoReply implements XReply {
     /**
      * 判断是否为UnsupportedEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isUnsupportedEnabled(XIFeature... maskEnums) {
@@ -324,6 +334,7 @@ public final class GetDeviceInfoReply implements XReply {
     /**
      * 获取unsupportedEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetDeviceInfoReply.GetDeviceInfoReplyBuilder unsupportedEnable(XIFeature... maskEnums) {
@@ -336,6 +347,7 @@ public final class GetDeviceInfoReply implements XReply {
     /**
      * 获取unsupportedDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public GetDeviceInfoReply.GetDeviceInfoReplyBuilder unsupportedDisable(XIFeature... maskEnums) {
@@ -362,6 +374,8 @@ public final class GetDeviceInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param deviceID device标识
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -371,6 +385,8 @@ public final class GetDeviceInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -380,6 +396,8 @@ public final class GetDeviceInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param present 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -389,6 +407,8 @@ public final class GetDeviceInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param supported 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -398,6 +418,8 @@ public final class GetDeviceInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param unsupported 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -407,6 +429,8 @@ public final class GetDeviceInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param firstBtnWanted firstBtnWanted
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -416,6 +440,8 @@ public final class GetDeviceInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param nBtnsWanted nBtnsWanted
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -425,6 +451,8 @@ public final class GetDeviceInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param firstBtnRtrn firstBtnRtrn
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -434,6 +462,8 @@ public final class GetDeviceInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param totalBtns 总数Btns
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -443,6 +473,8 @@ public final class GetDeviceInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param hasOwnState hasOwn状态
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -452,6 +484,8 @@ public final class GetDeviceInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param dfltKbdFB dfltKbdFB
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -461,6 +495,8 @@ public final class GetDeviceInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param dfltLedFB dfltLedFB
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -470,6 +506,8 @@ public final class GetDeviceInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param devType dev类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -479,6 +517,8 @@ public final class GetDeviceInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param name 名称
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -491,6 +531,8 @@ public final class GetDeviceInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param btnActions btnActions
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -503,6 +545,8 @@ public final class GetDeviceInfoReply implements XReply {
     }
 
     /**
+     *
+     * @param leds 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

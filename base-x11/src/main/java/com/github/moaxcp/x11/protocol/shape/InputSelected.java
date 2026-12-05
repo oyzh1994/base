@@ -89,6 +89,8 @@ public final class InputSelected implements TwoWayRequest<InputSelectedReply> {
     }
 
     /**
+     *
+     * @param destinationWindow destination窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

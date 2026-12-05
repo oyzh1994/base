@@ -349,6 +349,7 @@ public interface X11Input {
    *
    * @param reader 读取器
    * @param length 长度
+   * @param <T> 泛型类型
    * @return 结果集合
    * @throws IOException 异常
    */

@@ -58,13 +58,13 @@ public class DatadirCleanupManager {
      * Constructor of DatadirCleanupManager. It takes the parameters to schedule
      * the purge task.
      *
-     * @param snapDir
+     * @param snapDir snap目录
      *            snapshot directory
-     * @param dataLogDir
+     * @param dataLogDir 数据日志目录
      *            transaction log directory
-     * @param snapRetainCount
+     * @param snapRetainCount snapRetain数量
      *            number of snapshots to be retained after purge
-     * @param purgeInterval
+     * @param purgeInterval purge间隔
      *            purge interval in hours
      */
     public DatadirCleanupManager(File snapDir, File dataLogDir, int snapRetainCount,

@@ -187,6 +187,7 @@ public final class ChangeWindowAttributes implements OneWayRequest {
   /**
    * 判断是否为值MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isValueMaskEnabled(Cw... maskEnums) {
@@ -204,6 +205,7 @@ public final class ChangeWindowAttributes implements OneWayRequest {
   /**
    * 判断是否为事件MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isEventMaskEnabled(EventMask... maskEnums) {
@@ -221,6 +223,7 @@ public final class ChangeWindowAttributes implements OneWayRequest {
   /**
    * 判断是否为DoNotPropogateMaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isDoNotPropogateMaskEnabled(EventMask... maskEnums) {
@@ -300,6 +303,7 @@ public final class ChangeWindowAttributes implements OneWayRequest {
     /**
      * 判断是否为值MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isValueMaskEnabled(Cw... maskEnums) {
@@ -317,6 +321,7 @@ public final class ChangeWindowAttributes implements OneWayRequest {
     /**
      * 获取值MaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     private ChangeWindowAttributes.ChangeWindowAttributesBuilder valueMaskEnable(Cw... maskEnums) {
@@ -329,6 +334,7 @@ public final class ChangeWindowAttributes implements OneWayRequest {
     /**
      * 获取值MaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     private ChangeWindowAttributes.ChangeWindowAttributesBuilder valueMaskDisable(Cw... maskEnums) {
@@ -521,6 +527,7 @@ public final class ChangeWindowAttributes implements OneWayRequest {
     /**
      * 判断是否为事件MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isEventMaskEnabled(EventMask... maskEnums) {
@@ -538,6 +545,7 @@ public final class ChangeWindowAttributes implements OneWayRequest {
     /**
      * 获取事件MaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder eventMaskEnable(EventMask... maskEnums) {
@@ -550,6 +558,7 @@ public final class ChangeWindowAttributes implements OneWayRequest {
     /**
      * 获取事件MaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder eventMaskDisable(EventMask... maskEnums) {
@@ -574,6 +583,7 @@ public final class ChangeWindowAttributes implements OneWayRequest {
     /**
      * 判断是否为DoNotPropogateMaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isDoNotPropogateMaskEnabled(EventMask... maskEnums) {
@@ -591,6 +601,7 @@ public final class ChangeWindowAttributes implements OneWayRequest {
     /**
      * 执行NotPropogateMaskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder doNotPropogateMaskEnable(EventMask... maskEnums) {
@@ -603,6 +614,7 @@ public final class ChangeWindowAttributes implements OneWayRequest {
     /**
      * 执行NotPropogateMaskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ChangeWindowAttributes.ChangeWindowAttributesBuilder doNotPropogateMaskDisable(EventMask... maskEnums) {
@@ -653,6 +665,8 @@ public final class ChangeWindowAttributes implements OneWayRequest {
     }
 
     /**
+     *
+     * @param window 窗口
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

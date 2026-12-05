@@ -119,6 +119,8 @@ public final class ChangeProviderProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param provider 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -128,6 +130,8 @@ public final class ChangeProviderProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param property 属性
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -137,6 +141,8 @@ public final class ChangeProviderProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param type 类型
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -146,6 +152,8 @@ public final class ChangeProviderProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param format 格式
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -155,6 +163,8 @@ public final class ChangeProviderProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param mode 模式
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -164,6 +174,8 @@ public final class ChangeProviderProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param numItems 数值Items
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -173,6 +185,8 @@ public final class ChangeProviderProperty implements OneWayRequest {
     }
 
     /**
+     *
+     * @param data 数据
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

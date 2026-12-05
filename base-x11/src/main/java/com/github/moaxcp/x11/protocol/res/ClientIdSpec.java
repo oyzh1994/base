@@ -35,6 +35,7 @@ public final class ClientIdSpec implements XStruct {
   /**
    * 判断是否为MaskEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isMaskEnabled(ClientIdMask... maskEnums) {
@@ -73,6 +74,7 @@ public final class ClientIdSpec implements XStruct {
     /**
      * 判断是否为MaskEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isMaskEnabled(ClientIdMask... maskEnums) {
@@ -90,6 +92,7 @@ public final class ClientIdSpec implements XStruct {
     /**
      * 获取maskEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ClientIdSpec.ClientIdSpecBuilder maskEnable(ClientIdMask... maskEnums) {
@@ -102,6 +105,7 @@ public final class ClientIdSpec implements XStruct {
     /**
      * 获取maskDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public ClientIdSpec.ClientIdSpecBuilder maskDisable(ClientIdMask... maskEnums) {
@@ -128,6 +132,8 @@ public final class ClientIdSpec implements XStruct {
     }
 
     /**
+     *
+     * @param client 客户端
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -137,6 +143,8 @@ public final class ClientIdSpec implements XStruct {
     }
 
     /**
+     *
+     * @param mask 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

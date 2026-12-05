@@ -48,7 +48,9 @@ public class JFile {
         mRecords = recList;
     }
     
-    /** Strip the other pathname components and return the basename */
+    /**
+     * Strip the other pathname components and return the basename
+     */
     String getName() {
         int idx = mName.lastIndexOf('/');
         return (idx > 0) ? mName.substring(idx) : mName; 
@@ -56,7 +58,9 @@ public class JFile {
     
     /** Generate record code in given language. Language should be all
      *  lowercase.
-     * @param outputDirectory 
+     *
+     * @param outputDirectory 输出目录
+     * @param language 语言
      */
     public void genCode(String language, File outputDirectory)
         throws IOException

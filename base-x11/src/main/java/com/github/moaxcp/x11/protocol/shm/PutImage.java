@@ -165,6 +165,8 @@ public final class PutImage implements OneWayRequest {
     }
 
     /**
+     *
+     * @param drawable 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -174,6 +176,8 @@ public final class PutImage implements OneWayRequest {
     }
 
     /**
+     *
+     * @param gc 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -183,6 +187,8 @@ public final class PutImage implements OneWayRequest {
     }
 
     /**
+     *
+     * @param totalWidth 总数宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -192,6 +198,8 @@ public final class PutImage implements OneWayRequest {
     }
 
     /**
+     *
+     * @param totalHeight 总数高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -201,6 +209,8 @@ public final class PutImage implements OneWayRequest {
     }
 
     /**
+     *
+     * @param srcX srcX
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -210,6 +220,8 @@ public final class PutImage implements OneWayRequest {
     }
 
     /**
+     *
+     * @param srcY srcY
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -219,6 +231,8 @@ public final class PutImage implements OneWayRequest {
     }
 
     /**
+     *
+     * @param srcWidth src宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -228,6 +242,8 @@ public final class PutImage implements OneWayRequest {
     }
 
     /**
+     *
+     * @param srcHeight src高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -237,6 +253,8 @@ public final class PutImage implements OneWayRequest {
     }
 
     /**
+     *
+     * @param dstX dstX
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -246,6 +264,8 @@ public final class PutImage implements OneWayRequest {
     }
 
     /**
+     *
+     * @param dstY dstY
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -255,6 +275,8 @@ public final class PutImage implements OneWayRequest {
     }
 
     /**
+     *
+     * @param depth 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -264,6 +286,8 @@ public final class PutImage implements OneWayRequest {
     }
 
     /**
+     *
+     * @param format 格式
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -273,6 +297,8 @@ public final class PutImage implements OneWayRequest {
     }
 
     /**
+     *
+     * @param sendEvent send事件
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -282,6 +308,8 @@ public final class PutImage implements OneWayRequest {
     }
 
     /**
+     *
+     * @param shmseg 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -291,6 +319,8 @@ public final class PutImage implements OneWayRequest {
     }
 
     /**
+     *
+     * @param offset 偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

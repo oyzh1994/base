@@ -91,6 +91,8 @@ public final class FreeGlyphs implements OneWayRequest {
     }
 
     /**
+     *
+     * @param glyphset 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -100,6 +102,8 @@ public final class FreeGlyphs implements OneWayRequest {
     }
 
     /**
+     *
+     * @param glyphs 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

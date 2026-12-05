@@ -106,6 +106,8 @@ public final class Directformat implements XStruct {
     }
 
     /**
+     *
+     * @param redShift redShift
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -115,6 +117,8 @@ public final class Directformat implements XStruct {
     }
 
     /**
+     *
+     * @param redMask redMask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -124,6 +128,8 @@ public final class Directformat implements XStruct {
     }
 
     /**
+     *
+     * @param greenShift greenShift
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -133,6 +139,8 @@ public final class Directformat implements XStruct {
     }
 
     /**
+     *
+     * @param greenMask greenMask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -142,6 +150,8 @@ public final class Directformat implements XStruct {
     }
 
     /**
+     *
+     * @param blueShift blueShift
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -151,6 +161,8 @@ public final class Directformat implements XStruct {
     }
 
     /**
+     *
+     * @param blueMask blueMask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -160,6 +172,8 @@ public final class Directformat implements XStruct {
     }
 
     /**
+     *
+     * @param alphaShift alphaShift
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -169,6 +183,8 @@ public final class Directformat implements XStruct {
     }
 
     /**
+     *
+     * @param alphaMask alphaMask
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

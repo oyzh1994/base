@@ -89,6 +89,8 @@ public final class GetTimeoutsReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -98,6 +100,8 @@ public final class GetTimeoutsReply implements XReply {
     }
 
     /**
+     *
+     * @param standbyTimeout standby超时时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -107,6 +111,8 @@ public final class GetTimeoutsReply implements XReply {
     }
 
     /**
+     *
+     * @param suspendTimeout suspend超时时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -116,6 +122,8 @@ public final class GetTimeoutsReply implements XReply {
     }
 
     /**
+     *
+     * @param offTimeout off超时时间
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

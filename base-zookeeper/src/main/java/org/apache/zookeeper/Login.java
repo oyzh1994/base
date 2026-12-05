@@ -82,14 +82,14 @@ public class Login {
      * LoginThread constructor. The constructor starts the thread used to
      * periodically re-login to the Kerberos Ticket Granting Server.
      *
-     * @param loginContextName
+     * @param loginContextName login上下文名称
      *            name of section in JAAS file that will be use to login. Passed
      *            as first param to javax.security.auth.login.LoginContext().
      *
-     * @param callbackHandler
+     * @param callbackHandler 回调处理器
      *            Passed as second param to
      *            javax.security.auth.login.LoginContext().
-     * @param zkConfig
+     * @param zkConfig zk配置
      *            client or server configurations
      * @throws LoginException
      *             Thrown if authentication fails.
@@ -395,6 +395,7 @@ public class Login {
 
     /**
      * Returns login object
+     *
      * @return login
      */
     private LoginContext getLogin() {
@@ -403,7 +404,8 @@ public class Login {
 
     /**
      * Set the login object
-     * @param login
+     *
+     * @param login 参数
      */
     private void setLogin(LoginContext login) {
         this.login = login;
@@ -411,6 +413,7 @@ public class Login {
 
     /**
      * Set the last login time.
+     *
      * @param time the number of milliseconds since the beginning of time
      */
     private void setLastLogin(long time) {
@@ -419,6 +422,7 @@ public class Login {
 
     /**
      * Get the time of the last login.
+     *
      * @return the number of milliseconds since the beginning of time.
      */
     private long getLastLogin() {

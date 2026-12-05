@@ -149,6 +149,7 @@ public class CollectionUtil {
      *
      * @param originalList 原始集合
      * @param n            份数
+     * @param <T> 泛型类型
      */
     public static <T> List<List<T>> splitIntoParts(List<T> originalList, int n) {
         if (originalList == null || originalList.isEmpty()) {
@@ -181,6 +182,7 @@ public class CollectionUtil {
      *
      * @param originalList 原始集合
      * @param size         大小
+     * @param <T> 泛型类型
      */
     public static <T> List<List<T>> splitBySize(List<T> originalList, int size) {
         if (originalList == null || originalList.isEmpty()) {

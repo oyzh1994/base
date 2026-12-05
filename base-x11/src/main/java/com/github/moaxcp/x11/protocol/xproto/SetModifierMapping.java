@@ -92,6 +92,8 @@ public final class SetModifierMapping implements TwoWayRequest<SetModifierMappin
     }
 
     /**
+     *
+     * @param keycodes 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

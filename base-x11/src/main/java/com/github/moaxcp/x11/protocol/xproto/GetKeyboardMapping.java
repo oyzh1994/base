@@ -97,6 +97,8 @@ public final class GetKeyboardMapping implements TwoWayRequest<GetKeyboardMappin
     }
 
     /**
+     *
+     * @param firstKeycode firstKeycode
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -106,6 +108,8 @@ public final class GetKeyboardMapping implements TwoWayRequest<GetKeyboardMappin
     }
 
     /**
+     *
+     * @param count 数量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

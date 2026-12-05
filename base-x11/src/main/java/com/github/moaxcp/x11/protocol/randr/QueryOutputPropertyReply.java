@@ -101,6 +101,8 @@ public final class QueryOutputPropertyReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -110,6 +112,8 @@ public final class QueryOutputPropertyReply implements XReply {
     }
 
     /**
+     *
+     * @param pending 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -119,6 +123,8 @@ public final class QueryOutputPropertyReply implements XReply {
     }
 
     /**
+     *
+     * @param range 范围
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -128,6 +134,8 @@ public final class QueryOutputPropertyReply implements XReply {
     }
 
     /**
+     *
+     * @param immutable 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -137,6 +145,8 @@ public final class QueryOutputPropertyReply implements XReply {
     }
 
     /**
+     *
+     * @param validValues valid值列表
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

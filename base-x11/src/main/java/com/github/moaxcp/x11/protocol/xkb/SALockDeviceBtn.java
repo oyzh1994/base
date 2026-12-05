@@ -47,6 +47,7 @@ public final class SALockDeviceBtn implements ActionUnion, XStruct {
   /**
    * 判断是否为FlagsEnabled
    *
+   * @param maskEnums maskEnums
    * @return 是否满足条件
    */
   public boolean isFlagsEnabled(LockDeviceFlags... maskEnums) {
@@ -111,6 +112,7 @@ public final class SALockDeviceBtn implements ActionUnion, XStruct {
     /**
      * 判断是否为FlagsEnabled
      *
+     * @param maskEnums maskEnums
      * @return 是否满足条件
      */
     public boolean isFlagsEnabled(LockDeviceFlags... maskEnums) {
@@ -128,6 +130,7 @@ public final class SALockDeviceBtn implements ActionUnion, XStruct {
     /**
      * 获取flagsEnable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SALockDeviceBtn.SALockDeviceBtnBuilder flagsEnable(LockDeviceFlags... maskEnums) {
@@ -140,6 +143,7 @@ public final class SALockDeviceBtn implements ActionUnion, XStruct {
     /**
      * 获取flagsDisable
      *
+     * @param maskEnums maskEnums
      * @return 处理结果
      */
     public SALockDeviceBtn.SALockDeviceBtnBuilder flagsDisable(LockDeviceFlags... maskEnums) {
@@ -166,6 +170,8 @@ public final class SALockDeviceBtn implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param flags 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -175,6 +181,8 @@ public final class SALockDeviceBtn implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param button 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -184,6 +192,8 @@ public final class SALockDeviceBtn implements ActionUnion, XStruct {
     }
 
     /**
+     *
+     * @param device 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

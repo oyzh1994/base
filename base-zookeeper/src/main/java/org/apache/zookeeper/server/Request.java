@@ -184,7 +184,7 @@ public class Request {
     /**
      * is the packet type a valid packet in zookeeper
      *
-     * @param type
+     * @param type 类型
      *                the type of the packet
      * @return true if a valid packet, false if not
      */

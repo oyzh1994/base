@@ -89,6 +89,8 @@ public final class ListProviderProperties implements TwoWayRequest<ListProviderP
     }
 
     /**
+     *
+     * @param provider 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

@@ -82,6 +82,8 @@ public final class QueryClientPixmapBytesReply implements XReply {
     }
 
     /**
+     *
+     * @param sequenceNumber sequence数值
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -91,6 +93,8 @@ public final class QueryClientPixmapBytesReply implements XReply {
     }
 
     /**
+     *
+     * @param bytes 字节数组
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -100,6 +104,8 @@ public final class QueryClientPixmapBytesReply implements XReply {
     }
 
     /**
+     *
+     * @param bytesOverflow 字节数组Overflow
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

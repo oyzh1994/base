@@ -84,6 +84,8 @@ public final class Outline implements XStruct {
     }
 
     /**
+     *
+     * @param cornerRadius cornerRadius
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -93,6 +95,8 @@ public final class Outline implements XStruct {
     }
 
     /**
+     *
+     * @param points 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

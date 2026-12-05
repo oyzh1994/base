@@ -70,6 +70,8 @@ public final class Char2b implements XStruct {
     }
 
     /**
+     *
+     * @param byte1 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -79,6 +81,8 @@ public final class Char2b implements XStruct {
     }
 
     /**
+     *
+     * @param byte2 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

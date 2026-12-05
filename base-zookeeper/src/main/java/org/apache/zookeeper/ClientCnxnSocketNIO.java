@@ -64,7 +64,9 @@ public class ClientCnxnSocketNIO extends ClientCnxnSocket {
     }
 
     /**
-     * @return true if a packet was received
+     *
+     * @param pendingQueue pending队列
+     * @param cnxn 连接
      * @throws InterruptedException
      * @throws IOException
      */
@@ -261,6 +263,7 @@ public class ClientCnxnSocketNIO extends ClientCnxnSocket {
 
     /**
      * create a socket channel.
+     *
      * @return the created socket channel
      * @throws IOException
      */
@@ -275,6 +278,7 @@ public class ClientCnxnSocketNIO extends ClientCnxnSocket {
 
     /**
      * register with the selection and connect
+     *
      * @param sock the {@link SocketChannel}
      * @param addr the address of remote host
      * @throws IOException

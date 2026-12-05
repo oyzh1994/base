@@ -117,6 +117,8 @@ public final class CreatePixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param pid 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -126,6 +128,8 @@ public final class CreatePixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param drawable 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -135,6 +139,8 @@ public final class CreatePixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param width 宽度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -144,6 +150,8 @@ public final class CreatePixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param height 高度
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -153,6 +161,8 @@ public final class CreatePixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param depth 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -162,6 +172,8 @@ public final class CreatePixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param shmseg 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -171,6 +183,8 @@ public final class CreatePixmap implements OneWayRequest {
     }
 
     /**
+     *
+     * @param offset 偏移量
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

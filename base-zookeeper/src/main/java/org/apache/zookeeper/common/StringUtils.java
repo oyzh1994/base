@@ -33,6 +33,8 @@ public class StringUtils {
      * it trims the results in the input String, and removes any empty string from
      * the resulting List.
      *
+     * @param value 值
+     * @param separator 分隔符
      */
     public static List<String> split(String value, String separator) {
         String[] splits = value.split(separator);
@@ -51,6 +53,8 @@ public class StringUtils {
      * into a single string, where the original strings are separated using
      * the given delimiter.
      *
+     * @param list 列表
+     * @param delim 参数
      */
     public static String joinStrings(List<String> list, String delim)
     {

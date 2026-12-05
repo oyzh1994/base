@@ -79,6 +79,8 @@ public final class Detach implements OneWayRequest {
     }
 
     /**
+     *
+     * @param shmseg 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

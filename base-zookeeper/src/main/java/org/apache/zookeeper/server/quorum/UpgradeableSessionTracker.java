@@ -89,7 +89,7 @@ public abstract class UpgradeableSessionTracker implements SessionTracker {
      * it as global.  It is up to the caller to actually
      * queue up a transaction for the session.
      *
-     * @param sessionId
+     * @param sessionId 会话标识
      * @return session timeout (-1 if not a local session)
      */
     public int upgradeSession(long sessionId) {

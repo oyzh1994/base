@@ -176,6 +176,7 @@ public class QuorumCnxManager {
              * 构造InitialMessageException实例
              *
              * @param message 消息
+             * @param args 参数
              */
             InitialMessageException(String message, Object... args) {
                 super(String.format(message, args));
@@ -263,7 +264,7 @@ public class QuorumCnxManager {
     /**
      * Invokes initiateConnection for testing purposes
      *
-     * @param sid
+     * @param sid 参数
      */
     public void testInitiateConnection(long sid) throws Exception {
         if (JulLog.isDebugEnabled()) {
@@ -278,6 +279,9 @@ public class QuorumCnxManager {
     /**
      * If this server has initiated the connection, then it gives up on the
      * connection if it loses challenge. Otherwise, it keeps the connection.
+     *
+     * @param sock 参数
+     * @param sid 参数
      */
     public boolean initiateConnection(Socket sock, Long sid) {
         try {
@@ -338,6 +342,7 @@ public class QuorumCnxManager {
      * to this server already or not. If it does, then it sends the smallest
      * possible long value to lose the challenge.
      *
+     * @param sock 参数
      */
     public void receiveConnection(Socket sock) {
         Long sid = null, protocolVersion = null;
@@ -424,6 +429,9 @@ public class QuorumCnxManager {
     /**
      * Processes invoke this message to queue a message to send. Currently,
      * only leader election uses it.
+     *
+     * @param sid 参数
+     * @param b 参数
      */
     public void toSend(Long sid, ByteBuffer b) {
         /*
@@ -456,6 +464,7 @@ public class QuorumCnxManager {
      * Try to establish a connection to server with id sid using its electionAddr.
      *
      *  @param sid  server id
+     * @param electionAddr electionAddr
      *  @return boolean success indication
      */
     synchronized private boolean connectOne(long sid, InetSocketAddress electionAddr){
@@ -588,7 +597,7 @@ public class QuorumCnxManager {
     /**
      * Helper method to set socket options.
      *
-     * @param sock
+     * @param sock 参数
      *            Reference to socket
      */
     private void setSockOpts(Socket sock) throws SocketException {
@@ -599,7 +608,7 @@ public class QuorumCnxManager {
     /**
      * Helper method to close a socket.
      *
-     * @param sock
+     * @param sock 参数
      *            Reference to socket
      */
     private void closeSocket(Socket sock) {
@@ -734,9 +743,9 @@ public class QuorumCnxManager {
          * An instance of this thread receives messages to send
          * through a queue and sends them to the server sid.
          *
-         * @param sock
+         * @param sock 参数
          *            Socket to remote peer
-         * @param sid
+         * @param sid 参数
          *            Server identifier of remote peer
          */
         SendWorker(Socket sock, Long sid) {
@@ -991,9 +1000,9 @@ public class QuorumCnxManager {
      * not need to be synchronized since there is only one thread that inserts
      * an element in the queue and another thread that reads from the queue.
      *
-     * @param queue
+     * @param queue 队列
      *          Reference to the Queue
-     * @param buffer
+     * @param buffer 缓冲区
      *          Reference to the buffer to be inserted in the queue
      */
     private void addToSendQueue(ArrayBlockingQueue<ByteBuffer> queue,
@@ -1017,7 +1026,8 @@ public class QuorumCnxManager {
 
     /**
      * Returns true if queue is empty.
-     * @param queue
+     *
+     * @param queue 队列
      *          Reference to the queue
      * @return
      *      true if the specified queue is empty
@@ -1032,6 +1042,10 @@ public class QuorumCnxManager {
      * become available.
      *
      * {@link ArrayBlockingQueue#poll(long, TimeUnit)}
+     *
+     * @param queue 队列
+     * @param timeout 超时时间
+     * @param unit 参数
      */
     private ByteBuffer pollSendQueue(ArrayBlockingQueue<ByteBuffer> queue,
           long timeout, TimeUnit unit) throws InterruptedException {
@@ -1055,7 +1069,7 @@ public class QuorumCnxManager {
      * from polling the queue since that synchronization is provided by the
      * queue itself.
      *
-     * @param msg
+     * @param msg 消息
      *          Reference to the message to be inserted in the queue
      */
     public void addToRecvQueue(Message msg) {
@@ -1084,6 +1098,9 @@ public class QuorumCnxManager {
      * become available.
      *
      * {@link ArrayBlockingQueue#poll(long, TimeUnit)}
+     *
+     * @param timeout 超时时间
+     * @param unit 参数
      */
     public Message pollRecvQueue(long timeout, TimeUnit unit)
        throws InterruptedException {

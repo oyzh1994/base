@@ -76,6 +76,8 @@ public final class Listing implements XStruct {
     }
 
     /**
+     *
+     * @param flags 参数
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")
@@ -85,6 +87,8 @@ public final class Listing implements XStruct {
     }
 
     /**
+     *
+     * @param string 字符串
      * @return {@code this}.
      */
     @java.lang.SuppressWarnings("all")

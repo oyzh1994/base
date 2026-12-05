@@ -44,7 +44,11 @@ public class BinaryOutputArchive implements OutputArchive {
         return new BinaryOutputArchive(new DataOutputStream(strm));
     }
     
-    /** Creates a new instance of BinaryOutputArchive */
+    /**
+     * Creates a new instance of BinaryOutputArchive
+     *
+     * @param out 参数
+     */
     public BinaryOutputArchive(DataOutput out) {
         this.out = out;
     }
@@ -118,6 +122,7 @@ public class BinaryOutputArchive implements OutputArchive {
     /**
      * create our own char encoder to utf8. This is faster 
      * then string.getbytes(UTF8).
+     *
      * @param s the string to encode into utf8
      * @return utf8 byte sequence.
      */

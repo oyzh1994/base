@@ -47,8 +47,10 @@ public class FollowerZooKeeperServer extends LearnerZooKeeperServer {
     ConcurrentLinkedQueue<Request> pendingSyncs;
 
     /**
-     * @param port
-     * @param dataDir
+     *
+     * @param logFactory 日志工厂
+     * @param self 参数
+     * @param zkDb zk数据库
      * @throws IOException
      */
     FollowerZooKeeperServer(FileTxnSnapLog logFactory,QuorumPeer self,
@@ -100,6 +102,7 @@ public class FollowerZooKeeperServer extends LearnerZooKeeperServer {
      * When a COMMIT message is received, eventually this method is called,
      * which matches up the zxid from the COMMIT with (hopefully) the head of
      * the pendingTxns queue and hands it to the commitProcessor to commit.
+     *
      * @param zxid - must correspond to the head of pendingTxns if it exists
      */
     public void commit(long zxid) {
