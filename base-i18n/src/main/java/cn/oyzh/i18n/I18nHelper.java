@@ -11406,6 +11406,168 @@ public class I18nHelper {
     }
 
     /**
+     * 获取国际化文本：音频
+     *
+     * @return 音频
+     */
+    public static String audio() {
+        return I18nResourceBundle.i18nString("base.audio");
+    }
+
+    /**
+     * 获取国际化文本：程序
+     *
+     * @return 程序
+     */
+    public static String program() {
+        return I18nResourceBundle.i18nString("base.program");
+    }
+
+    /**
+     * 获取国际化文本：扩展名
+     *
+     * @return 扩展名
+     */
+    public static String extension() {
+        return I18nResourceBundle.i18nString("base.extension");
+    }
+
+    /**
+     * 获取国际化文本：类别
+     *
+     * @return 类别
+     */
+    public static String category() {
+        return I18nResourceBundle.i18nString("base.compound.category");
+    }
+
+    /**
+     * 获取国际化文本：无扩展名
+     *
+     * @return 无扩展名
+     */
+    public static String noExtension() {
+        return I18nResourceBundle.i18nString("base.compound.no.extension");
+    }
+
+    /**
+     * 获取国际化文本：压缩文件
+     *
+     * @return 压缩文件
+     */
+    public static String compressedFile() {
+        return I18nResourceBundle.i18nString("base.compound.compress.file");
+    }
+
+    /**
+     * 获取国际化文本：不分组
+     *
+     * @return 不分组
+     */
+    public static String noGroup() {
+        return I18nResourceBundle.i18nString("base.compound.no.group");
+    }
+
+    /**
+     * 获取国际化文本：首字母
+     *
+     * @return 首字母
+     */
+    public static String initial() {
+        return I18nResourceBundle.i18nString("base.compound.initial");
+    }
+
+    /**
+     * 获取国际化文本：今天
+     *
+     * @return 今天
+     */
+    public static String today() {
+        return I18nResourceBundle.i18nString("base.compound.today");
+    }
+
+    /**
+     * 获取国际化文本：昨天
+     *
+     * @return 昨天
+     */
+    public static String yesterday() {
+        return I18nResourceBundle.i18nString("base.compound.yesterday");
+    }
+
+    /**
+     * 获取国际化文本：本周
+     *
+     * @return 本周
+     */
+    public static String thisWeek() {
+        return I18nResourceBundle.i18nString("base.compound.this.week");
+    }
+
+    /**
+     * 获取国际化文本：上个月
+     *
+     * @return 上个月
+     */
+    public static String lastMonth() {
+        return I18nResourceBundle.i18nString("base.compound.last.month");
+    }
+
+    /**
+     * 获取国际化文本：今年早些时候
+     *
+     * @return 今年早些时候
+     */
+    public static String earlierThisYear() {
+        return I18nResourceBundle.i18nString("base.compound.earlier.this.year");
+    }
+
+    /**
+     * 获取国际化文本：很久以前
+     *
+     * @return 很久以前
+     */
+    public static String longAgo() {
+        return I18nResourceBundle.i18nString("base.compound.long.ago");
+    }
+
+    /**
+     * 获取国际化文本：极小
+     *
+     * @return 极小
+     */
+    public static String tiny() {
+        return I18nResourceBundle.i18nString("base.compound.tiny");
+    }
+
+    /**
+     * 获取国际化文本：小
+     *
+     * @return 小
+     */
+    public static String small() {
+        return I18nResourceBundle.i18nString("base.compound.small");
+    }
+
+    /**
+     * 获取国际化文本：大
+     *
+     * @return 大
+     */
+    public static String large() {
+        return I18nResourceBundle.i18nString("base.compound.large");
+    }
+
+    /**
+     * 获取国际化文本：巨大
+     *
+     * @return 巨大
+     */
+    public static String huge() {
+        return I18nResourceBundle.i18nString("base.compound.huge");
+    }
+
+    /**
      * 填充文本中的序号占位符（{0}、{1}…）
      *
      * @param key  资源键
