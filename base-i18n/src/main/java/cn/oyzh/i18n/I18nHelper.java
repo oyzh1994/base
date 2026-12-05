@@ -1112,6 +1112,8 @@ public class I18nHelper {
 
     public static final String LIST = "base.list";
 
+    public static final String GRID = "base.grid";
+
     public static final String IN = "base.in";
 
     public static final String SET = "base.set";
@@ -1436,6 +1438,15 @@ public class I18nHelper {
      */
     public static String list() {
         return I18nResourceBundle.i18nString(LIST);
+    }
+
+    /**
+     * 获取国际化文本：网格
+     *
+     * @return 网格
+     */
+    public static String grid() {
+        return I18nResourceBundle.i18nString(GRID);
     }
 
     /**
