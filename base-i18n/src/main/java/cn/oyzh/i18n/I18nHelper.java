@@ -11094,6 +11094,15 @@ public class I18nHelper {
     }
 
     /**
+     * 获取国际化文本：iCloud 云盘
+     *
+     * @return iCloud 云盘
+     */
+    public static String iCloudDrive() {
+        return I18nResourceBundle.i18nString("base.compound.iCloudDrive");
+    }
+
+    /**
      * 获取国际化文本：文档
      *
      * @return 文档
