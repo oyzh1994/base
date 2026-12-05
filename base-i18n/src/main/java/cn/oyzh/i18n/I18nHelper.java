@@ -1166,6 +1166,26 @@ public class I18nHelper {
 
     public static final String WITH = "base.with";
 
+    public static final String DESKTOP = "base.desktop";
+
+    public static final String COMPUTER = "base.computer";
+
+    public static final String MUSIC = "base.music";
+
+    public static final String PICTURE = "base.picture";
+
+    public static final String LINK = "base.link";
+
+    public static final String BACK = "base.back";
+
+    public static final String FORWARD = "base.forward";
+
+    public static final String SELECT1 = "base.select1";
+
+    public static final String ACCESS = "base.access";
+
+    public static final String HOME = "base.home";
+
     /**
      * 获取国际化文本：操作失败
      *
@@ -11006,5 +11026,377 @@ public class I18nHelper {
      */
     public static String fileTooLargeAndContinue() {
         return I18nResourceBundle.i18nString(FILE_TOO_LARGE_AND_CONTINUE);
+    }
+
+    /**
+     * 获取国际化文本：桌面
+     *
+     * @return 桌面
+     */
+    public static String desktop() {
+        return I18nResourceBundle.i18nString(DESKTOP);
+    }
+
+    /**
+     * 获取国际化文本：此电脑
+     *
+     * @return 此电脑
+     */
+    public static String computer() {
+        return I18nResourceBundle.i18nString(COMPUTER);
+    }
+
+    /**
+     * 获取国际化文本：主目录
+     *
+     * @return 主目录
+     */
+    public static String home() {
+        return I18nResourceBundle.i18nString(HOME);
+    }
+
+    /**
+     * 获取国际化文本：音乐
+     *
+     * @return 音乐
+     */
+    public static String music() {
+        return I18nResourceBundle.i18nString(MUSIC);
+    }
+
+    /**
+     * 获取国际化文本：视频
+     *
+     * @return 视频
+     */
+    public static String video() {
+        return I18nResourceBundle.i18nString(VIDEO);
+    }
+
+    /**
+     * 获取国际化文本：图片
+     *
+     * @return 图片
+     */
+    public static String picture() {
+        return I18nResourceBundle.i18nString(PICTURE);
+    }
+
+    /**
+     * 获取国际化文本：文档
+     *
+     * @return 文档
+     */
+    public static String document() {
+        return I18nResourceBundle.i18nString(DOCUMENT);
+    }
+
+    /**
+     * 获取国际化文本：下载
+     *
+     * @return 下载
+     */
+    public static String download() {
+        return I18nResourceBundle.i18nString(DOWNLOAD);
+    }
+
+    /**
+     * 获取国际化文本：链接
+     *
+     * @return 链接
+     */
+    public static String link() {
+        return I18nResourceBundle.i18nString(LINK);
+    }
+
+    /**
+     * 获取国际化文本：过滤
+     *
+     * @return 过滤
+     */
+    public static String filters() {
+        return I18nResourceBundle.i18nString(FILTERS);
+    }
+
+    /**
+     * 获取国际化文本：上级
+     *
+     * @return 上级
+     */
+    public static String parent() {
+        return I18nResourceBundle.i18nString(PARENT);
+    }
+
+    /**
+     * 获取国际化文本：后退
+     *
+     * @return 后退
+     */
+    public static String back() {
+        return I18nResourceBundle.i18nString(BACK);
+    }
+
+    /**
+     * 获取国际化文本：前进
+     *
+     * @return 前进
+     */
+    public static String forward() {
+        return I18nResourceBundle.i18nString(FORWARD);
+    }
+
+    /**
+     * 获取国际化文本：选定
+     *
+     * @return 选定
+     */
+    public static String select1() {
+        return I18nResourceBundle.i18nString(SELECT1);
+    }
+
+    /**
+     * 获取国际化文本：隐藏文件
+     *
+     * @return 隐藏文件
+     */
+    public static String hiddenFile() {
+        return I18nResourceBundle.i18nString(HIDDEN, FILE);
+    }
+
+    /**
+     * 获取国际化文本：选择目录
+     *
+     * @return 选择目录
+     */
+    public static String chooseDir() {
+        return I18nResourceBundle.i18nString(CHOOSE, DIR);
+    }
+
+    /**
+     * 获取国际化文本：选择文件或目录
+     *
+     * @return 选择文件或目录
+     */
+    public static String chooseFileOrDir() {
+        return I18nResourceBundle.i18nString(CHOOSE, FILE, OR, DIR);
+    }
+
+    /**
+     * 获取国际化文本：此目录为空
+     *
+     * @return 此目录为空
+     */
+    public static String dirIsEmpty() {
+        return I18nResourceBundle.i18nString(DIR, IS, EMPTY);
+    }
+
+    /**
+     * 获取国际化文本：没有匹配项
+     *
+     * @return 没有匹配项
+     */
+    public static String noMatched() {
+        return I18nResourceBundle.i18nString(NO, MATCHED);
+    }
+
+    /**
+     * 获取国际化文本：无法访问该目录
+     *
+     * @return 无法访问该目录
+     */
+    public static String canNotAccessDir() {
+        return I18nResourceBundle.i18nString(CAN_NOT, ACCESS, DIR);
+    }
+
+    /**
+     * 获取国际化文本：未选择任何条目
+     *
+     * @return 未选择任何条目
+     */
+    public static String noneSelected() {
+        return I18nResourceBundle.i18nString(NONE, SELECTED);
+    }
+
+    /**
+     * 获取国际化文本：当前模式只能选择目录
+     *
+     * @return 当前模式只能选择目录
+     */
+    public static String onlyCanSelectDir() {
+        return I18nResourceBundle.i18nString("base.compound.only.can.select.dir");
+    }
+
+    /**
+     * 获取国际化文本：新建文件夹
+     *
+     * @return 新建文件夹
+     */
+    public static String newFolder() {
+        return I18nResourceBundle.i18nString(NEW, FOLDER);
+    }
+
+    /**
+     * 获取国际化文本：新建文件
+     *
+     * @return 新建文件
+     */
+    public static String newFile() {
+        return I18nResourceBundle.i18nString(NEW, FILE);
+    }
+
+    /**
+     * 获取国际化文本：编辑路径
+     *
+     * @return 编辑路径
+     */
+    public static String editPath() {
+        return I18nResourceBundle.i18nString(EDIT, PATH);
+    }
+
+    /**
+     * 获取国际化文本：输入路径后回车跳转
+     *
+     * @return 输入路径后回车跳转
+     */
+    public static String pathPrompt() {
+        return I18nResourceBundle.i18nString("base.compound.path.prompt");
+    }
+
+    /**
+     * 获取国际化文本：在文件夹中显示
+     *
+     * @return 在文件夹中显示
+     */
+    public static String reveal() {
+        return I18nResourceBundle.i18nString(SHOW, IN, FOLDER);
+    }
+
+    /**
+     * 获取国际化文本：用默认程序打开
+     *
+     * @return 用默认程序打开
+     */
+    public static String openWithDefault() {
+        return I18nResourceBundle.i18nString(OPEN, WITH, DEFAULT);
+    }
+
+    /**
+     * 获取国际化文本：操作失败，当前环境不支持该操作
+     *
+     * @return 操作失败，当前环境不支持该操作
+     */
+    public static String actionNotSupport() {
+        return I18nResourceBundle.i18nString("base.compound.action.canNot.support");
+    }
+
+    /**
+     * 获取国际化文本：名称不合法
+     *
+     * @return 名称不合法
+     */
+    public static String invalidName() {
+        return I18nResourceBundle.i18nString(INVALID, NAME);
+    }
+
+    /**
+     * 获取国际化文本：创建失败
+     *
+     * @return 创建失败
+     */
+    public static String createFailed() {
+        return I18nResourceBundle.i18nString(CREATE, FAILED);
+    }
+
+    /**
+     * 获取国际化文本：重命名失败
+     *
+     * @return 重命名失败
+     */
+    public static String renameFailed() {
+        return I18nResourceBundle.i18nString(RENAME, FAILED);
+    }
+
+    /**
+     * 获取国际化文本：当前目录没有写入权限
+     *
+     * @return 当前目录没有写入权限
+     */
+    public static String canNotWrite() {
+        return I18nResourceBundle.i18nString(CAN_NOT, WRITE);
+    }
+
+    /**
+     * 获取国际化文本：共 N 项
+     *
+     * @param count 数量
+     * @return 共 N 项
+     */
+    public static String statusTotal(int count) {
+        return withArgs("base.compound.status.total", count);
+    }
+
+    /**
+     * 获取国际化文本：选中的 N 项
+     *
+     * @param count 数量
+     * @return 选中的 N 项
+     */
+    public static String statusSelected(int count) {
+        return withArgs("base.compound.status.selected", count);
+    }
+
+    /**
+     * 获取国际化文本：N 项删除失败
+     *
+     * @param count 数量
+     * @return N 项删除失败
+     */
+    public static String deleteFailedCount(int count) {
+        return withArgs("base.compound.delete.failed.count", count);
+    }
+
+    /**
+     * 获取国际化文本：目标已存在，确认覆盖
+     *
+     * @param name 目标名称
+     * @return 确认覆盖的提示文本
+     */
+    public static String overwriteConfirm(String name) {
+        return withArgs("base.compound.overwrite.confirm", name);
+    }
+
+    /**
+     * 获取国际化文本：删除确认
+     *
+     * @param name 目标名称
+     * @return 删除确认的提示文本
+     */
+    public static String deleteConfirm(String name) {
+        return withArgs("base.compound.delete.confirm", name);
+    }
+
+    /**
+     * 获取国际化文本：批量删除确认
+     *
+     * @param count 数量
+     * @return 批量删除确认的提示文本
+     */
+    public static String deleteConfirmMultiple(int count) {
+        return withArgs("base.compound.delete.confirm.multiple", count);
+    }
+
+    /**
+     * 填充文本中的序号占位符（{0}、{1}…）
+     *
+     * @param key  资源键
+     * @param args 占位符参数
+     * @return 文本
+     */
+    private static String withArgs(String key, Object... args) {
+        String text = I18nResourceBundle.i18nString(key);
+        for (int i = 0; i < args.length; i++) {
+            text = text.replace("{" + i + "}", String.valueOf(args[i]));
+        }
+        return text;
     }
 }
