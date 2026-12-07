@@ -181,12 +181,32 @@ public class StringUtil {
     }
 
     /**
+     * 是否为空，支持 StringBuilder、StringBuffer 等字符序列
+     *
+     * @param string 字符序列
+     * @return 结果
+     */
+    public static boolean isEmpty(CharSequence string) {
+        return string == null || string.length() == 0;
+    }
+
+    /**
      * 是否不为空
      *
      * @param string 字符串
      * @return 结果
      */
     public static boolean isNotEmpty(String string) {
+        return !isEmpty(string);
+    }
+
+    /**
+     * 是否不为空，支持 StringBuilder、StringBuffer 等字符序列
+     *
+     * @param string 字符序列
+     * @return 结果
+     */
+    public static boolean isNotEmpty(CharSequence string) {
         return !isEmpty(string);
     }
 

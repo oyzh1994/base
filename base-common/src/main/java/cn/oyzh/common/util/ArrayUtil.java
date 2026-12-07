@@ -116,6 +116,46 @@ public class ArrayUtil {
     }
 
     /**
+     * 判断原始类型数组是否为空
+     *
+     * @param arr 数组
+     * @return 为null或长度为0时返回true
+     */
+    public static boolean isEmpty(short[] arr) {
+        return arr == null || arr.length == 0;
+    }
+
+    /**
+     * 判断原始类型数组是否为空
+     *
+     * @param arr 数组
+     * @return 为null或长度为0时返回true
+     */
+    public static boolean isEmpty(float[] arr) {
+        return arr == null || arr.length == 0;
+    }
+
+    /**
+     * 判断原始类型数组是否为空
+     *
+     * @param arr 数组
+     * @return 为null或长度为0时返回true
+     */
+    public static boolean isEmpty(double[] arr) {
+        return arr == null || arr.length == 0;
+    }
+
+    /**
+     * 判断原始类型数组是否为空
+     *
+     * @param arr 数组
+     * @return 为null或长度为0时返回true
+     */
+    public static boolean isEmpty(boolean[] arr) {
+        return arr == null || arr.length == 0;
+    }
+
+    /**
      * 获取指定索引处的元素
      *
      * @param arr   数组
@@ -178,6 +218,46 @@ public class ArrayUtil {
      * @return 不为null且长度大于0时返回true
      */
     public static boolean isNotEmpty(long[] arr) {
+        return !isEmpty(arr);
+    }
+
+    /**
+     * 判断原始类型数组是否不为空
+     *
+     * @param arr 数组
+     * @return 不为null且长度大于0时返回true
+     */
+    public static boolean isNotEmpty(short[] arr) {
+        return !isEmpty(arr);
+    }
+
+    /**
+     * 判断原始类型数组是否不为空
+     *
+     * @param arr 数组
+     * @return 不为null且长度大于0时返回true
+     */
+    public static boolean isNotEmpty(float[] arr) {
+        return !isEmpty(arr);
+    }
+
+    /**
+     * 判断原始类型数组是否不为空
+     *
+     * @param arr 数组
+     * @return 不为null且长度大于0时返回true
+     */
+    public static boolean isNotEmpty(double[] arr) {
+        return !isEmpty(arr);
+    }
+
+    /**
+     * 判断原始类型数组是否不为空
+     *
+     * @param arr 数组
+     * @return 不为null且长度大于0时返回true
+     */
+    public static boolean isNotEmpty(boolean[] arr) {
         return !isEmpty(arr);
     }
 

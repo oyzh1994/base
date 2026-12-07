@@ -96,6 +96,26 @@ public class IOUtil {
     }
 
     /**
+     * 判断字节输出流是否为空
+     *
+     * @param stream 字节输出流
+     * @return 为null或尚未写入数据时返回true
+     */
+    public static boolean isEmpty(ByteArrayOutputStream stream) {
+        return stream == null || stream.size() == 0;
+    }
+
+    /**
+     * 判断字节输出流是否不为空
+     *
+     * @param stream 字节输出流
+     * @return 不为null且已写入数据时返回true
+     */
+    public static boolean isNotEmpty(ByteArrayOutputStream stream) {
+        return !isEmpty(stream);
+    }
+
+    /**
      * 读取输入流的全部字节
      *
      * @param stream 输入流

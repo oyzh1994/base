@@ -63,4 +63,28 @@ public class StringUtilTest {
     public void testSplitEmpty() {
         Assert.assertArrayEquals(new String[0], StringUtil.split("", 2));
     }
+
+    /**
+     * CharSequence 重载覆盖 StringBuilder、StringBuffer 与 null。
+     */
+    @Test
+    public void testCharSequenceEmpty() {
+        Assert.assertTrue(StringUtil.isEmpty((CharSequence) null));
+        Assert.assertTrue(StringUtil.isEmpty(new StringBuilder()));
+        Assert.assertTrue(StringUtil.isEmpty(new StringBuffer()));
+        Assert.assertFalse(StringUtil.isEmpty(new StringBuilder("x")));
+        Assert.assertFalse(StringUtil.isEmpty(new StringBuffer("x")));
+    }
+
+    /**
+     * CharSequence 重载与原 String 重载行为一致。
+     */
+    @Test
+    public void testCharSequenceNotEmpty() {
+        Assert.assertFalse(StringUtil.isNotEmpty((CharSequence) null));
+        Assert.assertFalse(StringUtil.isNotEmpty(new StringBuilder()));
+        Assert.assertTrue(StringUtil.isNotEmpty(new StringBuilder("x")));
+        Assert.assertTrue(StringUtil.isNotEmpty("x"));
+        Assert.assertTrue(StringUtil.isEmpty(""));
+    }
 }
