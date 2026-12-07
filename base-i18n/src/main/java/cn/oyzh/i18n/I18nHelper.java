@@ -800,6 +800,10 @@ public class I18nHelper {
 
     public static final String SUBSCRIBE = "base.subscribe";
 
+    public static final String PUBLISH = "base.publish";
+
+    public static final String SUBSCRIBE_PUBLISH_SLASH = "base.subscribePublishSlash";
+
     public static final String STARTED = "base.started";
 
     public static final String RECEIVE = "base.receive";
@@ -3679,6 +3683,24 @@ public class I18nHelper {
      */
     public static String subscribe() {
         return I18nResourceBundle.i18nString(SUBSCRIBE);
+    }
+
+    /**
+     * 获取国际化文本：订阅发布
+     *
+     * @return 订阅发布
+     */
+    public static String subscribePublish() {
+        return I18nResourceBundle.i18nString(SUBSCRIBE, PUBLISH);
+    }
+
+    /**
+     * 获取国际化文本：订阅/发布
+     *
+     * @return 订阅/发布
+     */
+    public static String subscribePublishSlash() {
+        return I18nResourceBundle.i18nString(SUBSCRIBE_PUBLISH_SLASH);
     }
 
     /**
@@ -11568,6 +11590,123 @@ public class I18nHelper {
     }
 
     /**
+     * 获取国际化文本：设计索引
+     *
+     * @return 设计索引
+     */
+    public static String designIndex() {
+        return I18nResourceBundle.i18nString(DESIGN, INDEX);
+    }
+
+    /**
+     * 获取国际化文本：设计触发器
+     *
+     * @return 设计触发器
+     */
+    public static String designTrigger() {
+        return I18nResourceBundle.i18nString(DESIGN, TRIGGER);
+    }
+
+    /**
+     * 获取国际化文本：设计类型
+     *
+     * @return 设计类型
+     */
+    public static String designType() {
+        return I18nResourceBundle.i18nString(DESIGN, TYPE);
+    }
+
+    /**
+     * 获取国际化文本：新增索引
+     *
+     * @return 新增索引
+     */
+    public static String addIndex() {
+        return I18nResourceBundle.i18nString(ADD, INDEX);
+    }
+
+    /**
+     * 获取国际化文本：新增触发器
+     *
+     * @return 新增触发器
+     */
+    public static String addTrigger() {
+        return I18nResourceBundle.i18nString(ADD, TRIGGER);
+    }
+
+    /**
+     * 获取国际化文本：新增类型
+     *
+     * @return 新增类型
+     */
+    public static String addType() {
+        return I18nResourceBundle.i18nString(ADD, TYPE);
+    }
+
+    /**
+     * 获取国际化文本：重命名索引
+     *
+     * @return 重命名索引
+     */
+    public static String renameIndex() {
+        return I18nResourceBundle.i18nString(RENAME, INDEX);
+    }
+
+    /**
+     * 获取国际化文本：重命名触发器
+     *
+     * @return 重命名触发器
+     */
+    public static String renameTrigger() {
+        return I18nResourceBundle.i18nString(RENAME, TRIGGER);
+    }
+
+    /**
+     * 获取国际化文本：重命名类型
+     *
+     * @return 重命名类型
+     */
+    public static String renameType() {
+        return I18nResourceBundle.i18nString(RENAME, TYPE);
+    }
+
+    /**
+     * 获取国际化文本：克隆索引
+     *
+     * @return 克隆索引
+     */
+    public static String cloneIndex() {
+        return I18nResourceBundle.i18nString(CLONE, INDEX);
+    }
+
+    /**
+     * 获取国际化文本：克隆触发器
+     *
+     * @return 克隆触发器
+     */
+    public static String cloneTrigger() {
+        return I18nResourceBundle.i18nString(CLONE, TRIGGER);
+    }
+
+    /**
+     * 获取国际化文本：克隆类型
+     *
+     * @return 克隆类型
+     */
+    public static String cloneType() {
+        return I18nResourceBundle.i18nString(CLONE, TYPE);
+    }
+
+    /**
+     * 获取国际化文本：删除类型
+     *
+     * @return 删除类型
+     */
+    public static String deleteType() {
+        return I18nResourceBundle.i18nString(DELETE, TYPE);
+    }
+
+    /**
      * 填充文本中的序号占位符（{0}、{1}…）
      *
      * @param key  资源键
@@ -11581,4 +11720,88 @@ public class I18nHelper {
         }
         return text;
     }
+
+    /**
+     * 获取国际化文本：base.hidden
+     *
+     * @return 文本
+     */
+    public static String hidden() {
+        return I18nResourceBundle.i18nString("base.hidden");
+    }
+
+    /**
+     * 获取国际化文本：base.indexes
+     *
+     * @return 文本
+     */
+    public static String indexes() {
+        return I18nResourceBundle.i18nString("base.indexes");
+    }
+
+    /**
+     * 获取国际化文本：base.publish
+     *
+     * @return 文本
+     */
+    public static String publish() {
+        return I18nResourceBundle.i18nString(PUBLISH);
+    }
+
+    /**
+     * 获取国际化文本：base.streaming
+     *
+     * @return 文本
+     */
+    public static String streaming() {
+        return I18nResourceBundle.i18nString("base.streaming");
+    }
+
+    /**
+     * 获取国际化文本：base.title.dump
+     *
+     * @return 文本
+     */
+    public static String titleDump() {
+        return I18nResourceBundle.i18nString("base.title.dump");
+    }
+
+    /**
+     * 获取国际化文本：base.title.home
+     *
+     * @return 文本
+     */
+    public static String titleHome() {
+        return I18nResourceBundle.i18nString("base.title.home");
+    }
+
+    /**
+     * 获取国际化文本：base.triggers
+     *
+     * @return 文本
+     */
+    public static String triggers() {
+        return I18nResourceBundle.i18nString("base.triggers");
+    }
+
+    /**
+     * 获取国际化文本：base.url
+     *
+     * @return 文本
+     */
+    public static String url() {
+        return I18nResourceBundle.i18nString("base.url");
+    }
+
+
+    /**
+     * 获取国际化文本：未找到
+     *
+     * @return 文本
+     */
+    public static String notFound() {
+        return I18nResourceBundle.i18nString(NOT_FOUND);
+    }
+
+
 }
