@@ -16,6 +16,10 @@
 
 package com.mongodb.internal.dns;
 
+import cn.oyzh.common.util.CollectionUtil;
+
+import java.util.Locale;
+
 import com.mongodb.MongoConfigurationException;
 import com.mongodb.lang.Nullable;
 import com.mongodb.spi.dns.DnsClient;
@@ -72,8 +76,8 @@ public final class DefaultDnsResolver implements DnsResolver {
         String resourceName = "_" + srvServiceName + "._tcp." + srvHost;
         try {
             List<String> srvAttributeValues = dnsClient.getResourceRecordData(resourceName, "SRV");
-            if (srvAttributeValues == null || srvAttributeValues.isEmpty()) {
-                throw new MongoConfigurationException(format("No SRV records available for '%s'.", resourceName));
+            if (CollectionUtil.isEmpty(srvAttributeValues)) {
+                throw new MongoConfigurationException(format(Locale.ROOT, "No SRV records available for '%s'.", resourceName));
             }
 
             for (String srvRecord : srvAttributeValues) {
@@ -82,14 +86,14 @@ public final class DefaultDnsResolver implements DnsResolver {
                 String resolvedHostDomain = resolvedHost.substring(resolvedHost.indexOf('.') + 1);
                 if (!sameParentDomain(srvHostDomainParts, resolvedHostDomain)) {
                     throw new MongoConfigurationException(
-                            format("The SRV host name '%s' resolved to a host '%s 'that is not in a sub-domain of the SRV host.",
+                            format(Locale.ROOT, "The SRV host name '%s' resolved to a host '%s 'that is not in a sub-domain of the SRV host.",
                                     srvHost, resolvedHost));
                 }
                 hosts.add(resolvedHost + ":" + split[2]);
             }
 
         } catch (Exception e) {
-            throw new MongoConfigurationException(format("Failed looking up SRV record for '%s'.", resourceName), e);
+            throw new MongoConfigurationException(format(Locale.ROOT, "Failed looking up SRV record for '%s'.", resourceName), e);
         }
         return hosts;
     }
@@ -114,11 +118,11 @@ public final class DefaultDnsResolver implements DnsResolver {
     public String resolveAdditionalQueryParametersFromTxtRecords(final String host) {
         try {
             List<String> attributeValues = dnsClient.getResourceRecordData(host, "TXT");
-            if (attributeValues == null || attributeValues.isEmpty()) {
+            if (CollectionUtil.isEmpty(attributeValues)) {
                 return "";
             }
             if (attributeValues.size() > 1) {
-                throw new MongoConfigurationException(format("Multiple TXT records found for host '%s'.  Only one is permitted",
+                throw new MongoConfigurationException(format(Locale.ROOT, "Multiple TXT records found for host '%s'.  Only one is permitted",
                         host));
             }
             // Remove all space characters, as the DNS resolver for TXT records inserts a space character

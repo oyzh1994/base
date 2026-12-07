@@ -1,5 +1,7 @@
 package cn.oyzh.common.date;
 
+import java.util.Locale;
+
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.Instant;
@@ -70,7 +72,7 @@ public class DateUtil {
      * @return 结果
      */
     public static String format(long time, String format) {
-        return new SimpleDateFormat(format).format(time);
+        return new SimpleDateFormat(format, Locale.ROOT).format(time);
     }
 
     /**
@@ -81,7 +83,7 @@ public class DateUtil {
      * @return 结果
      */
     public static String format(Date time, String format) {
-        return new SimpleDateFormat(format).format(time);
+        return new SimpleDateFormat(format, Locale.ROOT).format(time);
     }
 
     /**
@@ -104,7 +106,7 @@ public class DateUtil {
      * @throws ParseException 异常
      */
     public static Date parse(CharSequence date, String format) throws ParseException {
-        return new SimpleDateFormat(format).parse(date.toString());
+        return new SimpleDateFormat(format, Locale.ROOT).parse(date.toString());
     }
 
     /**

@@ -23,6 +23,7 @@ package org.apache.zookeeper.server.quorum;
 /**
  * Implementation of the local peer MBean interface.
  */
+import java.util.Locale;
 public class LocalPeerBean extends ServerBean implements LocalPeerMXBean {
     private final QuorumPeer peer;
     
@@ -160,7 +161,7 @@ public class LocalPeerBean extends ServerBean implements LocalPeerMXBean {
      */
     public String getClientAddress() {
         if (null != peer.cnxnFactory) {
-            return String.format("%s:%d", peer.cnxnFactory.getLocalAddress()
+            return String.format(Locale.ROOT, "%s:%d", peer.cnxnFactory.getLocalAddress()
                     .getHostString(), peer.getClientPort());
         } else {
             return "";

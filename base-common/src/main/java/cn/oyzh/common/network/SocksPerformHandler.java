@@ -1,5 +1,6 @@
 package cn.oyzh.common.network;
 
+import cn.oyzh.common.util.StringUtil;
 import java.io.IOException;
 import java.net.Inet4Address;
 import java.net.Inet6Address;
@@ -42,8 +43,7 @@ public class SocksPerformHandler {
         authMethods.add((byte) 0x00); // 无认证
 
         // 如果有用户名和密码，添加用户名/密码认证方法
-        if (proxyUsername != null && !proxyUsername.isEmpty() &&
-                proxyPassword != null && !proxyPassword.isEmpty()) {
+        if (StringUtil.isNotEmpty(proxyUsername) && StringUtil.isNotEmpty(proxyPassword)) {
             authMethods.add((byte) 0x02); // 用户名/密码认证
         }
 

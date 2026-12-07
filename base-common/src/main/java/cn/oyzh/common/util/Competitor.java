@@ -1,7 +1,6 @@
 package cn.oyzh.common.util;
 
 import cn.oyzh.common.exception.InvalidParamException;
-import cn.oyzh.common.thread.ThreadUtil;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -48,13 +47,18 @@ public class Competitor {
      * 尝试锁定
      *
      * @param obj 锁定对象
-     * @return 结果
+     * @return 成功锁定返回 true，等待中被中断返回 false
      */
     public boolean tryLock(Object obj) {
-        while (this.list.size() >= this.max) {
-            ThreadUtil.sleep(5);
-        }
         synchronized (this.list) {
+            while (this.list.size() >= this.max) {
+                try {
+                    this.list.wait(5);
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                    return false;
+                }
+            }
             this.list.add(obj);
         }
         return true;
@@ -67,12 +71,12 @@ public class Competitor {
      * @return 结果
      */
     public boolean release(Object obj) {
-        if (this.list.contains(obj)) {
-            synchronized (this.list) {
-                this.list.remove(obj);
+        synchronized (this.list) {
+            if (this.list.remove(obj)) {
+                this.list.notifyAll();
+                return true;
             }
-            return true;
+            return false;
         }
-        return false;
     }
 }

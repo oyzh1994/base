@@ -1,5 +1,6 @@
 package cn.oyzh.common.db;
 
+import cn.oyzh.common.util.StringUtil;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -103,7 +104,7 @@ public final class SqlAnalyzer {
      * @return 去除注释后的SQL
      */
     public static String removeComments(String sql, SqlDatabase database) {
-        if (sql == null || sql.isEmpty()) {
+        if (StringUtil.isEmpty(sql)) {
             return "";
         }
         List<SqlToken> tokens = SqlLexer.tokenize(sql, profile(database));

@@ -76,6 +76,46 @@ public class ArrayUtil {
     }
 
     /**
+     * 判断原始类型数组是否为空（泛型版本无法接收 byte[]/int[] 等）
+     *
+     * @param arr 数组
+     * @return 为null或长度为0时返回true
+     */
+    public static boolean isEmpty(byte[] arr) {
+        return arr == null || arr.length == 0;
+    }
+
+    /**
+     * 判断原始类型数组是否为空
+     *
+     * @param arr 数组
+     * @return 为null或长度为0时返回true
+     */
+    public static boolean isEmpty(int[] arr) {
+        return arr == null || arr.length == 0;
+    }
+
+    /**
+     * 判断原始类型数组是否为空
+     *
+     * @param arr 数组
+     * @return 为null或长度为0时返回true
+     */
+    public static boolean isEmpty(char[] arr) {
+        return arr == null || arr.length == 0;
+    }
+
+    /**
+     * 判断原始类型数组是否为空
+     *
+     * @param arr 数组
+     * @return 为null或长度为0时返回true
+     */
+    public static boolean isEmpty(long[] arr) {
+        return arr == null || arr.length == 0;
+    }
+
+    /**
      * 获取指定索引处的元素
      *
      * @param arr   数组
@@ -84,7 +124,7 @@ public class ArrayUtil {
      * @return 对应元素，索引越界时返回null
      */
     public static <T> T indexOf(T[] arr, int index) {
-        if (index < 0 || index >= arr.length) {
+        if (arr == null || index < 0 || index >= arr.length) {
             return null;
         }
         return arr[index];
@@ -98,6 +138,46 @@ public class ArrayUtil {
      * @return 不为null且长度大于0时返回true
      */
     public static <T> boolean isNotEmpty(T[] arr) {
+        return !isEmpty(arr);
+    }
+
+    /**
+     * 判断原始类型数组是否不为空
+     *
+     * @param arr 数组
+     * @return 不为null且长度大于0时返回true
+     */
+    public static boolean isNotEmpty(byte[] arr) {
+        return !isEmpty(arr);
+    }
+
+    /**
+     * 判断原始类型数组是否不为空
+     *
+     * @param arr 数组
+     * @return 不为null且长度大于0时返回true
+     */
+    public static boolean isNotEmpty(int[] arr) {
+        return !isEmpty(arr);
+    }
+
+    /**
+     * 判断原始类型数组是否不为空
+     *
+     * @param arr 数组
+     * @return 不为null且长度大于0时返回true
+     */
+    public static boolean isNotEmpty(char[] arr) {
+        return !isEmpty(arr);
+    }
+
+    /**
+     * 判断原始类型数组是否不为空
+     *
+     * @param arr 数组
+     * @return 不为null且长度大于0时返回true
+     */
+    public static boolean isNotEmpty(long[] arr) {
         return !isEmpty(arr);
     }
 
@@ -126,7 +206,7 @@ public class ArrayUtil {
     public static <T> boolean contains(T[] arr, T obj) {
         if (arr != null && arr.length > 0 && obj != null) {
             for (T t : arr) {
-                if (t.equals(obj)) {
+                if (obj.equals(t)) {
                     return true;
                 }
             }
@@ -253,15 +333,19 @@ public class ArrayUtil {
      * 拼接
      *
      * @param arr     数组
-     * @param joinStr 拼接字符
+     * @param joinStr 拼接字符，null 时按空串处理
      * @param <T>     泛型
-     * @return 结果
+     * @return 拼接结果，数组为 null 或空时返回空串
      */
     public static <T> String join(T[] arr, String joinStr) {
+        if (arr == null || arr.length == 0) {
+            return "";
+        }
+        String separator = joinStr == null ? "" : joinStr;
         StringBuilder builder = new StringBuilder();
         for (T t : arr) {
-            builder.append(joinStr).append(t);
+            builder.append(separator).append(t);
         }
-        return builder.isEmpty() ? builder.toString() : builder.substring(1);
+        return builder.substring(separator.length());
     }
 }

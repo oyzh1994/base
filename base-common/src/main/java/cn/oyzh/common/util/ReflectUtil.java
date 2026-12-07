@@ -1,6 +1,7 @@
 package cn.oyzh.common.util;
 
 
+import cn.oyzh.common.util.ArrayUtil;
 import java.lang.reflect.AccessibleObject;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
@@ -183,6 +184,9 @@ public class ReflectUtil {
                 } catch (NoSuchFieldException ignore) {
                 }
             }
+            if (field != null) {
+                break;
+            }
             searchType = withSuper ? searchType.getSuperclass() : null;
         }
         return field;
@@ -268,6 +272,9 @@ public class ReflectUtil {
                 } catch (NoSuchMethodException ignore) {
                 }
             }
+            if (method != null) {
+                break;
+            }
             searchType = withSuper ? searchType.getSuperclass() : null;
         }
         return method;
@@ -343,7 +350,7 @@ public class ReflectUtil {
      */
     public static Object invoke(Object obj, String methodName, Object... params) {
         Method method;
-        if (params == null || params.length == 0) {
+        if (ArrayUtil.isEmpty(params)) {
             method = getMethodAuto(obj.getClass(), methodName);
         } else {
             Class<?>[] paramTypes = new Class[params.length];
@@ -550,7 +557,7 @@ public class ReflectUtil {
      * @return 匹配返回true
      */
     public static boolean isType(Object value, String... classNames) {
-        if (value == null || classNames == null || classNames.length == 0) {
+        if (value == null || ArrayUtil.isEmpty(classNames)) {
             return false;
         }
         return isType(value.getClass(), classNames);

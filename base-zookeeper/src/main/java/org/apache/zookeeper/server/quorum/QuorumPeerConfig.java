@@ -18,6 +18,7 @@
 
 package org.apache.zookeeper.server.quorum;
 
+import java.util.Locale;
 import cn.oyzh.common.log.JulLog;
 import org.apache.zookeeper.common.AtomicFileWritingIdiom;
 import org.apache.zookeeper.common.AtomicFileWritingIdiom.OutputStreamStatement;
@@ -268,9 +269,9 @@ public class QuorumPeerConfig {
             } else if (key.equals("quorumListenOnAllIPs")) {
                 quorumListenOnAllIPs = Boolean.parseBoolean(value);
             } else if (key.equals("peerType")) {
-                if (value.toLowerCase().equals("observer")) {
+                if (value.toLowerCase(Locale.ROOT).equals("observer")) {
                     peerType = LearnerType.OBSERVER;
-                } else if (value.toLowerCase().equals("participant")) {
+                } else if (value.toLowerCase(Locale.ROOT).equals("participant")) {
                     peerType = LearnerType.PARTICIPANT;
                 } else
                 {
@@ -285,9 +286,9 @@ public class QuorumPeerConfig {
             } else if (key.equals("autopurge.purgeInterval")) {
                 purgeInterval = Integer.parseInt(value);
             } else if (key.equals("standaloneEnabled")) {
-                if (value.toLowerCase().equals("true")) {
+                if (value.toLowerCase(Locale.ROOT).equals("true")) {
                     setStandaloneEnabled(true);
-                } else if (value.toLowerCase().equals("false")) {
+                } else if (value.toLowerCase(Locale.ROOT).equals("false")) {
                     setStandaloneEnabled(false);
                 } else {
                     throw new ConfigException("Invalid option for standalone mode. Choose 'true' or 'false.'");

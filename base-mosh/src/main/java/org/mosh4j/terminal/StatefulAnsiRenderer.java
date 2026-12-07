@@ -1,5 +1,6 @@
 package org.mosh4j.terminal;
 
+import cn.oyzh.common.util.ArrayUtil;
 import java.util.Arrays;
 
 /**
@@ -95,7 +96,7 @@ public final class StatefulAnsiRenderer {
             for (int col = 0; col < width; col++) {
                 Cell cell = framebuffer.getCell(row, col);
                 int[] cps = cell != null ? cell.getCodePoints() : null;
-                if (cps == null || cps.length == 0) {
+                if (ArrayUtil.isEmpty(cps)) {
                     line.append(' ');
                     usedColumns++;
                     continue;

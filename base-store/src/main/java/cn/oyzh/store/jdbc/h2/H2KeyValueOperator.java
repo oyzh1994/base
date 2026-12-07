@@ -13,6 +13,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * h2键值操作器
@@ -94,7 +95,7 @@ public class H2KeyValueOperator extends JdbcKeyValueOperator {
                     sql.append(" ALTER COLUMN ");
                     sql.append(H2Util.wrap(column.getColumnName()));
                     sql.append(" ");
-                    sql.append(column.getColumnType().toUpperCase());
+                    sql.append(column.getColumnType().toUpperCase(Locale.ROOT));
                     JdbcHelper.executeUpdate(connection, sql.toString());
                 }
                 // 新增
@@ -105,7 +106,7 @@ public class H2KeyValueOperator extends JdbcKeyValueOperator {
                     sql.append(" ADD COLUMN ");
                     sql.append(H2Util.wrap(column.getColumnName()));
                     sql.append(" ");
-                    sql.append(column.getColumnType().toUpperCase());
+                    sql.append(column.getColumnType().toUpperCase(Locale.ROOT));
                     JdbcHelper.executeUpdate(connection, sql.toString());
                 }
             }

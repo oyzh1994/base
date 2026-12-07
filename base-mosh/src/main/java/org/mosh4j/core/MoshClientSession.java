@@ -1,5 +1,6 @@
 package org.mosh4j.core;
 
+import cn.oyzh.common.util.ArrayUtil;
 import com.google.protobuf.ByteString;
 import com.google.protobuf.ExtensionRegistry;
 import com.google.protobuf.InvalidProtocolBufferException;
@@ -102,7 +103,7 @@ public class MoshClientSession {
      * @param diff 参数
      */
     private byte[] applyHostDiff(byte[] diff) {
-        if (diff == null || diff.length == 0) {
+        if (ArrayUtil.isEmpty(diff)) {
             return ((SimpleFramebuffer) framebuffer).toStateBytes();
         }
         try {
@@ -149,7 +150,7 @@ public class MoshClientSession {
      * @param keys 参数
      */
     public void sendUserInput(byte[] keys) {
-        if (keys == null || keys.length == 0) return;
+        if (ArrayUtil.isEmpty(keys)) return;
 
         Userinput.Keystroke keystroke = Userinput.Keystroke.newBuilder()
                 .setKeys(ByteString.copyFrom(keys))
@@ -246,7 +247,7 @@ public class MoshClientSession {
                 }
                 lastTimestampReceived = payload.getTimestamp();
                 byte[] fragmentData = payload.getPayload();
-                if (fragmentData != null && fragmentData.length > 0) {
+                if (ArrayUtil.isNotEmpty(fragmentData)) {
                     byte[] protobufBytes = fragmentDecoder.decode(fragmentData);
                     if (protobufBytes != null) {
                         Transportinstruction.Instruction inst = TransportInstruction.parse(protobufBytes);
@@ -347,7 +348,7 @@ public class MoshClientSession {
      * @param bytes 字节数组
      */
     private void enqueueHostBytes(byte[] bytes) {
-        if (bytes == null || bytes.length == 0) {
+        if (ArrayUtil.isEmpty(bytes)) {
             return;
         }
         byte[] copy = bytes.clone();

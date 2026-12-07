@@ -17,6 +17,8 @@
  */
 package org.apache.zookeeper.server.persistence;
 
+import cn.oyzh.common.util.ArrayUtil;
+
 import cn.oyzh.common.log.JulLog;
 import org.apache.jute.BinaryInputArchive;
 import org.apache.jute.BinaryOutputArchive;
@@ -221,7 +223,7 @@ public class FileTxnLog implements TxnLog {
             }
             padFile(fos);
             byte[] buf = Util.marshallTxnEntry(hdr, txn);
-            if (buf == null || buf.length == 0) {
+            if (ArrayUtil.isEmpty(buf)) {
                 throw new IOException("Faulty serialization for header " +
                         "and txn");
             }
@@ -710,7 +712,7 @@ public class FileTxnLog implements TxnLog {
                 long crcValue = ia.readLong("crcvalue");
                 byte[] bytes = Util.readTxnBytes(ia);
                 // Since we preallocate, we define EOF to be an
-                if (bytes == null || bytes.length==0) {
+                if (ArrayUtil.isEmpty(bytes)) {
                     throw new EOFException("Failed to read " + logFile);
                 }
                 // EOF or corrupted record

@@ -1,5 +1,6 @@
 package cn.oyzh.store.file;
 
+import cn.oyzh.common.util.StringUtil;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.QuoteMode;
 
@@ -72,7 +73,7 @@ public final class CsvFormat {
      * @return 字段分割符号
      */
     private static String delimiter(String fieldSeparator) {
-        if (fieldSeparator == null || fieldSeparator.isEmpty()) {
+        if (StringUtil.isEmpty(fieldSeparator)) {
             throw new IllegalArgumentException("字段分割符号不能为空");
         }
         return fieldSeparator;
@@ -85,7 +86,7 @@ public final class CsvFormat {
      * @return 单字符文本识别符号，为空时返回null
      */
     private static Character quoteCharacter(String txtIdentifier) {
-        if (txtIdentifier == null || txtIdentifier.isEmpty()) {
+        if (StringUtil.isEmpty(txtIdentifier)) {
             return null;
         }
         if (txtIdentifier.length() != 1) {

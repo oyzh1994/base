@@ -1,5 +1,6 @@
 package cn.oyzh.store.file;
 
+import cn.oyzh.common.util.CollectionUtil;
 import cn.oyzh.common.xml.XmlHelper;
 
 import javax.xml.stream.XMLEventReader;
@@ -59,7 +60,7 @@ public class XmlTypeFileReader extends TypeFileReader<FileRecord> {
     @Override
     public FileRecord readRecord() throws Exception {
         Map<String, Object> map = FileXmlUtil.readRecord(this.reader);
-        if (map == null || map.isEmpty()) {
+        if (CollectionUtil.isEmpty(map)) {
             return null;
         }
         FileRecord record = new FileRecord();

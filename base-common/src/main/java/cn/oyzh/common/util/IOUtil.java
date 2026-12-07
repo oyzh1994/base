@@ -12,6 +12,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
+import java.util.concurrent.Executor;
 
 /**
  * io工具类
@@ -51,14 +52,47 @@ public class IOUtil {
     }
 
     /**
-     * 异步关闭
+     * 异步关闭（智能分流）。
+     * <p>
+     * 普通资源走虚拟线程，避免阻塞调用方（尤其 UI 线程）；实现了
+     * {@link ThreadAffineCloseable} 且声明了关闭执行器的资源，投递到指定执行器，
+     * 保证线程绑定资源在正确线程关闭。执行器已关闭而拒绝任务时，同步兜底关闭，
+     * 确保资源不泄漏。
+     * <p>
+     * 原实现（无条件虚拟线程）：
+     * <pre>{@code
+     * public static void closeAsync(AutoCloseable closeable) {
+     *     if (closeable != null) {
+     *         ThreadUtil.startVirtual(() -> IOUtil.closeQuietly(closeable));
+     *     }
+     * }
+     * }</pre>
+     * 已由带线程绑定的智能分流版本取代，待确认无兼容问题后清理。
      *
      * @param closeable 待关闭对象
      */
     public static void closeAsync(AutoCloseable closeable) {
-        if (closeable != null) {
-            ThreadUtil.startVirtual(() -> IOUtil.closeQuietly(closeable));
+        if (closeable == null) {
+            return;
         }
+        // 已由智能分流版本取代（整段注释保留，待清理）：
+//        if (closeable != null) {
+//            ThreadUtil.startVirtual(() -> IOUtil.closeQuietly(closeable));
+//        }
+        if (closeable instanceof ThreadAffineCloseable) {
+            Executor executor = ((ThreadAffineCloseable) closeable).closeExecutor();
+            if (executor != null) {
+                try {
+                    executor.execute(() -> IOUtil.closeQuietly(closeable));
+                    return;
+                } catch (RuntimeException ex) {
+                    // 执行器已 shutdown / 拒绝任务：退化为同步关闭，保证资源不泄漏
+                    IOUtil.closeQuietly(closeable);
+                    return;
+                }
+            }
+        }
+        ThreadUtil.startVirtual(() -> IOUtil.closeQuietly(closeable));
     }
 
     /**
@@ -85,8 +119,8 @@ public class IOUtil {
      * @return 字节数组，读取失败时返回null
      */
     public static byte[] readBytes(String filePath) {
-        try {
-            return readBytes(new FileInputStream(filePath));
+        try (FileInputStream stream = new FileInputStream(filePath)) {
+            return readBytes(stream);
         } catch (Exception ignored) {
 
         }
@@ -152,11 +186,11 @@ public class IOUtil {
                 if (!FileUtil.exists(filePath)) {
                     FileUtil.touch(filePath);
                 }
-                FileOutputStream fos = new FileOutputStream(filePath);
-                while ((len = stream.read(bytes)) != -1) {
-                    fos.write(bytes, 0, len);
+                try (FileOutputStream fos = new FileOutputStream(filePath)) {
+                    while ((len = stream.read(bytes)) != -1) {
+                        fos.write(bytes, 0, len);
+                    }
                 }
-                IOUtil.close(fos);
             } catch (Exception ignored) {
 
             }

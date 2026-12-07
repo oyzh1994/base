@@ -2,6 +2,7 @@ package cn.oyzh.common.util;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.Locale;
 
 
 /**
@@ -36,9 +37,9 @@ public class MD5Util {
                 // 将密文转换为十六进制的字符串形式
                 StringBuilder sb = new StringBuilder();
                 for (byte b : digest) {
-                    sb.append(String.format("%02x", b));
+                    sb.append(String.format(Locale.ROOT, "%02x", b));
                 }
-                return sb.toString().toLowerCase();
+                return sb.toString().toLowerCase(Locale.ROOT);
             } catch (NoSuchAlgorithmException ex) {
                 ex.printStackTrace();
             }

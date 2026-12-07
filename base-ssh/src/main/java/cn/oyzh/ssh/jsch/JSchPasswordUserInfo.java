@@ -1,5 +1,6 @@
 package cn.oyzh.ssh.jsch;
 
+import cn.oyzh.common.util.ArrayUtil;
 import com.jcraft.jsch.UIKeyboardInteractive;
 import com.jcraft.jsch.UserInfo;
 
@@ -34,7 +35,7 @@ public class JSchPasswordUserInfo implements UserInfo, UIKeyboardInteractive {
 
     @Override
     public String[] promptKeyboardInteractive(String destination, String name, String instruction, String[] prompt, boolean[] echo) {
-        if (prompt == null || prompt.length == 0) {
+        if (ArrayUtil.isEmpty(prompt)) {
             return null;
         }
         String[] responses = new String[prompt.length];

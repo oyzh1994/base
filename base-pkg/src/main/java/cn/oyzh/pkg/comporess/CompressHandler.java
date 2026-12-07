@@ -7,6 +7,7 @@ import cn.oyzh.pkg.PostHandler;
 import cn.oyzh.pkg.config.PackConfig;
 
 import java.io.File;
+import java.util.Locale;
 
 /**
  * 压缩处理器
@@ -40,12 +41,12 @@ public class CompressHandler implements PostHandler {
                 throw new Exception("compressName为空！");
             }
             String dest = packConfig.getDest();
-            File compressFile = switch (compressConfig.getType().toLowerCase()) {
+            File compressFile = switch (compressConfig.getType().toLowerCase(Locale.ROOT)) {
                 case "zip" -> CompressUtil.zipDest(compressName, dest);
                 case "tar" -> CompressUtil.tarDest(compressName, dest);
                 case "tar.gz", "tgz" -> CompressUtil.tgzDest(compressName, dest);
                 default ->
-                        throw new IllegalStateException("Unexpected value: " + compressConfig.getType().toLowerCase());
+                        throw new IllegalStateException("Unexpected value: " + compressConfig.getType().toLowerCase(Locale.ROOT));
             };
             packConfig.setCompressFile(compressFile);
             // 设置为临时文件路径

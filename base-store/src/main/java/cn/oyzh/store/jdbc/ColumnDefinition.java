@@ -2,6 +2,7 @@ package cn.oyzh.store.jdbc;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
+import java.util.Locale;
 
 /**
  * 列定义
@@ -81,7 +82,7 @@ public class ColumnDefinition {
      */
     public String getColumnName() {
         if (JdbcManager.dialect == JdbcDialect.H2) {
-            return this.columnName.toUpperCase();
+            return this.columnName.toUpperCase(Locale.ROOT);
         }
         return this.columnName;
     }

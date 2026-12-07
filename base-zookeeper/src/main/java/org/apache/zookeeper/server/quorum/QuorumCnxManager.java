@@ -18,6 +18,8 @@
 
 package org.apache.zookeeper.server.quorum;
 
+import java.util.Locale;
+
 import cn.oyzh.common.log.JulLog;
 import org.apache.zookeeper.server.ZooKeeperThread;
 
@@ -179,7 +181,7 @@ public class QuorumCnxManager {
              * @param args 参数
              */
             InitialMessageException(String message, Object... args) {
-                super(String.format(message, args));
+                super(String.format(Locale.ROOT, message, args));
             }
         }
 

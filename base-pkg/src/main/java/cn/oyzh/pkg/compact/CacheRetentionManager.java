@@ -25,6 +25,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
 import java.util.jar.Attributes;
@@ -537,7 +538,7 @@ final class CacheRetentionManager {
     private static String toHex(byte[] value) {
         StringBuilder text = new StringBuilder(value.length * 2);
         for (byte item : value) {
-            text.append(String.format("%02x", item));
+            text.append(String.format(Locale.ROOT, "%02x", item));
         }
         return text.toString();
     }

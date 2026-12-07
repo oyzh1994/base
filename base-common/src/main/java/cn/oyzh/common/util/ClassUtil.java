@@ -69,10 +69,11 @@ public class ClassUtil {
      */
     public static List<Class<?>> getInterfaces(Class<?> clazz) {
         Set<Class<?>> interfaces = new HashSet<>();
-        do {
-            getInterfaces(clazz, interfaces);
-            clazz = clazz.getSuperclass();
-        } while (clazz != Object.class);
+        Class<?> current = clazz;
+        while (current != null && current != Object.class) {
+            getInterfaces(current, interfaces);
+            current = current.getSuperclass();
+        }
         return new ArrayList<>(interfaces);
     }
 
@@ -110,17 +111,23 @@ public class ClassUtil {
                 String filePath = URLDecoder.decode(resource.getFile(), StandardCharsets.UTF_8);
                 findClassesInDirectory(new File(filePath), packageName, classes, predicate);
             } else if ("jar".equals(protocol)) {
-                JarFile jar = ((JarURLConnection) resource.openConnection()).getJarFile();
-                Enumeration<JarEntry> entries = jar.entries();
-                while (entries.hasMoreElements()) {
-                    JarEntry entry = entries.nextElement();
-                    String name = entry.getName();
-                    if (name.charAt(0) != '/') {
-                        continue;
-                    }
-                    if (name.startsWith(packagePath) && name.length() > packagePath.length() + 1) {
-                        String className = name.substring(packagePath.length() + 1, name.lastIndexOf('.')).replace('/', '.');
-                        Class<?> clazz = Class.forName(packageName + '.' + className);
+                JarURLConnection connection = (JarURLConnection) resource.openConnection();
+                // 不使用 URLClassLoader 的共享 JarFile 缓存，扫描完即可安全关闭本次打开的句柄
+                connection.setUseCaches(false);
+                try (JarFile jar = connection.getJarFile()) {
+                    Enumeration<JarEntry> entries = jar.entries();
+                    String prefix = packagePath.isEmpty() ? "" : packagePath + "/";
+                    while (entries.hasMoreElements()) {
+                        JarEntry entry = entries.nextElement();
+                        String name = entry.getName();
+                        if (entry.isDirectory() || !name.endsWith(".class") || !name.startsWith(prefix)) {
+                            continue;
+                        }
+                        String className = name.substring(prefix.length(), name.length() - ".class".length()).replace('/', '.');
+                        if (className.isEmpty()) {
+                            continue;
+                        }
+                        Class<?> clazz = Class.forName(packageName.isEmpty() ? className : packageName + '.' + className);
                         if (predicate == null || predicate.test(clazz)) {
                             classes.add(clazz);
                         }

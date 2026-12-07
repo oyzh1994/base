@@ -2,7 +2,6 @@ package cn.oyzh.common.util;
 
 import cn.oyzh.common.exception.InvalidParamException;
 import cn.oyzh.common.log.JulLog;
-import cn.oyzh.common.thread.ThreadUtil;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -216,11 +215,15 @@ public abstract class Pool<T> {
      * @param t 对象
      */
     public void returnObject(T t) {
-        if (t == null || this.list == null || this.isFull()) {
+        if (t == null) {
             return;
         }
         synchronized (this.listLock) {
-            this.list.add(t);
+            if (this.isFull()) {
+                return;
+            }
+            this.list().add(t);
+            this.listLock.notifyAll();
         }
         JulLog.debug("object:{} is returned, size:{}" ,t, this.size());
     }
@@ -245,11 +248,15 @@ public abstract class Pool<T> {
                 if (this.isEmpty() && this.waitingBorrow) {
                     int count = 0;
                     JulLog.info("waiting for borrow...");
-                    while (this.isEmpty()) {
-                        ThreadUtil.sleep(5);
-                        if (count++ > 1000) {
+                    while (this.isEmpty() && count <= 1000) {
+                        try {
+                            // 释放 listLock，避免阻塞其他线程归还对象
+                            this.listLock.wait(5);
+                        } catch (InterruptedException ex) {
+                            Thread.currentThread().interrupt();
                             break;
                         }
+                        count++;
                     }
                     if (this.isEmpty()) {
                         JulLog.warn("borrow fail...");

@@ -5,7 +5,6 @@ import cn.oyzh.common.date.LocalDateTimeUtil;
 import cn.oyzh.common.date.LocalDateUtil;
 import cn.oyzh.common.date.LocalTimeUtil;
 import cn.oyzh.common.date.ZonedDateTimeUtil;
-import cn.oyzh.common.util.IOUtil;
 import cn.oyzh.common.util.StringUtil;
 import cn.oyzh.store.jdbc.h2.H2Util;
 import cn.oyzh.store.jdbc.sqlite.SqliteUtil;
@@ -314,10 +313,9 @@ public class JdbcUtil {
      */
     public static byte[] toBytes(Object sqlData) throws SQLException, IOException {
         if (sqlData instanceof Blob blob) {
-            InputStream inputStream = blob.getBinaryStream();
-            byte[] bytes = blob.getBinaryStream().readAllBytes();
-            IOUtil.close(inputStream);
-            return bytes;
+            try (InputStream inputStream = blob.getBinaryStream()) {
+                return inputStream.readAllBytes();
+            }
         }
         if (sqlData instanceof byte[] bytes) {
             return bytes;

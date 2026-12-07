@@ -11,6 +11,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * h2工具类
@@ -32,7 +33,7 @@ public class H2Util {
      * @return 包装后的标识符
      */
     public static String wrap(String obj) {
-        return "`" + obj.toUpperCase() + "`";
+        return "`" + obj.toUpperCase(Locale.ROOT) + "`";
     }
 
     /**

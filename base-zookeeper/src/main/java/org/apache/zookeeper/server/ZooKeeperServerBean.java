@@ -18,6 +18,7 @@
 
 package org.apache.zookeeper.server;
 
+import java.util.Locale;
 import org.apache.zookeeper.Version;
 import org.apache.zookeeper.jmx.ZKMBeanInfo;
 
@@ -280,7 +281,7 @@ public class ZooKeeperServerBean implements ZooKeeperServerMXBean, ZKMBeanInfo {
     @Override
     public String getSecureClientAddress() {
         if (zks.secureServerCnxnFactory != null) {
-            return String.format("%s:%d", zks.secureServerCnxnFactory
+            return String.format(Locale.ROOT, "%s:%d", zks.secureServerCnxnFactory
                     .getLocalAddress().getHostString(),
                     zks.secureServerCnxnFactory.getLocalPort());
         }

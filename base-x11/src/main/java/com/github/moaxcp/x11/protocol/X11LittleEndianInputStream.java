@@ -1,5 +1,6 @@
 package com.github.moaxcp.x11.protocol;
 
+import java.io.BufferedInputStream;
 import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
@@ -18,7 +19,10 @@ public class X11LittleEndianInputStream implements X11InputStream {
    * @param inputStream 输入流
    */
   public X11LittleEndianInputStream(InputStream inputStream) {
-    in = inputStream;
+    // peekByte/peekWith 依赖 mark/reset，socket 等流默认不支持；统一垫一层缓冲流保证可用
+    in = inputStream.markSupported()
+            ? inputStream
+            : new BufferedInputStream(inputStream);
   }
 
   @Override
@@ -38,9 +42,12 @@ public class X11LittleEndianInputStream implements X11InputStream {
   @Override
   public byte peekByte() throws IOException {
     in.mark(1);
-    byte read = readByte();
-    in.reset();
-    return read;
+    try {
+      return readByte();
+    } finally {
+      // 读取失败也要复位，避免 mark 状态污染后续读取
+      in.reset();
+    }
   }
 
   @Override
@@ -50,19 +57,25 @@ public class X11LittleEndianInputStream implements X11InputStream {
 
   @Override
   public short readInt16() throws IOException {
-    in.readNBytes(buffer, 0, 2);
+    if (in.readNBytes(buffer, 0, 2) != 2) {
+      throw new EOFException("could not read 2 bytes for int16");
+    }
     return toShort(buffer);
   }
 
   @Override
   public int readInt32() throws IOException {
-    in.readNBytes(buffer, 0, 4);
+    if (in.readNBytes(buffer, 0, 4) != 4) {
+      throw new EOFException("could not read 4 bytes for int32");
+    }
     return toInt(buffer);
   }
 
   @Override
   public long readInt64() throws IOException {
-    in.readNBytes(buffer, 0, 8);
+    if (in.readNBytes(buffer, 0, 8) != 8) {
+      throw new EOFException("could not read 8 bytes for int64");
+    }
     return toLong(buffer);
   }
 
@@ -88,22 +101,25 @@ public class X11LittleEndianInputStream implements X11InputStream {
 
   @Override
   public float readFloat() throws IOException {
-    in.readNBytes(buffer, 0, 4);
+    if (in.readNBytes(buffer, 0, 4) != 4) {
+      throw new EOFException("could not read 4 bytes for float");
+    }
     return toFloat(buffer);
   }
 
   @Override
   public double readDouble() throws IOException {
-    in.readNBytes(buffer, 0, 8);
+    if (in.readNBytes(buffer, 0, 8) != 8) {
+      throw new EOFException("could not read 8 bytes for double");
+    }
     return toDouble(buffer);
   }
 
   @Override
   public String readString8(int length) throws IOException {
     byte[] bytes = new byte[length];
-    int read = in.read(bytes);
-    if(read != bytes.length) {
-      throw new IllegalStateException("could not read all bytes for length: \"" + bytes.length + "\"");
+    if (in.readNBytes(bytes, 0, length) != length) {
+      throw new EOFException("could not read " + length + " bytes for string8");
     }
     return new String(bytes, StandardCharsets.US_ASCII);
   }
@@ -119,14 +135,8 @@ public class X11LittleEndianInputStream implements X11InputStream {
     if(length == 0) {
       return bytes;
     }
-    int read = in.read(bytes);
-    int sum = read;
-    while(read != -1 && sum < length) {
-      read = in.read(bytes, sum, length - sum);
-      sum += read;
-    }
-    if(read == -1) {
-      throw new IOException("could not read " + length + " bytes for pad");
+    if (in.readNBytes(bytes, 0, length) != length) {
+      throw new EOFException("could not read " + length + " bytes for pad");
     }
     return bytes;
   }
@@ -134,8 +144,12 @@ public class X11LittleEndianInputStream implements X11InputStream {
   @Override
   public void peekWith(X11InputConsumer consumer) throws IOException {
     in.mark(Integer.MAX_VALUE);
-    consumer.accept(this);
-    in.reset();
+    try {
+      consumer.accept(this);
+    } finally {
+      // consumer 抛异常时同样复位，避免流位置停留在 peek 消耗后的位置
+      in.reset();
+    }
   }
 
   @Override

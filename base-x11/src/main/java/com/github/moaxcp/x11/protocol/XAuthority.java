@@ -158,6 +158,10 @@ public final class XAuthority {
       case WILD:
         return Optional.of(auth);
       default:
+        // 同一 Xauthority 文件中不同 display 使用不同 cookie，必须按 displayNumber 匹配
+        if (auth.getDisplayNumber() != displayName.getDisplayNumber()) {
+          continue;
+        }
         InetAddress hostNameAddress;
         if (displayName.getHostName() == null || displayName.getHostName().equals("localhost")) {
           hostNameAddress = InetAddress.getLocalHost();

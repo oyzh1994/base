@@ -1,5 +1,6 @@
 package cn.oyzh.common.util;
 
+import cn.oyzh.common.util.StringUtil;
 import java.util.regex.Pattern;
 
 /**
@@ -118,7 +119,7 @@ public class RegexUtil {
             boolean caseSensitive,
             boolean wholeWord,
             boolean useRegex) {
-        if (searchText == null || searchText.isEmpty()) {
+        if (StringUtil.isEmpty(searchText)) {
             // 空搜索文本时，可以返回一个永远不会匹配的 Pattern 或直接抛出异常
             throw new IllegalArgumentException("搜索文本不能为空");
         }

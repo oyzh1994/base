@@ -1,5 +1,7 @@
 package org.mosh4j.core;
 
+import cn.oyzh.common.util.ArrayUtil;
+import cn.oyzh.common.util.StringUtil;
 import org.mosh4j.crypto.MoshKey;
 
 import java.nio.charset.StandardCharsets;
@@ -28,7 +30,7 @@ public final class MoshServerMain {
     public static void main(String[] args) throws Exception {
         int port = DEFAULT_PORT;
         String portEnv = System.getenv("MOSH_PORT");
-        if (portEnv != null && !portEnv.isEmpty()) {
+        if (StringUtil.isNotEmpty(portEnv)) {
             try {
                 port = Integer.parseInt(portEnv.trim());
             } catch (NumberFormatException e) {
@@ -36,7 +38,7 @@ public final class MoshServerMain {
                 port = DEFAULT_PORT;
             }
         }
-        if (args.length > 0 && args[0] != null && !args[0].isEmpty()) {
+        if (ArrayUtil.isNotEmpty(args) && StringUtil.isNotEmpty(args[0])) {
             try {
                 port = Integer.parseInt(args[0].trim());
             } catch (NumberFormatException e) {

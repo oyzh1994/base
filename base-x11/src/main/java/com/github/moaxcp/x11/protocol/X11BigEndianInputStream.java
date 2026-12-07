@@ -1,6 +1,7 @@
 package com.github.moaxcp.x11.protocol;
 
 
+import java.io.BufferedInputStream;
 import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -15,7 +16,11 @@ public class X11BigEndianInputStream implements X11InputStream {
    * @param inputStream 输入流
    */
   public X11BigEndianInputStream(InputStream inputStream) {
-    in = new DataInputStream(inputStream);
+    // peekByte/peekWith 依赖 mark/reset，socket 等流默认不支持；统一垫一层缓冲流保证可用
+    InputStream markable = inputStream.markSupported()
+            ? inputStream
+            : new BufferedInputStream(inputStream);
+    in = new DataInputStream(markable);
   }
 
   @Override
@@ -31,9 +36,12 @@ public class X11BigEndianInputStream implements X11InputStream {
   @Override
   public byte peekByte() throws IOException {
     in.mark(1);
-    byte read = readByte();
-    in.reset();
-    return read;
+    try {
+      return readByte();
+    } finally {
+      // 读取失败也要复位，避免 mark 状态污染后续读取
+      in.reset();
+    }
   }
 
   @Override
@@ -89,10 +97,8 @@ public class X11BigEndianInputStream implements X11InputStream {
   @Override
   public String readString8(int length) throws IOException {
     byte[] bytes = new byte[length];
-    int read = in.read(bytes);
-    if(read != bytes.length) {
-      throw new IllegalStateException("could not read all bytes for length: \"" + bytes.length + "\"");
-    }
+    // InputStream.read 允许短读（尤其是网络流），必须读满指定长度
+    in.readFully(bytes);
     return new String(bytes, StandardCharsets.US_ASCII);
   }
 
@@ -112,23 +118,20 @@ public class X11BigEndianInputStream implements X11InputStream {
     if(length == 0) {
       return bytes;
     }
-    int read = in.read(bytes);
-    int sum = read;
-    while(read != -1 && sum < length) {
-      read = in.read(bytes, sum, length - sum);
-      sum += read;
-    }
-    if(read == -1) {
-      throw new IOException("could not read " + length + " bytes for pad");
-    }
+    // 复用 readFully，避免首次 read 返回 -1 时 sum=-1 导致数组越界/重复读
+    in.readFully(bytes);
     return bytes;
   }
 
   @Override
   public void peekWith(X11InputConsumer consumer) throws IOException {
     in.mark(Integer.MAX_VALUE);
-    consumer.accept(this);
-    in.reset();
+    try {
+      consumer.accept(this);
+    } finally {
+      // consumer 抛异常时同样复位，避免流位置停留在 peek 消耗后的位置
+      in.reset();
+    }
   }
 
   @Override

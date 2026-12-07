@@ -7,6 +7,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.Locale;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -146,10 +147,10 @@ public class JdbcConn implements AutoCloseable {
     public ResultSet getColumns(String catalog, String schemaPattern, String tableNamePattern, String columnNamePattern) throws SQLException {
         if (JdbcManager.isH2Dialect()) {
             if (tableNamePattern != null) {
-                tableNamePattern = tableNamePattern.toUpperCase();
+                tableNamePattern = tableNamePattern.toUpperCase(Locale.ROOT);
             }
             if (columnNamePattern != null) {
-                columnNamePattern = columnNamePattern.toUpperCase();
+                columnNamePattern = columnNamePattern.toUpperCase(Locale.ROOT);
             }
         }
         return this.getMetaData().getColumns(catalog, schemaPattern, tableNamePattern, columnNamePattern);
@@ -191,7 +192,7 @@ public class JdbcConn implements AutoCloseable {
     public ResultSet getTables(String catalog, String schemaPattern, String tableNamePattern, String[] types) throws SQLException {
         if (JdbcManager.isH2Dialect()) {
             if (tableNamePattern != null) {
-                tableNamePattern = tableNamePattern.toUpperCase();
+                tableNamePattern = tableNamePattern.toUpperCase(Locale.ROOT);
             }
         }
         return this.getMetaData().getTables(catalog, schemaPattern, tableNamePattern, types);

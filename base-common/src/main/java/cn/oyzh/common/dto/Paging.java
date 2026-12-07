@@ -1,5 +1,6 @@
 package cn.oyzh.common.dto;
 
+import cn.oyzh.common.util.CollectionUtil;
 import java.util.Collections;
 import java.util.List;
 
@@ -248,7 +249,7 @@ public class Paging<T> {
      * @return 结果
      */
     public boolean isEmpty() {
-        return this.dataList == null || this.dataList.isEmpty();
+        return CollectionUtil.isEmpty(this.dataList);
     }
 
     /**

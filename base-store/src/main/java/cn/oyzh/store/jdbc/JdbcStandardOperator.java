@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -312,7 +313,7 @@ public abstract class JdbcStandardOperator extends JdbcOperator {
                 for (OrderByParam orderByParam : selectParam.getOrderByParams()) {
                     sql.append(JdbcUtil.wrap(orderByParam.getName()));
                     sql.append(" ");
-                    sql.append(orderByParam.getType().toUpperCase()).append(",");
+                    sql.append(orderByParam.getType().toUpperCase(Locale.ROOT)).append(",");
                 }
                 StringUtil.deleteLast(sql);
             }
@@ -389,7 +390,7 @@ public abstract class JdbcStandardOperator extends JdbcOperator {
                 for (OrderByParam orderByParam : selectParam.getOrderByParams()) {
                     sql.append(JdbcUtil.wrap(orderByParam.getName()));
                     sql.append(" ");
-                    sql.append(orderByParam.getType().toUpperCase()).append(",");
+                    sql.append(orderByParam.getType().toUpperCase(Locale.ROOT)).append(",");
                 }
                 StringUtil.deleteLast(sql);
             }

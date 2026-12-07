@@ -13,6 +13,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -254,7 +255,7 @@ public class PackConfig implements ConfigMargeAble<PackConfig> {
         if (this.appVersion == null) {
             return null;
         }
-        if (this.appVersion.toLowerCase().startsWith("v")) {
+        if (this.appVersion.toLowerCase(Locale.ROOT).startsWith("v")) {
             return this.appVersion.substring(1);
         }
         return this.appVersion;

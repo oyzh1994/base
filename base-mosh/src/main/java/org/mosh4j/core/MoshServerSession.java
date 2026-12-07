@@ -1,5 +1,6 @@
 package org.mosh4j.core;
 
+import cn.oyzh.common.util.ArrayUtil;
 import org.mosh4j.core.datagram.DatagramChannel;
 import org.mosh4j.core.datagram.DatagramPayload;
 import org.mosh4j.core.datagram.FragmentCodec;
@@ -56,19 +57,24 @@ public class MoshServerSession {
      */
     public MoshServerSession(int port, MoshKey key, int width, int height) throws Exception {
         DatagramSocket socket = new DatagramSocket(port);
-        this.channel = new UdpDatagramChannel(socket);
-        SspCipher cipher = new SspCipher(key);
-        this.codec = new SspDatagramCodec(cipher);
-        this.framebuffer = new SimpleFramebuffer(width, height);
-        this.fragmentDecoder = new FragmentCodec();
+        try {
+            this.channel = new UdpDatagramChannel(socket);
+            SspCipher cipher = new SspCipher(key);
+            this.codec = new SspDatagramCodec(cipher);
+            this.framebuffer = new SimpleFramebuffer(width, height);
+            this.fragmentDecoder = new FragmentCodec();
 
-        this.inputReceiver = new TransportReceiver(
-                (base, diff) -> diff,
-                state -> {});
+            this.inputReceiver = new TransportReceiver(
+                    (base, diff) -> diff,
+                    state -> {});
 
-        this.outputSender = new TransportSender(
-                () -> ((SimpleFramebuffer) framebuffer).toStateBytes(),
-                () -> ((SimpleFramebuffer) framebuffer).toStateBytes());
+            this.outputSender = new TransportSender(
+                    () -> ((SimpleFramebuffer) framebuffer).toStateBytes(),
+                    () -> ((SimpleFramebuffer) framebuffer).toStateBytes());
+        } catch (Exception e) {
+            socket.close();
+            throw e;
+        }
     }
 
     /**
@@ -77,7 +83,7 @@ public class MoshServerSession {
      * @param hostBytes 主机字节数组
      */
     public void feedHostOutput(byte[] hostBytes) {
-        if (hostBytes == null || hostBytes.length == 0) return;
+        if (ArrayUtil.isEmpty(hostBytes)) return;
         framebuffer.feedHostBytes(hostBytes);
         InetSocketAddress client = clientAddress.get();
         if (client == null) return;
@@ -122,7 +128,7 @@ public class MoshServerSession {
                 }
 
                 byte[] fragmentData = payload.getPayload();
-                if (fragmentData != null && fragmentData.length > 0) {
+                if (ArrayUtil.isNotEmpty(fragmentData)) {
                     byte[] protobufBytes = fragmentDecoder.decode(fragmentData);
                     if (protobufBytes != null) {
                         Transportinstruction.Instruction inst = TransportInstruction.parse(protobufBytes);

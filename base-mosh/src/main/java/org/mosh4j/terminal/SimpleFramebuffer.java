@@ -1,5 +1,6 @@
 package org.mosh4j.terminal;
 
+import cn.oyzh.common.util.ArrayUtil;
 import java.nio.charset.StandardCharsets;
 
 /**
@@ -157,7 +158,7 @@ public class SimpleFramebuffer implements Framebuffer {
 
     @Override
     public synchronized void feedHostBytes(byte[] bytes) {
-        if (bytes == null || bytes.length == 0) return;
+        if (ArrayUtil.isEmpty(bytes)) return;
         ansiParser.feed(bytes);
     }
 
@@ -178,7 +179,7 @@ public class SimpleFramebuffer implements Framebuffer {
 
     @Override
     public synchronized void fromStateBytes(byte[] bytes) {
-        if (bytes == null || bytes.length == 0) return;
+        if (ArrayUtil.isEmpty(bytes)) return;
         String s = new String(bytes, StandardCharsets.UTF_8);
         int i = 0;
         if (s.startsWith("W") && s.contains("H")) {

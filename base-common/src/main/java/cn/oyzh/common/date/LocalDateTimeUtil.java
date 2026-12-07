@@ -1,5 +1,7 @@
 package cn.oyzh.common.date;
 
+import java.util.Locale;
+
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -71,7 +73,7 @@ public class LocalDateTimeUtil {
      * @return 结果
      */
     public static String format(LocalDateTime localDateTime, String format) {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(format);
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(format, Locale.ROOT);
         return localDateTime.format(formatter);
     }
 
@@ -83,7 +85,7 @@ public class LocalDateTimeUtil {
      * @return 结果
      */
     public static LocalDateTime parse(CharSequence time, String format) {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(format);
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(format, Locale.ROOT);
         TemporalAccessor accessor = formatter.parse(time);
         return LocalDateTime.from(accessor);
     }

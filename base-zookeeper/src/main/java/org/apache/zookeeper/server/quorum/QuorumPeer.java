@@ -17,6 +17,7 @@
  */
 package org.apache.zookeeper.server.quorum;
 
+import java.util.Locale;
 import cn.oyzh.common.log.JulLog;
 import org.apache.zookeeper.KeeperException.BadArgumentsException;
 import org.apache.zookeeper.common.AtomicFileWritingIdiom;
@@ -192,9 +193,9 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
          * @throws ConfigException 异常
          */
         private void setType(String s) throws ConfigException {
-            if (s.toLowerCase().equals("observer")) {
+            if (s.toLowerCase(Locale.ROOT).equals("observer")) {
                type = LearnerType.OBSERVER;
-           } else if (s.toLowerCase().equals("participant")) {
+           } else if (s.toLowerCase(Locale.ROOT).equals("participant")) {
                type = LearnerType.PARTICIPANT;
             } else {
                throw new ConfigException("Unrecognised peertype: " + s);
@@ -433,7 +434,7 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
 
                 for (InetSocketAddress other: otherAddrs) {
                     if (my.equals(other)) {
-                        String error = String.format("%s of server.%d conflicts %s of server.%d", my, this.id, other, s.id);
+                        String error = String.format(Locale.ROOT, "%s of server.%d conflicts %s of server.%d", my, this.id, other, s.id);
                         throw new BadArgumentsException(error);
                     }
                 }
@@ -2422,6 +2423,6 @@ public class QuorumPeer extends ZooKeeperThread implements QuorumStats.Provider 
                 cnxnFactory.getLocalAddress() != null ?
                         cnxnFactory.getLocalAddress().toString() : "disabled" : "disabled";
         String secure = secureCnxnFactory != null ? secureCnxnFactory.getLocalAddress().toString() : "disabled";
-        setName(String.format("QuorumPeer[myid=%d](plain=%s)(secure=%s)", getId(), plain, secure));
+        setName(String.format(Locale.ROOT, "QuorumPeer[myid=%d](plain=%s)(secure=%s)", getId(), plain, secure));
     }
 }

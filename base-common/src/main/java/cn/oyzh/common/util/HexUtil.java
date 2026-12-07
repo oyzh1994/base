@@ -1,4 +1,7 @@
 package cn.oyzh.common.util;
+import cn.oyzh.common.util.ArrayUtil;
+import java.util.Locale;
+
 
 /**
  * hex工具类
@@ -32,16 +35,16 @@ public class HexUtil {
      * @return 十六进制字符串
      */
     public static String bytesToHex(byte[] bytes, boolean toUpperCase) {
-        if (bytes == null || bytes.length == 0) {
+        if (ArrayUtil.isEmpty(bytes)) {
             return "";
         }
         StringBuilder sb = new StringBuilder();
         for (byte b : bytes) {
-            sb.append(String.format("%02x", b));
+            sb.append(String.format(Locale.ROOT, "%02x", b));
         }
         String hexStr = sb.toString();
         if (toUpperCase) {
-            return hexStr.toUpperCase();
+            return hexStr.toUpperCase(Locale.ROOT);
         }
         return hexStr;
     }
@@ -54,7 +57,7 @@ public class HexUtil {
      * @return 结果
      */
     public static String encodeHexStr(byte[] bytes, boolean toLowerCase) {
-        if (bytes == null || bytes.length == 0) {
+        if (ArrayUtil.isEmpty(bytes)) {
             return "";
         }
         if (toLowerCase) {

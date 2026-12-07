@@ -18,6 +18,8 @@
 
 package org.apache.jute.compiler;
 
+import java.util.Locale;
+
 /**
  * Abstract Base class for all types supported by Hadoop Record I/O.
  * 
@@ -149,7 +151,7 @@ abstract public class JType {
      * @return 结果字符串
      */
     static String capitalize(String s) {
-        return s.substring(0,1).toUpperCase()+s.substring(1);
+        return s.substring(0,1).toUpperCase(Locale.ROOT)+s.substring(1);
     }
     /**
      * 获取genJavaGetSet

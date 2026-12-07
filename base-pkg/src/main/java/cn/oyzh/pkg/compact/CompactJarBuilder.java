@@ -25,6 +25,7 @@ import java.util.Collections;
 import java.util.Enumeration;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.concurrent.FutureTask;
@@ -616,7 +617,7 @@ public final class CompactJarBuilder {
         if (dependencyEntry == null) {
             throw new IOException("Missing dependency entry: " + dependencyName);
         }
-        String prefix = String.format("%s%05d/", DEPENDENCY_PREFIX, index);
+        String prefix = String.format(Locale.ROOT, "%s%05d/", DEPENDENCY_PREFIX, index);
         try (InputStream dependencyStream = executable.getInputStream(dependencyEntry); ZipInputStream dependencyZip = new ZipInputStream(new BufferedInputStream(dependencyStream, IO_BUFFER_SIZE))) {
             boolean sanitize = CompactJarSanitizer.isEnabled();
             ZipEntry entry;
@@ -777,7 +778,7 @@ public final class CompactJarBuilder {
         StringBuilder text = new StringBuilder("format\t1\n");
         for (int dependencyIndex = 0; dependencyIndex < dependencies.size(); dependencyIndex++) {
             String name = dependencies.get(dependencyIndex);
-            text.append(String.format("%05d", dependencyIndex)).append('\t').append(name.substring(name.lastIndexOf('/') + 1)).append('\n');
+            text.append(String.format(Locale.ROOT, "%05d", dependencyIndex)).append('\t').append(name.substring(name.lastIndexOf('/') + 1)).append('\n');
         }
         return text.toString().getBytes(StandardCharsets.UTF_8);
     }
@@ -935,7 +936,7 @@ public final class CompactJarBuilder {
         }
         StringBuilder value = new StringBuilder(digest.getDigestLength() * 2);
         for (byte item : digest.digest()) {
-            value.append(String.format("%02x", item));
+            value.append(String.format(Locale.ROOT, "%02x", item));
         }
         return value.toString();
     }

@@ -16,6 +16,11 @@
     </description>
 
     <dependencies>
+        <dependency>
+            <groupId>io.github.oyzh1994</groupId>
+            <artifactId>base-common</artifactId>
+        </dependency>
+
         <!-- 存储库 -->
         <dependency>
             <groupId>io.github.oyzh1994</groupId>

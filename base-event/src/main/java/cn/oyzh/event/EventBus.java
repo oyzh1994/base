@@ -87,7 +87,7 @@ public class EventBus {
                 ThreadUtil.sleep(delayMillis);
                 func.run();
             } else if (async) {// 异步
-                TaskManager.startSync(func);
+                TaskManager.startAsync(func);
             } else {// 正常执行
                 func.run();
             }

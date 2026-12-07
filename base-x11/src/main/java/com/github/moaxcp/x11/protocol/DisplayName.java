@@ -1,5 +1,7 @@
 package com.github.moaxcp.x11.protocol;
 
+import java.util.Locale;
+
 import java.util.Objects;
 
 /**
@@ -52,7 +54,8 @@ public final class DisplayName {
       return;
     }
     hostName = colonIndex == 0 ? null : displayName.substring(0, colonIndex);
-    int dotIndex = displayName.indexOf('.');
+    // 点号必须位于冒号之后；主机名本身可能含点（如 host.example.com:0）
+    int dotIndex = displayName.indexOf('.', colonIndex + 1);
     if (dotIndex == -1) {
       displayNumber = Integer.parseInt(displayName.substring(colonIndex + 1));
       screenNumber = 0;
@@ -105,7 +108,7 @@ public final class DisplayName {
    * @return
    */
   public String toString() {
-    return String.format("%s:%d.%d", Objects.toString(hostName, ""), displayNumber, screenNumber);
+    return String.format(Locale.ROOT, "%s:%d.%d", Objects.toString(hostName, ""), displayNumber, screenNumber);
   }
 
   /**

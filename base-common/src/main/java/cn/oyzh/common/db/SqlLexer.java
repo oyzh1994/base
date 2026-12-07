@@ -1,5 +1,6 @@
 package cn.oyzh.common.db;
 
+import cn.oyzh.common.util.StringUtil;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,7 +27,7 @@ public final class SqlLexer {
      */
     public static List<SqlToken> tokenize(String sql, SqlLexicalProfile profile) {
         List<SqlToken> tokens = new ArrayList<>();
-        if (sql == null || sql.isEmpty()) {
+        if (StringUtil.isEmpty(sql)) {
             return tokens;
         }
         int index = 0;

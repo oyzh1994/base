@@ -17,6 +17,7 @@
  */
 package org.apache.zookeeper.cli;
 
+import java.util.Locale;
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.Options;
 import org.apache.commons.cli.ParseException;
@@ -115,13 +116,13 @@ public class ReconfigCommand extends CliCommand {
 
         // Set the joining/leaving/members values based on the mode we're in
         if (cl.hasOption("add")) {
-           joining = cl.getOptionValue("add").toLowerCase();
+           joining = cl.getOptionValue("add").toLowerCase(Locale.ROOT);
         }
         if (cl.hasOption("remove")) {
-           leaving = cl.getOptionValue("remove").toLowerCase();
+           leaving = cl.getOptionValue("remove").toLowerCase(Locale.ROOT);
         }
         if (cl.hasOption("members")) {
-           members = cl.getOptionValue("members").toLowerCase();
+           members = cl.getOptionValue("members").toLowerCase(Locale.ROOT);
         }
         if (cl.hasOption("file")) {
             try {

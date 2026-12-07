@@ -18,6 +18,8 @@
 
 package org.apache.zookeeper.server;
 
+import cn.oyzh.common.util.CollectionUtil;
+
 import cn.oyzh.common.log.JulLog;
 import org.apache.zookeeper.WatchedEvent;
 import org.apache.zookeeper.Watcher;
@@ -128,7 +130,7 @@ class WatchManager {
         HashSet<Watcher> watchers;
         synchronized (this) {
             watchers = watchTable.remove(path);
-            if (watchers == null || watchers.isEmpty()) {
+            if (CollectionUtil.isEmpty(watchers)) {
                 if (JulLog.isTraceEnabled()) {
                     ZooTrace.logTraceMessage(JulLog.getLogger(),
                             ZooTrace.EVENT_DELIVERY_TRACE_MASK,

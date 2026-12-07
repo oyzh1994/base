@@ -40,6 +40,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -337,7 +338,7 @@ public class ConnectionString {
         boolean isMongoDBProtocol = connectionString.startsWith(MONGODB_PREFIX);
         isSrvProtocol = connectionString.startsWith(MONGODB_SRV_PREFIX);
         if (!isMongoDBProtocol && !isSrvProtocol) {
-            throw new IllegalArgumentException(format("The connection string is invalid. "
+            throw new IllegalArgumentException(format(Locale.ROOT, "The connection string is invalid. "
                     + "Connection strings must start with either '%s' or '%s", MONGODB_PREFIX, MONGODB_SRV_PREFIX));
         }
 
@@ -437,7 +438,7 @@ public class ConnectionString {
         Map<String, List<String>> connectionStringOptionsMap = parseOptions(connectionStringQueryParameters);
         Map<String, List<String>> txtRecordsOptionsMap = parseOptions(txtRecordsQueryParameters);
         if (!ALLOWED_OPTIONS_IN_TXT_RECORD.containsAll(txtRecordsOptionsMap.keySet())) {
-            throw new MongoConfigurationException(format("A TXT record is only permitted to contain the keys %s, but the TXT record for "
+            throw new MongoConfigurationException(format(Locale.ROOT, "A TXT record is only permitted to contain the keys %s, but the TXT record for "
             + "'%s' contains the keys %s", ALLOWED_OPTIONS_IN_TXT_RECORD, unresolvedHosts.get(0), txtRecordsOptionsMap.keySet()));
         }
         Map<String, List<String>> combinedOptionsMaps = combineOptionsMaps(txtRecordsOptionsMap, connectionStringOptionsMap);
@@ -585,7 +586,7 @@ public class ConnectionString {
         for (final String key : optionsMap.keySet()) {
             if (!ALL_KEYS.contains(key)) {
                 if (LOGGER.isWarnEnabled()) {
-                    LOGGER.warn(format("Connection string contains unsupported option '%s'.", key));
+                    LOGGER.warn(format(Locale.ROOT, "Connection string contains unsupported option '%s'.", key));
                 }
             }
         }
@@ -951,10 +952,10 @@ public class ConnectionString {
             for (String part : authMechanismProperties.split(",")) {
                 String[] mechanismPropertyKeyValue = part.split(":");
                 if (mechanismPropertyKeyValue.length != 2) {
-                    throw new IllegalArgumentException(format("The connection string contains invalid authentication properties. "
+                    throw new IllegalArgumentException(format(Locale.ROOT, "The connection string contains invalid authentication properties. "
                             + "'%s' is not a key value pair", part));
                 }
-                String key = mechanismPropertyKeyValue[0].trim().toLowerCase();
+                String key = mechanismPropertyKeyValue[0].trim().toLowerCase(Locale.ROOT);
                 String value = mechanismPropertyKeyValue[1].trim();
                 if (key.equals("canonicalize_host_name")) {
                     credential = credential.withMechanismProperty(key, Boolean.valueOf(value));
@@ -990,7 +991,7 @@ public class ConnectionString {
             case MONGODB_X509:
                 mechanismAuthSource = getAuthSourceOrDefault(authSource, "$external");
                 if (!mechanismAuthSource.equals("$external")) {
-                    throw new IllegalArgumentException(format("Invalid authSource for %s, it must be '$external'", mechanism));
+                    throw new IllegalArgumentException(format(Locale.ROOT, "Invalid authSource for %s, it must be '$external'", mechanism));
                 }
                 break;
             default:
@@ -1026,7 +1027,7 @@ public class ConnectionString {
                 credential = MongoCredential.createAwsCredential(userName, password);
                 break;
             default:
-                throw new UnsupportedOperationException(format("The connection string contains an invalid authentication mechanism'. "
+                throw new UnsupportedOperationException(format(Locale.ROOT, "The connection string contains an invalid authentication mechanism'. "
                                                                        + "'%s' is not a supported authentication mechanism",
                         mechanism));
         }
@@ -1082,7 +1083,7 @@ public class ConnectionString {
             }
             int idx = part.indexOf("=");
             if (idx >= 0) {
-                String key = part.substring(0, idx).toLowerCase();
+                String key = part.substring(0, idx).toLowerCase(Locale.ROOT);
                 String value = part.substring(idx + 1);
                 List<String> valueList = optionsMap.get(key);
                 if (valueList == null) {
@@ -1091,7 +1092,7 @@ public class ConnectionString {
                 valueList.add(urldecode(value));
                 optionsMap.put(key, valueList);
             } else {
-                throw new IllegalArgumentException(format("The connection string contains an invalid option '%s'. "
+                throw new IllegalArgumentException(format(Locale.ROOT, "The connection string contains an invalid option '%s'. "
                         + "'%s' is missing the value delimiter eg '%s=value'", optionsPart, part, part));
             }
         }
@@ -1111,7 +1112,7 @@ public class ConnectionString {
                                     ? "secondaryPreferred" : "primary";
             optionsMap.put("readpreference", singletonList(readPreference));
             if (LOGGER.isWarnEnabled()) {
-                LOGGER.warn(format("Uri option '%s' has been deprecated, use 'readpreference' instead.", legacySecondaryOkOption));
+                LOGGER.warn(format(Locale.ROOT, "Uri option '%s' has been deprecated, use 'readpreference' instead.", legacySecondaryOkOption));
             }
         }
         // handle legacy j settings
@@ -1204,7 +1205,7 @@ public class ConnectionString {
             for (final String tag : tagSetString.split(",")) {
                 String[] tagKeyValuePair = tag.split(":");
                 if (tagKeyValuePair.length != 2) {
-                    throw new IllegalArgumentException(format("The connection string contains an invalid read preference tag. "
+                    throw new IllegalArgumentException(format(Locale.ROOT, "The connection string contains an invalid read preference tag. "
                             + "'%s' is not a key value pair", tagSetString));
                 }
                 tagList.add(new Tag(tagKeyValuePair[0].trim(), tagKeyValuePair[1].trim()));
@@ -1225,22 +1226,22 @@ public class ConnectionString {
      */
     @Nullable
     private Boolean parseBoolean(final String input, final String key) {
-        String trimmedInput = input.trim().toLowerCase();
+        String trimmedInput = input.trim().toLowerCase(Locale.ROOT);
 
         if (TRUE_VALUES.contains(trimmedInput)) {
             if (!trimmedInput.equals("true")) {
-                LOGGER.warn(format("Deprecated boolean value '%s' in the connection string for '%s'. Replace with 'true'",
+                LOGGER.warn(format(Locale.ROOT, "Deprecated boolean value '%s' in the connection string for '%s'. Replace with 'true'",
                         trimmedInput, key));
             }
             return true;
         } else if (FALSE_VALUES.contains(trimmedInput)) {
             if (!trimmedInput.equals("false")) {
-                LOGGER.warn(format("Deprecated boolean value '%s' in the connection string for '%s'. Replace with'false'",
+                LOGGER.warn(format(Locale.ROOT, "Deprecated boolean value '%s' in the connection string for '%s'. Replace with'false'",
                         trimmedInput, key));
             }
             return false;
         } else {
-            LOGGER.warn(format("Ignoring unrecognized boolean value '%s' in the connection string for '%s'. "
+            LOGGER.warn(format(Locale.ROOT, "Ignoring unrecognized boolean value '%s' in the connection string for '%s'. "
                     + "Replace with either 'true' or 'false'", trimmedInput, key));
             return null;
         }
@@ -1257,7 +1258,7 @@ public class ConnectionString {
         try {
             return Integer.parseInt(input);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(format("The connection string contains an invalid value for '%s'. "
+            throw new IllegalArgumentException(format(Locale.ROOT, "The connection string contains an invalid value for '%s'. "
                     + "'%s' is not a valid integer", key, input));
         }
     }
@@ -1275,12 +1276,12 @@ public class ConnectionString {
         List<String> hosts = new ArrayList<>();
         for (String host : rawHosts) {
             if (host.length() == 0) {
-                throw new IllegalArgumentException(format("The connection string contains an empty host '%s'. ", rawHosts));
+                throw new IllegalArgumentException(format(Locale.ROOT, "The connection string contains an empty host '%s'. ", rawHosts));
             } else if (host.endsWith(".sock")) {
                 host = urldecode(host);
             } else if (host.startsWith("[")) {
                 if (!host.contains("]")) {
-                    throw new IllegalArgumentException(format("The connection string contains an invalid host '%s'. "
+                    throw new IllegalArgumentException(format(Locale.ROOT, "The connection string contains an invalid host '%s'. "
                             + "IPv6 address literals must be enclosed in '[' and ']' according to RFC 2732", host));
                 }
                 int idx = host.indexOf("]:");
@@ -1290,7 +1291,7 @@ public class ConnectionString {
             } else {
                 int colonCount = countOccurrences(host, ":");
                 if (colonCount > 1) {
-                    throw new IllegalArgumentException(format("The connection string contains an invalid host '%s'. "
+                    throw new IllegalArgumentException(format(Locale.ROOT, "The connection string contains an invalid host '%s'. "
                             + "Reserved characters such as ':' must be escaped according RFC 2396. "
                             + "Any IPv6 address literal must be enclosed in '[' and ']' according to RFC 2732.", host));
                 } else if (colonCount == 1) {
@@ -1320,7 +1321,7 @@ public class ConnectionString {
             invalidPort = true;
         }
         if (invalidPort) {
-            throw new IllegalArgumentException(format("The connection string contains an invalid host '%s'. "
+            throw new IllegalArgumentException(format(Locale.ROOT, "The connection string contains an invalid host '%s'. "
                     + "The port '%s' is not a valid, it must be an integer between 0 and 65535", host, port));
         }
     }
@@ -1398,7 +1399,7 @@ public class ConnectionString {
             if (password) {
                 throw new IllegalArgumentException("The connection string contained unsupported characters in the password.");
             } else {
-                throw new IllegalArgumentException(format("The connection string contained unsupported characters: '%s'."
+                throw new IllegalArgumentException(format(Locale.ROOT, "The connection string contained unsupported characters: '%s'."
                         + "Decoding produced the following error: %s", input, e.getMessage()));
             }
         }

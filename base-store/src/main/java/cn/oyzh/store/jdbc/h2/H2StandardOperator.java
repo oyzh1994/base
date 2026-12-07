@@ -17,6 +17,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * h2标准操作器
@@ -108,7 +109,7 @@ public class H2StandardOperator extends JdbcStandardOperator {
                     sql.append(" ALTER COLUMN ");
                     sql.append(H2Util.wrap(column.getColumnName()));
                     sql.append(" ");
-                    sql.append(column.getColumnType().toUpperCase());
+                    sql.append(column.getColumnType().toUpperCase(Locale.ROOT));
                     if (column.isPrimaryKey()) {
                         sql.append(" NOT NULL");
                     }
@@ -122,7 +123,7 @@ public class H2StandardOperator extends JdbcStandardOperator {
                     sql.append(" ADD COLUMN ");
                     sql.append(H2Util.wrap(column.getColumnName()));
                     sql.append(" ");
-                    sql.append(column.getColumnType().toUpperCase());
+                    sql.append(column.getColumnType().toUpperCase(Locale.ROOT));
                     if (column.isPrimaryKey()) {
                         sql.append(" PRIMARY KEY");
                     }
@@ -150,7 +151,7 @@ public class H2StandardOperator extends JdbcStandardOperator {
             for (ColumnDefinition column : this.columns()) {
                 sql.append(H2Util.wrap(column.getColumnName()))
                         .append(" ")
-                        .append(column.getColumnType().toUpperCase());
+                        .append(column.getColumnType().toUpperCase(Locale.ROOT));
                 if (column.isPrimaryKey()) {
                     sql.append(" PRIMARY KEY");
                 }

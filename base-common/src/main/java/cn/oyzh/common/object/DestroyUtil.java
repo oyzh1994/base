@@ -1,5 +1,6 @@
 package cn.oyzh.common.object;
 
+import cn.oyzh.common.util.CollectionUtil;
 import java.util.Collection;
 
 /**
@@ -32,7 +33,7 @@ public class DestroyUtil {
      * @param collection 目标集合
      */
     public static void destroy(Collection<?> collection) {
-        if (collection != null && !collection.isEmpty()) {
+        if (CollectionUtil.isNotEmpty(collection)) {
             for (Object object : collection) {
                 destroy(object);
             }

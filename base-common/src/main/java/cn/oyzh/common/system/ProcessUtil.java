@@ -210,8 +210,7 @@ private ProcessUtil() {
         // 检查 APPIMAGE 或 APPDIR 环境变量是否存在
         String appImagePath = System.getenv("APPIMAGE");
         String appDir = System.getenv("APPDIR");
-        return (appImagePath != null && !appImagePath.isEmpty())
-                || (appDir != null && !appDir.isEmpty());
+        return StringUtil.isNotEmpty(appImagePath) || StringUtil.isNotEmpty(appDir);
     }
 
     /**

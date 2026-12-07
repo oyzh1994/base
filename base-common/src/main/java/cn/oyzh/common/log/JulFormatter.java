@@ -4,6 +4,7 @@ import cn.oyzh.common.util.ArrayUtil;
 import cn.oyzh.common.util.StringUtil;
 
 import java.util.logging.Formatter;
+import java.util.Locale;
 import java.util.logging.LogRecord;
 
 /**
@@ -49,7 +50,7 @@ public abstract class JulFormatter extends Formatter {
                         index++;
                     }
                 } else if (message.contains("%")) {// string模板占位符
-                    message = String.format(message, args);
+                    message = String.format(Locale.ROOT, message, args);
                 }
             }
             if (throwable != null) {

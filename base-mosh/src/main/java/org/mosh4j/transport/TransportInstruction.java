@@ -1,5 +1,6 @@
 package org.mosh4j.transport;
 
+import cn.oyzh.common.util.ArrayUtil;
 import com.google.protobuf.CodedInputStream;
 import org.mosh4j.protocol.transport.Transportinstruction;
 
@@ -91,7 +92,7 @@ public final class TransportInstruction {
         b.setNewNum(newNum);
         b.setAckNum(ackNum);
         b.setThrowawayNum(throwawayNum);
-        if (diff != null && diff.length > 0) {
+        if (ArrayUtil.isNotEmpty(diff)) {
             b.setDiff(com.google.protobuf.ByteString.copyFrom(diff));
         }
         byte[] chaff = new byte[RANDOM.nextInt(MAX_CHAFF_BYTES + 1)];

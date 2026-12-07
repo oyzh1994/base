@@ -18,6 +18,7 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 import java.sql.Timestamp;
 import java.util.Comparator;
+import java.util.Locale;
 import java.util.Properties;
 import java.util.stream.Stream;
 
@@ -416,7 +417,7 @@ public class H2SqliteMigratorTest {
         MessageDigest digest = MessageDigest.getInstance("SHA-256");
         StringBuilder result = new StringBuilder();
         for (byte data : digest.digest(Files.readAllBytes(file))) {
-            result.append(String.format("%02x", data));
+            result.append(String.format(Locale.ROOT, "%02x", data));
         }
         return result.toString();
     }

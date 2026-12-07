@@ -1,5 +1,6 @@
 package cn.oyzh.common.xml;
 
+import cn.oyzh.common.util.StringUtil;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
@@ -31,7 +32,7 @@ public class XmlUtil {
      * @return xml压缩字符串
      */
     public static String toCompress(String xml) {
-        if (xml == null || xml.isEmpty()) {
+        if (StringUtil.isEmpty(xml)) {
             return xml;
         }
         int length = xml.length();

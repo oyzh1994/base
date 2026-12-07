@@ -93,8 +93,9 @@ public class ProtocolPluginService {
    * @return 获取到的ActivatedPlugin
    */
   private Optional<XProtocolPlugin> getActivatedPlugin(String name) {
+    // 入参为插件名（如 randr），而 getExtensionXName() 是扩展 X 名（如 RANDR，xproto 为空），两者不能混用
     return activatedPlugins.stream()
-        .filter(p -> p.getExtensionXName().equals(Optional.of(name)))
+        .filter(p -> p.getPluginName().equals(name))
         .findFirst();
   }
 

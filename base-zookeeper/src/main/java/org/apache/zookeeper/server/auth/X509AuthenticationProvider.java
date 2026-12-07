@@ -18,6 +18,8 @@
 
 package org.apache.zookeeper.server.auth;
 
+import cn.oyzh.common.util.ArrayUtil;
+
 import cn.oyzh.common.log.JulLog;
 import org.apache.zookeeper.KeeperException;
 import org.apache.zookeeper.common.X509Exception.KeyManagerException;
@@ -117,7 +119,7 @@ public class X509AuthenticationProvider implements AuthenticationProvider {
         X509Certificate[] certChain
                 = (X509Certificate[]) cnxn.getClientCertificateChain();
 
-        if (certChain == null || certChain.length == 0) {
+        if (ArrayUtil.isEmpty(certChain)) {
             return KeeperException.Code.AUTHFAILED;
         }
 

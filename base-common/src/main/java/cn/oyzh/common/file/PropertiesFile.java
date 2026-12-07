@@ -29,7 +29,11 @@ public class PropertiesFile extends Properties {
      */
     public PropertiesFile(String fileName) throws IOException {
         super();
-        InputStream stream = ResourceUtil.getResourceAsStream(fileName);
-        this.load(stream);
+        try (InputStream stream = ResourceUtil.getResourceAsStream(fileName)) {
+            if (stream == null) {
+                throw new IOException("resource not found: " + fileName);
+            }
+            this.load(stream);
+        }
     }
 }

@@ -7,6 +7,7 @@ import cn.oyzh.common.util.StringUtil;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * 表定义
@@ -147,7 +148,7 @@ public class TableDefinition {
             Table table = clazz.getAnnotation(Table.class);
             if (table != null) {
                 if (table.value().isEmpty()) {
-                    definition.tableName = clazz.getSimpleName().toLowerCase();
+                    definition.tableName = clazz.getSimpleName().toLowerCase(Locale.ROOT);
                 } else {
                     definition.tableName = table.value();
                 }

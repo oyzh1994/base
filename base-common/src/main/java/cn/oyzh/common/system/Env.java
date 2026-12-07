@@ -1,4 +1,6 @@
 package cn.oyzh.common.system;
+import java.util.Locale;
+
 
 /**
  * 环境
@@ -25,7 +27,7 @@ public enum Env {
         if (v == null) {
             return UNKOWN;
         }
-        return switch (v.toLowerCase()) {
+        return switch (v.toLowerCase(Locale.ROOT)) {
             case "dev", "develop", "development" -> DEV;
             case "prod", "production" -> PROD;
             default -> UNKOWN;

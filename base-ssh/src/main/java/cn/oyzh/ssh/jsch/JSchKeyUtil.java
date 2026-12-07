@@ -1,5 +1,6 @@
 package cn.oyzh.ssh.jsch;
 
+import cn.oyzh.common.util.StringUtil;
 import com.jcraft.jsch.Buffer;
 import com.jcraft.jsch.JSch;
 import com.jcraft.jsch.JSchException;
@@ -171,7 +172,7 @@ public final class JSchKeyUtil {
             ByteArrayOutputStream publicKey = new ByteArrayOutputStream();
             ByteArrayOutputStream privateKey = new ByteArrayOutputStream();
             keyPair.writePublicKey(publicKey, null);
-            if (password == null || password.isEmpty()) {
+            if (StringUtil.isEmpty(password)) {
                 keyPair.writeOpenSSHv1PrivateKey(privateKey, null);
             } else {
                 keyPair.writeOpenSSHv1PrivateKey(privateKey, passwordBytes(password), "aes256-ctr", 16);
@@ -349,7 +350,7 @@ public final class JSchKeyUtil {
      * @return 结果集合
      */
     private static byte[] passwordBytes(String password) {
-        return password == null || password.isEmpty()
+        return StringUtil.isEmpty(password)
                 ? null
                 : password.getBytes(StandardCharsets.UTF_8);
     }

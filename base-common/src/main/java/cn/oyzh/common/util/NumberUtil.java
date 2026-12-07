@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
+import java.util.Locale;
 
 /**
  * 数字工具类
@@ -69,7 +70,7 @@ public class NumberUtil {
      * @return 结果
      */
     public static double parseSize(String size) {
-        size = size.trim().toUpperCase();
+        size = size.trim().toUpperCase(Locale.ROOT);
         double result;
         if (size.contains("TB")) {
             result = NumberUtil.parseDouble(size.replace("TB", ""));
@@ -202,40 +203,20 @@ public class NumberUtil {
     }
 
     /**
-     * 检查边距
+     * 检查两个区间是否相交（闭区间，端点算相交；区间端点顺序可互换）
      *
      * @param start       开始
      * @param end         结束
      * @param targetStart 目标开始
      * @param targetEnd   目标结束
-     * @return 是否交叉
+     * @return 是否相交
      */
     public static boolean checkBound(double start, double end, double targetStart, double targetEnd) {
-        // 单点
-        if (targetStart == targetEnd && start == targetStart) {
-            return true;
-        }
-        // 相同
-        if (start == targetStart && end == targetEnd) {
-            return true;
-        }
-        // 包含
-        if (start < targetStart && end > targetEnd) {
-            return true;
-        }
-        // 被包含
-        if (start > targetStart && end < targetEnd) {
-            return true;
-        }
-        // 左交叉
-        if (start > targetStart && end >= targetEnd && start < targetEnd) {
-            return true;
-        }
-        // 右交叉
-        if (start <= targetStart && end < targetEnd && end > targetStart) {
-            return true;
-        }
-        return false;
+        double sourceLow = Math.min(start, end);
+        double sourceHigh = Math.max(start, end);
+        double targetLow = Math.min(targetStart, targetEnd);
+        double targetHigh = Math.max(targetStart, targetEnd);
+        return Math.max(sourceLow, targetLow) <= Math.min(sourceHigh, targetHigh);
     }
 
     /**

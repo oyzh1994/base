@@ -18,6 +18,7 @@
 
 package org.apache.jute.compiler;
 
+import java.util.Locale;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -114,7 +115,7 @@ public class JRecord extends JCompType {
         String[] parts = mModule.split("\\.");
         StringBuffer namespace = new StringBuffer();
         for (int i = 0; i < parts.length; i++) {
-            String capitalized = parts[i].substring(0, 1).toUpperCase() + parts[i].substring(1).toLowerCase();
+            String capitalized = parts[i].substring(0, 1).toUpperCase(Locale.ROOT) + parts[i].substring(1).toLowerCase(Locale.ROOT);
             namespace.append(capitalized);
             if (i != parts.length - 1) namespace.append(".");
         }

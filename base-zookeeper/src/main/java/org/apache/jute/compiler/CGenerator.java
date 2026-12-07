@@ -18,6 +18,7 @@
 
 package org.apache.jute.compiler;
 
+import java.util.Locale;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -102,8 +103,8 @@ class CGenerator {
         c.write("*/\n");
         c.write("\n");
 
-        h.write("#ifndef __"+mName.toUpperCase().replace('.','_')+"__\n");
-        h.write("#define __"+mName.toUpperCase().replace('.','_')+"__\n");
+        h.write("#ifndef __"+mName.toUpperCase(Locale.ROOT).replace('.','_')+"__\n");
+        h.write("#define __"+mName.toUpperCase(Locale.ROOT).replace('.','_')+"__\n");
 
         h.write("#include \"recordio.h\"\n");
         for (Iterator<JFile> i = mInclFiles.iterator(); i.hasNext();) {
@@ -122,7 +123,7 @@ class CGenerator {
         }
 
         h.write("\n#ifdef __cplusplus\n}\n#endif\n\n");
-        h.write("#endif //"+mName.toUpperCase().replace('.','_')+"__\n");
+        h.write("#endif //"+mName.toUpperCase(Locale.ROOT).replace('.','_')+"__\n");
 
         h.close();
         c.close();

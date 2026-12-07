@@ -3,10 +3,16 @@ package cn.oyzh.common.util;
 import cn.oyzh.common.json.JSONUtil;
 
 import java.io.UnsupportedEncodingException;
+import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
+import java.nio.charset.CharsetDecoder;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.CodingErrorAction;
+import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
@@ -126,7 +132,7 @@ public class TextUtil {
      * @return 处理字符集后的内容
      */
     public static byte[] changeCharset(byte[] bytes, String fromCharset, String targetCharset) {
-        if (bytes == null || bytes.length == 0 || StringUtil.equalsIgnoreCase(fromCharset, targetCharset)) {
+        if (ArrayUtil.isEmpty(bytes) || StringUtil.equalsIgnoreCase(fromCharset, targetCharset)) {
             return bytes;
         }
         if (fromCharset == null) {
@@ -148,7 +154,7 @@ public class TextUtil {
      * @return 处理字符集后的内容
      */
     public static byte[] changeCharset(byte[] bytes, Charset fromCharset, Charset targetCharset) {
-        if (bytes == null || bytes.length == 0 || fromCharset == targetCharset) {
+        if (ArrayUtil.isEmpty(bytes) || fromCharset == targetCharset) {
             return bytes;
         }
         if (fromCharset == null) {
@@ -182,7 +188,7 @@ public class TextUtil {
      * @return 处理字符集后的内容
      */
     public static String changeCharset(String str, String fromCharset, String targetCharset) {
-        if (str == null || str.isEmpty() || Objects.equals(fromCharset, targetCharset)) {
+        if (StringUtil.isEmpty(str) || Objects.equals(fromCharset, targetCharset)) {
             return str;
         }
         // 转换字符集
@@ -214,7 +220,7 @@ public class TextUtil {
      * @return 字符集
      */
     public static Charset getCharset(String name) {
-        if (name == null || name.isEmpty() || Objects.equals("跟随系统", name)) {
+        if (StringUtil.isEmpty(name) || Objects.equals("跟随系统", name)) {
             return Charset.defaultCharset();
         }
         try {
@@ -259,15 +265,13 @@ public class TextUtil {
                 builder.append(str);
                 int maxLen = lenMap.get(i);
                 int strLen = getDisplayLen(str);
-                int len = maxLen - strLen;
-                // 使用空格填充
-                builder.repeat(" ", len);
-                // 使用空格填充间距
-                if (spacing > 0) {
-                    builder.repeat(" ", spacing);
+                // 末列无需补齐，避免行尾空格
+                if (i < strings.size() - 1) {
+                    builder.repeat(" ", maxLen - strLen);
+                    if (spacing > 0) {
+                        builder.repeat(" ", spacing);
+                    }
                 }
-                // 然后进行tab补全
-                builder.append("\t");
             }
             builder.append("\n");
         }
@@ -281,19 +285,26 @@ public class TextUtil {
      * @return 显示长度
      */
     public static int getDisplayLen(String str) {
-        if (str == null || str.isEmpty()) {
+        if (StringUtil.isEmpty(str)) {
             return 0;
         }
-        char[] charArray = str.toCharArray();
-        double displayLen = 0;
-        for (char c : charArray) {
-            if (isChinese(c)) {
-                displayLen += 1.5;
+        int displayLen = 0;
+        for (int offset = 0; offset < str.length(); ) {
+            int cp = str.codePointAt(offset);
+            offset += Character.charCount(cp);
+            int type = Character.getType(cp);
+            // 组合标记不占额外显示宽度（如 e + 重音符）
+            if (type == Character.NON_SPACING_MARK || type == Character.COMBINING_SPACING_MARK || type == Character.ENCLOSING_MARK) {
+                continue;
+            }
+            // CJK 与补充平面字符在终端通常占两列
+            if (Character.UnicodeScript.of(cp) == Character.UnicodeScript.HAN || cp > Character.MAX_VALUE) {
+                displayLen += 2;
             } else {
-                displayLen += 1;
+                displayLen++;
             }
         }
-        return (int) displayLen;
+        return displayLen;
     }
 
     /**
@@ -471,7 +482,7 @@ public class TextUtil {
      * @return bit字符串
      */
     public static String byteToBitStr(byte[] bytes) {
-        if (bytes == null || bytes.length == 0) {
+        if (ArrayUtil.isEmpty(bytes)) {
             return null;
         }
         StringBuilder builder = new StringBuilder();
@@ -504,7 +515,7 @@ public class TextUtil {
      * @return byte数组
      */
     public static byte[] bitStrToByte(String bitStr) {
-        if (bitStr == null || bitStr.isEmpty()) {
+        if (StringUtil.isEmpty(bitStr)) {
             return null;
         }
         String[] bits = StringUtil.split(bitStr, 8);
@@ -763,10 +774,16 @@ public class TextUtil {
      * @return 结果
      */
     public static boolean isBinaryStr(String str) {
-        if (str != null && !str.isBlank()) {
-            Pattern pattern = Pattern.compile("\\+$");
-            Matcher matcher = pattern.matcher(str);
-            return matcher.matches();
+        if (StringUtil.isEmpty(str)) {
+            return false;
+        }
+        // 二进制内容转为字符串后通常包含 NUL、解码替换符或其他不可见控制字符。
+        for (int i = 0; i < str.length(); i++) {
+            char c = str.charAt(i);
+            if (c == '\0' || c == '\uFFFD'
+                    || (c < 0x20 && c != '\t' && c != '\n' && c != '\r' && c != '\f')) {
+                return true;
+            }
         }
         return false;
     }
@@ -826,8 +843,11 @@ public class TextUtil {
      */
     public static byte detectType(Object rawData) {
         if (rawData instanceof byte[] arr) {
-            // return 5;
-            rawData = new String(arr);
+            String text = decodeTextBytes(arr);
+            if (text == null) {
+                return 2;
+            }
+            rawData = text;
         }
         if (rawData instanceof String str) {
             if (isJsonStr(str)) {
@@ -857,6 +877,44 @@ public class TextUtil {
             return 5;
         }
         return 6;
+    }
+
+    /**
+     * 按 UTF-8（兼容 GB18030）严格解码字节数组，避免依赖平台默认字符集。
+     * UTF-8 BOM 会被跳过；所有编码均无法解码时返回null。
+     *
+     * @param bytes 原始字节
+     * @return 解码后的文本，解码失败返回null
+     */
+    private static String decodeTextBytes(byte[] bytes) {
+        if (ArrayUtil.isEmpty(bytes)) {
+            return "";
+        }
+        int offset = 0;
+        if (bytes.length >= 3 && (bytes[0] & 0xFF) == 0xEF && (bytes[1] & 0xFF) == 0xBB && (bytes[2] & 0xFF) == 0xBF) {
+            offset = 3;
+        }
+        String utf8 = decodeStrict(StandardCharsets.UTF_8, bytes, offset, bytes.length - offset);
+        if (utf8 != null) {
+            return utf8;
+        }
+        // 兼容中文环境常见的 GBK/GB18030 编码资源
+        Charset gb18030 = Charset.forName("GB18030");
+        return decodeStrict(gb18030, bytes, 0, bytes.length);
+    }
+
+    /**
+     * 使用指定字符集严格解码，遇到非法字节序列返回null。
+     */
+    private static String decodeStrict(Charset charset, byte[] bytes, int offset, int length) {
+        CharsetDecoder decoder = charset.newDecoder()
+                .onMalformedInput(CodingErrorAction.REPORT)
+                .onUnmappableCharacter(CodingErrorAction.REPORT);
+        try {
+            return decoder.decode(ByteBuffer.wrap(bytes, offset, length)).toString();
+        } catch (CharacterCodingException ex) {
+            return null;
+        }
     }
 
     /**
@@ -893,7 +951,7 @@ public class TextUtil {
         if (StringUtil.equals(str, text)) {
             corr = 2.0;
         } else if (StringUtil.containsIgnoreCase(str, text) || StringUtil.containsIgnoreCase(text, str)) {
-            corr = StringUtil.similarity(str.toUpperCase(), text.toUpperCase());
+            corr = StringUtil.similarity(str.toUpperCase(Locale.ROOT), text.toUpperCase(Locale.ROOT));
             if (StringUtil.startWith(str, text) || StringUtil.startWith(text, str)) {
                 corr += 0.40;
             } else if (StringUtil.startWithIgnoreCase(str, text) || StringUtil.startWithIgnoreCase(text, str)) {

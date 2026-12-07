@@ -16,6 +16,8 @@
 
 package com.mongodb.internal.diagnostics.logging;
 
+import java.util.Locale;
+
 import static com.mongodb.assertions.Assertions.notNull;
 
 /**
@@ -70,7 +72,7 @@ public final class Loggers {
             return true;
         } catch (ClassNotFoundException e) {
             java.util.logging.Logger.getLogger(PREFIX)
-                    .warning(String.format("SLF4J not found on the classpath.  Logging is disabled for the '%s' component", PREFIX));
+                    .warning(String.format(Locale.ROOT, "SLF4J not found on the classpath.  Logging is disabled for the '%s' component", PREFIX));
             return false;
         }
     }

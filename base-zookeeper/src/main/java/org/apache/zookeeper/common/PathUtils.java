@@ -22,6 +22,7 @@ package org.apache.zookeeper.common;
 /**
  * Path related utilities
  */
+import java.util.Locale;
 public class PathUtils {
 	/**
 	 * 私有构造，禁止实例化
@@ -118,7 +119,7 @@ public class PathUtils {
     public static String normalizeFileSystemPath(String path) {
         if (path != null) {
             String osname = System.getProperty("os.name");
-            if (osname.toLowerCase().contains("windows")) {
+            if (osname.toLowerCase(Locale.ROOT).contains("windows")) {
                 return path.replace('\\', '/');
             }
         }

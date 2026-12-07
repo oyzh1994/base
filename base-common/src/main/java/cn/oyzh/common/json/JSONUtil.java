@@ -1,5 +1,6 @@
 package cn.oyzh.common.json;
 
+import cn.oyzh.common.util.StringUtil;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
@@ -86,7 +87,7 @@ public class JSONUtil {
      * @return json压缩字符串
      */
     public static String toCompress(String json) {
-        if (json == null || json.isEmpty()) {
+        if (StringUtil.isEmpty(json)) {
             return json;
         }
         StringBuilder result = new StringBuilder(json.length());

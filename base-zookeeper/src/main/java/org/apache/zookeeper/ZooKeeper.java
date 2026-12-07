@@ -571,7 +571,8 @@ public class ZooKeeper {
                 synchronized (existWatches) {
                     Set<Watcher> list = existWatches.remove(clientPath);
                     if (list != null) {
-                        addTo(existWatches.remove(clientPath), result);
+                        // 复用已 remove 的 list；再次 remove 会返回 null，导致 exists watcher 丢失
+                        addTo(list, result);
                         JulLog.warn("We are triggering an exists watch for delete! Shouldn't happen!");
                     }
                 }

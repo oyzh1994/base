@@ -154,11 +154,12 @@ public class I18nLocales {
      * 获取区域描述
      *
      * @param locale 区域
-     * @return 区域描述
+     * @return 区域描述，未支持区域回退到用户语言环境
      */
     public static String getLocaleDesc(Locale locale) {
+        Locale resolved = resolveLocale(locale);
         for (I18nLocale i1n8Locale : locales) {
-            if (i1n8Locale.getLocale().equals(locale)) {
+            if (i1n8Locale.getLocale().equals(resolved)) {
                 return i1n8Locale.getDisplayName();
             }
         }
@@ -169,22 +170,23 @@ public class I18nLocales {
      * 获取区域名称
      *
      * @param locale 区域
-     * @return 区域名称
+     * @return 区域名称，未支持区域回退到用户语言环境
      */
     public static String getLocaleName(Locale locale) {
+        Locale resolved = resolveLocale(locale);
         for (I18nLocale i1n8Locale : locales) {
-            if (i1n8Locale.getLocale().equals(locale)) {
-                return i1n8Locale.getName().toLowerCase();
+            if (i1n8Locale.getLocale().equals(resolved)) {
+                return i1n8Locale.getName().toLowerCase(Locale.ROOT);
             }
         }
-        return locales.getFirst().getName().toLowerCase();
+        return locales.getFirst().getName().toLowerCase(Locale.ROOT);
     }
 
     /**
      * 获取区域
      *
      * @param localeName 区域名称
-     * @return 区域
+     * @return 区域，未知名称回退到用户语言环境
      */
     public static Locale getLocale(String localeName) {
         for (I18nLocale i1n8Locale : locales) {
@@ -192,6 +194,49 @@ public class I18nLocales {
                 return i1n8Locale.getLocale();
             }
         }
-        return locales.getFirst().getLocale();
+        return resolveLocale(null);
+    }
+
+    /**
+     * 将区域解析为系统支持的区域：优先精确匹配，其次按语言匹配；
+     * 未匹配时回退到 JVM 默认区域（用户语言环境），仍不支持才使用列表首项。
+     *
+     * @param locale 待解析区域，可为null
+     * @return 支持的区域
+     */
+    private static Locale resolveLocale(Locale locale) {
+        Locale matched = matchSupported(locale);
+        if (matched != null) {
+            return matched;
+        }
+        matched = matchSupported(Locale.getDefault());
+        return matched != null ? matched : locales.getFirst().getLocale();
+    }
+
+    /**
+     * 在支持列表中查找精确匹配或语言匹配项
+     *
+     * @param locale 区域，可为null
+     * @return 匹配项，未找到返回null
+     */
+    private static Locale matchSupported(Locale locale) {
+        if (locale == null) {
+            return null;
+        }
+        for (I18nLocale i1n8Locale : locales) {
+            if (i1n8Locale.getLocale().equals(locale)) {
+                return i1n8Locale.getLocale();
+            }
+        }
+        String language = locale.getLanguage();
+        if (!language.isEmpty()) {
+            for (I18nLocale i1n8Locale : locales) {
+                Locale candidate = i1n8Locale.getLocale();
+                if (candidate.getLanguage().equals(language)) {
+                    return candidate;
+                }
+            }
+        }
+        return null;
     }
 }

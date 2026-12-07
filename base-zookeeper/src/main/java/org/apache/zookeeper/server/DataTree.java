@@ -18,6 +18,8 @@
 
 package org.apache.zookeeper.server;
 
+import cn.oyzh.common.util.ArrayUtil;
+
 import cn.oyzh.common.log.JulLog;
 import org.apache.jute.InputArchive;
 import org.apache.jute.OutputArchive;
@@ -1145,7 +1147,7 @@ public class DataTree {
         // add itself
         counts.count += 1;
         counts.bytes += len;
-        if (children == null || children.length == 0) {
+        if (ArrayUtil.isEmpty(children)) {
             return;
         }
         for (String child : children) {
@@ -1191,7 +1193,7 @@ public class DataTree {
                 children = childs.toArray(new String[childs.size()]);
             }
         }
-        if (children == null || children.length == 0) {
+        if (ArrayUtil.isEmpty(children)) {
             // this node does not have a child
             // is the leaf node
             // check if its the leaf node

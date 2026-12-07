@@ -4,6 +4,7 @@ package cn.oyzh.common.util;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 
 /**
@@ -100,8 +101,11 @@ public class StringUtil {
      * @param str     字符
      */
     public static void deleteLast(StringBuilder builder, String str) {
-        if (builder != null && str != null && builder.toString().contains(str)) {
-            builder.deleteCharAt(builder.lastIndexOf(str));
+        if (builder != null && str != null && !str.isEmpty()) {
+            int index = builder.lastIndexOf(str);
+            if (index >= 0) {
+                builder.delete(index, index + str.length());
+            }
         }
     }
 
@@ -111,7 +115,7 @@ public class StringUtil {
      * @param builder StringBuilder对象
      */
     public static void deleteLast(StringBuilder builder) {
-        if (builder != null) {
+        if (builder != null && !builder.isEmpty()) {
             builder.deleteCharAt(builder.length() - 1);
         }
     }
@@ -296,9 +300,9 @@ public class StringUtil {
      */
     public static boolean containsAnyIgnoreCase(String source, String... strings) {
         if (source != null && strings != null) {
-            source = source.toLowerCase();
+            source = source.toLowerCase(Locale.ROOT);
             for (String string : strings) {
-                if (source.contains(string.toLowerCase())) {
+                if (source.contains(string.toLowerCase(Locale.ROOT))) {
                     return true;
                 }
             }
@@ -315,7 +319,7 @@ public class StringUtil {
      */
     public static boolean startWith(String source, String target) {
         if (source != null && target != null) {
-            return source.startsWith(target.toLowerCase());
+            return source.startsWith(target);
         }
         return false;
     }
@@ -329,7 +333,7 @@ public class StringUtil {
      */
     public static boolean startWithIgnoreCase(String source, String target) {
         if (source != null && target != null) {
-            return source.toLowerCase().startsWith(target.toLowerCase());
+            return source.toLowerCase(Locale.ROOT).startsWith(target.toLowerCase(Locale.ROOT));
         }
         return false;
     }
@@ -487,7 +491,7 @@ public class StringUtil {
      * @return 结果
      */
     public static long count(String s, String str) {
-        if (s == null || str == null) {
+        if (s == null || str == null || str.isEmpty()) {
             return 0;
         }
         int index = 0;
@@ -534,7 +538,7 @@ public class StringUtil {
             return str;
         }
         StringBuilder builder = new StringBuilder();
-        builder.append(str.substring(0, 1).toLowerCase());
+        builder.append(str.substring(0, 1).toLowerCase(Locale.ROOT));
         builder.append(str.substring(1));
         return builder.toString();
     }
@@ -581,7 +585,7 @@ public class StringUtil {
      */
     public static boolean containsIgnoreCase(String source, String target) {
         if (source != null && target != null) {
-            return source.toLowerCase().contains(target.toLowerCase());
+            return source.toLowerCase(Locale.ROOT).contains(target.toLowerCase(Locale.ROOT));
         }
         return false;
     }
@@ -607,7 +611,7 @@ public class StringUtil {
         if (source == null || source.isEmpty()) {
             return source;
         }
-        return source.substring(0, 1).toUpperCase() + source.substring(1);
+        return source.substring(0, 1).toUpperCase(Locale.ROOT) + source.substring(1);
     }
 
     /**
@@ -621,7 +625,7 @@ public class StringUtil {
         if (source == null || source.isEmpty() || str == null) {
             return false;
         }
-        return source.toLowerCase().endsWith(str.toLowerCase());
+        return source.toLowerCase(Locale.ROOT).endsWith(str.toLowerCase(Locale.ROOT));
     }
 
     /**
@@ -645,16 +649,20 @@ public class StringUtil {
     /**
      * 拼接集合
      *
-     * @param space      拼接字符
+     * @param space      拼接字符，null 时按空串处理
      * @param collection 集合
-     * @return 拼接后的字符串
+     * @return 拼接后的字符串，集合为 null 或空时返回空串
      */
     public static String join(String space, Collection<?> collection) {
+        if (collection == null || collection.isEmpty()) {
+            return "";
+        }
+        String separator = space == null ? "" : space;
         StringBuilder builder = new StringBuilder();
         for (Object o : collection) {
-            builder.append(space).append(o.toString());
+            builder.append(separator).append(o);
         }
-        return builder.substring(space.length());
+        return builder.substring(separator.length());
     }
 
     /**
@@ -701,7 +709,7 @@ public class StringUtil {
      * @return 替换后的字符串
      */
     public static String replaceNTimes(String original, String target, String replacement, int n) {
-        if (n <= 0 || target == null || target.isEmpty() || replacement == null) {
+        if (original == null || n <= 0 || target == null || target.isEmpty() || replacement == null) {
             return original;
         }
         StringBuilder sb = new StringBuilder();
@@ -769,6 +777,9 @@ public class StringUtil {
     public static double similarity(String s1, String s2) {
         int distance = levenshteinDistance(s1, s2);
         int maxLength = Math.max(s1.length(), s2.length());
+        if (maxLength == 0) {
+            return 1.0;
+        }
         return 1 - ((double) distance / maxLength);
     }
 
@@ -795,7 +806,7 @@ public class StringUtil {
      */
     public static boolean endsWithIgnoreCase(String source, String target) {
         if (source != null && target != null) {
-            return source.toLowerCase().endsWith(target.toLowerCase());
+            return source.toLowerCase(Locale.ROOT).endsWith(target.toLowerCase(Locale.ROOT));
         }
         return false;
     }
@@ -938,7 +949,7 @@ public class StringUtil {
      * @return 结果
      */
     public static String toUpperCase(String str) {
-        return str == null ? null : str.toUpperCase();
+        return str == null ? null : str.toUpperCase(Locale.ROOT);
     }
 
     /**
@@ -948,7 +959,7 @@ public class StringUtil {
      * @return 结果
      */
     public static String toLowerCase(String str) {
-        return str == null ? null : str.toLowerCase();
+        return str == null ? null : str.toLowerCase(Locale.ROOT);
     }
 
     /**

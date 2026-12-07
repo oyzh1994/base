@@ -1,5 +1,6 @@
 package cn.oyzh.store.jdbc.sqlite;
 
+import cn.oyzh.common.util.CollectionUtil;
 import cn.oyzh.store.jdbc.ColumnDefinition;
 import cn.oyzh.store.jdbc.JdbcConn;
 import cn.oyzh.store.jdbc.JdbcHelper;
@@ -158,7 +159,7 @@ public class SqliteUtil {
      * @return 建表sql
      */
     static String createTableSql(String tableName, List<ColumnDefinition> columns) {
-        if (columns == null || columns.isEmpty()) {
+        if (CollectionUtil.isEmpty(columns)) {
             throw new IllegalArgumentException("columns");
         }
         StringBuilder sql = new StringBuilder("CREATE TABLE ");
@@ -351,7 +352,7 @@ public class SqliteUtil {
     private static String toBlobLiteral(byte[] bytes) {
         StringBuilder value = new StringBuilder("X'");
         for (byte data : bytes) {
-            value.append(String.format("%02X", data));
+            value.append(String.format(Locale.ROOT, "%02X", data));
         }
         return value.append("'").toString();
     }

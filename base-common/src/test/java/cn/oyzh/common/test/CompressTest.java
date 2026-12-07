@@ -4,9 +4,12 @@ import cn.oyzh.common.compress.CompressUtil;
 import org.apache.commons.compress.archivers.ArchiveException;
 import org.junit.Test;
 
-import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
+
+import static org.junit.Assert.assertTrue;
 
 /**
  * 测试压缩工具 CompressUtil 对多个文件或目录的打包功能。
@@ -17,32 +20,19 @@ import java.util.List;
 public class CompressTest {
 
     /**
-     * 执行test1处理
+     * 在临时目录中创建两个文件并打包为 tar.gz。
      *
-     * @throws IOException 异常
+     * @throws IOException      异常
      * @throws ArchiveException 异常
      */
     @Test
     public void test1() throws IOException, ArchiveException {
-        String f1 = "/Users/oyzh/Desktop/tsxk";
-        String f2 = "/Users/oyzh/Desktop/k2";
-        String compressFile = "/Users/oyzh/Downloads/123456.tar.gz";
-        CompressUtil.compress(List.of(new File(f1), new File(f2)), compressFile, CompressUtil.CompressType.TAR_GZ);
+        Path dir = Files.createTempDirectory("base-common-compress-");
+        Path f1 = Files.writeString(dir.resolve("a.txt"), "aaa");
+        Path f2 = Files.writeString(dir.resolve("b.txt"), "bbb");
+        Path compressFile = dir.resolve("archive.tar.gz");
+        CompressUtil.compress(List.of(f1.toFile(), f2.toFile()), compressFile.toString(), CompressUtil.CompressType.TAR_GZ);
+        assertTrue(Files.exists(compressFile));
+        assertTrue(Files.size(compressFile) > 0);
     }
-
-    // @Test
-    // public void test2() throws IOException, ArchiveException {
-    //     String f1 = "/Users/oyzh/Desktop/tsxk";
-    //     String f2 = "/Users/oyzh/Desktop/k2";
-    //     String compressFile = "/Users/oyzh/Desktop/123456.tar.gz";
-    //     SimpleCompressUtils.compress(List.of(new File(f1), new File(f2)), compressFile, SimpleCompressUtils.CompressType.TAR_GZ);
-    // }
-    //
-    // @Test
-    // public void test3() throws IOException, ArchiveException {
-    //     String f1 = "/Users/oyzh/Desktop/tsxk";
-    //     String f2 = "/Users/oyzh/Desktop/k2";
-    //     String compressFile = "/Users/oyzh/Downloads/aaa.tar.gz";
-    //     FlatCompressUtils.compress(List.of(new File(f1), new File(f2)), compressFile, FlatCompressUtils.CompressType.TAR_GZ);
-    // }
 }

@@ -1,5 +1,7 @@
 package com.github.moaxcp.x11.protocol;
 
+import java.util.Locale;
+
 final class ParametersCheck {
   /**
    * Checks that a variable is not blank and returns its value.
@@ -21,7 +23,7 @@ final class ParametersCheck {
       throw new IllegalArgumentException("name must not be blank");
     }
     if (value.trim().isEmpty()) {
-      throw new IllegalArgumentException(String.format("%s must not be blank", name));
+      throw new IllegalArgumentException(String.format(Locale.ROOT, "%s must not be blank", name));
     }
     return value;
   }
@@ -46,7 +48,7 @@ final class ParametersCheck {
       throw new IllegalArgumentException("name must not be blank");
     }
     if (value.length == 0) {
-      throw new IllegalArgumentException(String.format("%s must not be empty", name));
+      throw new IllegalArgumentException(String.format(Locale.ROOT, "%s must not be empty", name));
     }
     return value;
   }

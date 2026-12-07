@@ -162,7 +162,9 @@ public final class SocksSocket extends Socket {
                 addPort(bufferSent, 4 + ipAddress.length, port);
                 break;
             case IP_V6:
-                bufferSent[3] = DOMAIN_NAME.getAddressTypeNumber();
+                // SOCKS5 ATYP 必须为 0x04(IP_V6)：后面跟的是 16 字节裸 IPv6 地址，
+                // 若写成 DOMAIN_NAME(0x03) 代理会把首字节误当域名长度，导致连接失败
+                bufferSent[3] = IP_V6.getAddressTypeNumber();
                 System.arraycopy(ipAddress, 0, bufferSent, 4, ipAddress.length);
                 addPort(bufferSent, 4 + ipAddress.length, port);
                 break;

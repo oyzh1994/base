@@ -1,5 +1,6 @@
 package org.mosh4j.transport;
 
+import cn.oyzh.common.util.ArrayUtil;
 import org.mosh4j.protocol.transport.Transportinstruction;
 
 import java.util.ArrayList;
@@ -208,7 +209,7 @@ public class TransportSender {
                 targetNum,
                 knownReceiverState,
                 knownReceiverState,
-                (diff != null && diff.length > 0) ? diff : null);
+                (ArrayUtil.isNotEmpty(diff)) ? diff : null);
 
         long now = System.currentTimeMillis();
         if (!shutdownInProgress) {

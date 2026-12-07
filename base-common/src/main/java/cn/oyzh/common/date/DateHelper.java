@@ -21,32 +21,32 @@ public class DateHelper {
     /**
      * 全局通用日期时间格式化对象（含毫秒）
      */
-    public static final SimpleDateFormat DATE_TIME_FORMAT = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
+    public static final SimpleDateFormat DATE_TIME_FORMAT = new ThreadSafeSimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
 
     /**
      * 全局通用日期时间格式化对象（不含毫秒）
      */
-    public static final SimpleDateFormat DATE_TIME_SIMPLE_FORMAT = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+    public static final SimpleDateFormat DATE_TIME_SIMPLE_FORMAT = new ThreadSafeSimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 
     /**
      * 全局通用时间格式化对象（含毫秒）
      */
-    public static final SimpleDateFormat TIME_FORMAT = new SimpleDateFormat("HH:mm:ss.SSS");
+    public static final SimpleDateFormat TIME_FORMAT = new ThreadSafeSimpleDateFormat("HH:mm:ss.SSS");
 
     /**
      * 全局通用时间格式化对象（不含毫秒）
      */
-    public static final SimpleDateFormat TIME_SIMPLE_FORMAT = new SimpleDateFormat("HH:mm:ss");
+    public static final SimpleDateFormat TIME_SIMPLE_FORMAT = new ThreadSafeSimpleDateFormat("HH:mm:ss");
 
     /**
      * 全局通用年份格式化对象
      */
-    public static final SimpleDateFormat YEAR_FORMAT = new SimpleDateFormat("yyyy");
+    public static final SimpleDateFormat YEAR_FORMAT = new ThreadSafeSimpleDateFormat("yyyy");
 
     /**
      * 全局通用日期格式化对象
      */
-    public static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd");
+    public static final SimpleDateFormat DATE_FORMAT = new ThreadSafeSimpleDateFormat("yyyy-MM-dd");
 
     /**
      * 获取当前日期时间字符串（含毫秒）

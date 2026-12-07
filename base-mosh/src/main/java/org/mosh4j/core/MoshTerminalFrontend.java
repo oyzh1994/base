@@ -1,5 +1,6 @@
 package org.mosh4j.core;
 
+import cn.oyzh.common.util.StringUtil;
 import org.mosh4j.terminal.StatefulAnsiRenderer;
 
 import java.io.Closeable;
@@ -205,7 +206,7 @@ public final class MoshTerminalFrontend implements Closeable {
      */
     private void enqueueRenderedFrame() {
         String frame = renderer.render(session.getFramebuffer());
-        if (frame == null || frame.isEmpty()) {
+        if (StringUtil.isEmpty(frame)) {
             return;
         }
         if (!renderedOutputQueue.offer(frame)) {

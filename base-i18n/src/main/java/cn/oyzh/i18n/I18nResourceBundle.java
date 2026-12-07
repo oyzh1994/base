@@ -2,11 +2,14 @@ package cn.oyzh.i18n;
 
 import cn.oyzh.common.util.StringUtil;
 
+import java.util.Collections;
 import java.util.Enumeration;
-import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.util.Map;
 import java.util.MissingResourceException;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.ResourceBundle;
 
 /**
@@ -27,21 +30,21 @@ public class I18nResourceBundle extends ResourceBundle {
      * key 地区
      * value 资源
      */
-    private final Map<Locale, ResourceBundle> base_resources = new HashMap<>();
+    private final Map<Locale, ResourceBundle> base_resources = new ConcurrentHashMap<>();
 
     /**
      * 项目资源列表
      * key 地区
      * value 资源
      */
-    private final Map<Locale, ResourceBundle> i18n_resources = new HashMap<>();
+    private final Map<Locale, ResourceBundle> i18n_resources = new ConcurrentHashMap<>();
 
     /**
      * 复合资源列表
      * key 地区
      * value 资源
      */
-    private final Map<Locale, ResourceBundle> compound_resources = new HashMap<>();
+    private final Map<Locale, ResourceBundle> compound_resources = new ConcurrentHashMap<>();
 
     /**
      * 构造I18n资源资源包对象。
@@ -65,17 +68,19 @@ public class I18nResourceBundle extends ResourceBundle {
 
     @Override
     public Enumeration<String> getKeys() {
-        return new Enumeration<>() {
-            @Override
-            public boolean hasMoreElements() {
-                return false;
+        Set<String> keys = new LinkedHashSet<>();
+        for (String baseName : new String[]{"base_i18n", "base_compound", "i18n"}) {
+            try {
+                ResourceBundle bundle = ResourceBundle.getBundle(baseName, I18nManager.currentLocale());
+                Enumeration<String> enumeration = bundle.getKeys();
+                while (enumeration.hasMoreElements()) {
+                    keys.add(enumeration.nextElement());
+                }
+            } catch (MissingResourceException ignored) {
+                // i18n 资源由上层应用提供，当前类路径下可能不存在
             }
-
-            @Override
-            public String nextElement() {
-                return null;
-            }
-        };
+        }
+        return Collections.enumeration(keys);
     }
 
     /**

@@ -18,6 +18,8 @@
 
 package org.apache.jute;
 
+import cn.oyzh.common.util.ArrayUtil;
+
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 
@@ -203,7 +205,7 @@ public class Utils {
      * @return
      */
     static String toXMLBuffer(byte barr[]) {
-        if (barr == null || barr.length == 0) {
+        if (ArrayUtil.isEmpty(barr)) {
             return "";
         }
         StringBuilder sb = new StringBuilder(2*barr.length);
@@ -240,7 +242,7 @@ public class Utils {
      * @return
      */
     static String toCSVBuffer(byte barr[]) {
-        if (barr == null || barr.length == 0) {
+        if (ArrayUtil.isEmpty(barr)) {
             return "";
         }
         StringBuilder sb = new StringBuilder(barr.length + 1);

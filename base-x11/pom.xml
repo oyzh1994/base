@@ -15,4 +15,12 @@
         X11 protocol codecs and client library, merged from the moaxcp x11 project.
     </description>
 
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
 </project>

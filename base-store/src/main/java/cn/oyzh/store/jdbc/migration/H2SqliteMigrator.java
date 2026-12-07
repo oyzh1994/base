@@ -955,7 +955,7 @@ public final class H2SqliteMigrator {
             }
             StringBuilder sha256 = new StringBuilder();
             for (byte data : digest.digest()) {
-                sha256.append(String.format("%02x", data));
+                sha256.append(String.format(Locale.ROOT, "%02x", data));
             }
             return new FileFingerprint(Files.size(file), Files.getLastModifiedTime(file).toMillis(), sha256.toString());
         }

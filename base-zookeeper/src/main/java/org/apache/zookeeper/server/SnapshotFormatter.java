@@ -18,6 +18,7 @@
 
 package org.apache.zookeeper.server;
 
+import java.util.Locale;
 import org.apache.jute.BinaryInputArchive;
 import org.apache.jute.InputArchive;
 import org.apache.zookeeper.data.StatPersisted;
@@ -92,7 +93,7 @@ public class SnapshotFormatter {
      * @param dataTree 数据树
      */
     private void printZnodeDetails(DataTree dataTree) {
-        System.out.println(String.format("ZNode Details (count=%d):",
+        System.out.println(String.format(Locale.ROOT, "ZNode Details (count=%d):",
                 dataTree.getNodeCount()));
 
         printZnode(dataTree, "/");
@@ -136,7 +137,7 @@ public class SnapshotFormatter {
         System.out.println("Session Details (sid, timeout, ephemeralCount):");
         for (Map.Entry<Long, Integer> e : sessions.entrySet()) {
             long sid = e.getKey();
-            System.out.println(String.format("%#016x, %d, %d",
+            System.out.println(String.format(Locale.ROOT, "%#016x, %d, %d",
                     sid, e.getValue(), dataTree.getEphemerals(sid).size()));
         }
     }
@@ -165,6 +166,6 @@ public class SnapshotFormatter {
      * @param value 值
      */
     private void printHex(String prefix, long value) {
-        System.out.println(String.format("  %s = %#016x", prefix, value));
+        System.out.println(String.format(Locale.ROOT, "  %s = %#016x", prefix, value));
     }
 }

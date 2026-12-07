@@ -104,7 +104,8 @@ class HttpGet {
                 ((HttpsURLConnection) conn).setSSLSocketFactory(sslcontext.getSocketFactory());
             }
 
-            conn.setConnectTimeout(10000);
+            conn.setConnectTimeout(SOCKET_TIMEOUT);
+            conn.setReadTimeout(SOCKET_TIMEOUT);
             conn.setRequestMethod("GET");
             int statusCode = conn.getResponseCode();
             if (statusCode != 200) {

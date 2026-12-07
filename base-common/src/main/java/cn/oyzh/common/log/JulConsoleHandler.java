@@ -1,5 +1,6 @@
 package cn.oyzh.common.log;
 
+import cn.oyzh.common.util.StringUtil;
 import cn.oyzh.common.system.SystemUtil;
 
 import java.io.UnsupportedEncodingException;
@@ -49,13 +50,13 @@ public class JulConsoleHandler extends StreamHandler {
 
         // 3) JDK 18+：显式设置的 stdout.encoding 优先
         String v = System.getProperty("stdout.encoding");
-        if (v != null && !v.isEmpty()) {
+        if (StringUtil.isNotEmpty(v)) {
             return v;
         }
 
         // 4) JDK 8~17：sun.stdout.encoding
         v = System.getProperty("sun.stdout.encoding");
-        if (v != null && !v.isEmpty()) {
+        if (StringUtil.isNotEmpty(v)) {
             return v;
         }
 

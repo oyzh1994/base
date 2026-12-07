@@ -18,6 +18,7 @@
 
 package org.apache.zookeeper.server;
 
+import java.util.Locale;
 import cn.oyzh.common.log.JulLog;
 import org.apache.zookeeper.ZooDefs;
 import org.apache.zookeeper.common.Time;
@@ -64,7 +65,7 @@ public class ContainerManager {
         this.maxPerMinute = maxPerMinute;
         timer = new Timer("ContainerManagerTask", true);
 
-        JulLog.info(String.format("Using checkIntervalMs=%d maxPerMinute=%d",
+        JulLog.info(String.format(Locale.ROOT, "Using checkIntervalMs=%d maxPerMinute=%d",
                 checkIntervalMs, maxPerMinute));
     }
 
@@ -123,7 +124,7 @@ public class ContainerManager {
                         containerPath);
                 requestProcessor.processRequest(request);
             } catch (Exception e) {
-                JulLog.error(String.format("Could not delete container: %s" ,
+                JulLog.error(String.format(Locale.ROOT, "Could not delete container: %s" ,
                         containerPath), e);
             }
 

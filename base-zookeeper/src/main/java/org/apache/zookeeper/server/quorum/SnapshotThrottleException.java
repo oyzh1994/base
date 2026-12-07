@@ -25,6 +25,7 @@ package org.apache.zookeeper.server.quorum;
  * @see LearnerSnapshotThrottler
  *
  */
+import java.util.Locale;
 public class SnapshotThrottleException extends Exception {
     private static final long serialVersionUID = 1L;
 
@@ -46,7 +47,7 @@ public class SnapshotThrottleException extends Exception {
      * @return 获取到的消息
      */
     private static String getMessage(int concurrentSnapshotNumber, int throttleThreshold) {
-        return String.format("new snapshot would make %d concurrently in progress; " +
+        return String.format(Locale.ROOT, "new snapshot would make %d concurrently in progress; " +
                 "maximum is %d", concurrentSnapshotNumber, throttleThreshold);
     }
 }

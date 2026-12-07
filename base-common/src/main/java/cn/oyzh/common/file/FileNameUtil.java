@@ -1,5 +1,6 @@
 package cn.oyzh.common.file;
 
+import cn.oyzh.common.util.ArrayUtil;
 import cn.oyzh.common.system.OSUtil;
 import cn.oyzh.common.util.StringUtil;
 
@@ -27,7 +28,7 @@ public class FileNameUtil {
      * @return 结果
      */
     public static boolean isType(String name, String... types) {
-        if (name == null || !name.contains(".") || types == null || types.length == 0) {
+        if (name == null || !name.contains(".") || ArrayUtil.isEmpty(types)) {
             return false;
         }
         String ext = extName(name);
@@ -1762,7 +1763,7 @@ public class FileNameUtil {
      * @return 新路径
      */
     public static String concat(String... paths) {
-        if (paths == null || paths.length == 0) {
+        if (ArrayUtil.isEmpty(paths)) {
             return "";
         }
         StringBuilder builder = new StringBuilder();

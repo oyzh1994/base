@@ -34,7 +34,7 @@ public class CollectionUtil {
      * @return 对应元素，索引非法时返回null
      */
     public static <T> T indexOf(Collection<T> collection, int index) {
-        if (collection != null && !collection.isEmpty() && index > 0 && index < collection.size()) {
+        if (collection != null && !collection.isEmpty() && index >= 0 && index < collection.size()) {
             int i = 0;
             for (T t : collection) {
                 if (i++ == index) {
@@ -124,21 +124,26 @@ public class CollectionUtil {
      * 分割集合
      *
      * @param collection 集合
-     * @param limit      限制数量
+     * @param limit      限制数量，必须为正数
      * @param <T>        集合列表
      * @return 分割后的集合
+     * @throws IllegalArgumentException limit 小于等于 0 时抛出
      */
     public static <T> List<List<T>> split(Collection<T> collection, int limit) {
         if (collection == null) {
             return Collections.emptyList();
         }
-        if (collection.size() <= limit) {
-            return Collections.singletonList(new ArrayList<>(collection));
+        if (limit <= 0) {
+            throw new IllegalArgumentException("limit must be positive");
+        }
+        List<T> items = new ArrayList<>(collection);
+        if (items.size() <= limit) {
+            return Collections.singletonList(items);
         }
         List<List<T>> result = new ArrayList<>();
-        for (int i = 0; i < collection.size(); i += limit) {
-            int end = Math.min(i + limit, collection.size());
-            result.add(new ArrayList<>(new ArrayList<>(collection).subList(i, end)));
+        for (int i = 0; i < items.size(); i += limit) {
+            int end = Math.min(i + limit, items.size());
+            result.add(new ArrayList<>(items.subList(i, end)));
         }
         return result;
     }
@@ -327,8 +332,8 @@ public class CollectionUtil {
         int size = list.size();
         Random random = new Random();
         int index = random.nextInt(size);
-        T value = get(list, index);
-        list.remove(value);
+        T value = list.get(index);
+        list.remove(index);
         return value;
     }
 

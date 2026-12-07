@@ -399,7 +399,7 @@ public class CacheRetentionManagerTest {
      * @return 结果字符串
      */
     private static String cacheName(int value) {
-        return String.format("%064x", value);
+        return String.format(Locale.ROOT, "%064x", value);
     }
 
     /**

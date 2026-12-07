@@ -376,7 +376,7 @@ final class AotCacheManager {
     private static String toHex(byte[] value) {
         StringBuilder text = new StringBuilder(value.length * 2);
         for (byte item : value) {
-            text.append(String.format("%02x", item));
+            text.append(String.format(Locale.ROOT, "%02x", item));
         }
         return text.toString();
     }
