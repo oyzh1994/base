@@ -26,7 +26,6 @@
             <groupId>org.mongodb</groupId>
             <artifactId>mongodb-driver-sync</artifactId>
             <version>${mongodb.version}</version>
-            <scope>provided</scope>
         </dependency>
 
         <!-- 默认日志占位，排除其他类库的日志依赖 -->

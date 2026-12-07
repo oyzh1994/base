@@ -12,7 +12,6 @@ import java.lang.reflect.Method;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
-import java.net.URLClassLoader;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
 import java.nio.file.AtomicMoveNotSupportedException;
@@ -984,7 +983,9 @@ public final class CompressedJarLauncher {
         Thread thread = Thread.currentThread();
         ClassLoader previousLoader = thread.getContextClassLoader();
         String previousClassPath = System.getProperty("java.class.path");
-        try (URLClassLoader loader = new URLClassLoader(urls.toArray(URL[]::new),
+        // 用 LauncherClassLoader 而不是标准 URLClassLoader：业务侧要在运行期把
+        // 按需下载的协议驱动 jar 接进应用类路径（见 LauncherClassLoader 的说明）
+        try (LauncherClassLoader loader = new LauncherClassLoader(urls.toArray(URL[]::new),
                 ClassLoader.getSystemClassLoader())) {
             thread.setContextClassLoader(loader);
             System.setProperty("java.class.path", classPath(cache));

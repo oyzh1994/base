@@ -63,6 +63,8 @@ public final class CompactJarBuilderV2 {
 
     private static final String LAUNCHER_CLASS = CompressedJarLauncherV2.class.getName();
     private static final String LAUNCHER_CLASS_PATH = LAUNCHER_CLASS.replace('.', '/');
+    private static final String LAUNCHER_LOADER_CLASS_PATH =
+            LauncherClassLoader.class.getName().replace('.', '/');
     private static final String AOT_CLASS_PATH = AotCacheManager.class.getName().replace('.', '/');
     private static final String AOT_ASSEMBLY_CLASS_PATH = AotAssemblyMain.class.getName().replace('.', '/');
     private static final String CDS_CLASS_PATH = CdsCacheManager.class.getName().replace('.', '/');
@@ -801,6 +803,7 @@ public final class CompactJarBuilderV2 {
     private static void addRuntimeClasses(JarOutputStream output) throws Exception {
         addClassSource(output, CompressedJarLauncherV2.class,
                 name -> isRuntimeClass(name, LAUNCHER_CLASS_PATH)
+                        || isRuntimeClass(name, LAUNCHER_LOADER_CLASS_PATH)
                         || isRuntimeClass(name, AOT_CLASS_PATH)
                         || isRuntimeClass(name, AOT_ASSEMBLY_CLASS_PATH)
                         || isRuntimeClass(name, CDS_CLASS_PATH)

@@ -2,10 +2,15 @@ package cn.oyzh.common.driver;
 
 import cn.oyzh.common.log.JulLog;
 import cn.oyzh.common.util.StringUtil;
+import com.alibaba.fastjson2.JSONArray;
+import com.alibaba.fastjson2.JSONObject;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
 
 /**
  * 驱动共享类库池。
@@ -168,6 +173,61 @@ public final class DriverLibrary {
             Files.deleteIfExists(Path.of(target + TEMP_SUFFIX));
         } catch (IOException ex) {
             JulLog.debug("clean driver temp file failed: " + target, ex);
+        }
+    }
+
+    /**
+     * 一个已安装版本目录所引用的全部 jar。
+     *
+     * <p>jar 在共享池里，版本目录只有 {@code meta.json}，所以按元数据里的
+     * {@code files} 引用清单组装，而不是把目录里有什么就加载什么。老版本
+     * 安装的目录把 jar 直接放在版本目录里（没有 {@code files}），这里会回落成
+     * 「目录里的 jar 全要」，保证升级后老驱动仍能加载。</p>
+     *
+     * @param driversDir 驱动根目录
+     * @param versionDir 版本目录
+     * @return jar 文件列表，未安装或全部缺失时返回空列表
+     */
+    public static List<Path> installedJars(Path driversDir, Path versionDir) {
+        if (driversDir == null || versionDir == null) {
+            return List.of();
+        }
+        List<Path> jars = new ArrayList<>();
+        JSONObject metadata = DriverPackageInstaller.readMetadata(versionDir);
+        JSONArray files = metadata == null ? null : metadata.getJSONArray("files");
+        if (files != null) {
+            for (int i = 0; i < files.size(); i++) {
+                JSONObject entry = files.getJSONObject(i);
+                Path file = resolve(driversDir, entry == null ? null : entry.getString("path"));
+                if (file != null && Files.isRegularFile(file)) {
+                    jars.add(file);
+                }
+            }
+        }
+        if (jars.isEmpty()) {
+            jars.addAll(jarsIn(versionDir));
+        }
+        return jars;
+    }
+
+    /**
+     * 目录下直接存放的 jar（老格式驱动目录）。
+     *
+     * @param dir 目录
+     * @return jar 列表
+     */
+    private static List<Path> jarsIn(Path dir) {
+        if (!Files.isDirectory(dir)) {
+            return List.of();
+        }
+        try (Stream<Path> stream = Files.list(dir)) {
+            return stream.filter(Files::isRegularFile)
+                    .filter(path -> path.getFileName().toString().toLowerCase(java.util.Locale.ROOT)
+                            .endsWith(".jar"))
+                    .toList();
+        } catch (IOException ex) {
+            JulLog.debug("scan driver version jars failed: " + dir, ex);
+            return List.of();
         }
     }
 }
