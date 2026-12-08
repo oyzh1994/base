@@ -3,7 +3,9 @@ package cn.oyzh.common.driver;
 import cn.oyzh.common.util.StringUtil;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 一个协议驱动的清单声明，与 JDBC 驱动同构。
@@ -67,6 +69,14 @@ public class DriverPackage implements DriverDefinition {
      * 但只允许清单显式声明过的版本，避免装进一份接不上的类库。</p>
      */
     private List<String> versions = new ArrayList<>();
+
+    /**
+     * 每个版本所服务的服务端版本范围，键为版本号。
+     *
+     * <p>协议驱动的多个版本往往对应不同代的服务端（不兼容才拆线），
+     * 只写在一处 {@code notes} 里说不清「该装哪个」，所以按版本声明。</p>
+     */
+    private Map<String, DriverTarget> targets = new LinkedHashMap<>();
 
     /**
      * 主制品 Maven 坐标，版本可使用 {@code {version}} 占位。
@@ -221,6 +231,35 @@ public class DriverPackage implements DriverDefinition {
 
     public void setVersions(List<String> versions) {
         this.versions = versions == null ? new ArrayList<>() : new ArrayList<>(versions);
+    }
+
+    /**
+     * 获取各版本的服务端范围声明
+     *
+     * @return 版本号到范围声明的映射
+     */
+    public Map<String, DriverTarget> getTargets() {
+        if (this.targets == null) {
+            this.targets = new LinkedHashMap<>();
+        }
+        return this.targets;
+    }
+
+    public void setTargets(Map<String, DriverTarget> targets) {
+        this.targets = targets == null ? new LinkedHashMap<>() : new LinkedHashMap<>(targets);
+    }
+
+    /**
+     * 获取指定版本的服务端范围声明。
+     *
+     * @param version 版本号
+     * @return 范围声明，未声明时返回 null
+     */
+    public DriverTarget target(String version) {
+        if (StringUtil.isBlank(version)) {
+            return null;
+        }
+        return this.getTargets().get(version.trim());
     }
 
     /**

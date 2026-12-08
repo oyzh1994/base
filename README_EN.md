@@ -16,7 +16,7 @@ English | [简体中文](README.md)
 | `base-common` | Core utilities for files, logging, networking, security, JSON, XML, Excel, threading, and common operations |
 | `base-event` | Eventing module with a general-purpose event bus |
 | `base-i18n` | Internationalization resources, locale management, and translation integration |
-| `base-mongodb` | MongoDB support and driver-related components |
+| `base-mongodb` | MongoDB driver adaptation module, smoothing over driver version lines (proxy injection, legacy stream factory) |
 | `base-mosh` | Mosh protocol, transport, and terminal support |
 | `base-pkg` | Cross-platform packaging for JAR, JLink, JPackage, AppImage, and related workflows |
 | `base-ssh` | SSH clients, jump hosts, and port forwarding |

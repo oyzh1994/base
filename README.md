@@ -16,7 +16,7 @@
 | `base-common` | 核心工具模块，提供文件、日志、网络、安全、JSON、XML、Excel、线程和常用工具能力 |
 | `base-event` | 事件模块，提供通用事件总线实现 |
 | `base-i18n` | 国际化模块，提供 i18n 资源管理与翻译集成 |
-| `base-mongodb` | MongoDB 支持模块，封装 MongoDB 驱动及相关组件 |
+| `base-mongodb` | MongoDB 驱动适配模块，屏蔽驱动版本线差异（代理注入、老驱动建连接管） |
 | `base-mosh` | Mosh 支持模块，提供 Mosh 协议、传输和终端能力 |
 | `base-pkg` | 打包模块，支持 JAR、JLink、JPackage、AppImage 等跨平台打包能力 |
 | `base-ssh` | SSH 模块，提供 SSH 客户端、跳板机和端口转发能力 |
