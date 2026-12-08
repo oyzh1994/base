@@ -12,7 +12,7 @@
     <name>base-mongodb</name>
     <artifactId>base-mongodb</artifactId>
     <description>
-        base for mongodb
+        MongoDB 驱动适配模块：屏蔽 Java 驱动版本线差异，重点解决「代理 + 老服务端」的组合
     </description>
 
     <dependencies>
@@ -21,19 +21,16 @@
             <artifactId>base-common</artifactId>
         </dependency>
 
+        <!--
+          编译期只需要类型签名（MongoClientSettings / SocketSettings），运行期由使用方提供：
+          easyshell 从驱动目录按需挂载 4.7.2 / 4.11.5 / 5.16.0，模块本身不能钉死某一条线。
+          用 provided 而不是 compile，避免这个 jar 反过来把某一条驱动线强推给使用方。
+        -->
         <!-- https://mvnrepository.com/artifact/org.mongodb/mongodb-driver-sync -->
         <dependency>
             <groupId>org.mongodb</groupId>
             <artifactId>mongodb-driver-sync</artifactId>
             <version>${mongodb.version}</version>
-        </dependency>
-
-        <!-- 默认日志占位，排除其他类库的日志依赖 -->
-        <!-- Source: https://mvnrepository.com/artifact/org.slf4j/slf4j-nop -->
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-nop</artifactId>
-            <version>${slf4j.version}</version>
             <scope>provided</scope>
         </dependency>
 

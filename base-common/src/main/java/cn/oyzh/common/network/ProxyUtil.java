@@ -1,6 +1,11 @@
 package cn.oyzh.common.network;
 
+import cn.oyzh.common.util.StringUtil;
+
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.net.Proxy;
 import java.net.ProxySelector;
@@ -10,6 +15,7 @@ import java.net.URI;
 import java.nio.channels.SocketChannel;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 
 /**
@@ -64,7 +70,7 @@ public class ProxyUtil {
         // 步骤2：接收代理选择的认证方法
         len = proxySocket.getInputStream().read(buffer);
         if (len < 2 || buffer[0] != 0x05) {
-            throw new IOException("SOCKS5协议版本不支持");
+            throw new IOException("SOCKS5 handshake failed: unexpected protocol version");
         }
 
         // 步骤3：如果需要密码认证，发送用户名密码
@@ -83,11 +89,12 @@ public class ProxyUtil {
             // 验证认证结果
             len = proxySocket.getInputStream().read(buffer);
             if (len < 2 || buffer[0] != 0x01 || buffer[1] != 0x00) {
-                throw new IOException("SOCKS5代理认证失败");
+                throw new IOException("SOCKS5 proxy authentication failed");
             }
         } else if (buffer[1] != 0x00) {
             // 不支持的认证方法
-            throw new IOException("不支持的SOCKS5认证方法：" + buffer[1]);
+            throw new IOException("SOCKS5 proxy selected an unsupported authentication method: "
+                    + (buffer[1] & 0xFF));
         }
 
         // 步骤4：发送连接请求（目标主机和端口）
@@ -108,7 +115,8 @@ public class ProxyUtil {
         // 步骤5：验证连接响应
         len = proxySocket.getInputStream().read(buffer);
         if (len < 3 || buffer[1] != 0x00) {
-            throw new IOException("SOCKS5连接目标服务器失败，错误码：" + buffer[1]);
+            int replyCode = len < 2 ? -1 : (buffer[1] & 0xFF);
+            throw new IOException("SOCKS5 proxy failed to connect the target server, reply code: " + replyCode);
         }
     }
 
@@ -129,6 +137,153 @@ public class ProxyUtil {
         socksPerformHandler.setProxyUsername(proxyUser);
         socksPerformHandler.setProxyPassword(proxyPassword);
         socksPerformHandler.performSocksHandshake(sock, addr);
+    }
+
+    /**
+     * 建立到目标地址的连接，需要代理时先完成代理握手。
+     * <p>
+     * 这是「给第三方库注入自建 Socket」场景的通用入口（例如 MongoDB 老驱动的
+     * {@code StreamFactoryFactory}）：由调用方在需要接管建连时调用，协议细节不外泄。
+     *
+     * @param proxyHost     代理主机，为空表示直连
+     * @param proxyPort     代理端口
+     * @param proxyProtocol 代理协议：http / socks / socks4 / socks5
+     * @param proxyUser     代理用户，无认证传 null
+     * @param proxyPassword 代理密码，无认证传 null
+     * @param targetHost    目标主机
+     * @param targetPort    目标端口
+     * @param timeout       连接超时（毫秒）
+     * @return 已建连（并完成代理握手）的 socket
+     * @throws IOException 异常
+     */
+    public static Socket createSocket(String proxyHost, int proxyPort, String proxyProtocol,
+                                      String proxyUser, String proxyPassword,
+                                      String targetHost, int targetPort, int timeout) throws IOException {
+        Socket socket = new Socket();
+        try {
+            socket.setKeepAlive(true);
+            socket.setTcpNoDelay(true);
+            boolean useProxy = StringUtil.isNotBlank(proxyHost) && proxyPort > 0
+                    && StringUtil.isNotBlank(proxyProtocol) && !"none".equalsIgnoreCase(proxyProtocol);
+            if (!useProxy) {
+                socket.connect(new InetSocketAddress(targetHost, targetPort), timeout);
+                return socket;
+            }
+            socket.connect(new InetSocketAddress(proxyHost, proxyPort), timeout);
+            if ("http".equalsIgnoreCase(proxyProtocol)) {
+                httpConnect(socket, proxyUser, proxyPassword, targetHost, targetPort);
+            } else if (StringUtil.equalsAnyIgnoreCase(proxyProtocol, "socks", "socks4", "socks5")) {
+                socks5Handshake(socket, targetHost, targetPort, proxyUser, proxyPassword);
+            } else {
+                throw new IOException("Unsupported proxy protocol: " + proxyProtocol);
+            }
+            return socket;
+        } catch (IOException | RuntimeException ex) {
+            try {
+                socket.close();
+            } catch (IOException ignored) {
+            }
+            throw ex;
+        }
+    }
+
+    /**
+     * 执行 HTTP CONNECT 隧道建立
+     *
+     * @param socket        已连接到代理的 socket
+     * @param proxyUser     代理用户
+     * @param proxyPassword 代理密码
+     * @param targetHost    目标主机
+     * @param targetPort    目标端口
+     * @throws IOException 异常
+     */
+    private static void httpConnect(Socket socket, String proxyUser, String proxyPassword,
+                                    String targetHost, int targetPort) throws IOException {
+        InputStream input = socket.getInputStream();
+        OutputStream output = socket.getOutputStream();
+        String authority = formatAuthority(targetHost, targetPort);
+        StringBuilder request = new StringBuilder()
+                .append("CONNECT ").append(authority).append(" HTTP/1.1\r\n")
+                .append("Host: ").append(authority).append("\r\n")
+                .append("Proxy-Connection: keep-alive\r\n");
+        if (StringUtil.isNotBlank(proxyUser)) {
+            String user = proxyUser;
+            String password = proxyPassword == null ? "" : proxyPassword;
+            String credential = Base64.getEncoder().encodeToString((user + ":" + password).getBytes(StandardCharsets.UTF_8));
+            request.append("Proxy-Authorization: Basic ").append(credential).append("\r\n");
+        }
+        request.append("\r\n");
+        output.write(request.toString().getBytes(StandardCharsets.US_ASCII));
+        output.flush();
+
+        String statusLine = readAsciiLine(input);
+        if (statusLine == null) {
+            throw new IOException("HTTP proxy closed before CONNECT response");
+        }
+        String[] statusParts = statusLine.split("\\s+", 3);
+        if (statusParts.length < 2 || !statusParts[0].startsWith("HTTP/")) {
+            throw new IOException("Invalid HTTP proxy response: " + statusLine);
+        }
+        int status;
+        try {
+            status = Integer.parseInt(statusParts[1]);
+        } catch (NumberFormatException ex) {
+            throw new IOException("Invalid HTTP proxy status: " + statusLine, ex);
+        }
+        String header;
+        while ((header = readAsciiLine(input)) != null && !header.isEmpty()) {
+        }
+        if (header == null) {
+            throw new IOException("HTTP proxy closed before CONNECT headers ended");
+        }
+        if (status < 200 || status >= 300) {
+            throw new IOException("HTTP proxy CONNECT failed: " + statusLine);
+        }
+    }
+
+    /**
+     * 读取一行 ASCII（以 CRLF 结束）
+     *
+     * @param input 输入流
+     * @return 行内容，流结束且没有内容时返回 null
+     * @throws IOException 异常
+     */
+    private static String readAsciiLine(InputStream input) throws IOException {
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        int previous = -1;
+        while (true) {
+            int current = input.read();
+            if (current < 0) {
+                if (output.size() == 0) {
+                    return null;
+                }
+                break;
+            }
+            if (previous == '\r' && current == '\n') {
+                byte[] bytes = output.toByteArray();
+                return new String(bytes, 0, bytes.length - 1, StandardCharsets.US_ASCII);
+            }
+            output.write(current);
+            previous = current;
+            if (output.size() > 16 * 1024) {
+                throw new IOException("HTTP proxy response line is too long");
+            }
+        }
+        return output.toString(StandardCharsets.US_ASCII);
+    }
+
+    /**
+     * 格式化 CONNECT 的 authority（IPv6 需要加方括号）
+     *
+     * @param host 主机
+     * @param port 端口
+     * @return 结果
+     */
+    private static String formatAuthority(String host, int port) {
+        if (host.indexOf(':') >= 0 && !host.startsWith("[")) {
+            return "[" + host + "]:" + port;
+        }
+        return host + ":" + port;
     }
 
     /**
@@ -163,8 +318,8 @@ public class ProxyUtil {
 
             @Override
             public void connectFailed(URI uri, SocketAddress sa, IOException ioe) {
-                System.err.println("连接到HTTP代理失败: " + sa + ", URI: " + uri);
-                throw new RuntimeException("连接到HTTP代理失败: " + sa + ", URI: " + uri);
+                System.err.println("HTTP proxy connection failed: " + sa + ", URI: " + uri);
+                throw new RuntimeException("HTTP proxy connection failed: " + sa + ", URI: " + uri);
             }
         };
     }
@@ -191,8 +346,8 @@ public class ProxyUtil {
 
             @Override
             public void connectFailed(URI uri, SocketAddress sa, IOException ioe) {
-                System.err.println("连接到SOCKS代理失败: " + sa + ", URI: " + uri);
-                throw new RuntimeException("连接到SOCKS代理失败: " + sa + ", URI: " + uri);
+                System.err.println("SOCKS proxy connection failed: " + sa + ", URI: " + uri);
+                throw new RuntimeException("SOCKS proxy connection failed: " + sa + ", URI: " + uri);
             }
         };
     }
