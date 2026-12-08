@@ -29,9 +29,9 @@ import java.util.HashMap;
  *
  */
 public class RecordWriter {
-    
+
     private OutputArchive archive;
-    
+
     /**
      * 获取construct工厂
      *
@@ -57,9 +57,9 @@ public class RecordWriter {
         }
         return factory;
     }
-    
+
     static private HashMap<String, Method> archiveFactory = constructFactory();
-    
+
     /**
      * 创建Archive
      *
@@ -96,7 +96,7 @@ public class RecordWriter {
     throws IOException {
         archive = createArchive(out, format);
     }
-    
+
     /**
      * Serialize a record
      *

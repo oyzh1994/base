@@ -21,6 +21,14 @@
             <artifactId>base-common</artifactId>
         </dependency>
 
+        <!-- 官方 zk 包：大部分类由驱动外置，base-zookeeper 只保留私有兼容层。
+             依赖 zookeeper 3.10 是为了编译期对齐官方 API；发行态由驱动提供。 -->
+        <dependency>
+            <groupId>org.apache.zookeeper</groupId>
+            <artifactId>zookeeper</artifactId>
+            <version>${zookeeper.version}</version>
+        </dependency>
+
         <!-- https://mvnrepository.com/artifact/commons-cli/commons-cli -->
         <dependency>
             <groupId>commons-cli</groupId>

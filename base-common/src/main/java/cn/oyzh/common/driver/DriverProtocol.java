@@ -108,9 +108,12 @@ public enum DriverProtocol {
     RDP("rdp", true, DriverVersionPolicy.NONE),
 
     /**
-     * ZooKeeper，内置实现。
+     * ZooKeeper，官方客户端由驱动外置。
+     *
+     * <p>3.10 与 3.4 是两条互不兼容的驱动线（清单里的 zookeeper / zookeeper34），
+     * base-zookeeper 只保留补丁层随包；版本按 EXACT 策略校验。</p>
      */
-    ZOOKEEPER("zookeeper", true, DriverVersionPolicy.NONE),
+    ZOOKEEPER("zookeeper", false, DriverVersionPolicy.EXACT),
 
     /**
      * X11，内置实现。

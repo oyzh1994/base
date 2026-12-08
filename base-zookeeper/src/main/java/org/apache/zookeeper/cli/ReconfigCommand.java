@@ -136,7 +136,18 @@ public class ReconfigCommand extends CliCommand {
                 //check that membership makes sense; leader will make these checks again
                 //don't check for leader election ports since
                 //client doesn't know what leader election alg is used
-                members = QuorumPeerConfig.parseDynamicConfig(dynamicCfg, 0, true, false).toString();
+                java.lang.reflect.Method parseMethod = null;
+                for (java.lang.reflect.Method m : QuorumPeerConfig.class.getMethods()) {
+                    if (!m.getName().equals("parseDynamicConfig")) continue;
+                    Class<?>[] ps = m.getParameterTypes();
+                    if (ps.length == 4 && ps[0] == Properties.class) { parseMethod = m; break; }
+                    if (ps.length == 5 && ps[0] == Properties.class) { parseMethod = m; }
+                }
+                if (parseMethod == null) throw new NoSuchMethodException("parseDynamicConfig");
+                Object parsed = parseMethod.getParameterCount() == 4
+                        ? parseMethod.invoke(null, dynamicCfg, 0, true, false)
+                        : parseMethod.invoke(null, dynamicCfg, 0, true, false, null);
+                members = parsed == null ? "" : parsed.toString();
             } catch (Exception e) {
                 throw new ParseException("Error processing " + cl.getOptionValue("file") + e.getMessage());
             }
@@ -148,8 +159,20 @@ public class ReconfigCommand extends CliCommand {
     public boolean exec() throws KeeperException, InterruptedException {
         try {
             Stat stat = new Stat();
-            byte[] curConfig = zk.reconfig(joining,
-                    leaving, members, version, stat);
+            java.lang.reflect.Method reconfigMethod = null;
+            for (java.lang.reflect.Method m : zk.getClass().getMethods()) {
+                if (!m.getName().equals("reconfig") || m.getParameterCount() != 5) continue;
+                Class<?>[] ps = m.getParameterTypes();
+                if (ps[0] == String.class && ps[1] == String.class && ps[2] == String.class
+                        && ps[3] == long.class && ps[4] == Stat.class) { reconfigMethod = m; break; }
+            }
+            if (reconfigMethod == null) throw new KeeperException.UnimplementedException();
+            byte[] curConfig;
+            try {
+                curConfig = (byte[]) reconfigMethod.invoke(zk, joining, leaving, members, version, stat);
+            } catch (ReflectiveOperationException ex) {
+                throw new KeeperException.UnimplementedException();
+            }
             out.println("Committed new configuration:\n" + new String(curConfig));
 
             if (cl.hasOption("s")) {
