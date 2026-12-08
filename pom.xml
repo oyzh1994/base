@@ -65,8 +65,9 @@
         <!-- 锁定 -->
         <mongodb.version>4.7.2</mongodb.version>
         <guava.version>33.7.2-jre</guava.version>
-        <protobuf.version>4.35.1</protobuf.version>
         <sqlite.version>3.54.1.0</sqlite.version>
+        <jspecify.version>1.0.1</jspecify.version>
+        <protobuf.version>4.35.1</protobuf.version>
         <netty.version>4.2.19.Final</netty.version>
         <fastjson2.version>2.0.66</fastjson2.version>
         <!-- <fastjson.version>1.2.83</fastjson.version> -->
