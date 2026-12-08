@@ -19,6 +19,8 @@
 package org.apache.zookeeper;
 
 import cn.oyzh.common.log.JulLog;
+import cn.oyzh.common.network.ProxyUtil;
+import cn.oyzh.common.thread.ThreadUtil;
 import org.apache.zookeeper.ClientCnxn.EndOfStreamException;
 import org.apache.zookeeper.ClientCnxn.Packet;
 import org.apache.zookeeper.ZooDefs.OpCode;
@@ -38,6 +40,17 @@ import java.util.Set;
 import java.util.concurrent.LinkedBlockingDeque;
 
 public class ClientCnxnSocketNIO extends ClientCnxnSocket {
+
+    /** 代理配置键：地址。由 easyshell 连接层写入 ZKClientConfig，socket 层直接读取。 */
+    public static final String PROXY_HOST = "proxyHost";
+    /** 代理配置键：端口 */
+    public static final String PROXY_PORT = "proxyPort";
+    /** 代理配置键：用户 */
+    public static final String PROXY_USER = "proxyUser";
+    /** 代理配置键：密码 */
+    public static final String PROXY_PASSWORD = "proxyPassword";
+    /** 代理配置键：协议 */
+    public static final String PROXY_PROTOCOL = "proxyProtocol";
 
     protected final Selector selector = Selector.open();
 
@@ -268,9 +281,23 @@ public class ClientCnxnSocketNIO extends ClientCnxnSocket {
      * @throws IOException
      */
     protected SocketChannel createSock() throws IOException {
-        SocketChannel sock;
-        sock = SocketChannel.open();
+        String proxyHost = clientConfig.getProperty(PROXY_HOST);
+        if (proxyHost == null || proxyHost.isEmpty()) {
+            SocketChannel sock = SocketChannel.open();
+            sock.configureBlocking(false);
+            sock.socket().setSoLinger(false, -1);
+            sock.socket().setTcpNoDelay(true);
+            return sock;
+        }
+        // SOCKS5 代理：先连代理服务器，再在 registerAndConnect 中做握手
+        int proxyPort = Integer.parseInt(clientConfig.getProperty(PROXY_PORT, "1080"));
+        SocketAddress proxyAddress = new InetSocketAddress(proxyHost, proxyPort);
+        SocketChannel sock = SocketChannel.open();
         sock.configureBlocking(false);
+        boolean connectedImmediately = sock.connect(proxyAddress);
+        while (!connectedImmediately && !sock.finishConnect()) {
+            ThreadUtil.sleep(10);
+        }
         sock.socket().setSoLinger(false, -1);
         sock.socket().setTcpNoDelay(true);
         return sock;
@@ -285,6 +312,15 @@ public class ClientCnxnSocketNIO extends ClientCnxnSocket {
      */
     protected void registerAndConnect(SocketChannel sock, InetSocketAddress addr)
     throws IOException {
+        String proxyHost = clientConfig.getProperty(PROXY_HOST);
+        if (proxyHost != null && !proxyHost.isEmpty()) {
+            String proxyUser = clientConfig.getProperty(PROXY_USER);
+            String proxyPassword = clientConfig.getProperty(PROXY_PASSWORD);
+            ProxyUtil.socks5Handshake(sock, addr, proxyUser, proxyPassword);
+            sockKey = sock.register(selector, SelectionKey.OP_READ | SelectionKey.OP_WRITE);
+            sendThread.primeConnection();
+            return;
+        }
         sockKey = sock.register(selector, SelectionKey.OP_CONNECT);
         boolean immediateConnect = sock.connect(addr);
         if (immediateConnect) {
