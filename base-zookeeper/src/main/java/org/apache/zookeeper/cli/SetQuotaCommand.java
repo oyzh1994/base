@@ -168,13 +168,13 @@ public class SetQuotaCommand extends CliCommand {
         }
         String statPath = quotaPath + "/" + Quotas.statNode;
         quotaPath = quotaPath + "/" + Quotas.limitNode;
-        StatsTrack strack = new StatsTrack(null);
+        StatsTrack strack = new StatsTrack((String) null);
         strack.setBytes(bytes);
         strack.setCount(numNodes);
         try {
             zk.create(quotaPath, strack.toString().getBytes(),
                     ZooDefs.Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
-            StatsTrack stats = new StatsTrack(null);
+            StatsTrack stats = new StatsTrack((String) null);
             stats.setBytes(0L);
             stats.setCount(0);
             zk.create(statPath, stats.toString().getBytes(),

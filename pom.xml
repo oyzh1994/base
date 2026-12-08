@@ -74,6 +74,8 @@
         <jgit.version>7.8.0.202609011348-r</jgit.version>
         <bouncycastle.version>1.87</bouncycastle.version>
         <commons-cli.version>1.11.0</commons-cli.version>
+        <!-- base-zookeeper 只保留兼容层，编译期依赖官方 zk 包 -->
+        <zookeeper.version>3.10.0</zookeeper.version>
         <commons-net.version>3.13.0</commons-net.version>
         <commons-compress.version>1.28.0</commons-compress.version>
         <exec-maven-plugin.version>3.6.3</exec-maven-plugin.version>

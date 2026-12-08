@@ -29,6 +29,12 @@ import java.util.TreeMap;
  *
  */
 class XmlOutputArchive implements OutputArchive {
+  /** 官方 3.10 的 OutputArchive 新增抽象方法；XML 归档用不到字节计数，返回 0。 */
+  @Override
+  public long getDataSize() {
+    return 0;
+  }
+
 
     private PrintStream stream;
     

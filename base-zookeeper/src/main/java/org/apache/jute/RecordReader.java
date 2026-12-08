@@ -30,11 +30,11 @@ import java.util.HashMap;
  *
  */
 public class RecordReader {
-    
+
     private InputArchive archive;
 
     static private HashMap<String, Method> archiveFactory;
-    
+
     static {
         archiveFactory = new HashMap<String, Method>();
 
@@ -54,7 +54,7 @@ public class RecordReader {
             ex.printStackTrace();
         }
     }
-    
+
     /**
      * 创建Archive
      *
@@ -90,7 +90,7 @@ public class RecordReader {
     throws IOException {
         archive = createArchive(in, format);
     }
-    
+
     /**
      * Deserialize a record
      *
@@ -99,5 +99,5 @@ public class RecordReader {
     public void read(Record r) throws IOException {
         r.deserialize(archive, "");
     }
-    
+
 }

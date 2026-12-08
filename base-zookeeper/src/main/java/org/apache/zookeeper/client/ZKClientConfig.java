@@ -23,6 +23,7 @@ import org.apache.zookeeper.common.ZKConfig;
 import org.apache.zookeeper.server.quorum.QuorumPeerConfig.ConfigException;
 
 import java.io.File;
+import java.nio.file.Path;
 
 /**
  * Handles client specific properties
@@ -55,6 +56,21 @@ public class ZKClientConfig extends ZKConfig {
     public static final String SECURE_CLIENT = ZooKeeper.SECURE_CLIENT;
     public static final int CLIENT_MAX_PACKET_LENGTH_DEFAULT = 4096 * 1024; /* 4 MB */
 
+    /* 以下为官方 3.10 新增常量/API，保留副本必须包含，否则官方 3.10 的 ZooKeeper/ClientCnxn
+       在调用 getLong / isShuffleDnsResponseEnabled 时抛 NoSuchMethodError。3.4 驱动下多出的
+       常量与 API 不被使用，不影响兼容。 */
+    public static final String ZK_SASL_CLIENT_CANONICALIZE_HOSTNAME = "zookeeper.sasl.client.canonicalize.hostname";
+    public static final String ZK_SASL_CLIENT_CANONICALIZE_HOSTNAME_DEFAULT = "localhost";
+    public static final String ZOOKEEPER_REQUEST_TIMEOUT = "zookeeper.request.timeout";
+    public static final String ZOOKEEPER_SERVER_PRINCIPAL = "zookeeper.server.principal";
+    public static final long ZOOKEEPER_REQUEST_TIMEOUT_DEFAULT = 0;
+    public static final String ZK_SASL_CLIENT_ALLOW_REVERSE_DNS = "zookeeper.sasl.client.allowReverseDnsLookup";
+    public static final boolean ZK_SASL_CLIENT_ALLOW_REVERSE_DNS_DEFAULT = false;
+    public static final String ZOOKEEPER_SHUFFLE_DNS_RESPONSE = "zookeeper.shuffleDnsResponse";
+    public static final boolean ZOOKEEPER_SHUFFLE_DNS_RESPONSE_DEFAULT = true;
+    public static final String DNS_SRV_REFRESH_INTERVAL_SECONDS = "zookeeper.hostProvider.dnsSrvRefreshIntervalSeconds";
+    public static final long DNS_SRV_REFRESH_INTERVAL_SECONDS_DEFAULT = 60;
+
     /**
      * 构造ZKClientConfig实例
      */
@@ -68,7 +84,7 @@ public class ZKClientConfig extends ZKConfig {
      * @param configFile 配置文件
      * @throws ConfigException 异常
      */
-    public ZKClientConfig(File configFile) throws ConfigException {
+    public ZKClientConfig(File configFile) throws org.apache.zookeeper.server.quorum.QuorumPeerConfig.ConfigException {
         super(configFile);
     }
 
@@ -78,7 +94,12 @@ public class ZKClientConfig extends ZKConfig {
      * @param configPath 配置路径
      * @throws ConfigException 异常
      */
-    public ZKClientConfig(String configPath) throws ConfigException {
+    public ZKClientConfig(String configPath) throws org.apache.zookeeper.server.quorum.QuorumPeerConfig.ConfigException {
+        super(configPath);
+    }
+
+    /** 官方 3.10 新增的 Path 构造器。 */
+    public ZKClientConfig(Path configPath) throws org.apache.zookeeper.common.ConfigException {
         super(configPath);
     }
 
@@ -112,5 +133,19 @@ public class ZKClientConfig extends ZKConfig {
      */
     public boolean isSaslClientEnabled() {
         return Boolean.valueOf(getProperty(ENABLE_CLIENT_SASL_KEY, ENABLE_CLIENT_SASL_DEFAULT));
+    }
+
+    /** 官方 3.10 新增：DNS 响应是否打乱。 */
+    public boolean isShuffleDnsResponseEnabled() {
+        return getBoolean(ZOOKEEPER_SHUFFLE_DNS_RESPONSE, ZOOKEEPER_SHUFFLE_DNS_RESPONSE_DEFAULT);
+    }
+
+    /** 官方 3.10 新增：按 long 读取配置。 */
+    public long getLong(String key, long defaultValue) {
+        String value = getProperty(key);
+        if (value != null) {
+            return Long.parseLong(value.trim());
+        }
+        return defaultValue;
     }
 }
