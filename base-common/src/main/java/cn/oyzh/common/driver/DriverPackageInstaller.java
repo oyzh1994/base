@@ -390,6 +390,15 @@ public final class DriverPackageInstaller {
         if (StringUtil.isNotBlank(driverPackage.getNotes())) {
             root.put("notes", driverPackage.getNotes());
         }
+        // 该版本服务的服务端范围跟着元数据走，驱动页不必再回查清单
+        DriverTarget target = driverPackage.target(version);
+        if (target != null && target.hasServerRange()) {
+            root.put("serverMin", target.getServerMin());
+            root.put("serverMaxExclusive", target.getServerMaxExclusive());
+            if (StringUtil.isNotBlank(target.getNotes())) {
+                root.put("targetNotes", target.getNotes());
+            }
+        }
         root.put("installedAt", System.currentTimeMillis());
         return root;
     }
