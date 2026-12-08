@@ -58,6 +58,16 @@ public class DriverPackage implements DriverDefinition {
     private List<String> libraries = new ArrayList<>();
 
     /**
+     * 按版本覆盖 {@link #libraries}，键为版本号。
+     *
+     * <p>同一个驱动的不同版本可能差一个构件：ZooKeeper 3.10 把 jute 拆成独立制品
+     * （{@code zookeeper-jute}），3.4 则把它内联在 {@code zookeeper} 里、根本没有
+     * 同名制品可下。一条驱动线要在版本间切换，就只能按版本声明这份差异，否则 3.4
+     * 会去仓库找一个不存在的 {@code zookeeper-jute:3.4.14}。</p>
+     */
+    private Map<String, List<String>> versionLibraries = new LinkedHashMap<>();
+
+    /**
      * 应用编译期对接的版本，即期望版本。
      */
     private String version;
@@ -202,6 +212,42 @@ public class DriverPackage implements DriverDefinition {
 
     public void setLibraries(List<String> libraries) {
         this.libraries = libraries == null ? new ArrayList<>() : new ArrayList<>(libraries);
+    }
+
+    /**
+     * 获取按版本覆盖的类库坐标
+     *
+     * @return 版本号到类库坐标的映射
+     */
+    public Map<String, List<String>> getVersionLibraries() {
+        if (this.versionLibraries == null) {
+            this.versionLibraries = new LinkedHashMap<>();
+        }
+        return this.versionLibraries;
+    }
+
+    public void setVersionLibraries(Map<String, List<String>> versionLibraries) {
+        this.versionLibraries = versionLibraries == null
+                ? new LinkedHashMap<>() : new LinkedHashMap<>(versionLibraries);
+    }
+
+    /**
+     * 取某个版本实际需要的类库坐标。
+     *
+     * <p>版本有单独声明时用单独的，否则用驱动级 {@link #getLibraries()}；都没有时返回空列表，
+     * 由调用方回落到依赖树解析。</p>
+     *
+     * @param version 版本号，可为空
+     * @return 类库坐标，未声明时为空列表
+     */
+    public List<String> librariesFor(String version) {
+        if (StringUtil.isNotBlank(version)) {
+            List<String> scoped = this.getVersionLibraries().get(version.trim());
+            if (scoped != null && !scoped.isEmpty()) {
+                return scoped;
+            }
+        }
+        return this.getLibraries();
     }
 
     /**

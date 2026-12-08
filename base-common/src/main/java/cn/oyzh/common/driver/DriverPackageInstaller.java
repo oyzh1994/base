@@ -286,8 +286,11 @@ public final class DriverPackageInstaller {
             DriverPackage driverPackage, String coordinate, String version,
             String preferredBase, List<DriverMirror> mirrors) throws Exception {
         Map<String, DriverArtifactResolver.ResolvedArtifact> resolved = new LinkedHashMap<>();
-        if (!driverPackage.getLibraries().isEmpty()) {
-            for (String library : driverPackage.getLibraries()) {
+        // 版本可以覆盖类库清单：同一条驱动线的不同版本可能差一个构件（ZooKeeper 3.10 拆出
+        // zookeeper-jute，3.4 内联），按版本取值才不会去找不存在的制品
+        List<String> libraries = driverPackage.librariesFor(version);
+        if (!libraries.isEmpty()) {
+            for (String library : libraries) {
                 String value = library.trim().replace("{version}", version);
                 if (DriverCoordinate.parse(value) == null) {
                     throw new IllegalArgumentException("invalid driver library: " + library);

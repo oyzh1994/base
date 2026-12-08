@@ -120,13 +120,25 @@ public final class DriverPackages {
         if (driverPackage == null) {
             throw new IllegalArgumentException("driver package is required");
         }
-        return DriverVersionCheck.of(driverPackage.getId(),
+        DriverVersionCheck check = DriverVersionCheck.of(driverPackage.getId(),
                 driverPackage.displayName(),
                 driverPackage.getProtocols(),
                 driverPackage.getVersion(),
                 installed,
                 driverPackage.versionPolicy(),
                 driverPackage.isStrict());
+        // 清单声明了多个版本时，这些版本之间没有「谁更新」之分（ZooKeeper 3.4 与 3.5+、
+        // MongoDB 2.6+/3.6+/4.2+ 都是并列的可选线），装上其中任何一个都算装好；
+        // 只有装了清单外的版本才需要提示。
+        if (check.status() != DriverVersionStatus.MATCH
+                && check.status() != DriverVersionStatus.MISSING
+                && check.status() != DriverVersionStatus.UNCHECKED
+                && driverPackage.supportsVersion(installed)) {
+            return new DriverVersionCheck(check.driverId(), check.name(), check.protocols(),
+                    check.expected(), check.installed(), check.policy(), check.strict(),
+                    DriverVersionStatus.MATCH);
+        }
+        return check;
     }
 
     /**
