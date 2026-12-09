@@ -10,6 +10,7 @@ import cn.oyzh.pkg.PackCost;
 import cn.oyzh.pkg.PackHandler;
 import cn.oyzh.pkg.PackOrder;
 import cn.oyzh.pkg.config.PackConfig;
+import cn.oyzh.pkg.ime.ImeAgentUtil;
 import cn.oyzh.pkg.jar.JarConfig;
 import cn.oyzh.pkg.util.PkgUtil;
 
@@ -120,6 +121,8 @@ public class JPackageHandler implements PackHandler {
         if (FileUtil.exists(packConfig.getDest())) {
             FileUtil.del(packConfig.getDest());
         }
+        // 兼容可选的 javaagent 兜底（默认关闭，中文输入改由应用启动类处理）
+        ImeAgentUtil.prepare(packConfig, jPackageConfig);
         String[] cmd = PkgUtil.getJPackageCMD(jPackageConfig);
         cmd = PkgUtil.getJDKExecCMD(jdkPath, cmd);
         String cmdStr = StringUtil.join(" ", cmd);
