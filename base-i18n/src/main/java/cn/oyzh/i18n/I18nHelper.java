@@ -6622,6 +6622,33 @@ public class I18nHelper {
     }
 
     /**
+     * 获取国际化文本：索引信息
+     *
+     * @return 索引信息
+     */
+    public static String indexInfo() {
+        return I18nResourceBundle.i18nString(INDEX, INFO);
+    }
+
+    /**
+     * 获取国际化文本：触发器信息
+     *
+     * @return 触发器信息
+     */
+    public static String triggerInfo() {
+        return I18nResourceBundle.i18nString(TRIGGER, INFO);
+    }
+
+    /**
+     * 获取国际化文本：类型信息
+     *
+     * @return 类型信息
+     */
+    public static String typeInfo() {
+        return I18nResourceBundle.i18nString(TYPE, INFO);
+    }
+
+    /**
      * 获取国际化文本：添加数据库
      *
      * @return 添加数据库
