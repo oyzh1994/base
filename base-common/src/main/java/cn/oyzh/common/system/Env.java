@@ -1,4 +1,5 @@
 package cn.oyzh.common.system;
+
 import java.util.Locale;
 
 
@@ -9,7 +10,7 @@ import java.util.Locale;
  * @since 2026-10-11
  */
 public enum Env {
-    DEV, PROD, UNKOWN;
+    DEV, PROD, UNKNOWN;
 
     private static final Env CURRENT = resolve();
 
@@ -25,12 +26,12 @@ public enum Env {
             v = System.getenv("APP_ENV");
         }
         if (v == null) {
-            return UNKOWN;
+            return UNKNOWN;
         }
         return switch (v.toLowerCase(Locale.ROOT)) {
             case "dev", "develop", "development" -> DEV;
-            case "prod", "production" -> PROD;
-            default -> UNKOWN;
+            case "pro", "prod", "production" -> PROD;
+            default -> UNKNOWN;
         };
     }
 

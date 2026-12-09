@@ -9,7 +9,7 @@ import cn.oyzh.pkg.PackOrder;
 import cn.oyzh.pkg.PreHandler;
 import cn.oyzh.pkg.SingleHandler;
 import cn.oyzh.pkg.config.PackConfig;
-import cn.oyzh.pkg.ime.ImeAgentUtil;
+// import cn.oyzh.pkg.ime.ImeAgentUtil; // 已停用：中文输入改由 base-common 的 cn.oyzh.common.system.ImeEnv 处理
 import cn.oyzh.pkg.util.PkgUtil;
 
 /**
@@ -69,8 +69,8 @@ public class JLinkHandler implements PreHandler, SingleHandler {
         if (FileUtil.exists(jLinkConfig.getOutput())) {
             FileUtil.del(jLinkConfig.getOutput());
         }
-        // 兼容可选的 javaagent 兜底（默认关闭，避免 java.instrument 常驻开销）
-        ImeAgentUtil.prepareJLink(jLinkConfig);
+        // 已停用：中文输入改由 base-common 的 cn.oyzh.common.system.ImeEnv 处理，不再注入 java.instrument
+        // ImeAgentUtil.prepareJLink(jLinkConfig);
         String[] cmd = PkgUtil.getJLinkCMD(jLinkConfig);
         cmd = PkgUtil.getJDKExecCMD(jdkPath, cmd);
         String cmdStr = StringUtil.join(" ", cmd);
