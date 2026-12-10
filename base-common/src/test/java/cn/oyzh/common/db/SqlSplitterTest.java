@@ -377,6 +377,70 @@ public class SqlSplitterTest {
     }
 
     /**
+     * MySQL/MariaDB 单语句例程体（无 BEGIN..END）不应吞掉后续语句。
+     * CREATE TRIGGER/PROCEDURE/FUNCTION/EVENT 的体就是紧随的一条语句，
+     * 其结束分号必须正常拆分，否则整段脚本会被合并成一条发给服务器。
+     */
+    @Test
+    public void splitsMySqlSingleStatementRoutines() {
+        String sql = """
+                CREATE TRIGGER trg_insert AFTER INSERT ON t FOR EACH ROW INSERT INTO log VALUES (NEW.id, 'INSERT');
+                CREATE TRIGGER trg_update AFTER UPDATE ON t FOR EACH ROW INSERT INTO log VALUES (NEW.id, 'UPDATE');
+                CREATE PROCEDURE sp_noop() COMMENT 'noop' SELECT 1;
+                CREATE FUNCTION fn_add(a INT, b INT) RETURNS INT DETERMINISTIC RETURN a + b;
+                CREATE EVENT ev_ping ON SCHEDULE EVERY 1 DAY DO UPDATE t SET status = status WHERE id = -1;
+                SELECT 1;
+                """;
+
+        List<String> statements = SqlUtil.split(sql, SqlDatabase.MYSQL);
+
+        assertEquals(6, statements.size());
+        assertTrue(statements.get(0).startsWith("CREATE TRIGGER trg_insert"));
+        assertTrue(statements.get(1).startsWith("CREATE TRIGGER trg_update"));
+        assertTrue(statements.get(2).startsWith("CREATE PROCEDURE sp_noop"));
+        assertTrue(statements.get(3).startsWith("CREATE FUNCTION fn_add"));
+        assertTrue(statements.get(4).startsWith("CREATE EVENT ev_ping"));
+        assertEquals("SELECT 1", statements.get(5));
+        assertFalse(statements.get(0).contains("trg_update"));
+        assertFalse(statements.get(3).contains("CREATE EVENT"));
+
+        List<String> mariadb = SqlUtil.split(sql, SqlDatabase.MARIADB);
+        assertEquals(6, mariadb.size());
+    }
+
+    /**
+     * GRANT 权限列表里出现的 CREATE TRIGGER/PROCEDURE/TYPE 不是创建例程，
+     * 不能让 BlockTracker 进入 routineMode 而把后续 GRANT/ALTER 语句合并进来。
+     */
+    @Test
+    public void grantPrivilegeListDoesNotEnterRoutineMode() {
+        String sql = """
+                GRANT CREATE SESSION, CREATE TABLE, CREATE PROCEDURE, CREATE TRIGGER, CREATE TYPE TO DEMO;
+                GRANT EXECUTE ON SYS.DBMS_METADATA TO DEMO;
+                ALTER SESSION SET CURRENT_SCHEMA = DEMO;
+                BEGIN
+                    EXECUTE IMMEDIATE 'DROP VIEW DEMO.V_TEST';
+                END;
+                /
+                SELECT 1 FROM DUAL;
+                """;
+
+        List<String> statements = SqlUtil.split(sql, SqlDatabase.ORACLE);
+
+        // 5 条：两条 GRANT、ALTER SESSION、完整 BEGIN..END 块、SELECT；
+        // BEGIN..END 块内 EXECUTE IMMEDIATE '...'; 的分号不能被单语句例程逻辑误拆。
+        assertEquals(5, statements.size());
+        assertTrue(statements.get(0).startsWith("GRANT CREATE SESSION"));
+        assertTrue(statements.get(0).endsWith("CREATE TYPE TO DEMO"));
+        assertTrue(statements.get(1).startsWith("GRANT EXECUTE"));
+        assertTrue(statements.get(2).startsWith("ALTER SESSION"));
+        assertTrue(statements.get(3).startsWith("BEGIN"));
+        assertTrue(statements.get(3).contains("EXECUTE IMMEDIATE 'DROP VIEW DEMO.V_TEST';"));
+        assertTrue(statements.get(3).endsWith("END;"));
+        assertEquals("SELECT 1 FROM DUAL", statements.get(4));
+    }
+
+    /**
      * 执行ignoresEmptyTrailingSegments处理
      */
     @Test

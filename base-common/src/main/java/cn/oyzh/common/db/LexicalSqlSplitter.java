@@ -438,6 +438,18 @@ public class LexicalSqlSplitter implements SqlSplitter {
          */
         private void accept(SqlToken token, String nextWord) {
             if (token.type() == SqlTokenType.PUNCTUATION && token.text().equals(";")) {
+                // 单语句例程体（无 BEGIN..END 复合块）：例程体就是紧随其后的那条语句，
+                // 其结束分号应正常拆分，否则会吞掉脚本后续所有语句。
+                // 典型场景：MySQL/MariaDB 的
+                //   CREATE TRIGGER ... FOR EACH ROW INSERT INTO ...;
+                //   CREATE PROCEDURE p() ... SELECT 1;
+                //   CREATE FUNCTION f() ... RETURN a + b;
+                //   CREATE EVENT e ... DO UPDATE ...;
+                // 复合体（已压入 BEGIN 块）的 constructs 非空，分号在此不结束例程；
+                // 只有遇到匹配的 END 才置 routineEnded，逻辑见下方的 END 分支。
+                if (routineMode && !routineEnded && constructs.isEmpty()) {
+                    routineEnded = true;
+                }
                 statementWordCount = 0;
                 return;
             }
@@ -448,7 +460,10 @@ public class LexicalSqlSplitter implements SqlSplitter {
             String next = nextWord.toUpperCase(Locale.ROOT);
             statementWordCount++;
             if (word.equals("CREATE") || word.equals("ALTER")) {
-                createCandidate = true;
+                // 只有语句首个单词位置的 CREATE/ALTER 才开启例程候选，
+                // 否则 GRANT CREATE SESSION, CREATE TRIGGER, ... 这类权限列表里的
+                // CREATE TRIGGER 会被误判成创建触发器，导致后续语句被错误保护。
+                createCandidate = statementWordCount == 1;
             } else if (isRoutineObject(word, next) && createCandidate && statementWordCount <= 20
                     && profile != SqlLexicalProfile.ANSI
                     && profile != SqlLexicalProfile.POSTGRESQL) {
