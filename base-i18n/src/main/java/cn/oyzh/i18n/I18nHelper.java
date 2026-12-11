@@ -6370,6 +6370,24 @@ public class I18nHelper {
     }
 
     /**
+     * 获取国际化文本：普通列
+     *
+     * @return 普通列
+     */
+    public static String normalColumn() {
+        return I18nResourceBundle.i18nString(NORMAL, COLUMN);
+    }
+
+    /**
+     * 获取国际化文本：生成列
+     *
+     * @return 生成列
+     */
+    public static String generatedColumn() {
+        return I18nResourceBundle.i18nString(GENERATE, COLUMN);
+    }
+
+    /**
      * 获取国际化文本：复制列名称
      *
      * @return 复制列名称
