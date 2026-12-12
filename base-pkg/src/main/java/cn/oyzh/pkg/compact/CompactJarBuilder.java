@@ -431,7 +431,7 @@ public final class CompactJarBuilder {
      * <p>
      * {@code compact.jar.xz.dict.size} 是字节数上限，默认值随 CPU 在 32-64 MiB 间调整；
      * {@code compact.jar.xz.compress.threads} 是压缩线程上限，默认值随 CPU 在 2-6 间调整。
-     * 两者都会继续按空闲堆自动下调，避免在 EasyShell 等长驻 JVM 内打包时挤压业务内存。
+     * 两者都会继续按空闲堆自动下调，避免在长驻 JVM 内打包时挤压业务内存。
      *
      * @param xzPreset xzPreset
      * @param taskCount 任务数量

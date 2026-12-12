@@ -207,7 +207,9 @@ public class ResourceUtil {
             // 打包后：jar 内部
             String jarPath = url.getPath().substring(5, url.getPath().indexOf("!"));
             try (JarFile jar = new JarFile(jarPath)) {
-                String prefix = resourceDir.endsWith("/") ? resourceDir : resourceDir + "/";
+                String rawPrefix = resourceDir.endsWith("/") ? resourceDir : resourceDir + "/";
+                // jar 内部条目名不带前导斜杠，否则 /jfx/... 前缀匹配不到任何资源
+                String prefix = rawPrefix.startsWith("/") ? rawPrefix.substring(1) : rawPrefix;
                 jar.stream()
                         .filter(e -> !e.isDirectory())
                         .map(ZipEntry::getName)
