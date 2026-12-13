@@ -466,7 +466,10 @@ public class LexicalSqlSplitter implements SqlSplitter {
                 createCandidate = statementWordCount == 1;
             } else if (isRoutineObject(word, next) && createCandidate && statementWordCount <= 20
                     && profile != SqlLexicalProfile.ANSI
-                    && profile != SqlLexicalProfile.POSTGRESQL) {
+                    && profile != SqlLexicalProfile.POSTGRESQL
+                    // H2 的例程体用 $$...$$ 整体包裹，由 dollar quote 保护内部符号；
+                    // 若再开启 routineMode 会连 $$; 的结束分号一并保护，导致语句合并。
+                    && profile != SqlLexicalProfile.H2) {
                 routineMode = true;
             }
 

@@ -441,6 +441,44 @@ public class SqlSplitterTest {
     }
 
     /**
+     * H2 的 CREATE TRIGGER / CREATE ALIAS 用 $$...$$ 包裹 Java 源码，
+     * 源码块内的分号不能被当成语句结束符，否则执行初始化脚本时报语法错误。
+     */
+    @Test
+    public void supportsH2DollarQuotedJavaBodies() {
+        String sql = """
+                CREATE TRIGGER DEMO.TRG_TEST_INSERT AFTER INSERT ON DEMO.T FOR EACH ROW AS $$
+                    org.h2.api.Trigger create() {
+                        return new org.h2.api.Trigger() {
+                            public void init(java.sql.Connection conn, String s, String t, String tb, boolean b, int ty) { }
+                            public void fire(java.sql.Connection conn, Object[] oldRow, Object[] newRow) throws java.sql.SQLException {
+                                try (java.sql.PreparedStatement ps = conn.prepareStatement("INSERT INTO DEMO.A VALUES (?)")) {
+                                    ps.setObject(1, newRow[0]);
+                                    ps.execute();
+                                }
+                            }
+                            public void close() { }
+                            public void remove() { }
+                        };
+                    }
+                $$;
+                CREATE ALIAS DEMO.FN_ADD AS $$ int fnAdd(int a, int b) { return a + b; } $$;
+                SELECT 1;
+                """;
+
+        List<String> statements = SqlUtil.split(sql, SqlDatabase.H2);
+
+        assertEquals(3, statements.size());
+        assertTrue(statements.get(0).startsWith("CREATE TRIGGER DEMO.TRG_TEST_INSERT"));
+        assertTrue(statements.get(0).contains("ps.setObject(1, newRow[0]);"));
+        assertTrue(statements.get(0).contains("ps.execute();"));
+        assertTrue(statements.get(0).endsWith("$$"));
+        assertTrue(statements.get(1).startsWith("CREATE ALIAS DEMO.FN_ADD"));
+        assertTrue(statements.get(1).contains("return a + b;"));
+        assertEquals("SELECT 1", statements.get(2));
+    }
+
+    /**
      * 执行ignoresEmptyTrailingSegments处理
      */
     @Test

@@ -14,6 +14,8 @@ public enum SqlLexicalProfile {
     MYSQL,
     /** PostgreSQL */
     POSTGRESQL,
+    /** H2 */
+    H2,
     /** Oracle */
     ORACLE,
     /** SQL Server */
@@ -67,7 +69,9 @@ public enum SqlLexicalProfile {
      * @return 结果
      */
     public boolean isDollarQuote() {
-        return this == POSTGRESQL || this == DM;
+        // H2 的 CREATE ALIAS/TRIGGER 用 $$...$$ 包裹 Java 源码，需整体保留，
+        // 否则 LexicalSqlSplitter 会把源码块内的分号当成语句结束符切断。
+        return this == POSTGRESQL || this == H2 || this == DM;
     }
 
     /**
