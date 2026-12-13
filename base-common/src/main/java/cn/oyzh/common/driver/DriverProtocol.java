@@ -93,9 +93,9 @@ public enum DriverProtocol {
     SSH("ssh", true, DriverVersionPolicy.NONE),
 
     /**
-     * Mosh，内置实现。
+     * Mosh，业务代码随应用发布，protobuf 类库由外部协议驱动提供。
      */
-    MOSH("mosh", true, DriverVersionPolicy.NONE),
+    MOSH("mosh", false, DriverVersionPolicy.EXACT),
 
     /**
      * VNC，内置实现。
