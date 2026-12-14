@@ -4,6 +4,7 @@ import com.alibaba.fastjson2.JSONObject;
 import org.junit.Assert;
 import org.junit.Test;
 
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -122,6 +123,31 @@ public class DriverPackageInstallerTest {
         }
         Assert.assertEquals(List.of("demo-pkg-remote-1.2.4"), names);
         Assert.assertFalse(Files.exists(drivers.resolve("demo-pkg-remote-1.2.3")));
+    }
+
+    @Test
+    public void failedInstallKeepsPreviousVersion() throws Exception {
+        Path drivers = this.tempDrivers();
+        DriverPackageInstaller.install(drivers, null, List.of(), this.testPackage("1.2.3"),
+                null, new RecordingFetcher());
+        DriverPackage failed = this.testPackage("1.2.4");
+        failed.setLibraries(List.of("cn.test:demo:1.2.4", "cn.test:broken:1.0"));
+        DriverPackageInstaller.ArtifactFetcher fetcher = (coordinate, target, progress) -> {
+            if (coordinate.contains("broken")) {
+                throw new IOException("simulated download failure");
+            }
+            Files.writeString(target, "fake-jar:" + coordinate, StandardCharsets.UTF_8);
+        };
+
+        try {
+            DriverPackageInstaller.install(drivers, null, List.of(), failed, null, fetcher);
+            Assert.fail("install should fail");
+        } catch (IOException expected) {
+            Assert.assertTrue(expected.getMessage().contains("simulated"));
+        }
+
+        Assert.assertTrue(Files.isDirectory(drivers.resolve("demo-pkg-remote-1.2.3")));
+        Assert.assertFalse(Files.exists(drivers.resolve("demo-pkg-remote-1.2.4")));
     }
 
     @Test

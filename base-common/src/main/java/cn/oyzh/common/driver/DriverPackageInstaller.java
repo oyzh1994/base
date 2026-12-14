@@ -11,7 +11,6 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -206,37 +205,47 @@ public final class DriverPackageInstaller {
                 continue;
             }
             Files.createDirectories(target.getParent());
-            Path temp = Path.of(target + DriverLibrary.TEMP_SUFFIX);
             int fileIndex = i;
+            Path temp = Files.createTempFile(target.getParent(), "driver-", DriverLibrary.TEMP_SUFFIX);
             try {
                 downloader.fetch(artifactCoordinate, temp, text ->
                         report(progress, fileIndex, artifacts.size(), text));
-                Files.move(temp, target, StandardCopyOption.REPLACE_EXISTING);
+                DriverFiles.moveAtomic(temp, target);
                 downloaded++;
             } catch (Exception ex) {
-                DriverLibrary.cleanTemp(target);
                 if (artifact.required()) {
                     throw ex;
                 }
                 JulLog.warn("optional driver artifact unavailable: "
                         + artifactCoordinate + ", " + ex.getMessage());
+            } finally {
+                Files.deleteIfExists(temp);
             }
         }
         if (progress != null) {
             progress.accept("100%");
         }
 
-        // 类库全部就绪后才替换旧版本目录，避免下载失败把原有安装毁掉。
-        // 清单声明了多个版本时与 JDBC 一致允许并存，只有单版本声明才替换。
-        if (!driverPackage.isMultiVersion()) {
-            removeOtherVersions(driversDir, driverPackage.getId(), versionDir);
-        }
-        Files.createDirectories(versionDir);
-        // 包目录里现在只放 meta.json，清掉历史遗留的 jar
-        deleteJars(versionDir);
         JSONObject metadata = metadata(driverPackage, version, coordinate,
                 fileName, artifacts, driversDir);
-        writeMetadata(versionDir, metadata);
+        Files.createDirectories(driversDir);
+        Path staging = Files.createTempDirectory(driversDir, ".driver-install-");
+        try {
+            // 先写完整元数据，提交成功后才动旧版本目录；中途失败不影响原安装。
+            DriverFiles.writeStringAtomic(staging.resolve(DriverLayout.METADATA_FILE),
+                    JSON.toJSONString(metadata, JSONWriter.Feature.PrettyFormat));
+            Files.createDirectories(versionDir);
+            // 包目录里现在只放 meta.json，清掉历史遗留的 jar
+            deleteJars(versionDir);
+            DriverFiles.moveAtomic(staging.resolve(DriverLayout.METADATA_FILE),
+                    versionDir.resolve(DriverLayout.METADATA_FILE));
+            // 当前版本已经落地，再清同一协议的其他版本；失败也至少保留本次安装。
+            if (!driverPackage.isMultiVersion()) {
+                removeOtherVersions(driversDir, driverPackage.getId(), versionDir);
+            }
+        } finally {
+            DriverFiles.deleteRecursively(staging);
+        }
         return new Installed(versionDir, version, coordinate, fileName,
                 files, reused, downloaded);
     }
@@ -318,9 +327,8 @@ public final class DriverPackageInstaller {
      */
     public static void writeMetadata(Path versionDir, JSONObject metadata) throws IOException {
         Files.createDirectories(versionDir);
-        Files.writeString(versionDir.resolve(DriverLayout.METADATA_FILE),
-                JSON.toJSONString(metadata, JSONWriter.Feature.PrettyFormat),
-                StandardCharsets.UTF_8);
+        DriverFiles.writeStringAtomic(versionDir.resolve(DriverLayout.METADATA_FILE),
+                JSON.toJSONString(metadata, JSONWriter.Feature.PrettyFormat));
     }
 
     /**
@@ -525,20 +533,16 @@ public final class DriverPackageInstaller {
      * @param dir        待删除目录
      */
     private static void deleteRecursively(Path driversDir, Path dir) {
-        Path normalized = dir.toAbsolutePath().normalize();
-        if (!normalized.startsWith(driversDir.toAbsolutePath().normalize())
-                || normalized.equals(driversDir.toAbsolutePath().normalize())) {
-            JulLog.warn("refuse to delete driver directory outside root: " + dir);
-            return;
-        }
-        try (Stream<Path> stream = Files.walk(normalized)) {
-            List<Path> paths = stream.sorted(Comparator.reverseOrder()).toList();
-            for (Path path : paths) {
-                Files.deleteIfExists(path);
+        Path normalized;
+        try {
+            normalized = DriverFiles.ensureUnder(driversDir, dir);
+            if (normalized.equals(driversDir.toAbsolutePath().normalize())) {
+                throw new IOException("refuse to delete driver root");
             }
+            DriverFiles.deleteRecursively(normalized);
             JulLog.debug("removed outdated driver directory: " + dir);
         } catch (IOException ex) {
-            JulLog.warn("remove driver directory failed: " + dir, ex);
+            JulLog.warn("refuse to delete driver directory outside root: " + dir, ex);
         }
     }
 

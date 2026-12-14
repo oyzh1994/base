@@ -262,8 +262,10 @@ public final class DriverDownloader {
             if (release != null) {
                 return release;
             }
-            versions.sort(DriverVersions.comparator());
-            return versions.get(versions.size() - 1);
+            List<String> sorted = versions.stream()
+                    .sorted(DriverVersions.comparator())
+                    .toList();
+            return sorted.get(sorted.size() - 1);
         }
         List<String> filtered = versions.stream()
                 .filter(version -> version.startsWith(prefix))

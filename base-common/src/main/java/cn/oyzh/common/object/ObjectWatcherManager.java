@@ -26,51 +26,71 @@ public class ObjectWatcherManager {
     private static final List<ObjectWatcher> WATCHERS = new ArrayList<>();
 
     /**
+     * 当前观察循环线程。
+     */
+    private static Thread watchThread;
+
+    /**
+     * 观察循环代次；启停后旧循环自行退出，避免并存多个循环。
+     */
+    private static volatile long generation;
+
+    /**
      * 初始化任务
      */
     private static void init() {
         if (ObjectWatcherManager.isDisabled()) {
             JulLog.warn("Object watcher is disabled.");
-        } else {
+            return;
+        }
+        synchronized (WATCHERS) {
+            long next = ++generation;
             JulLog.info("Object watcher is enabled.");
-            ThreadUtil.startVirtual(ObjectWatcherManager::doWatch);
+            watchThread = ThreadUtil.startVirtual(() -> doWatch(next));
         }
     }
 
     /**
      * 执行观察
+     *
+     * @param loopGeneration 当前循环代次
      */
-    private static void doWatch() {
-        while (true) {
-            if (isDisabled()) {
-                break;
-            }
-            try {
-                synchronized (WATCHERS) {
-                    // 空的观察者
-                    List<ObjectWatcher> emptyWatchers = null;
-                    for (ObjectWatcher watcher : WATCHERS) {
-                        if (watcher.doClear()) {
-                            if (emptyWatchers == null) {
-                                emptyWatchers = new ArrayList<>();
+    private static void doWatch(long loopGeneration) {
+        try {
+            while (ObjectWatcherManager.isEnabled() && loopGeneration == generation) {
+                try {
+                    synchronized (WATCHERS) {
+                        // 空的观察者
+                        List<ObjectWatcher> emptyWatchers = null;
+                        for (ObjectWatcher watcher : WATCHERS) {
+                            if (watcher.doClear()) {
+                                if (emptyWatchers == null) {
+                                    emptyWatchers = new ArrayList<>();
+                                }
+                                emptyWatchers.add(watcher);
+                            } else {
+                                System.out.println("watcher=" + watcher.getObject());
                             }
-                            emptyWatchers.add(watcher);
-                        } else {
-                            System.out.println("watcher=" + watcher.getObject());
+                        }
+                        // 执行移除
+                        if (emptyWatchers != null) {
+                            WATCHERS.removeAll(emptyWatchers);
+                        }
+                        if (!WATCHERS.isEmpty()) {
+                            System.gc();
+                            System.out.println("watchers.size=" + WATCHERS.size());
                         }
                     }
-                    // 执行移除
-                    if (emptyWatchers != null) {
-                        WATCHERS.removeAll(emptyWatchers);
-                    }
-                    if (!WATCHERS.isEmpty()) {
-                        System.gc();
-                        System.out.println("watchers.size=" + WATCHERS.size());
-                    }
+                    ThreadUtil.sleep(3_000);
+                } catch (Throwable ex) {
+                    ex.printStackTrace();
                 }
-                ThreadUtil.sleep(3_000);
-            } catch (Throwable ex) {
-                ex.printStackTrace();
+            }
+        } finally {
+            synchronized (WATCHERS) {
+                if (loopGeneration == generation && watchThread == Thread.currentThread()) {
+                    watchThread = null;
+                }
             }
         }
     }
@@ -82,8 +102,12 @@ public class ObjectWatcherManager {
      */
     public static void push(ObjectWatcher watcher) {
         if (watcher != null) {
-            JulLog.info("add watcher={}", watcher.getObject());
-            WATCHERS.add(watcher);
+            synchronized (WATCHERS) {
+                JulLog.info("add watcher={}", watcher.getObject());
+                if (!WATCHERS.contains(watcher)) {
+                    WATCHERS.add(watcher);
+                }
+            }
         }
     }
 
@@ -112,10 +136,10 @@ public class ObjectWatcherManager {
                         return watcher;
                     }
                 }
+                ObjectWatcher watcher = new ObjectWatcher(object, name);
+                WATCHERS.add(watcher);
+                return watcher;
             }
-            ObjectWatcher watcher = new ObjectWatcher(object, name);
-            ObjectWatcherManager.push(watcher);
-            return watcher;
         }
         return null;
     }
@@ -125,7 +149,6 @@ public class ObjectWatcherManager {
      */
     public static void disable() {
         System.setProperty(WATCHER_DISABLE, "1");
-        init();
     }
 
     /**

@@ -2,6 +2,7 @@ package cn.oyzh.common.driver;
 
 import cn.oyzh.common.util.StringUtil;
 
+import java.io.IOException;
 import java.nio.file.Path;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -86,10 +87,11 @@ public final class DriverLayout {
                                   String version, String jdkTarget) {
         Path dir = driversDir.resolve(
                 versionDirName(identifier, source, version, jdkTarget)).normalize();
-        if (!dir.startsWith(driversDir)) {
-            throw new IllegalArgumentException("invalid driver version directory");
+        try {
+            return DriverFiles.ensureUnder(driversDir, dir);
+        } catch (IOException ex) {
+            throw new IllegalArgumentException("invalid driver version directory", ex);
         }
-        return dir;
     }
 
     /**

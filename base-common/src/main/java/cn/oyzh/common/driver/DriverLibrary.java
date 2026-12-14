@@ -80,11 +80,12 @@ public final class DriverLibrary {
                 .resolve(parsed.version())
                 .resolve(parsed.jarFileName())
                 .normalize();
-        Path rootDir = driversDir.toAbsolutePath().normalize();
-        if (!file.toAbsolutePath().normalize().startsWith(rootDir)) {
+        try {
+            return DriverFiles.ensureUnder(driversDir, file);
+        } catch (IOException ex) {
+            JulLog.debug("refuse driver library path outside root: " + file, ex);
             return null;
         }
-        return file;
     }
 
     /**
@@ -119,9 +120,13 @@ public final class DriverLibrary {
             return null;
         }
         Path file = driversDir.resolve(relative.replace('/', java.io.File.separatorChar))
-                .normalize().toAbsolutePath();
-        Path rootDir = driversDir.toAbsolutePath().normalize();
-        return file.startsWith(rootDir) ? file : null;
+                .normalize();
+        try {
+            return DriverFiles.ensureUnder(driversDir, file);
+        } catch (IOException ex) {
+            JulLog.debug("refuse driver relative path outside root: " + relative, ex);
+            return null;
+        }
     }
 
     /**

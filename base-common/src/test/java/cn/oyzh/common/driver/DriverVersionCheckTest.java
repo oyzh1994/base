@@ -102,6 +102,16 @@ public class DriverVersionCheckTest {
     }
 
     @Test
+    public void versionComparisonHandlesReleaseQualifiers() {
+        Assert.assertEquals(0, DriverVersions.compare("3.1.4.RELEASE", "3.1.4"));
+        Assert.assertTrue(DriverVersions.compare("1.0-beta", "1.0.0-beta") < 0);
+        Assert.assertTrue(DriverVersions.compare("1.0-alpha", "1.0-beta") < 0);
+        Assert.assertTrue(DriverVersions.compare("1.0-rc1", "1.0") < 0);
+        Assert.assertTrue(DriverVersions.compare("1.0-beta", "1.0.0") < 0);
+        Assert.assertTrue(DriverVersions.compare("1.0-sp1", "1.0") > 0);
+    }
+
+    @Test
     public void protocolDriverBindsItsOwnProtocol() {
         // 一个协议一条声明：Telnet 与 RSH 共用 commons-net 制品，但是两条独立声明
         DriverPackage telnet = new DriverPackage();
