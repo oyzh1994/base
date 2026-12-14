@@ -19,6 +19,9 @@ public class FastFileWriter implements Closeable {
     /** 底层文件写入器 */
     private final FileWriter writer;
 
+    /** 是否已关闭，close 幂等，避免重复关闭时刷新已关闭的流 */
+    private boolean closed;
+
     /**
      * 以 UTF-8 编码创建写入器
      *
@@ -130,11 +133,16 @@ public class FastFileWriter implements Closeable {
      * @throws IOException 刷新失败时抛出
      */
     public void fulsh() throws IOException {
-        this.writer.flush();
+        if (!this.closed) {
+            this.writer.flush();
+        }
     }
 
     @Override
     public void close() {
+        if (this.closed) {
+            return;
+        }
         try {
             if (this.writer != null) {
                 this.fulsh();
@@ -142,6 +150,8 @@ public class FastFileWriter implements Closeable {
             }
         } catch (Exception ex) {
             ex.printStackTrace();
+        } finally {
+            this.closed = true;
         }
     }
     //

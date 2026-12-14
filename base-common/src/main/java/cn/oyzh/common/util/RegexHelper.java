@@ -86,7 +86,7 @@
 ////
 ////    public static Pattern jsonPattern() {
 ////        if (Json_Pattern == null) {
-////            String regex = "\"([^\"]+)\":\\s*(\\[(?:(?:\"(?:\\\\.|[^\"\\\\])*\"|[0-9]+|true|false|null|\\{[^{}]*+(?:\\{[^{}]*+\\}[^{}]*+)*+\\})(?:,\\s*(?:\"(?:\\\\.|[^\"\\\\])*\"|[0-9]+|true|false|null|\\{[^{}]*+(?:\\{[^{}]*+\\}[^{}]*+)*+\\}))*)?\\]|\\{[^{}]*+(?:\\{[^{}]*+\\}[^{}]*+)*+\\}|\"(?:\\\\.|[^\"\\\\])*\"|[0-9]+|true|false|null)|([{}\\[\\],:])";
+////            String regex = "\"([^\"]+)\":\\s*(\\[(?:(?:\"(?:\\\\.|[^\"\\\\])*+\"|[0-9]+|true|false|null|\\{[^{}]*+(?:\\{[^{}]*+\\}[^{}]*+)*+\\})(?:,\\s*(?:\"(?:\\\\.|[^\"\\\\])*+\"|[0-9]+|true|false|null|\\{[^{}]*+(?:\\{[^{}]*+\\}[^{}]*+)*+\\}))*)?\\]|\\{[^{}]*+(?:\\{[^{}]*+\\}[^{}]*+)*+\\}|\"(?:\\\\.|[^\"\\\\])*+\"|[0-9]+|true|false|null)|([{}\\[\\],:])";
 ////            Json_Pattern = Pattern.compile(regex);
 ////        }
 ////        return Json_Pattern;
@@ -226,7 +226,7 @@
 //                    // 1. 注释（匹配所有/*开头的注释，包括/*! ... */）
 //                    "(?<comment>/\\*[!\\s\\S]*?\\*/)|" +
 //                            // 2. 字符串（双引号/单引号，含转义）
-//                            "(?<string>\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|" +
+//                            "(?<string>\"(?:\\\\.|[^\"\\\\])*+\"|'(?:\\\\.|[^'\\\\])*+')|" +
 //                            // 3. @规则
 //                            "(?<atRule>@[a-zA-Z-]+\\s+(?:[^;{]+|\\{[\\s\\S]*?\\})*?;?)|" +
 //                            // 4. 选择器（严格排除注释内容）
@@ -260,8 +260,8 @@
 //            String regex = "(?x)" +
 //                    "(\\b(abstract|assert|boolean|break|byte|case|catch|char|class|const|continue|default|do|double|else|enum|extends|final|finally|float|for|goto|if|implements|import|instanceof|int|interface|long|native|new|package|private|protected|public|return|short|static|strictfp|super|switch|synchronized|this|throw|throws|transient|try|void|volatile|while)\\b)|" +  // 关键字
 //                    "(\\b(byte|short|int|long|float|double|char|boolean)\\b)|" +  // 数据类型
-//                    "(\"(?:\\\\.|[^\"\\\\])*\")|" +  // 字符串
-//                    "('(?:\\\\.|[^'\\\\])*')|" +  // 字符
+//                    "(\"(?:\\\\.|[^\"\\\\])*+\")|" +  // 字符串
+//                    "('(?:\\\\.|[^'\\\\])*+')|" +  // 字符
 //                    "(//[^\\n]*)|" +  // 单行注释
 //                    "(/\\*[\\s\\S]*?\\*/)|" +  // 多行注释
 //                    "(\\b(0[xX][0-9a-fA-F]+|0[0-7]*|[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[fFdD]?|true|false|null)\\b)|" +  // 数字
@@ -330,7 +330,7 @@
 //                    // 数据类型和内置对象
 //                    "(\\b(Array|Boolean|Date|Error|Function|Map|Math|Number|Object|Promise|RegExp|Set|String|Symbol|TypeError|undefined|console|window|document)\\b)|" +
 //                    // 字符串（单引号、双引号、模板字符串）
-//                    "(`[^`]*`|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')|" +
+//                    "(`[^`]*`|\"(?:\\\\.|[^\"\\\\])*+\"|'(?:\\\\.|[^'\\\\])*+')|" +
 //                    // 注释
 //                    "(//[^\n]*|/\\*[\\s\\S]*?\\*/)|" +
 //                    // 数字（整数、浮点数、十六进制、二进制、八进制）
