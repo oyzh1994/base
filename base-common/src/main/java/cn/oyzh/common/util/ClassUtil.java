@@ -39,6 +39,7 @@ public class ClassUtil {
      * @param <T>   类型
      * @return 实例对象，无可用构造方法时返回null
      */
+    @SuppressWarnings("unchecked")
     public static <T> T newInstance(Class<T> clazz) {
         if (clazz != null) {
             try {
