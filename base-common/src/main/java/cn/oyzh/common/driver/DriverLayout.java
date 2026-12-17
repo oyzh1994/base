@@ -26,9 +26,13 @@ public final class DriverLayout {
 
     /**
      * 从任意版本文本中提取可落目录的版本号。
+     *
+     * <p>点号段为 0 到 5 个：既接受 {@code 7.1.0} 这类带点版本，也接受
+     * {@code 435} 这类纯数字大版本（Trino、部分国产库采用）。旧实现要求
+     * 至少一个点号段，会把纯数字版本判为 unknown。</p>
      */
     private static final Pattern VERSION_VALUE =
-            Pattern.compile("(\\d+(?:\\.\\d+){1,5}(?:[._-][A-Za-z0-9]+)*)");
+            Pattern.compile("(\\d+(?:\\.\\d+){0,5}(?:[._-][A-Za-z0-9]+)*)");
 
     /**
      * 构造DriverLayout实例

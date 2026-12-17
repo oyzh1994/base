@@ -94,6 +94,24 @@ public class DriverVersionCheckTest {
     }
 
     @Test
+    public void normalizeVersionAcceptsNumericOnlyVersion() {
+        // 纯数字大版本（如 Trino 435）必须能识别，否则版本目录被判为 unknown
+        Assert.assertEquals("435", DriverLayout.normalizeVersion("435"));
+        Assert.assertEquals("2024", DriverLayout.normalizeVersion("2024"));
+        // 带点版本仍按原样提取
+        Assert.assertEquals("7.1.0", DriverLayout.normalizeVersion("7.1.0"));
+        Assert.assertEquals("3.6.0", DriverLayout.normalizeVersion("taos-jdbcdriver-3.6.0"));
+        // 带限定符
+        Assert.assertEquals("3.1.4.RELEASE", DriverLayout.normalizeVersion("3.1.4.RELEASE"));
+        // 无数字文本仍返回空串，交由上层回退到 unknown
+        Assert.assertEquals("", DriverLayout.normalizeVersion("unknown"));
+        Assert.assertEquals("", DriverLayout.normalizeVersion(""));
+        // 目录名同样接受纯数字版本
+        Assert.assertEquals("trino-jdbc-remote-435",
+                DriverLayout.versionDirName("trino-jdbc", "remote", "435"));
+    }
+
+    @Test
     public void versionComparisonIsNatural() {
         Assert.assertTrue(DriverVersions.compare("2.5.10", "2.5.9") > 0);
         Assert.assertTrue(DriverVersions.compare("7.1.0", "7.1") == 0);
