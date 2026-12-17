@@ -29,7 +29,7 @@ public class EventDispatcher {
                     subscriber.doInvoke(event);
                 }
             } else {
-                JulLog.warn("Event subscribers is empty, post event:{} fail!", event.getClass().getName());
+                JulLog.info("Event subscribers is empty, post event:{} fail!", event.getClass().getName());
             }
         }
     }
