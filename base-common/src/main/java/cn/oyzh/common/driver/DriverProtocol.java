@@ -58,6 +58,11 @@ public enum DriverProtocol {
     WEBDAV("webdav", false, DriverVersionPolicy.EXACT),
 
     /**
+     * IPMI（RMCP+），绑定 ipmi-java。
+     */
+    IPMI("ipmi", false, DriverVersionPolicy.EXACT),
+
+    /**
      * Telnet，绑定 commons-net。
      */
     TELNET("telnet", false, DriverVersionPolicy.EXACT),
