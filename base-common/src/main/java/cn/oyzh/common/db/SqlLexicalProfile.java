@@ -25,7 +25,9 @@ public enum SqlLexicalProfile {
     /** 达梦数据库 */
     DM,
     /** IBM Db2 */
-    DB2;
+    DB2,
+    /** Microsoft Access（UCanAccess：反引号与方括号标识符） */
+    ACCESS;
 
     /**
      * 是否使用反斜杠转义
@@ -60,7 +62,7 @@ public enum SqlLexicalProfile {
      * @return 结果
      */
     public boolean isBracketIdentifier() {
-        return this == SQL_SERVER || this == SQLITE || this == DM;
+        return this == SQL_SERVER || this == SQLITE || this == DM || this == ACCESS;
     }
 
     /**

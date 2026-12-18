@@ -27,5 +27,7 @@ public enum SqlDatabase {
     /** 达梦数据库 */
     DM,
     /** IBM Db2 */
-    DB2
+    DB2,
+    /** Microsoft Access */
+    ACCESS
 }

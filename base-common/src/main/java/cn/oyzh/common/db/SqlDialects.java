@@ -26,6 +26,7 @@ public final class SqlDialects {
         DIALECTS.put(SqlDatabase.H2, new H2SqlDialect());
         DIALECTS.put(SqlDatabase.DM, new DmSqlDialect());
         DIALECTS.put(SqlDatabase.DB2, new Db2SqlDialect());
+        DIALECTS.put(SqlDatabase.ACCESS, new AccessSqlDialect());
     }
 
     /**
@@ -80,6 +81,7 @@ public final class SqlDialects {
             case "H2" -> SqlDatabase.H2;
             case "DM", "DAMENG", "DM8" -> SqlDatabase.DM;
             case "DB2", "DB2LUW", "IBMDB2" -> SqlDatabase.DB2;
+            case "ACCESS", "MSACCESS", "MICROSOFTACCESS", "UCANACCESS" -> SqlDatabase.ACCESS;
             default -> SqlDatabase.ANSI;
         };
     }
