@@ -33,8 +33,8 @@ public class JSONUtil {
         if (obj != null) {
             try {
                 return JSON.toJSONString(obj, JSONWriter.Feature.PrettyFormat);
-            } catch (Exception ex) {
-                ex.printStackTrace();
+            } catch (Exception ignored) {
+                // 无法按 JSON 序列化的对象保持原值由调用方处理，不向控制台打印堆栈
             }
         }
         return null;
@@ -51,8 +51,8 @@ public class JSONUtil {
             try {
                 Object json = JSON.parse(str);
                 return JSON.toJSONString(json, JSONWriter.Feature.PrettyFormat);
-            } catch (Exception ex) {
-                ex.printStackTrace();
+            } catch (Exception ignored) {
+                // 非 JSON 文本（如字符类型/历史遗留的非法内容）直接按原文返回，不刷错误堆栈
             }
         }
         return str;

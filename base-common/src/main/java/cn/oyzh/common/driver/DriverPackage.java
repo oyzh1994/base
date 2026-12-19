@@ -42,6 +42,16 @@ public class DriverPackage implements DriverDefinition {
     private List<String> protocols = new ArrayList<>();
 
     /**
+     * 驱动标签。
+     *
+     * <p>标准（{@code standard}）表示原生级别支持的驱动，兼容（{@code compat}）表示通用
+     * 兼容驱动；每个驱动要么标准、要么兼容，只有一个标签。
+     * 标签来自 {@code /driver/drivers.json} 清单声明，不读取客户端本地元数据；
+     * 旧数据未声明标签时由调用方按标准（原生级别支持）处理。</p>
+     */
+    private List<String> tags = new ArrayList<>();
+
+    /**
      * 后端/厂商标签，只用于展示，不参与协议绑定。
      *
      * <p>对象存储整族都是同一个 {@code s3} 协议，MinIO、COS、OSS、OBS 只是
@@ -180,6 +190,40 @@ public class DriverPackage implements DriverDefinition {
 
     public void setProtocols(List<String> protocols) {
         this.protocols = protocols == null ? new ArrayList<>() : new ArrayList<>(protocols);
+    }
+
+    /**
+     * 获取驱动标签列表（如 {@code standard} 标准、{@code compat} 兼容）
+     *
+     * @return 获取到的标签列表
+     */
+    public List<String> getTags() {
+        if (this.tags == null) {
+            this.tags = new ArrayList<>();
+        }
+        return this.tags;
+    }
+
+    public void setTags(List<String> tags) {
+        this.tags = tags == null ? new ArrayList<>() : new ArrayList<>(tags);
+    }
+
+    /**
+     * 是否带有指定标签（忽略大小写）
+     *
+     * @param tag 标签
+     * @return 带有返回 true
+     */
+    public boolean hasTag(String tag) {
+        if (tag == null) {
+            return false;
+        }
+        for (String value : this.getTags()) {
+            if (tag.equalsIgnoreCase(value)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
