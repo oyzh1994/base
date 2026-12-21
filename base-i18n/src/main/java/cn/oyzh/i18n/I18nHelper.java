@@ -646,6 +646,8 @@ public class I18nHelper {
 
     public static final String remark = "base.remark";
 
+    public static final String parallel = "base.parallel";
+
     public static final String PORT = "base.port";
 
     public static final String PORTS = "base.ports";
@@ -10519,6 +10521,10 @@ public class I18nHelper {
      */
     public static String remark() {
         return I18nResourceBundle.i18nString(remark);
+    }
+
+    public static String parallel() {
+        return I18nResourceBundle.i18nString(parallel);
     }
 
     /**
