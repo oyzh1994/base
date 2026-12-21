@@ -53,7 +53,7 @@
     <properties>
         <!-- 锁版本，这玩意太坑了，新驱动不兼容旧数据，改用sqlite -->
         <h2.version>2.4.240</h2.version>
-        <poi.version>5.5.1</poi.version>
+        <poi.version>6.0.1</poi.version>
         <jna.version>5.19.1</jna.version>
         <base.version>1.0.5</base.version>
         <sshd.version>2.20.0</sshd.version>
@@ -72,13 +72,14 @@
         <netty.version>4.2.19.Final</netty.version>
         <fastjson2.version>2.0.66</fastjson2.version>
         <!-- <fastjson.version>1.2.83</fastjson.version> -->
-        <apache-csv.version>1.14.1</apache-csv.version>
         <jgit.version>7.8.0.202609011348-r</jgit.version>
         <bouncycastle.version>1.87</bouncycastle.version>
-        <commons-cli.version>1.11.0</commons-cli.version>
         <!-- base-zookeeper 只保留兼容层，编译期依赖官方 zk 包 -->
         <zookeeper.version>3.10.0</zookeeper.version>
+        <commons-csv.version>1.14.1</commons-csv.version>
+        <commons-cli.version>1.11.0</commons-cli.version>
         <commons-net.version>3.13.0</commons-net.version>
+        <commons-codec.version>1.23.0</commons-codec.version>
         <commons-compress.version>1.28.0</commons-compress.version>
         <exec-maven-plugin.version>3.6.3</exec-maven-plugin.version>
         <spring-boot-maven-plugin.version>4.0.5</spring-boot-maven-plugin.version>

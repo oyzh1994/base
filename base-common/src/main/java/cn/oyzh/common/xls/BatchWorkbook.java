@@ -264,10 +264,10 @@ public class BatchWorkbook implements Workbook {
         return this.workbook.getNumberOfFonts();
     }
 
-    @Override
-    public int getNumberOfFontsAsInt() {
-        return this.workbook.getNumberOfFontsAsInt();
-    }
+//    @Override
+//    public int getNumberOfFontsAsInt() {
+//        return this.workbook.getNumberOfFontsAsInt();
+//    }
 
     @Override
     public Font getFontAt(int idx) {
