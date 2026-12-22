@@ -1,6 +1,6 @@
 package org.mosh4j.core;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.mosh4j.core.datagram.FragmentCodec;
 import org.mosh4j.core.datagram.ReplayWindow;
 import org.mosh4j.crypto.MoshKey;
@@ -10,11 +10,11 @@ import org.mosh4j.terminal.SimpleFramebuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-import static org.junit.Assert.assertArrayEquals;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * mosh 手写核心类回归测试

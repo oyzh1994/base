@@ -12,15 +12,17 @@
     <name>base-mosh</name>
     <artifactId>base-mosh</artifactId>
     <description>
-        base for mosh
+        base for mosh — synced from https://github.com/chardonnay/mosh4j (v2.0.5)
     </description>
 
     <dependencies>
-        <dependency>
-            <groupId>io.github.oyzh1994</groupId>
-            <artifactId>base-common</artifactId>
-        </dependency>
+        <!-- 上游 mosh4j v2.0.5 为纯 Java 实现，不再依赖 base-common；easyshell 仍由 fx-* 模块传递提供该依赖 -->
+        <!-- <dependency> -->
+        <!--     <groupId>io.github.oyzh1994</groupId> -->
+        <!--     <artifactId>base-common</artifactId> -->
+        <!-- </dependency> -->
 
+        <!-- AES-128-OCB 加密 -->
         <!-- ssh密钥库 -->
         <!-- https://mvnrepository.com/artifact/org.bouncycastle/bcprov-jdk18on -->
         <dependency>
@@ -29,16 +31,74 @@
             <version>${bouncycastle.version}</version>
         </dependency>
 
+        <!-- protobuf 协议生成类依赖 -->
         <dependency>
             <groupId>com.google.protobuf</groupId>
             <artifactId>protobuf-java</artifactId>
             <version>${protobuf.version}</version>
         </dependency>
 
+        <!-- 上游 mosh4j 测试与本地历史回归测试（JUnit 5） -->
         <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>6.1.3</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
+
+    <build>
+        <extensions>
+            <extension>
+                <groupId>kr.motd.maven</groupId>
+                <artifactId>os-maven-plugin</artifactId>
+                <version>1.7.1</version>
+            </extension>
+        </extensions>
+        <plugins>
+            <plugin>
+                <groupId>org.xolstice.maven.plugins</groupId>
+                <artifactId>protobuf-maven-plugin</artifactId>
+                <version>0.6.1</version>
+                <configuration>
+                    <protocArtifact>com.google.protobuf:protoc:${protobuf.version}:exe:${os.detected.classifier}</protocArtifact>
+                    <outputDirectory>${project.build.directory}/generated-sources/protobuf/java</outputDirectory>
+                    <clearOutputDirectory>false</clearOutputDirectory>
+                    <protoSourceRoot>${project.basedir}/src/main/proto</protoSourceRoot>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                        <phase>generate-sources</phase>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.6.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.6.1</version>
+                <executions>
+                    <execution>
+                        <id>add-source</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>add-source</goal>
+                        </goals>
+                        <configuration>
+                            <sources>
+                                <source>${project.build.directory}/generated-sources/protobuf/java</source>
+                            </sources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 </project>

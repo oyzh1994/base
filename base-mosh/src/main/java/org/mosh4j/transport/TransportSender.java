@@ -1,7 +1,6 @@
 package org.mosh4j.transport;
 
-import cn.oyzh.common.util.ArrayUtil;
-import org.mosh4j.protocol.transport.Transportinstruction;
+import TransportBuffers.Transportinstruction;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -44,31 +43,15 @@ public class TransportSender {
     private boolean pendingDataAck = false;
     private long pendingDataAckDeadlineMs = 0;
 
-    /**
-     * 构造TransportSender实例
-     *
-     * @param currentStateSupplier 当前状态Supplier
-     * @param diffSupplier diffSupplier
-     */
     public TransportSender(Supplier<byte[]> currentStateSupplier, Supplier<byte[]> diffSupplier) {
         this.currentStateSupplier = currentStateSupplier;
         this.diffSupplier = diffSupplier;
     }
 
-    /**
-     * 设置Protocol版本
-     *
-     * @param version 版本
-     */
     public void setProtocolVersion(int version) {
         // protocol_version is now always set in TransportInstruction.create()
     }
 
-    /**
-     * 设置KnownReceiver状态
-     *
-     * @param ackNum ack数值
-     */
     public void setKnownReceiverState(long ackNum) {
         if (ackNum > knownReceiverState) {
             knownReceiverState = ackNum;
@@ -94,11 +77,6 @@ public class TransportSender {
         lastSendTimestampMs = 0;
     }
 
-    /**
-     * 获取KnownReceiver状态
-     *
-     * @return 获取到的KnownReceiver状态
-     */
     public long getKnownReceiverState() {
         return knownReceiverState;
     }
@@ -107,8 +85,6 @@ public class TransportSender {
      * Compute the assumed receiver state based on sent states and RTT.
      * Uses optimistic assumption: if we sent a state and enough time has
      * passed for one RTT, assume the receiver has it.
-     *
-     * @param rttMs rttMs
      */
     public long getAssumedReceiverState(long rttMs) {
         long now = System.currentTimeMillis();
@@ -124,8 +100,6 @@ public class TransportSender {
     /**
      * Determine if it's time to send, and what kind of send is needed.
      * Returns the number of milliseconds until next send is needed, or 0 if send now.
-     *
-     * @param rttMs rttMs
      */
     public long millisUntilNextSend(long rttMs) {
         long now = System.currentTimeMillis();
@@ -157,22 +131,11 @@ public class TransportSender {
         return Math.min(untilInterval, Math.min(untilAck, untilAckInterval));
     }
 
-    /**
-     * 计算Send间隔
-     *
-     * @param rttMs rttMs
-     * @return 处理结果
-     */
     private long calculateSendInterval(long rttMs) {
         long interval = rttMs / 2;
         return Math.max(SEND_INTERVAL_MIN_MS, Math.min(SEND_INTERVAL_MAX_MS, interval));
     }
 
-    /**
-     * 执行pruneSentStates处理
-     *
-     * @param before before
-     */
     private void pruneSentStates(long before) {
         sentStates.removeIf(n -> n.stateNum <= before);
     }
@@ -180,8 +143,6 @@ public class TransportSender {
     /**
      * Produce the next instruction to send. Uses the assumed receiver state
      * for optimistic diff computation.
-     *
-     * @param assumedReceiverState assumedReceiver状态
      */
     public Transportinstruction.Instruction nextInstruction(long assumedReceiverState) {
         byte[] current = currentStateSupplier.get();
@@ -191,7 +152,7 @@ public class TransportSender {
         byte[] diff;
 
         if (shutdownInProgress) {
-            targetNum = -1;
+            targetNum = TransportInstruction.SHUTDOWN_STATE;
             diff = null;
             shutdownTries++;
         } else {
@@ -209,7 +170,7 @@ public class TransportSender {
                 targetNum,
                 knownReceiverState,
                 knownReceiverState,
-                (ArrayUtil.isNotEmpty(diff)) ? diff : null);
+                (diff != null && diff.length > 0) ? diff : null);
 
         long now = System.currentTimeMillis();
         if (!shutdownInProgress) {
@@ -237,20 +198,10 @@ public class TransportSender {
         shutdownTries = 0;
     }
 
-    /**
-     * 判断是否为ShutdownInProgress
-     *
-     * @return 是否满足条件
-     */
     public boolean isShutdownInProgress() {
         return shutdownInProgress;
     }
 
-    /**
-     * 判断是否为ShutdownTimedOut
-     *
-     * @return 是否满足条件
-     */
     public boolean isShutdownTimedOut() {
         return shutdownInProgress && shutdownTries >= SHUTDOWN_RETRIES;
     }

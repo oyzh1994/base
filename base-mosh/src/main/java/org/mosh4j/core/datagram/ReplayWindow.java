@@ -27,18 +27,10 @@ public final class ReplayWindow {
     private final BitSet seen;
     private long highest = -1L;
 
-    /**
-     * 构造ReplayWindow实例
-     */
     public ReplayWindow() {
         this(DEFAULT_WINDOW_SIZE);
     }
 
-    /**
-     * 构造ReplayWindow实例
-     *
-     * @param windowSize 窗口大小
-     */
     public ReplayWindow(int windowSize) {
         if (windowSize <= 0) {
             throw new IllegalArgumentException("windowSize must be positive");
@@ -88,11 +80,7 @@ public final class ReplayWindow {
         return true;
     }
 
-    /**
-     * Shift accepted-bit indices up by {@code delta} as the window advances; bits past the window drop off.
-     *
-     * @param delta 参数
-     */
+    /** Shift accepted-bit indices up by {@code delta} as the window advances; bits past the window drop off. */
     private void shiftForward(int delta) {
         for (int dest = windowSize - 1; dest >= delta; dest--) {
             seen.set(dest, seen.get(dest - delta));
@@ -100,11 +88,6 @@ public final class ReplayWindow {
         seen.clear(0, delta);
     }
 
-    /**
-     * 获取highestAccepted
-     *
-     * @return 处理结果
-     */
     public long highestAccepted() {
         return highest;
     }

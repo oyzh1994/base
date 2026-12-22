@@ -1,6 +1,5 @@
 package org.mosh4j.terminal;
 
-import cn.oyzh.common.util.ArrayUtil;
 import java.util.Arrays;
 
 /**
@@ -27,8 +26,6 @@ public final class StatefulAnsiRenderer {
     /**
      * Render framebuffer to ANSI output. The first call emits a full screen redraw.
      * Later calls emit only changed rows (plus cursor state updates).
-     *
-     * @param framebuffer 参数
      */
     public synchronized String render(Framebuffer framebuffer) {
         if (framebuffer == null) {
@@ -80,14 +77,6 @@ public final class StatefulAnsiRenderer {
         initialized = false;
     }
 
-    /**
-     * 获取快照Rows
-     *
-     * @param framebuffer framebuffer
-     * @param width 宽度
-     * @param height 高度
-     * @return 结果字符串
-     */
     private static String[] snapshotRows(Framebuffer framebuffer, int width, int height) {
         String[] rows = new String[height];
         for (int row = 0; row < height; row++) {
@@ -96,7 +85,7 @@ public final class StatefulAnsiRenderer {
             for (int col = 0; col < width; col++) {
                 Cell cell = framebuffer.getCell(row, col);
                 int[] cps = cell != null ? cell.getCodePoints() : null;
-                if (ArrayUtil.isEmpty(cps)) {
+                if (cps == null || cps.length == 0) {
                     line.append(' ');
                     usedColumns++;
                     continue;
@@ -120,13 +109,6 @@ public final class StatefulAnsiRenderer {
         return rows;
     }
 
-    /**
-     * 追加单元格
-     *
-     * @param line 行
-     * @param cps cps
-     * @return 处理结果
-     */
     private static int appendCell(StringBuilder line, int[] cps) {
         int before = line.length();
         for (int cp : cps) {

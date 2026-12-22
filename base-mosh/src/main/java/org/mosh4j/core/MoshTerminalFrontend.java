@@ -1,6 +1,5 @@
 package org.mosh4j.core;
 
-import cn.oyzh.common.util.StringUtil;
 import org.mosh4j.terminal.StatefulAnsiRenderer;
 
 import java.io.Closeable;
@@ -19,6 +18,7 @@ import java.util.logging.Logger;
  */
 public final class MoshTerminalFrontend implements Closeable {
     private static final Logger LOG = Logger.getLogger(MoshTerminalFrontend.class.getName());
+    private static final String REMOTE_END = "";
 
     private final MoshClientSession session;
     private final StatefulAnsiRenderer renderer;
@@ -26,23 +26,25 @@ public final class MoshTerminalFrontend implements Closeable {
     private final AtomicBoolean running = new AtomicBoolean(false);
 
     private volatile Thread receiveThread;
+    private volatile boolean renderedRemoteClosed;
 
     /**
-     * 构造MoshTerminalFrontend实例
-     *
-     * @param session 会话
+     * Signals a normal remote session end after pending terminal output is drained.
+     * Extends InterruptedException so existing blocking-output integrations can
+     * terminate their output loops without treating a remote logout as a failure.
      */
+    public static final class SessionEndedException extends InterruptedException {
+        private static final long serialVersionUID = 1L;
+
+        public SessionEndedException() {
+            super("Remote Mosh session ended");
+        }
+    }
+
     public MoshTerminalFrontend(MoshClientSession session) {
         this(session, new StatefulAnsiRenderer(), 256);
     }
 
-    /**
-     * 构造MoshTerminalFrontend实例
-     *
-     * @param session 会话
-     * @param renderer 渲染器
-     * @param queueCapacity 队列容量
-     */
     public MoshTerminalFrontend(MoshClientSession session, StatefulAnsiRenderer renderer, int queueCapacity) {
         this.session = Objects.requireNonNull(session, "session");
         this.renderer = Objects.requireNonNull(renderer, "renderer");
@@ -69,12 +71,14 @@ public final class MoshTerminalFrontend implements Closeable {
      */
     public boolean pollOnce() {
         if (!session.isRunning()) {
+            signalRenderedRemoteEnd();
             return false;
         }
         boolean progressed = session.receiveOnce();
         if (progressed) {
             enqueueRenderedFrame();
         }
+        signalRenderedRemoteEnd();
         return progressed;
     }
 
@@ -87,8 +91,6 @@ public final class MoshTerminalFrontend implements Closeable {
 
     /**
      * Send user input bytes to the remote mosh-server.
-     *
-     * @param bytes 字节数组
      */
     public void sendUserInput(byte[] bytes) {
         session.sendUserInput(bytes);
@@ -96,9 +98,6 @@ public final class MoshTerminalFrontend implements Closeable {
 
     /**
      * Send terminal resize event to remote mosh-server.
-     *
-     * @param width 宽度
-     * @param height 高度
      */
     public void sendResize(int width, int height) {
         session.sendResize(width, height);
@@ -117,17 +116,29 @@ public final class MoshTerminalFrontend implements Closeable {
      * @return rendered ANSI frame or null if none available
      */
     public String pollRenderedOutput() {
-        return renderedOutputQueue.poll();
+        String frame = renderedOutputQueue.poll();
+        return REMOTE_END.equals(frame) ? null : frame;
     }
 
     /**
      * Blocking output poll with timeout.
      *
-     * @param timeoutMs 超时时间Ms
      * @return rendered ANSI frame or null on timeout
+     * @throws SessionEndedException when the peer has ended the session and all frames are drained
      */
     public String takeRenderedOutput(long timeoutMs) throws InterruptedException {
-        return renderedOutputQueue.poll(Math.max(1, timeoutMs), TimeUnit.MILLISECONDS);
+        String frame = renderedRemoteClosed ? renderedOutputQueue.poll()
+                : renderedOutputQueue.poll(Math.max(1, timeoutMs), TimeUnit.MILLISECONDS);
+        if (frame == null && renderedRemoteClosed) {
+            frame = renderedOutputQueue.poll();
+            if (frame == null) {
+                throw new SessionEndedException();
+            }
+        }
+        if (REMOTE_END.equals(frame)) {
+            throw new SessionEndedException();
+        }
+        return frame;
     }
 
     /**
@@ -139,18 +150,26 @@ public final class MoshTerminalFrontend implements Closeable {
 
     /**
      * Blocking poll for raw host byte chunks from the session.
-     *
-     * @param timeoutMs 超时时间Ms
+     * @throws SessionEndedException when the peer has ended the session and all host bytes are drained
      */
     public byte[] takeHostBytes(long timeoutMs) throws InterruptedException {
-        return session.takeHostBytes(timeoutMs);
+        byte[] chunk = session.takeHostBytes(timeoutMs);
+        if (chunk == null && session.isRemoteClosed()) {
+            chunk = session.pollHostBytes();
+            if (chunk == null) {
+                throw new SessionEndedException();
+            }
+        }
+        return chunk;
     }
 
     /**
      * Number of queued rendered frames waiting for consumption.
      */
     public int pendingFrames() {
-        return renderedOutputQueue.size();
+        int size = renderedOutputQueue.size();
+        return renderedRemoteClosed && renderedOutputQueue.contains(REMOTE_END)
+                ? Math.max(0, size - 1) : size;
     }
 
     /**
@@ -160,6 +179,9 @@ public final class MoshTerminalFrontend implements Closeable {
         return running.get() && session.isRunning();
     }
 
+    /**
+     * Stop frontend loop and close underlying session.
+     */
     @Override
     public void close() {
         running.set(false);
@@ -171,17 +193,11 @@ public final class MoshTerminalFrontend implements Closeable {
         session.close();
     }
 
-    /**
-     * 接收Loop
-     */
     private void receiveLoop() {
         try {
             while (running.get() && session.isRunning()) {
                 try {
-                    boolean progressed = session.receiveOnce();
-                    if (progressed) {
-                        enqueueRenderedFrame();
-                    }
+                    pollOnce();
                 } catch (Throwable t) {
                     // Keep frontend alive across transient network/runtime faults.
                     if (!running.get() || !session.isRunning()) {
@@ -198,15 +214,20 @@ public final class MoshTerminalFrontend implements Closeable {
             }
         } finally {
             running.set(false);
+            signalRenderedRemoteEnd();
         }
     }
 
-    /**
-     * 执行enqueueRendered帧处理
-     */
+    private void signalRenderedRemoteEnd() {
+        if (session.isRemoteClosed() && !renderedRemoteClosed) {
+            renderedRemoteClosed = true;
+            renderedOutputQueue.offer(REMOTE_END);
+        }
+    }
+
     private void enqueueRenderedFrame() {
         String frame = renderer.render(session.getFramebuffer());
-        if (StringUtil.isEmpty(frame)) {
+        if (frame == null || frame.isEmpty()) {
             return;
         }
         if (!renderedOutputQueue.offer(frame)) {

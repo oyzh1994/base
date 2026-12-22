@@ -1,24 +1,20 @@
 package org.mosh4j.core;
 
-import cn.oyzh.common.util.ArrayUtil;
-import com.google.protobuf.ByteString;
-import com.google.protobuf.ExtensionRegistry;
-import com.google.protobuf.InvalidProtocolBufferException;
-import org.mosh4j.core.datagram.DatagramChannel;
-import org.mosh4j.core.datagram.DatagramPayload;
-import org.mosh4j.core.datagram.FragmentCodec;
-import org.mosh4j.core.datagram.ReplayWindow;
-import org.mosh4j.core.datagram.SspDatagramCodec;
-import org.mosh4j.core.datagram.UdpDatagramChannel;
+import org.mosh4j.core.datagram.*;
 import org.mosh4j.crypto.MoshKey;
 import org.mosh4j.crypto.SspCipher;
-import org.mosh4j.protocol.client.Userinput;
-import org.mosh4j.protocol.host.Hostinput;
-import org.mosh4j.protocol.transport.Transportinstruction;
 import org.mosh4j.terminal.Framebuffer;
 import org.mosh4j.terminal.SimpleFramebuffer;
 import org.mosh4j.transport.TransportInstruction;
 import org.mosh4j.transport.TransportReceiver;
+
+import TransportBuffers.Transportinstruction;
+import ClientBuffers.Userinput;
+import HostBuffers.Hostinput;
+
+import com.google.protobuf.ByteString;
+import com.google.protobuf.ExtensionRegistry;
+import com.google.protobuf.InvalidProtocolBufferException;
 
 import java.net.DatagramSocket;
 import java.net.InetSocketAddress;
@@ -42,6 +38,7 @@ import java.util.logging.Logger;
 public class MoshClientSession {
     private static final Logger LOG = Logger.getLogger(MoshClientSession.class.getName());
     private static final int DEFAULT_UDP_RECEIVE_TIMEOUT_MS = 250;
+    private static final byte[] REMOTE_END = new byte[0];
     private static final boolean DEBUG = Boolean.parseBoolean(System.getenv("KORTTY_MOSH_DEBUG"));
 
     private final InetSocketAddress serverAddress;
@@ -56,6 +53,7 @@ public class MoshClientSession {
     private final AtomicLong instructionId = new AtomicLong(0);
     private final LinkedBlockingQueue<byte[]> hostBytesQueue = new LinkedBlockingQueue<>(2048);
     private volatile boolean running = true;
+    private volatile boolean remoteClosed = false;
     private volatile int lastTimestampReceived = 0;
     private volatile long lastReceivedServerSeq = 0;
     private volatile long lastAckedClientSeq = 0;
@@ -63,15 +61,6 @@ public class MoshClientSession {
 
     private final ExtensionRegistry hostExtensionRegistry;
 
-    /**
-     * 构造MoshClientSession实例
-     *
-     * @param serverAddress 服务端地址
-     * @param key 键
-     * @param width 宽度
-     * @param height 高度
-     * @throws Exception 异常
-     */
     public MoshClientSession(InetSocketAddress serverAddress, MoshKey key, int width, int height) throws Exception {
         this.serverAddress = serverAddress;
         DatagramSocket socket = new DatagramSocket();
@@ -99,11 +88,9 @@ public class MoshClientSession {
     /**
      * Apply a diff received from the server. The diff contains a serialized
      * HostBuffers.HostMessage protobuf with HostBytes, ResizeMessage, EchoAck.
-     *
-     * @param diff 参数
      */
     private byte[] applyHostDiff(byte[] diff) {
-        if (ArrayUtil.isEmpty(diff)) {
+        if (diff == null || diff.length == 0) {
             return ((SimpleFramebuffer) framebuffer).toStateBytes();
         }
         try {
@@ -146,11 +133,9 @@ public class MoshClientSession {
     /**
      * Send user input (keystrokes) to the server. Wraps in ClientBuffers.UserMessage,
      * then in a TransportBuffers.Instruction, fragments with zlib, and sends.
-     *
-     * @param keys 参数
      */
     public void sendUserInput(byte[] keys) {
-        if (ArrayUtil.isEmpty(keys)) return;
+        if (keys == null || keys.length == 0) return;
 
         Userinput.Keystroke keystroke = Userinput.Keystroke.newBuilder()
                 .setKeys(ByteString.copyFrom(keys))
@@ -166,9 +151,6 @@ public class MoshClientSession {
 
     /**
      * Send a resize notification to the server.
-     *
-     * @param width 宽度
-     * @param height 高度
      */
     public void sendResize(int width, int height) {
         Userinput.ResizeMessage resizeMsg = Userinput.ResizeMessage.newBuilder()
@@ -184,12 +166,10 @@ public class MoshClientSession {
         sendWrappedUserMessage(userMsg.toByteArray());
     }
 
-    /**
-     * 发送Wrapped用户消息
-     *
-     * @param userMsgBytes 用户消息字节数组
-     */
     private void sendWrappedUserMessage(byte[] userMsgBytes) {
+        if (!running || lastReceivedServerSeq == TransportInstruction.SHUTDOWN_STATE) {
+            return;
+        }
         long seq = sendSeq.getAndIncrement();
         long newClientState = clientStateSeq.getAndIncrement();
         long oldClientState = Math.max(0, Math.max(lastSentClientState, lastAckedClientSeq));
@@ -247,7 +227,7 @@ public class MoshClientSession {
                 }
                 lastTimestampReceived = payload.getTimestamp();
                 byte[] fragmentData = payload.getPayload();
-                if (ArrayUtil.isNotEmpty(fragmentData)) {
+                if (fragmentData != null && fragmentData.length > 0) {
                     byte[] protobufBytes = fragmentDecoder.decode(fragmentData);
                     if (protobufBytes != null) {
                         Transportinstruction.Instruction inst = TransportInstruction.parse(protobufBytes);
@@ -282,11 +262,6 @@ public class MoshClientSession {
         return true;
     }
 
-    /**
-     * 获取Framebuffer
-     *
-     * @return 获取到的Framebuffer
-     */
     public Framebuffer getFramebuffer() {
         return framebuffer;
     }
@@ -295,17 +270,20 @@ public class MoshClientSession {
      * Returns next raw host byte chunk if available, otherwise null.
      */
     public byte[] pollHostBytes() {
-        return hostBytesQueue.poll();
+        byte[] chunk = hostBytesQueue.poll();
+        return chunk == REMOTE_END ? null : chunk;
     }
 
     /**
      * Waits for next raw host byte chunk up to timeout.
      *
      * @param timeoutMs timeout in milliseconds
-     * @return host bytes or null if timeout elapsed
+     * @return host bytes, or null on timeout or after the remote shutdown output is drained
      */
     public byte[] takeHostBytes(long timeoutMs) throws InterruptedException {
-        return hostBytesQueue.poll(Math.max(1, timeoutMs), TimeUnit.MILLISECONDS);
+        byte[] chunk = remoteClosed ? hostBytesQueue.poll()
+                : hostBytesQueue.poll(Math.max(1, timeoutMs), TimeUnit.MILLISECONDS);
+        return chunk == REMOTE_END ? null : chunk;
     }
 
     /**
@@ -316,39 +294,26 @@ public class MoshClientSession {
         sendAckOnly();
     }
 
-    /**
-     * 关闭
-     */
     public void close() {
         running = false;
         channel.close();
     }
 
-    /**
-     * 判断是否为Running
-     *
-     * @return 是否满足条件
-     */
     public boolean isRunning() {
         return running;
     }
 
-    /**
-     * 获取当前Timestamp
-     *
-     * @return 处理结果
-     */
+    /** True after the peer's shutdown state has been acknowledged. */
+    public boolean isRemoteClosed() {
+        return remoteClosed;
+    }
+
     private static int currentTimestamp() {
         return (int) (System.currentTimeMillis() & 0xFFFF);
     }
 
-    /**
-     * 执行enqueue主机字节数组处理
-     *
-     * @param bytes 字节数组
-     */
     private void enqueueHostBytes(byte[] bytes) {
-        if (ArrayUtil.isEmpty(bytes)) {
+        if (bytes == null || bytes.length == 0) {
             return;
         }
         byte[] copy = bytes.clone();
@@ -358,10 +323,8 @@ public class MoshClientSession {
         }
     }
 
-    /**
-     * 发送AckOnly
-     */
     private void sendAckOnly() {
+        if (!running) return;
         try {
             long seq = sendSeq.getAndIncrement();
             int ts = currentTimestamp();
@@ -378,6 +341,13 @@ public class MoshClientSession {
             if (DEBUG) {
                 LOG.log(Level.INFO, "MoshClientSession tx ack-only datagramSeq={0} old={1} new={2} ack={3} throwaway={4} ts={5} tsReply={6}",
                         new Object[]{seq, state, state, lastReceivedServerSeq, clientThrowaway, ts, tsReply});
+            }
+            if (ackOnly.getAckNum() == TransportInstruction.SHUTDOWN_STATE) {
+                // The native peer exits after receiving this ACK. Publish EOF only after
+                // sending it, with any final host output already queued by the receiver.
+                close();
+                remoteClosed = true;
+                hostBytesQueue.offer(REMOTE_END);
             }
         } catch (Exception e) {
             LOG.log(Level.FINE, "Failed to send ack-only packet", e);

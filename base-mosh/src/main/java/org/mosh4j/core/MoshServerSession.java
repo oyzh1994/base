@@ -1,21 +1,15 @@
 package org.mosh4j.core;
 
-import cn.oyzh.common.util.ArrayUtil;
-import org.mosh4j.core.datagram.DatagramChannel;
-import org.mosh4j.core.datagram.DatagramPayload;
-import org.mosh4j.core.datagram.FragmentCodec;
-import org.mosh4j.core.datagram.ReplayWindow;
-import org.mosh4j.core.datagram.RttEstimator;
-import org.mosh4j.core.datagram.SspDatagramCodec;
-import org.mosh4j.core.datagram.UdpDatagramChannel;
+import org.mosh4j.core.datagram.*;
 import org.mosh4j.crypto.MoshKey;
 import org.mosh4j.crypto.SspCipher;
-import org.mosh4j.protocol.transport.Transportinstruction;
 import org.mosh4j.terminal.Framebuffer;
 import org.mosh4j.terminal.SimpleFramebuffer;
 import org.mosh4j.transport.TransportInstruction;
 import org.mosh4j.transport.TransportReceiver;
 import org.mosh4j.transport.TransportSender;
+
+import TransportBuffers.Transportinstruction;
 
 import java.net.DatagramSocket;
 import java.net.InetSocketAddress;
@@ -46,44 +40,28 @@ public class MoshServerSession {
     private volatile boolean running = true;
     private volatile int lastTimestampReceived = 0;
 
-    /**
-     * 构造MoshServerSession实例
-     *
-     * @param port 端口
-     * @param key 键
-     * @param width 宽度
-     * @param height 高度
-     * @throws Exception 异常
-     */
     public MoshServerSession(int port, MoshKey key, int width, int height) throws Exception {
         DatagramSocket socket = new DatagramSocket(port);
-        try {
-            this.channel = new UdpDatagramChannel(socket);
-            SspCipher cipher = new SspCipher(key);
-            this.codec = new SspDatagramCodec(cipher);
-            this.framebuffer = new SimpleFramebuffer(width, height);
-            this.fragmentDecoder = new FragmentCodec();
+        this.channel = new UdpDatagramChannel(socket);
+        SspCipher cipher = new SspCipher(key);
+        this.codec = new SspDatagramCodec(cipher);
+        this.framebuffer = new SimpleFramebuffer(width, height);
+        this.fragmentDecoder = new FragmentCodec();
 
-            this.inputReceiver = new TransportReceiver(
-                    (base, diff) -> diff,
-                    state -> {});
+        this.inputReceiver = new TransportReceiver(
+                (base, diff) -> diff,
+                state -> {});
 
-            this.outputSender = new TransportSender(
-                    () -> ((SimpleFramebuffer) framebuffer).toStateBytes(),
-                    () -> ((SimpleFramebuffer) framebuffer).toStateBytes());
-        } catch (Exception e) {
-            socket.close();
-            throw e;
-        }
+        this.outputSender = new TransportSender(
+                () -> ((SimpleFramebuffer) framebuffer).toStateBytes(),
+                () -> ((SimpleFramebuffer) framebuffer).toStateBytes());
     }
 
     /**
      * Feed host output (terminal bytes from PTY) into the framebuffer and send an update to the client.
-     *
-     * @param hostBytes 主机字节数组
      */
     public void feedHostOutput(byte[] hostBytes) {
-        if (ArrayUtil.isEmpty(hostBytes)) return;
+        if (hostBytes == null || hostBytes.length == 0) return;
         framebuffer.feedHostBytes(hostBytes);
         InetSocketAddress client = clientAddress.get();
         if (client == null) return;
@@ -128,7 +106,7 @@ public class MoshServerSession {
                 }
 
                 byte[] fragmentData = payload.getPayload();
-                if (ArrayUtil.isNotEmpty(fragmentData)) {
+                if (fragmentData != null && fragmentData.length > 0) {
                     byte[] protobufBytes = fragmentDecoder.decode(fragmentData);
                     if (protobufBytes != null) {
                         Transportinstruction.Instruction inst = TransportInstruction.parse(protobufBytes);
@@ -149,28 +127,15 @@ public class MoshServerSession {
         return true;
     }
 
-    /**
-     * 获取Framebuffer
-     *
-     * @return 获取到的Framebuffer
-     */
     public Framebuffer getFramebuffer() {
         return framebuffer;
     }
 
-    /**
-     * 关闭
-     */
     public void close() {
         running = false;
         channel.close();
     }
 
-    /**
-     * 判断是否为Running
-     *
-     * @return 是否满足条件
-     */
     public boolean isRunning() {
         return running;
     }

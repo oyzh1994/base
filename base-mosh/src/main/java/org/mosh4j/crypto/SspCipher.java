@@ -22,11 +22,6 @@ public final class SspCipher {
     private final OCBBlockCipher decryptCipher;
     private final KeyParameter keyParam;
 
-    /**
-     * 构造SspCipher实例
-     *
-     * @param key 键
-     */
     public SspCipher(MoshKey key) {
         byte[] keyBytes = key.getKeyBytes();
         this.keyParam = new KeyParameter(keyBytes);
@@ -37,8 +32,6 @@ public final class SspCipher {
     /**
      * Pad a wire-format 8-byte nonce to the 12-byte OCB nonce used by native mosh:
      * {@code [0x00 0x00 0x00 0x00] + [8 bytes direction|seq]}.
-     *
-     * @param wireNonce wireNonce
      */
     private static byte[] toOcbNonce(byte[] wireNonce) {
         byte[] full = new byte[OCB_NONCE_LEN];
@@ -46,14 +39,6 @@ public final class SspCipher {
         return full;
     }
 
-    /**
-     * 加密
-     *
-     * @param serverToClient 服务端To客户端
-     * @param seq seq
-     * @param plaintext plaintext
-     * @return 结果集合
-     */
     public byte[] encrypt(boolean serverToClient, long seq, byte[] plaintext) {
         byte[] wireNonce = Nonce.create(serverToClient, seq);
         byte[] ocbNonce = toOcbNonce(wireNonce);
@@ -70,14 +55,6 @@ public final class SspCipher {
         return len == out.length ? out : java.util.Arrays.copyOf(out, len);
     }
 
-    /**
-     * 解密
-     *
-     * @param wireNonce wireNonce
-     * @param ciphertext ciphertext
-     * @return 结果集合
-     * @throws AEADBadTagException 异常
-     */
     public byte[] decrypt(byte[] wireNonce, byte[] ciphertext) throws AEADBadTagException {
         if (wireNonce == null || wireNonce.length < Nonce.length()) {
             throw new IllegalArgumentException("Nonce must be at least " + Nonce.length() + " bytes");

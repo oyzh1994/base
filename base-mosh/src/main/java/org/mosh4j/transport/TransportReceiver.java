@@ -1,6 +1,6 @@
 package org.mosh4j.transport;
 
-import org.mosh4j.protocol.transport.Transportinstruction;
+import TransportBuffers.Transportinstruction;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -19,7 +19,6 @@ public class TransportReceiver {
     private final Consumer<byte[]> onNewState;
 
     /**
-     *
      * @param applyDiff  (baseState, diff) -> newState; baseState may be null for old_num 0
      * @param onNewState called when we have a new latest state
      */
@@ -33,8 +32,6 @@ public class TransportReceiver {
 
     /**
      * Process an incoming Instruction. Returns the ack_num we should send back (latest state we have).
-     *
-     * @param instruction 参数
      */
     public long receive(Transportinstruction.Instruction instruction) {
         long oldNum = instruction.hasOldNum() ? instruction.getOldNum() : 0;
@@ -49,7 +46,8 @@ public class TransportReceiver {
         // Freshness guard: only apply a diff that actually advances our latest state.
         // applyDiff may have observable side effects (e.g. feeding terminal output), so a
         // retransmitted or out-of-order diff for an already-seen state must not re-run it.
-        if (newNum <= latestStateNum) {
+        // SSP state numbers are uint64; the shutdown state is the largest one.
+        if (Long.compareUnsigned(newNum, latestStateNum) <= 0) {
             return latestStateNum;
         }
 
@@ -64,26 +62,14 @@ public class TransportReceiver {
         latestState = newState;
         onNewState.accept(newState);
 
-        for (long i = 0; i < throwawayNum; i++) {
-            states.remove(i);
-        }
+        states.keySet().removeIf(num -> Long.compareUnsigned(num, throwawayNum) < 0);
         return latestStateNum;
     }
 
-    /**
-     * 获取Latest状态数值
-     *
-     * @return 获取到的Latest状态数值
-     */
     public long getLatestStateNum() {
         return latestStateNum;
     }
 
-    /**
-     * 获取Latest状态
-     *
-     * @return 获取到的Latest状态
-     */
     public byte[] getLatestState() {
         return latestState;
     }
