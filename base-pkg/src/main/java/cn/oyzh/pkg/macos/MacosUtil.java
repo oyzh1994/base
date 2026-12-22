@@ -18,6 +18,7 @@ import java.util.List;
  * @author oyzh
  * @since 2026-10-17
  */
+@Deprecated
 public class MacosUtil {
     /**
      * 私有构造，禁止实例化

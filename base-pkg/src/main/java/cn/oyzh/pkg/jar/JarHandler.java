@@ -25,7 +25,6 @@ import cn.oyzh.pkg.compact.CompactJarTool;
 import cn.oyzh.pkg.compact.CompactJarToolV2;
 import cn.oyzh.pkg.config.PackConfig;
 import cn.oyzh.pkg.filter.RegFilter;
-import cn.oyzh.pkg.macos.MacosUtil;
 import cn.oyzh.pkg.util.PkgUtil;
 import cn.oyzh.pkg.woa.WoaUtil;
 
@@ -261,7 +260,7 @@ public class JarHandler implements PreHandler {
             if (modName != null) {
                 Path libPath;
                 //// macos x64兼容性处理
-                //if (MacosUtil.isMacos_x64()) {
+                // if (MacosUtil.isMacos_x64()) {
                 //    libPath = MacosUtil.getJfxLibPath(modName.substring(0, modName.lastIndexOf(".")));
                 //} else {
                 // jmods处理
@@ -296,7 +295,8 @@ public class JarHandler implements PreHandler {
             }
 
             // ci环境下，windows arm64、macos x64默认不会复制lib
-            if (SystemUtil.isCIEnv() && (WoaUtil.isWoa() || MacosUtil.isMacos_x64())) {
+            if (SystemUtil.isCIEnv() && WoaUtil.isWoa()) {
+                // if (SystemUtil.isCIEnv() && (WoaUtil.isWoa() || MacosUtil.isMacos_x64())) {
                 return;
             }
 
