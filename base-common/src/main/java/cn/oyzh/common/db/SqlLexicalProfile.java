@@ -27,7 +27,9 @@ public enum SqlLexicalProfile {
     /** IBM Db2 */
     DB2,
     /** Microsoft Access（UCanAccess：反引号与方括号标识符） */
-    ACCESS;
+    ACCESS,
+    /** DuckDB（PostgreSQL 风格双引号标识符，标准块注释） */
+    DUCKDB;
 
     /**
      * 是否使用反斜杠转义
