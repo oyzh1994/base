@@ -31,5 +31,7 @@ public enum SqlDatabase {
     /** IBM Db2 */
     DB2,
     /** Microsoft Access */
-    ACCESS
+    ACCESS,
+    /** DuckDB */
+    DUCKDB
 }
