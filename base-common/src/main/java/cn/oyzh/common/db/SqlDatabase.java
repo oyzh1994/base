@@ -14,6 +14,8 @@ public enum SqlDatabase {
     MYSQL,
     /** MariaDB数据库 */
     MARIADB,
+    /** PolarDB（MySQL版）数据库 */
+    POLARDB,
     /** PostgreSQL数据库 */
     POSTGRESQL,
     /** Oracle数据库 */

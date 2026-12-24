@@ -19,6 +19,7 @@ public final class SqlDialects {
         DIALECTS.put(SqlDatabase.ANSI, new AnsiSqlDialect());
         DIALECTS.put(SqlDatabase.MYSQL, new MySqlSqlDialect());
         DIALECTS.put(SqlDatabase.MARIADB, new MariaDbSqlDialect());
+        DIALECTS.put(SqlDatabase.POLARDB, new PolardbSqlDialect());
         DIALECTS.put(SqlDatabase.POSTGRESQL, new PostgreSqlSqlDialect());
         DIALECTS.put(SqlDatabase.ORACLE, new OracleSqlDialect());
         DIALECTS.put(SqlDatabase.SQL_SERVER, new SqlServerSqlDialect());
@@ -74,6 +75,7 @@ public final class SqlDialects {
         return switch (normalized) {
             case "MYSQL" -> SqlDatabase.MYSQL;
             case "MARIADB" -> SqlDatabase.MARIADB;
+            case "POLARDB", "POLARDBMYSQL", "ALIYUNPOLARDB" -> SqlDatabase.POLARDB;
             case "POSTGRESQL", "POSTGRES", "PG" -> SqlDatabase.POSTGRESQL;
             case "ORACLE" -> SqlDatabase.ORACLE;
             case "SQLSERVER", "MSSQL" -> SqlDatabase.SQL_SERVER;
