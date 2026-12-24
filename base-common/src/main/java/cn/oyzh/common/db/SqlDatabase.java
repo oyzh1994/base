@@ -14,8 +14,10 @@ public enum SqlDatabase {
     MYSQL,
     /** MariaDB数据库 */
     MARIADB,
-    /** PolarDB（MySQL版）数据库 */
+/** PolarDB（MySQL版）数据库 */
     POLARDB,
+    /** OceanBase数据库（MySQL兼容模式） */
+    OCEANBASE,
     /** PostgreSQL数据库 */
     POSTGRESQL,
     /** Oracle数据库 */
@@ -31,5 +33,7 @@ public enum SqlDatabase {
     /** IBM Db2 */
     DB2,
     /** Microsoft Access */
-    ACCESS
+    ACCESS,
+    /** DuckDB */
+    DUCKDB
 }

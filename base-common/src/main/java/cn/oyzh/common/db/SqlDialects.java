@@ -19,7 +19,8 @@ public final class SqlDialects {
         DIALECTS.put(SqlDatabase.ANSI, new AnsiSqlDialect());
         DIALECTS.put(SqlDatabase.MYSQL, new MySqlSqlDialect());
         DIALECTS.put(SqlDatabase.MARIADB, new MariaDbSqlDialect());
-        DIALECTS.put(SqlDatabase.POLARDB, new PolardbSqlDialect());
+DIALECTS.put(SqlDatabase.POLARDB, new PolardbSqlDialect());
+        DIALECTS.put(SqlDatabase.OCEANBASE, new OceanBaseSqlDialect());
         DIALECTS.put(SqlDatabase.POSTGRESQL, new PostgreSqlSqlDialect());
         DIALECTS.put(SqlDatabase.ORACLE, new OracleSqlDialect());
         DIALECTS.put(SqlDatabase.SQL_SERVER, new SqlServerSqlDialect());
@@ -28,6 +29,7 @@ public final class SqlDialects {
         DIALECTS.put(SqlDatabase.DM, new DmSqlDialect());
         DIALECTS.put(SqlDatabase.DB2, new Db2SqlDialect());
         DIALECTS.put(SqlDatabase.ACCESS, new AccessSqlDialect());
+        DIALECTS.put(SqlDatabase.DUCKDB, new DuckDbSqlDialect());
     }
 
     /**
@@ -75,7 +77,8 @@ public final class SqlDialects {
         return switch (normalized) {
             case "MYSQL" -> SqlDatabase.MYSQL;
             case "MARIADB" -> SqlDatabase.MARIADB;
-            case "POLARDB", "POLARDBMYSQL", "ALIYUNPOLARDB" -> SqlDatabase.POLARDB;
+case "POLARDB", "POLARDBMYSQL", "ALIYUNPOLARDB" -> SqlDatabase.POLARDB;
+            case "OCEANBASE", "OB" -> SqlDatabase.OCEANBASE;
             case "POSTGRESQL", "POSTGRES", "PG" -> SqlDatabase.POSTGRESQL;
             case "ORACLE" -> SqlDatabase.ORACLE;
             case "SQLSERVER", "MSSQL" -> SqlDatabase.SQL_SERVER;
@@ -84,6 +87,7 @@ public final class SqlDialects {
             case "DM", "DAMENG", "DM8" -> SqlDatabase.DM;
             case "DB2", "DB2LUW", "IBMDB2" -> SqlDatabase.DB2;
             case "ACCESS", "MSACCESS", "MICROSOFTACCESS", "UCANACCESS" -> SqlDatabase.ACCESS;
+            case "DUCKDB", "DUCK" -> SqlDatabase.DUCKDB;
             default -> SqlDatabase.ANSI;
         };
     }
