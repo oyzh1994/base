@@ -15,7 +15,7 @@ public enum SqlDatabase {
     /** MariaDB数据库 */
     MARIADB,
     /** PolarDB-X 数据库 */
-    POLARDB,
+    POLARDBX,
     /** OceanBase数据库（MySQL兼容模式） */
     OCEANBASE,
     /** PostgreSQL数据库 */

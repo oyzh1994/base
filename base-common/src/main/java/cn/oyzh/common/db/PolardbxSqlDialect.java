@@ -6,12 +6,12 @@ package cn.oyzh.common.db;
  * @author oyzh
  * @since 2026-12-24
  */
-public class PolardbSqlDialect extends AbstractSqlDialect {
+public class PolardbxSqlDialect extends AbstractSqlDialect {
 
     /**
      * 构造PolarDB-X SQL方言实例
      */
-    public PolardbSqlDialect() {
-        super(SqlDatabase.POLARDB, SqlLexicalProfile.MYSQL);
+    public PolardbxSqlDialect() {
+        super(SqlDatabase.POLARDBX, SqlLexicalProfile.MYSQL);
     }
 }
