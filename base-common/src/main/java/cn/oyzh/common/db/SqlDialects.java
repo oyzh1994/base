@@ -77,7 +77,7 @@ DIALECTS.put(SqlDatabase.POLARDB, new PolardbSqlDialect());
         return switch (normalized) {
             case "MYSQL" -> SqlDatabase.MYSQL;
             case "MARIADB" -> SqlDatabase.MARIADB;
-case "POLARDB", "POLARDBMYSQL", "ALIYUNPOLARDB" -> SqlDatabase.POLARDB;
+            case "POLARDB", "POLARDBX", "POLARDBMYSQL", "ALIYUNPOLARDB" -> SqlDatabase.POLARDB;
             case "OCEANBASE", "OB" -> SqlDatabase.OCEANBASE;
             case "POSTGRESQL", "POSTGRES", "PG" -> SqlDatabase.POSTGRESQL;
             case "ORACLE" -> SqlDatabase.ORACLE;
