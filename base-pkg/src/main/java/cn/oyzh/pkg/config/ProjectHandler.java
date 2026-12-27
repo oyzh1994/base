@@ -53,7 +53,7 @@ public class ProjectHandler implements PreHandler {
 
     @Override
     public String name() {
-        return "项目信息处理";
+        return "Project info handler";
     }
 
     @Override

@@ -1,6 +1,6 @@
 package cn.oyzh.i18n;
 
-
+import cn.oyzh.common.log.JulLog;
 import cn.oyzh.common.util.StringUtil;
 
 import java.util.Locale;
@@ -76,7 +76,7 @@ public class I18nManager {
                 Locale.setDefault(currentLocale);
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
     }
 }

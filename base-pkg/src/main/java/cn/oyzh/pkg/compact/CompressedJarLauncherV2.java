@@ -51,6 +51,9 @@ import java.util.zip.ZipInputStream;
  * <p>
  * 启动器根据当前用户和自身 JAR 的 SHA-256 选择缓存目录，并行重建应用和依赖 JAR，
  * 再在当前 JVM（AOT/AppCDS 关闭）或独立子 JVM（AOT 或 AppCDS 开启）中启动实际主类。
+ *
+ * @author oyzh
+ * @since 2026-11-13
  */
 @Deprecated
 public final class CompressedJarLauncherV2 {

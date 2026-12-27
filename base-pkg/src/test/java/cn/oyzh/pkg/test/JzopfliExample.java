@@ -1,12 +1,17 @@
 package cn.oyzh.pkg.test;
 
-
 import lu.luz.jzopfli.ZopfliH;
 import lu.luz.jzopfli.Zopfli_bin;
 
 import java.io.File;
 import java.io.IOException;
 
+/**
+ * JzopfliExample 测试类。
+ *
+ * @author oyzh
+ * @since 2026-10-11
+ */
 public class JzopfliExample {
     /**
      * 程序入口

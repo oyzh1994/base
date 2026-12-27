@@ -2,6 +2,7 @@ package cn.oyzh.common.util;
 
 import cn.oyzh.common.json.JSONUtil;
 
+import cn.oyzh.common.log.JulLog;
 import java.io.UnsupportedEncodingException;
 import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
@@ -195,7 +196,7 @@ public class TextUtil {
         try {
             return new String(str.getBytes(fromCharset), targetCharset);
         } catch (UnsupportedEncodingException e) {
-            e.printStackTrace();
+            JulLog.error("Exception caught", e);
         }
         return str;
     }
@@ -226,7 +227,7 @@ public class TextUtil {
         try {
             return Charset.forName(name);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return Charset.defaultCharset();
     }

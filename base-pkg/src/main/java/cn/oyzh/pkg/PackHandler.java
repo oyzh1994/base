@@ -8,5 +8,4 @@ package cn.oyzh.pkg;
  */
 public interface PackHandler extends Handler {
 
-
 }

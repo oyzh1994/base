@@ -8,6 +8,9 @@ import java.nio.file.Paths;
  * <p>
  * 该工具适用于由 Spring Boot Maven Plugin 生成、且包含 {@code BOOT-INF/classpath.idx}
  * 的可执行 JAR。构建完成后会自动预热按 JAR 哈希隔离的运行缓存。
+ *
+ * @author oyzh
+ * @since 2026-11-13
  */
 public final class CompactJarTool {
 

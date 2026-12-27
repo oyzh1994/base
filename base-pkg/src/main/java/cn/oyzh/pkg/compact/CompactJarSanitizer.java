@@ -12,6 +12,9 @@ import java.util.Locale;
  * {@code *.RSA} 或大段逐条目摘要的 JAR 会被整包校验，显著拖慢首次训练启动。
  * 压缩启动器已经通过 payload SHA-256 保证分发完整性，因此依赖 JAR 自身的签名不再必要。
  * 该清理默认开启，可设置 {@code compact.jar.sanitize.dependencies=false} 关闭。
+ *
+ * @author oyzh
+ * @since 2026-11-13
  */
 final class CompactJarSanitizer {
 

@@ -1,6 +1,6 @@
 package cn.oyzh.common.util;
 
-
+import cn.oyzh.common.log.JulLog;
 import cn.oyzh.common.util.ArrayUtil;
 import java.lang.reflect.AccessibleObject;
 import java.lang.reflect.Constructor;
@@ -83,7 +83,7 @@ public class ReflectUtil {
             field.setAccessible(true);
             field.set(object, value);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
     }
 
@@ -391,7 +391,7 @@ public class ReflectUtil {
             try {
                 return method.invoke(obj, params);
             } catch (Exception ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
         return null;

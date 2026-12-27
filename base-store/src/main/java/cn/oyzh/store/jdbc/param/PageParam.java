@@ -1,6 +1,5 @@
 package cn.oyzh.store.jdbc.param;
 
-
 /**
  * 分页参数
  *

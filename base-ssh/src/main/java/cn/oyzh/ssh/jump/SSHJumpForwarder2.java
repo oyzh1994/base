@@ -252,7 +252,7 @@ public class SSHJumpForwarder2 extends SSHForwarder2 {
         }
         // 认证
         session.auth().verify(timeout);
-        JulLog.info("ssh连接成功 connect:{}", connect);
+        JulLog.info("SSH connected, connect: {}", connect);
         return session;
 //        } catch (SshException ex) {
 //            if (this.verifyFailureCallback == null || ex.getDisconnectCode() != SshConstants.SSH2_DISCONNECT_NO_MORE_AUTH_METHODS_AVAILABLE) {
@@ -281,7 +281,7 @@ public class SSHJumpForwarder2 extends SSHForwarder2 {
             for (int i = 0; i < connects.size(); i++) {
                 try {
                     SSHConnect connect = connects.get(i);
-                    JulLog.info("ssh跳板机连接开始 connect:{}", connect);
+                    JulLog.info("SSH jump host connection started, connect: {}", connect);
                     SSHConnect forwardConnect;
                     // 最后一个是目标机器
                     if (i == connects.size() - 1) {
@@ -296,7 +296,7 @@ public class SSHJumpForwarder2 extends SSHForwarder2 {
                     SshdSocketAddress address = session.startLocalPortForwarding(localPort, remote);
                     localPort = address.getPort();
                     this.sessions.add(session);
-                    JulLog.info("ssh跳板机连接成功 本地端口:{} 远程端口:{} connect:{}", localPort, remotePort, connect);
+                    JulLog.info("SSH jump host connected, local port: {}, remote port: {}, connect: {}", localPort, remotePort, connect);
                     forwardPort = localPort;
                 } catch (Exception ex) {
                     this.close();

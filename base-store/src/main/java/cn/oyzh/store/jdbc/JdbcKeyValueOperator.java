@@ -69,7 +69,7 @@ public abstract class JdbcKeyValueOperator extends JdbcOperator {
             connection.commit();
             return true;
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
             connection.rollback();
         } finally {
             connection.setAutoCommit(true);

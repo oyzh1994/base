@@ -42,7 +42,7 @@ public class EventBus {
             if (this.exceptionHandler != null) {
                 this.exceptionHandler.accept(ex);
             } else {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
     }
@@ -59,7 +59,7 @@ public class EventBus {
             if (this.exceptionHandler != null) {
                 this.exceptionHandler.accept(ex);
             } else {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
     }
@@ -119,7 +119,7 @@ public class EventBus {
             if (this.exceptionHandler != null) {
                 this.exceptionHandler.accept(ex);
             } else {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
     }

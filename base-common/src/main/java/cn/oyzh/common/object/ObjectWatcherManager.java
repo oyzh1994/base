@@ -69,7 +69,7 @@ public class ObjectWatcherManager {
                                 }
                                 emptyWatchers.add(watcher);
                             } else {
-                                System.out.println("watcher=" + watcher.getObject());
+                                JulLog.trace("watcher={}", watcher.getObject());
                             }
                         }
                         // 执行移除
@@ -78,12 +78,12 @@ public class ObjectWatcherManager {
                         }
                         if (!WATCHERS.isEmpty()) {
                             System.gc();
-                            System.out.println("watchers.size=" + WATCHERS.size());
+                            JulLog.trace("watchers.size={}", WATCHERS.size());
                         }
                     }
                     ThreadUtil.sleep(3_000);
                 } catch (Throwable ex) {
-                    ex.printStackTrace();
+                    JulLog.error("Exception caught", ex);
                 }
             }
         } finally {

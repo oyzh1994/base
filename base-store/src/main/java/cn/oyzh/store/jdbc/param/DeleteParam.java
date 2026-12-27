@@ -1,6 +1,5 @@
 package cn.oyzh.store.jdbc.param;
 
-
 /**
  * 删除参数
  *

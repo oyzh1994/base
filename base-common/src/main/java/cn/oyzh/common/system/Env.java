@@ -2,7 +2,6 @@ package cn.oyzh.common.system;
 
 import java.util.Locale;
 
-
 /**
  * 环境
  *

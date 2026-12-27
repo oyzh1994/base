@@ -5,6 +5,7 @@
 
 package cn.oyzh.i18n.baidu;
 
+import cn.oyzh.common.log.JulLog;
 import javax.net.ssl.HttpsURLConnection;
 import javax.net.ssl.KeyManager;
 import javax.net.ssl.SSLContext;
@@ -26,7 +27,6 @@ import java.security.SecureRandom;
 import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
 import java.util.Map;
-
 
 /**
  * http请求
@@ -127,13 +127,13 @@ class HttpGet {
             conn.disconnect();
             return text;
         } catch (MalformedURLException e) {
-            e.printStackTrace();
+            JulLog.error("Exception caught", e);
         } catch (IOException e) {
-            e.printStackTrace();
+            JulLog.error("Exception caught", e);
         } catch (KeyManagementException e) {
-            e.printStackTrace();
+            JulLog.error("Exception caught", e);
         } catch (NoSuchAlgorithmException e) {
-            e.printStackTrace();
+            JulLog.error("Exception caught", e);
         }
 
         return null;
@@ -187,7 +187,7 @@ class HttpGet {
             try {
                 closeable.close();
             } catch (IOException e) {
-                e.printStackTrace();
+                JulLog.error("Exception caught", e);
             }
         }
 
@@ -206,7 +206,7 @@ class HttpGet {
             try {
                 return URLEncoder.encode(input, "utf-8");
             } catch (UnsupportedEncodingException e) {
-                e.printStackTrace();
+                JulLog.error("Exception caught", e);
                 return input;
             }
         }

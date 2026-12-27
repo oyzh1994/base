@@ -1,5 +1,6 @@
 package cn.oyzh.common.network;
 
+import cn.oyzh.common.log.JulLog;
 import cn.oyzh.common.util.StringUtil;
 
 import java.io.ByteArrayOutputStream;
@@ -513,7 +514,7 @@ public class ProxyUtil {
 
             @Override
             public void connectFailed(URI uri, SocketAddress sa, IOException ioe) {
-                System.err.println("HTTP proxy connection failed: " + sa + ", URI: " + uri);
+                JulLog.warn("HTTP proxy connection failed: {}, URI: {}", sa, uri);
                 throw new RuntimeException("HTTP proxy connection failed: " + sa + ", URI: " + uri);
             }
         };
@@ -541,7 +542,7 @@ public class ProxyUtil {
 
             @Override
             public void connectFailed(URI uri, SocketAddress sa, IOException ioe) {
-                System.err.println("SOCKS proxy connection failed: " + sa + ", URI: " + uri);
+                JulLog.warn("SOCKS proxy connection failed: {}, URI: {}", sa, uri);
                 throw new RuntimeException("SOCKS proxy connection failed: " + sa + ", URI: " + uri);
             }
         };

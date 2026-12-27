@@ -39,6 +39,9 @@ import java.util.stream.Stream;
  * 缓存按最终 JAR 的 SHA-256 分目录，因此每次应用更新都会留下一个完整目录。
  * 启动器只在当前进程持有共享锁时使用缓存；本类使用排他锁挑选超过保留期的
  * 同应用缓存，并在删除前先原子重命名，避免与并发启动的旧版本互相竞争。
+ *
+ * @author oyzh
+ * @since 2026-11-13
  */
 final class CacheRetentionManager {
 
@@ -207,7 +210,7 @@ final class CacheRetentionManager {
             try {
                 if (name.startsWith(TOMBSTONE_PREFIX)) {
                     if (isDirectory(entry) && deleteTree(entry)) {
-                        notifyConsole("已清理未完成的缓存删除任务: " + entry);
+                        notifyConsole("Cleaned up incomplete cache deletion task: " + entry);
                     }
                     continue;
                 }
@@ -222,12 +225,12 @@ final class CacheRetentionManager {
                 }
                 if (deleteTree(tombstone)) {
                     removed++;
-                    notifyConsole("已清理过期缓存: " + entry);
+                    notifyConsole("Cleaned expired cache: " + entry);
                 } else {
-                    notifyConsole("过期缓存未能完全删除，将在下次启动时重试: " + entry);
+                    notifyConsole("Expired cache was not fully deleted; will retry on next startup: " + entry);
                 }
             } catch (Exception ex) {
-                notifyConsole("清理过期缓存失败: " + entry);
+                notifyConsole("Failed to clean expired cache: " + entry);
             }
         }
         return removed;
@@ -265,7 +268,7 @@ final class CacheRetentionManager {
         } catch (NoSuchFileException ex) {
             return false;
         } catch (Exception ex) {
-            notifyConsole("清理过期缓存失败: " + cache);
+            notifyConsole("Failed to clean expired cache: " + cache);
             return false;
         } finally {
             closeQuietly(lock, channel);

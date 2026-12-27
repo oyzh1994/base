@@ -1,6 +1,5 @@
 package cn.oyzh.i18n;
 
-
 /**
  * i18n辅助类
  *
@@ -1093,6 +1092,11 @@ public class I18nHelper {
     public static final String FONT_WEIGHT_TIP = "base.fontWeightTip";
 
     public static final String FIRST_PAGE = "base.firstPage";
+
+    /**
+     * 分页信息模板
+     */
+    public static final String PAGE_TEXT_TEMPLATE = "base.pageTextTemplate";
 
     public static final String NEXT_PAGE = "base.nextPage";
 
@@ -4101,7 +4105,6 @@ public class I18nHelper {
         return I18nResourceBundle.i18nString(OUTPUT);
     }
 
-
     /**
      * 获取国际化文本：网络输出
      *
@@ -5027,6 +5030,15 @@ public class I18nHelper {
      */
     public static String firstPage() {
         return I18nResourceBundle.i18nString(FIRST_PAGE);
+    }
+
+    /**
+     * 获取国际化文本：分页信息模板
+     *
+     * @return 分页信息模板
+     */
+    public static String pageTextTemplate() {
+        return I18nResourceBundle.i18nString(PAGE_TEXT_TEMPLATE);
     }
 
     /**
@@ -6036,7 +6048,6 @@ public class I18nHelper {
     public static String pleaseSelectContent() {
         return I18nResourceBundle.i18nString(PLEASE, SELECT, CONTENT);
     }
-
 
     /**
      * 获取国际化文本：请选择供应商
@@ -8045,7 +8056,6 @@ public class I18nHelper {
         return I18nResourceBundle.i18nString(LOAD, MORE);
     }
 
-
     /**
      * 获取国际化文本：上级目录
      *
@@ -8198,7 +8208,6 @@ public class I18nHelper {
     public static String notInList() {
         return I18nResourceBundle.i18nString(NOT, IN, LIST);
     }
-
 
     /**
      * 获取国际化文本：最大延迟
@@ -9442,7 +9451,6 @@ public class I18nHelper {
         return I18nResourceBundle.i18nString("base.headOfLine");
     }
 
-
     /**
      * 获取国际化文本：行尾
      *
@@ -10523,6 +10531,11 @@ public class I18nHelper {
         return I18nResourceBundle.i18nString(remark);
     }
 
+    /**
+     * 获取并行提示文案。
+     *
+     * @return 处理结果。
+     */
     public static String parallel() {
         return I18nResourceBundle.i18nString(parallel);
     }
@@ -11844,7 +11857,6 @@ public class I18nHelper {
         return I18nResourceBundle.i18nString("base.url");
     }
 
-
     /**
      * 获取国际化文本：未找到
      *
@@ -11853,6 +11865,5 @@ public class I18nHelper {
     public static String notFound() {
         return I18nResourceBundle.i18nString(NOT_FOUND);
     }
-
 
 }

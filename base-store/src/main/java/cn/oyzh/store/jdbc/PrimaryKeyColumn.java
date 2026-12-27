@@ -1,6 +1,5 @@
 package cn.oyzh.store.jdbc;
 
-
 /**
  * 主键字段
  *

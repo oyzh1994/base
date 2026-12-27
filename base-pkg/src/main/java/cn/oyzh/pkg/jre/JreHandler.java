@@ -61,7 +61,7 @@ public class JreHandler implements PreHandler, SingleHandler {
             src = packConfig.jrePath();
         }
         if (StringUtil.isBlank(src)) {
-            throw new Exception("jre为空！");
+            throw new Exception("jre must not be empty");
         }
 
         // 裁剪
@@ -76,7 +76,7 @@ public class JreHandler implements PreHandler, SingleHandler {
                 // tasks.add(() -> {
                 if (!filter.apply(file.getName())) {
                     FileUtil.del(file);
-                    JulLog.info("文件:{}被过滤.", file.getName());
+                    JulLog.info("Filtered file {}", file.getName());
                 }
                 // });
             }
@@ -87,13 +87,13 @@ public class JreHandler implements PreHandler, SingleHandler {
             // 设置为临时文件路径
             packConfig.addTempFile(dest.getPath());
         } else {// 不裁剪
-            JulLog.warn("jre裁剪未启用，已跳过");
+            JulLog.warn("JRE trimming is disabled; skipped");
         }
         this.executed = true;
     }
 
     @Override
     public String name() {
-        return "jre处理";
+        return "JRE handler";
     }
 }

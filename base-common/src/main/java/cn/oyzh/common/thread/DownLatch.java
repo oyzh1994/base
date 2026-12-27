@@ -1,5 +1,6 @@
 package cn.oyzh.common.thread;
 
+import cn.oyzh.common.log.JulLog;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
@@ -39,7 +40,7 @@ public class DownLatch extends CountDownLatch {
         try {
             return super.await(timeout, TimeUnit.MILLISECONDS);
         } catch (InterruptedException ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return false;
     }

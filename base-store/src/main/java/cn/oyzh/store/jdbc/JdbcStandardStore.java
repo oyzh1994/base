@@ -1,5 +1,6 @@
 package cn.oyzh.store.jdbc;
 
+import cn.oyzh.common.log.JulLog;
 import cn.oyzh.common.util.CollectionUtil;
 import cn.oyzh.store.jdbc.h2.H2StandardOperator;
 import cn.oyzh.store.jdbc.param.PageParam;
@@ -43,7 +44,7 @@ public abstract class JdbcStandardStore<M extends Serializable> extends JdbcStor
             this.operator.initTable();
             this.init();
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
             throw new RuntimeException(ex);
         }
     }
@@ -69,7 +70,7 @@ public abstract class JdbcStandardStore<M extends Serializable> extends JdbcStor
                 this.tableDefinition().handlePrimaryKeyValue(model);
                 return this.operator.insert(this.toRecord(model)) > 0;
             } catch (Exception ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
         return false;
@@ -92,7 +93,7 @@ public abstract class JdbcStandardStore<M extends Serializable> extends JdbcStor
                 Map<String, Object> record = this.toRecord(model);
                 return this.operator.update(record, primaryKey) > 0;
             } catch (Exception ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
         return false;
@@ -109,7 +110,7 @@ public abstract class JdbcStandardStore<M extends Serializable> extends JdbcStor
             try {
                 return this.operator.exist(primaryKey);
             } catch (SQLException ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
         return false;
@@ -125,7 +126,7 @@ public abstract class JdbcStandardStore<M extends Serializable> extends JdbcStor
         try {
             return this.operator.exist(params);
         } catch (SQLException ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return false;
     }
@@ -140,7 +141,7 @@ public abstract class JdbcStandardStore<M extends Serializable> extends JdbcStor
         try {
             return this.toModel(this.operator.selectOne(primaryKey));
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return null;
     }
@@ -155,7 +156,7 @@ public abstract class JdbcStandardStore<M extends Serializable> extends JdbcStor
         try {
             return this.toModel(this.operator.selectOne(selectParam));
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return null;
     }
@@ -170,7 +171,7 @@ public abstract class JdbcStandardStore<M extends Serializable> extends JdbcStor
         try {
             return this.toModel(this.operator.selectOne(queryParam));
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return null;
     }
@@ -213,7 +214,7 @@ public abstract class JdbcStandardStore<M extends Serializable> extends JdbcStor
                 return models;
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return new ArrayList<>();
     }
@@ -228,7 +229,7 @@ public abstract class JdbcStandardStore<M extends Serializable> extends JdbcStor
         try {
             return this.operator.selectCount(List.of(queryParam));
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return 0L;
     }
@@ -243,7 +244,7 @@ public abstract class JdbcStandardStore<M extends Serializable> extends JdbcStor
         try {
             return this.operator.selectCount(params);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return 0L;
     }
@@ -271,7 +272,7 @@ public abstract class JdbcStandardStore<M extends Serializable> extends JdbcStor
         try {
             return this.operator.selectCount(kw, columns, queryParams);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return 0L;
     }
@@ -295,7 +296,7 @@ public abstract class JdbcStandardStore<M extends Serializable> extends JdbcStor
                 return models;
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return Collections.emptyList();
     }
@@ -312,7 +313,7 @@ public abstract class JdbcStandardStore<M extends Serializable> extends JdbcStor
                 Object primaryKeyValue = this.tableDefinition().getPrimaryKeyValue(model);
                 return this.operator.delete(primaryKeyValue) > 0;
             } catch (Exception ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
         return false;
@@ -329,7 +330,7 @@ public abstract class JdbcStandardStore<M extends Serializable> extends JdbcStor
             try {
                 return this.operator.delete(primaryKey) > 0;
             } catch (Exception ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
         return false;
@@ -345,7 +346,7 @@ public abstract class JdbcStandardStore<M extends Serializable> extends JdbcStor
         try {
             return this.operator.delete(deleteParam) > 0;
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return false;
     }

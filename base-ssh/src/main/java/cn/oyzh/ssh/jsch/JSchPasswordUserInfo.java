@@ -6,6 +6,9 @@ import com.jcraft.jsch.UserInfo;
 
 /**
  * JSch password and keyboard-interactive authentication adapter.
+ *
+ * @author oyzh
+ * @since 2026-10-22
  */
 public class JSchPasswordUserInfo implements UserInfo, UIKeyboardInteractive {
 

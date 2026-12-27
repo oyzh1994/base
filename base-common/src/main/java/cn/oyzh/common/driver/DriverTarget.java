@@ -41,6 +41,11 @@ public class DriverTarget {
         return this.serverMin;
     }
 
+    /**
+     * 设置服务Min。
+     *
+     * @param serverMin 服务Min。
+     */
     public void setServerMin(String serverMin) {
         this.serverMin = serverMin;
     }
@@ -54,6 +59,11 @@ public class DriverTarget {
         return this.serverMaxExclusive;
     }
 
+    /**
+     * 设置服务MaxExclusive。
+     *
+     * @param serverMaxExclusive 服务MaxExclusive。
+     */
     public void setServerMaxExclusive(String serverMaxExclusive) {
         this.serverMaxExclusive = serverMaxExclusive;
     }
@@ -67,6 +77,11 @@ public class DriverTarget {
         return this.notes;
     }
 
+    /**
+     * 设置Notes。
+     *
+     * @param notes 参数 notes。
+     */
     public void setNotes(String notes) {
         this.notes = notes;
     }

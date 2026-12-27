@@ -2,7 +2,6 @@ package cn.oyzh.common.util;
 import cn.oyzh.common.util.ArrayUtil;
 import java.util.Locale;
 
-
 /**
  * hex工具类
  *

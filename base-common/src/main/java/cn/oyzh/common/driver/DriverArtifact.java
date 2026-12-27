@@ -4,6 +4,9 @@ import cn.oyzh.common.util.StringUtil;
 
 /**
  * 驱动清单中显式声明的附加 Maven 制品。
+ *
+ * @author oyzh
+ * @since 2026-12-08
  */
 public class DriverArtifact {
 

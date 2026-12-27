@@ -38,7 +38,7 @@ public class CompressHandler implements PostHandler {
         if (StringUtil.isNotBlank(compressConfig.getType())) {
             String compressName = compressConfig.getName();
             if (StringUtil.isBlank(compressName)) {
-                throw new Exception("compressName为空！");
+                throw new Exception("compressName must not be empty");
             }
             String dest = packConfig.getDest();
             File compressFile = switch (compressConfig.getType().toLowerCase(Locale.ROOT)) {
@@ -56,6 +56,6 @@ public class CompressHandler implements PostHandler {
 
     @Override
     public String name() {
-        return "压缩处理";
+        return "Compression handler";
     }
 }

@@ -74,7 +74,7 @@ public final class CsvFormat {
      */
     private static String delimiter(String fieldSeparator) {
         if (StringUtil.isEmpty(fieldSeparator)) {
-            throw new IllegalArgumentException("字段分割符号不能为空");
+            throw new IllegalArgumentException("Field separator must not be empty");
         }
         return fieldSeparator;
     }
@@ -90,7 +90,7 @@ public final class CsvFormat {
             return null;
         }
         if (txtIdentifier.length() != 1) {
-            throw new IllegalArgumentException("CSV 文本识别符号必须为空或单个字符");
+            throw new IllegalArgumentException("CSV text qualifier must be empty or a single character");
         }
         return txtIdentifier.charAt(0);
     }

@@ -251,7 +251,7 @@ private ProcessUtil() {
                 // 执行重启命令
                 builder.start();
             } else {
-                JulLog.warn("未找到程序路径，执行重启失败！");
+                JulLog.warn("Program path not found; restart failed");
             }
         } else if (OSUtil.isLinux()) {
             // 类路径
@@ -428,7 +428,7 @@ private ProcessUtil() {
                 // 执行重启命令
                 builder.start();
             } else {
-                JulLog.warn("未找到程序路径，执行重启失败！");
+                JulLog.warn("Program path not found; restart failed");
             }
         }
         // 退出当前进程
@@ -479,7 +479,7 @@ private ProcessUtil() {
                 }
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            JulLog.error("Exception caught", e);
         }
         return false;
     }
@@ -511,7 +511,7 @@ private ProcessUtil() {
                 return exitCode == 0;
             }
         } catch (IOException | InterruptedException e) {
-            e.printStackTrace();
+            JulLog.error("Exception caught", e);
         }
         return false;
     }
@@ -543,7 +543,7 @@ private ProcessUtil() {
                 return exitCode == 0;
             }
         } catch (IOException | InterruptedException e) {
-            e.printStackTrace();
+            JulLog.error("Exception caught", e);
         }
         return false;
     }

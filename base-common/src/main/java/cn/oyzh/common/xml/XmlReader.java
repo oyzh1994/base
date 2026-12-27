@@ -1,5 +1,6 @@
 package cn.oyzh.common.xml;
 
+import cn.oyzh.common.log.JulLog;
 import javax.xml.stream.XMLEventReader;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLStreamException;
@@ -55,7 +56,7 @@ public class XmlReader implements AutoCloseable {
             try {
                 this.reader.close();
             } catch (XMLStreamException ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
     }

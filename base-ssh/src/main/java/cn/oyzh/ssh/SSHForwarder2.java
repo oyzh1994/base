@@ -34,7 +34,7 @@ public class SSHForwarder2 implements AutoCloseable {
                     try {
                         session.stopLocalPortForwarding(entry.getKey());
                     } catch (IOException ex) {
-                        ex.printStackTrace();
+                        JulLog.error("Exception caught", ex);
                     }
                 }
                 // 删除远程端口转发
@@ -43,14 +43,14 @@ public class SSHForwarder2 implements AutoCloseable {
                     try {
                         session.stopRemotePortForwarding(entry.getValue());
                     } catch (IOException ex) {
-                        ex.printStackTrace();
+                        JulLog.error("Exception caught", ex);
                     }
                 }
             } catch (Exception ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
         this.sessions.clear();
-        JulLog.info("ssh端口转发已清理");
+        JulLog.info("SSH port forwarding cleaned up");
     }
 }

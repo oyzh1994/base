@@ -1,6 +1,5 @@
 package cn.oyzh.common.exception;
 
-
 /**
  * 无效参数异常
  *

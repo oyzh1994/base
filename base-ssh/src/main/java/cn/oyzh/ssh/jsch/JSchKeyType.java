@@ -1,5 +1,11 @@
 package cn.oyzh.ssh.jsch;
 
+/**
+ * JSchKeyType 类。
+ *
+ * @author oyzh
+ * @since 2026-10-22
+ */
 public final class JSchKeyType {
 
     public static final String SSH_RSA = "ssh-rsa";

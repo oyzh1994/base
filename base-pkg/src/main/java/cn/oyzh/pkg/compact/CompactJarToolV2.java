@@ -12,6 +12,9 @@ import java.nio.file.Paths;
  * 并在最终 JAR 中嵌入 zstd-jni 的 Java 类和平台原生库。缓存仍按启动 JAR
  * 与 payload 的 SHA-256 隔离，调用方可通过
  * {@link CompressedJarLauncherV2#warmCache(Path)} 提前创建运行缓存。
+ *
+ * @author oyzh
+ * @since 2026-11-13
  */
 @Deprecated
 public final class CompactJarToolV2 {

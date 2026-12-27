@@ -1,6 +1,5 @@
 package cn.oyzh.pkg.jpackage;
 
-
 import cn.oyzh.common.util.BooleanUtil;
 import cn.oyzh.pkg.ConfigMargeAble;
 

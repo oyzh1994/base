@@ -1,6 +1,7 @@
 package cn.oyzh.store.file;
 
 import cn.oyzh.common.file.FileUtil;
+import cn.oyzh.common.log.JulLog;
 import cn.oyzh.common.util.IOUtil;
 import com.alibaba.fastjson2.JSONReader;
 
@@ -76,7 +77,7 @@ public class JsonTypeFileReader extends TypeFileReader<FileRecord> {
             }
             return record;
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return null;
     }
@@ -90,7 +91,7 @@ public class JsonTypeFileReader extends TypeFileReader<FileRecord> {
             this.columns.clear();
             this.columns = null;
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
     }
 }

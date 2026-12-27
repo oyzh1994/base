@@ -147,50 +147,110 @@ public class MongoProxyConfig implements Serializable {
         return null;
     }
 
+    /**
+     * 获取主机。
+     *
+     * @return 处理结果。
+     */
     public String getHost() {
         return host;
     }
 
+    /**
+     * 设置主机。
+     *
+     * @param host 主机。
+     */
     public void setHost(String host) {
         this.host = host;
     }
 
+    /**
+     * 获取端口。
+     *
+     * @return 处理结果。
+     */
     public int getPort() {
         return port;
     }
 
+    /**
+     * 设置端口。
+     *
+     * @param port 端口。
+     */
     public void setPort(int port) {
         this.port = port;
     }
 
+    /**
+     * 获取Protocol。
+     *
+     * @return 处理结果。
+     */
     public String getProtocol() {
         return protocol;
     }
 
+    /**
+     * 设置Protocol。
+     *
+     * @param protocol 参数 protocol。
+     */
     public void setProtocol(String protocol) {
         this.protocol = protocol;
     }
 
+    /**
+     * 获取Auth类型。
+     *
+     * @return 处理结果。
+     */
     public String getAuthType() {
         return authType;
     }
 
+    /**
+     * 设置Auth类型。
+     *
+     * @param authType auth类型。
+     */
     public void setAuthType(String authType) {
         this.authType = authType;
     }
 
+    /**
+     * 获取用户。
+     *
+     * @return 处理结果。
+     */
     public String getUser() {
         return user;
     }
 
+    /**
+     * 设置用户。
+     *
+     * @param user 用户。
+     */
     public void setUser(String user) {
         this.user = user;
     }
 
+    /**
+     * 获取密码。
+     *
+     * @return 处理结果。
+     */
     public String getPassword() {
         return password;
     }
 
+    /**
+     * 设置密码。
+     *
+     * @param password 密码。
+     */
     public void setPassword(String password) {
         this.password = password;
     }

@@ -3,6 +3,7 @@ package cn.oyzh.common.util;
 import cn.oyzh.common.compress.CompressUtil;
 import cn.oyzh.common.file.FileNameUtil;
 import cn.oyzh.common.file.FileUtil;
+import cn.oyzh.common.log.JulLog;
 import cn.oyzh.common.system.Env;
 
 import java.io.File;
@@ -68,7 +69,7 @@ public class JarUtil {
                 }
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return path;
     }
@@ -160,7 +161,6 @@ public class JarUtil {
         }
         return CompressUtil.unzip(src, destDir);
     }
-
 
     /**
      * 判断文件是否jar

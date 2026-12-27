@@ -12,7 +12,6 @@ import java.util.regex.Pattern;
  */
 public class PatternTest {
 
-
     /**
      * 执行test1处理
      */

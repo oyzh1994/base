@@ -1,6 +1,5 @@
 package cn.oyzh.common.exception;
 
-
 import cn.oyzh.common.util.ArrayUtil;
 
 /**

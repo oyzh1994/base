@@ -1,6 +1,5 @@
 package cn.oyzh.common.function;
 
-
 import java.util.function.Consumer;
 
 /**

@@ -1,5 +1,6 @@
 package cn.oyzh.common.thread;
 
+import cn.oyzh.common.log.JulLog;
 import java.util.function.Consumer;
 
 /**
@@ -91,7 +92,7 @@ public class Task implements Runnable {
             try {
                 this.onFinish();
             } catch (Exception ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
     }

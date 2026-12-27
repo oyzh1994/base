@@ -35,7 +35,7 @@ public class PackConfigHandler implements PreHandler {
 
     @Override
     public String name() {
-        return "打包信息处理";
+        return "Package config handler";
     }
 
     @Override
@@ -43,10 +43,10 @@ public class PackConfigHandler implements PreHandler {
         if (StringUtil.equals(packConfig.getJdkPath(), "$SYSTEM")) {
             String javaHome = System.getenv("JAVA_HOME");
             if (StringUtil.isBlank(javaHome)) {
-                JulLog.warn("从环境变量获取JAVA_HOME失败，改用系统属性获取");
+                JulLog.warn("Failed to read JAVA_HOME from the environment; falling back to system property");
                 javaHome = System.getProperty("java.home");
                 if (StringUtil.isBlank(javaHome)) {
-                    JulLog.warn("从系统属性获取获取java.home失败");
+                    JulLog.warn("Failed to read java.home from system properties");
                 }
             }
             packConfig.setJdkPath(javaHome);

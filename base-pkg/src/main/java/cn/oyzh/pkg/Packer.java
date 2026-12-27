@@ -197,7 +197,7 @@ public class Packer {
     public void registerHandler(Handler handler) {
         if (handler != null) {
             if (this.handlers.parallelStream().anyMatch(h -> h.unique() && (h == handler || StringUtil.equals(h.name(), handler.name())))) {
-                throw new RuntimeException("处理器:" + handler.name() + "已存在");
+                throw new RuntimeException("Handler: " + handler.name() + " already exists");
             }
             this.handlers.add(handler);
             this.handlers.sort((o1, o2) -> Integer.compare(o2.order(), o1.order()));
@@ -336,10 +336,10 @@ public class Packer {
      */
     private void doHandle(Handler handler, PackConfig packConfig) throws Exception {
         long start = System.currentTimeMillis();
-        JulLog.info("开始执行任务-{}", handler.name());
+        JulLog.info("Starting task: {}", handler.name());
         handler.handle(packConfig);
         long end = System.currentTimeMillis();
-        JulLog.info("任务执行结束-{}, 耗时:{}毫秒", handler.name(), (end - start));
+        JulLog.info("Task finished: {}, elapsed: {} ms", handler.name(), (end - start));
     }
 
     /**

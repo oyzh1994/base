@@ -55,7 +55,7 @@ public class JsonTest2 {
                    },
                    {
                     "d1":1
-                   }  
+                   }
                 ]
                 }
                 """;

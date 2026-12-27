@@ -44,6 +44,6 @@ public class StartHandler implements PreHandler {
 
     @Override
     public String name() {
-        return "起始处理";
+        return "Startup handler";
     }
 }

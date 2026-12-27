@@ -1,5 +1,6 @@
 package cn.oyzh.i18n;
 
+import cn.oyzh.common.log.JulLog;
 import cn.oyzh.common.util.StringUtil;
 
 import java.util.Collections;
@@ -61,7 +62,7 @@ public class I18nResourceBundle extends ResourceBundle {
                 return resource.getObject(key);
             }
         } catch (MissingResourceException ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return null;
     }
@@ -138,7 +139,7 @@ public class I18nResourceBundle extends ResourceBundle {
         try {
             return INSTANCE.getString(key);
         } catch (MissingResourceException ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return "";
     }
@@ -198,7 +199,7 @@ public class I18nResourceBundle extends ResourceBundle {
             }
             return builder.toString();
         } catch (MissingResourceException ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return "";
     }
@@ -232,7 +233,7 @@ public class I18nResourceBundle extends ResourceBundle {
         try {
             return INSTANCE.getObject(key);
         } catch (MissingResourceException ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return null;
     }

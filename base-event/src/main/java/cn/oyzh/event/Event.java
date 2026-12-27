@@ -1,6 +1,5 @@
 package cn.oyzh.event;
 
-
 /**
  * 事件
  *

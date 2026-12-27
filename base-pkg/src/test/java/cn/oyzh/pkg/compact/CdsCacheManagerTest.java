@@ -22,6 +22,12 @@ import static org.junit.Assert.assertTrue;
 import static org.junit.Assume.assumeFalse;
 import static org.junit.Assume.assumeTrue;
 
+/**
+ * CdsCacheManagerTest 测试类。
+ *
+ * @author oyzh
+ * @since 2026-12-02
+ */
 public class CdsCacheManagerTest {
 
     private static final String SIGNATURE =

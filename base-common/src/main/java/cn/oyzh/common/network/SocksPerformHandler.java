@@ -277,7 +277,6 @@ public class SocksPerformHandler {
         return readFully(sock, buffer, buffer.capacity());
     }
 
-
     /**
      * 完整地将数据写入连接通道
      *

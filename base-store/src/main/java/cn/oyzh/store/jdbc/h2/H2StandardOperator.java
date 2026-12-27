@@ -1,6 +1,5 @@
 package cn.oyzh.store.jdbc.h2;
 
-
 import cn.oyzh.common.log.JulLog;
 import cn.oyzh.common.util.CollectionUtil;
 import cn.oyzh.store.jdbc.ColumnDefinition;
@@ -131,7 +130,7 @@ public class H2StandardOperator extends JdbcStandardOperator {
                 }
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
             connection.rollback();
         } finally {
             connection.setAutoCommit(true);

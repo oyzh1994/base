@@ -372,7 +372,6 @@ public class FileNameUtil {
         return StringUtil.equalsIgnoreCase(fileType, "wbmp");
     }
 
-
     /**
      * 是否wps类型
      *
@@ -382,7 +381,6 @@ public class FileNameUtil {
     public static boolean isWpsType(String fileType) {
         return StringUtil.equalsIgnoreCase(fileType, "wps");
     }
-
 
     /**
      * 是否rpm类型
@@ -1004,7 +1002,6 @@ public class FileNameUtil {
         return "mkv".equalsIgnoreCase(fileType);
     }
 
-
     /**
      * 是否dot类型
      *
@@ -1094,7 +1091,6 @@ public class FileNameUtil {
     public static boolean isJsoncType(String fileType) {
         return "jsonc".equalsIgnoreCase(fileType);
     }
-
 
     /**
      * 是否jsonl类型

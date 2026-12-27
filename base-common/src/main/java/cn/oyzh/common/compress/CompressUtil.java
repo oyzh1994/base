@@ -74,7 +74,7 @@ public class CompressUtil {
         // 验证源文件是否存在
         for (File file : sourceFiles) {
             if (!file.exists()) {
-                throw new FileNotFoundException("源路径不存在: " + file.getPath());
+                throw new FileNotFoundException("Source path does not exist: " + file.getPath());
             }
         }
         // 根据压缩类型处理输出流
@@ -103,7 +103,7 @@ public class CompressUtil {
                     }
                     break;
                 default:
-                    throw new ArchiveException("不支持的压缩类型: " + compressType);
+                    throw new ArchiveException("Unsupported compression type: " + compressType);
             }
         }
     }

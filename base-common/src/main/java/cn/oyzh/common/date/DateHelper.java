@@ -1,5 +1,6 @@
 package cn.oyzh.common.date;
 
+import cn.oyzh.common.log.JulLog;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.Instant;
@@ -77,7 +78,7 @@ public class DateHelper {
         try {
             return DATE_TIME_FORMAT.parse(date);
         } catch (ParseException e) {
-            e.printStackTrace();
+            JulLog.error("Exception caught", e);
         }
         return null;
     }

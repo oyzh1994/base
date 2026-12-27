@@ -14,6 +14,9 @@ import static org.junit.Assert.assertTrue;
  * <p>
  * 数据库 JSON 字段可能存有历史遗留的非 JSON 文本，格式化时必须静默回退原文，
  * 不能在控制台打印解析异常堆栈。
+ *
+ * @author oyzh
+ * @since 2026-12-19
  */
 public class JsonPrettyFallbackTest {
 

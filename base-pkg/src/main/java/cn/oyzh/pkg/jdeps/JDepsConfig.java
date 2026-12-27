@@ -1,6 +1,5 @@
 package cn.oyzh.pkg.jdeps;
 
-
 import cn.oyzh.common.util.BooleanUtil;
 import cn.oyzh.pkg.ConfigMargeAble;
 

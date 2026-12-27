@@ -67,7 +67,7 @@ public class JarHandler implements PreHandler {
 
     @Override
     public String name() {
-        return "jar处理器";
+        return "JAR handler";
     }
 
     /**
@@ -86,7 +86,7 @@ public class JarHandler implements PreHandler {
             return;
         }
         if (!jarConfig.isEnable()) {
-            JulLog.warn("jar裁剪未启用，已跳过");
+            JulLog.warn("JAR trimming is disabled; skipped");
             return;
         }
         this.config = packConfig;
@@ -98,7 +98,7 @@ public class JarHandler implements PreHandler {
         }
         String jdkPath = packConfig.getJdkPath();
         if (StringUtil.isBlank(jdkPath)) {
-            throw new Exception("jdkPath为空！");
+            throw new Exception("jdkPath must not be empty");
         }
         // 过滤器
         this.filter = new RegFilter(jarConfig.getExcludes());
@@ -180,7 +180,7 @@ public class JarHandler implements PreHandler {
                 JulLog.warn("compactMainJar fail!");
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
             JulLog.error("compactMainJar error", ex);
         }
     }
@@ -207,7 +207,7 @@ public class JarHandler implements PreHandler {
         PkgUtil.minimize(mainTinyJar, filteredJar.toString(),
                 (src, name) -> this.filteredTinyJarFilter(src, name, classesDir));
         this.config.addTempFile(filteredJar.toString());
-        JulLog.info("紧凑压缩应用jar已过滤: {}", filteredJar);
+        JulLog.info("Filtered compact app JAR: {}", filteredJar);
         return filteredJar;
     }
 
@@ -224,7 +224,7 @@ public class JarHandler implements PreHandler {
             return true;
         }
         if (!Files.isRegularFile(classesDir.resolve(name))) {
-            JulLog.info("紧凑压缩应用文件:{}已从jar目录清理.", name);
+            JulLog.info("Removed compact app file {} from JAR directory", name);
             return false;
         }
         return this.jarFilter(src, name);
@@ -395,12 +395,12 @@ public class JarHandler implements PreHandler {
             // jfx优化
             if (jarConfig.isJavafxOptimize() && src.endsWith(".jar") && StringUtil.containsAny(src, "javafx-media-", "javafx-graphics-", "javafx-web-") && NativeLibUtil.isNativeLibName(name)) {
                 this.handleJfxLib(src, name);
-                JulLog.info("javafx模块，文件:{}被过滤.", name);
+                JulLog.info("Filtered JavaFX module file {}", name);
                 return false;
             }
             // 二进制库优化
             if (jarConfig.isBinlibOptimize() && !this.handleBinLib(src, name)) {
-                JulLog.info("二进制库:{}非当前平台，被过滤.", name);
+                JulLog.info("Filtered native library {} for another platform", name);
                 return false;
             }
             //            // 可执行程序优化
@@ -413,7 +413,7 @@ public class JarHandler implements PreHandler {
         // 其他文件
         boolean accept = this.filter.apply(name);
         if (!accept) {
-            JulLog.info("文件:{}被过滤.", name);
+            JulLog.info("Filtered file {}", name);
         }
         return accept;
     }
@@ -434,7 +434,7 @@ public class JarHandler implements PreHandler {
         // 文件已被清理
         Path path = Path.of(jarUnDir, name);
         if (!Files.isRegularFile(path)) {
-            JulLog.info("文件:{}已从jar目录清理.", name);
+            JulLog.info("Removed file {} from JAR directory", name);
             return false;
         }
         // 类库在mergeLibs中合并处理后的版本
@@ -465,7 +465,7 @@ public class JarHandler implements PreHandler {
                         && XmlValidator.isEffectivelyEmpty(file.toPath())
                 ) {
                     FileUtil.del(file);
-                    JulLog.warn("xml:{}内容为空, 已删除.", file.getName());
+                    JulLog.warn("Deleted empty XML file {}", file.getName());
                     continue;
                 }
                 // 非jar，跳过
@@ -474,19 +474,19 @@ public class JarHandler implements PreHandler {
                 }
                 // 符合跳过jar，忽略文件
                 if (!this.skipFilter.apply(file.getName())) {
-                    JulLog.warn("类库:{}被跳过, 已忽略.", file.getName());
+                    JulLog.warn("Skipped library {}", file.getName());
                     continue;
                 }
                 // 符合排除jar，删除文件
                 if (!this.filter.apply(file.getName())) {
                     FileUtil.del(file);
-                    JulLog.warn("类库:{}被排除, 已删除.", file.getName());
+                    JulLog.warn("Excluded and deleted library {}", file.getName());
                     continue;
                 }
                 // 内容为空
                 if (removeEmpty && !JarUtil.hasClass(file.getPath())) {
                     FileUtil.del(file);
-                    JulLog.warn("类库:{}内容为空, 已删除.", file.getName());
+                    JulLog.warn("Deleted empty library {}", file.getName());
                     continue;
                 }
                 // 添加到任务
@@ -497,12 +497,12 @@ public class JarHandler implements PreHandler {
                         // 裁剪类库
                         PkgUtil.minimize(file.getPath(), file.getPath(), this::jarFilter);
                     } catch (Exception ex) {
-                        ex.printStackTrace();
+                        JulLog.error("Exception caught", ex);
                         errRef.set(ex);
                     }
                 });
             } catch (Exception ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
                 throw new RuntimeException(ex);
             }
         }
@@ -531,7 +531,7 @@ public class JarHandler implements PreHandler {
         for (String line : oldLines) {
             String dependency = this.classpathDependency(line);
             if (dependency != null && !Files.isRegularFile(Path.of(jarUnDir, dependency))) {
-                JulLog.warn("类库索引:{}已失效, 已删除.", dependency);
+                JulLog.warn("Deleted stale library index {}", dependency);
                 changed = true;
                 continue;
             }
@@ -539,7 +539,7 @@ public class JarHandler implements PreHandler {
         }
         if (changed) {
             Files.write(indexPath, newLines, StandardCharsets.UTF_8);
-            JulLog.info("类库索引已同步: {}", indexPath);
+            JulLog.info("Synchronized library index: {}", indexPath);
         }
     }
 

@@ -29,6 +29,12 @@ import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assume.assumeTrue;
 
+/**
+ * CacheRetentionManagerTest 测试类。
+ *
+ * @author oyzh
+ * @since 2026-11-13
+ */
 public class CacheRetentionManagerTest {
 
     private static final String APPLICATION = "cn.oyzh.example.Main";

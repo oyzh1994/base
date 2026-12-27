@@ -4,7 +4,6 @@ import cn.oyzh.i18n.I18nLocales;
 
 import java.util.Locale;
 
-
 /**
  * 翻译工具
  *

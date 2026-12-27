@@ -35,7 +35,7 @@ public abstract class JdbcStore<M extends Serializable> {
         try {
             return (M) ClassUtil.newInstance(modelClass);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
             JulLog.error("newModel fail, class:{}", modelClass);
         }
         return null;

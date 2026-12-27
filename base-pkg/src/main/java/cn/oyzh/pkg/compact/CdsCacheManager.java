@@ -16,6 +16,7 @@ import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.nio.file.attribute.PosixFileAttributeView;
 import java.nio.file.attribute.PosixFilePermission;
+import java.security.CodeSource;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
@@ -41,6 +42,9 @@ import java.util.Set;
  *     {@code -Xshare:auto}，归档不可用时 JVM 静默回退，不影响启动。</li>
  * </ol>
  * 归档与 JDK 版本、classpath、关键 JVM 参数强相关，任何变化都会通过签名机制触发重新训练。
+ *
+ * @author oyzh
+ * @since 2026-12-02
  */
 final class CdsCacheManager {
 
@@ -356,8 +360,8 @@ final class CdsCacheManager {
             return arguments;
         }
         for (String argument : ignored) {
-            notifyConsole("已忽略调用方传入的 " + argument
-                    + "，开启 compact.jar.cds 后共享参数由启动器托管");
+            notifyConsole("Ignored caller-supplied " + argument
+                    + "; shared arguments are managed by the launcher when compact.jar.cds is enabled");
         }
         List<String> result = new ArrayList<>(arguments);
         result.removeIf(CdsCacheManager::isXShareArgument);
@@ -719,7 +723,7 @@ final class CdsCacheManager {
      * @throws URISyntaxException 异常
      */
     private static String helperClassPath() throws URISyntaxException {
-        var source = CdsAssemblyMain.class.getProtectionDomain().getCodeSource();
+        CodeSource source = CdsAssemblyMain.class.getProtectionDomain().getCodeSource();
         if (source != null) {
             return Path.of(source.getLocation().toURI()).toString();
         }

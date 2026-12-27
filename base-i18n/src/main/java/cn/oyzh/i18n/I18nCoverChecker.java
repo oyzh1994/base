@@ -107,5 +107,4 @@ public class I18nCoverChecker {
         JulLog.info("i18n check finish");
     }
 
-
 }

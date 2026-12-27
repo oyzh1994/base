@@ -6,6 +6,12 @@ import java.util.Enumeration;
 import java.util.zip.CRC32;
 import java.util.zip.Deflater;
 
+/**
+ * JarRecompressor 测试类。
+ *
+ * @author oyzh
+ * @since 2026-10-11
+ */
 public class JarRecompressor {
 
     /**

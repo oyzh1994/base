@@ -24,6 +24,12 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+/**
+ * JarHandlerTest 测试类。
+ *
+ * @author oyzh
+ * @since 2026-12-03
+ */
 public class JarHandlerTest {
 
     @Rule

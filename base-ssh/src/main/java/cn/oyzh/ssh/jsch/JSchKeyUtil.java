@@ -11,6 +11,12 @@ import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.List;
 
+/**
+ * JSchKeyUtil 类。
+ *
+ * @author oyzh
+ * @since 2026-10-22
+ */
 public final class JSchKeyUtil {
 
     private static final JSch JSCH = new JSch();

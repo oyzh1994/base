@@ -1,5 +1,6 @@
 package cn.oyzh.common.system;
 
+import cn.oyzh.common.log.JulLog;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -80,7 +81,7 @@ public final class ImeEnv {
             }
         } catch (Throwable throwable) {
             if (debug()) {
-                throwable.printStackTrace();
+                JulLog.error("Exception caught", throwable);
             }
         }
     }
@@ -118,7 +119,7 @@ public final class ImeEnv {
 
     private static void log(String message) {
         if (debug()) {
-            System.err.println("IME-ENV: " + message);
+            JulLog.debug("IME-ENV: {}", message);
         }
     }
 

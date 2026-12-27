@@ -1,5 +1,6 @@
 package cn.oyzh.store.file;
 
+import cn.oyzh.common.log.JulLog;
 import cn.oyzh.common.util.CollectionUtil;
 import cn.oyzh.common.xml.XmlHelper;
 
@@ -124,7 +125,7 @@ public class XmlTypeFileReader extends TypeFileReader<FileRecord> {
             this.columns.clear();
             this.columns = null;
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
     }
 }

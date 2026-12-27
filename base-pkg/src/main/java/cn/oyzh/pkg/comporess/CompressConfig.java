@@ -1,6 +1,5 @@
 package cn.oyzh.pkg.comporess;
 
-
 import cn.oyzh.pkg.ConfigMargeAble;
 
 /**

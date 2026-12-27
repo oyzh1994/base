@@ -10,6 +10,12 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+/**
+ * NumberUtilBigIntegerTest 测试类。
+ *
+ * @author oyzh
+ * @since 2026-11-18
+ */
 public class NumberUtilBigIntegerTest {
 
     private static final String LARGE_INTEGER = "9999999999999999999999999999";

@@ -1,6 +1,7 @@
 package cn.oyzh.i18n.test;
 
 import cn.oyzh.common.file.FileUtil;
+import cn.oyzh.common.log.JulLog;
 import cn.oyzh.common.thread.ThreadUtil;
 import cn.oyzh.i18n.I18nGenerator;
 import cn.oyzh.i18n.I18nLocales;
@@ -119,7 +120,7 @@ public class I18nGeneratorTest {
                 }
             }
         } catch (IOException ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
     }
 }

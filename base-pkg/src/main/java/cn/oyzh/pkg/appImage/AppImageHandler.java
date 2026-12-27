@@ -39,7 +39,7 @@ public class AppImageHandler implements PostHandler {
 
     @Override
     public String name() {
-        return "AppImage处理";
+        return "AppImage handler";
     }
 
     @Override

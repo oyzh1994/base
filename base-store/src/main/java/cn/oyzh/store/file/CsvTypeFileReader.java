@@ -1,6 +1,7 @@
 package cn.oyzh.store.file;
 
 import cn.oyzh.common.file.SkipAbleFileReader;
+import cn.oyzh.common.log.JulLog;
 import cn.oyzh.common.util.IOUtil;
 import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
@@ -156,7 +157,7 @@ public class CsvTypeFileReader extends TypeFileReader<FileRecord> {
             this.columns.clear();
             this.columns = null;
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
     }
 }

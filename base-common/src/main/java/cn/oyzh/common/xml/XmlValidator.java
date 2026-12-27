@@ -10,6 +10,12 @@ import java.io.File;
 import java.nio.file.Path;
 import java.util.concurrent.atomic.AtomicInteger;
 
+/**
+ * XmlValidator 类。
+ *
+ * @author oyzh
+ * @since 2026-12-03
+ */
 public class XmlValidator {
 
     /**

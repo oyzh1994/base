@@ -1,6 +1,6 @@
 package cn.oyzh.store.jdbc;
 
-
+import cn.oyzh.common.log.JulLog;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.PreparedStatement;
@@ -53,7 +53,7 @@ public class JdbcConn implements AutoCloseable {
                 this.status.set(2);
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            JulLog.error("Exception caught", e);
         }
         return this.status.get() == 0;
     }
@@ -78,7 +78,7 @@ public class JdbcConn implements AutoCloseable {
                 this.status.set(0);
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
     }
 

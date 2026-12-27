@@ -62,7 +62,7 @@ public class EndHandler implements PostHandler {
             try {
                 FileUtil.del(tempFile);
             } catch (Exception ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
                 JulLog.error("delete temp file:{} error", tempFile, ex);
             }
         }
@@ -70,14 +70,14 @@ public class EndHandler implements PostHandler {
         long endTime = System.currentTimeMillis();
         long cost = endTime - startTime;
         if (packConfig.getCompressFile() != null) {
-            JulLog.info("打包执行结束, 总耗时:{}毫秒, 最终文件:{} 大小:{}Mb", cost, packConfig.outPath(), packConfig.getCompressFile().length() / 1024.0 / 1024);
+            JulLog.info("Packaging finished, elapsed: {} ms, artifact: {}, size: {} MB", cost, packConfig.outPath(), packConfig.getCompressFile().length() / 1024.0 / 1024);
         } else {
-            JulLog.info("打包执行结束, 总耗时:{}毫秒, 最终文件目录:{}", cost, packConfig.outPath());
+            JulLog.info("Packaging finished, elapsed: {} ms, output directory: {}", cost, packConfig.outPath());
         }
     }
 
     @Override
     public String name() {
-        return "最终处理";
+        return "Finalization handler";
     }
 }

@@ -1,6 +1,5 @@
 package cn.oyzh.common.function;
 
-
 /**
  * 弱引用Runnable
  *

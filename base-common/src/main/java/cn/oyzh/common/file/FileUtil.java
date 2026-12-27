@@ -2,6 +2,7 @@ package cn.oyzh.common.file;
 
 import cn.oyzh.common.exception.InvalidParamException;
 import cn.oyzh.common.function.ExceptionConsumer;
+import cn.oyzh.common.log.JulLog;
 import cn.oyzh.common.system.OSUtil;
 import cn.oyzh.common.system.RuntimeUtil;
 import cn.oyzh.common.util.StringUtil;
@@ -78,7 +79,7 @@ public class FileUtil {
                 }
                 return file;
             } catch (Exception ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
         return null;
@@ -142,7 +143,7 @@ public class FileUtil {
                 return file;
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return null;
     }
@@ -209,7 +210,7 @@ public class FileUtil {
             fos.write(data);
             fos.close();
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
     }
 
@@ -301,7 +302,7 @@ public class FileUtil {
                 }
                 success = !FileUtil.exists(file);
             } catch (Exception ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
         return success;
@@ -485,7 +486,7 @@ public class FileUtil {
         try {
             return readString(url.openStream(), charset);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return null;
     }
@@ -502,7 +503,7 @@ public class FileUtil {
             try {
                 return readString(new FileInputStream(file), charset);
             } catch (Exception ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
         return null;
@@ -595,7 +596,7 @@ public class FileUtil {
         try {
             return new FileInputStream(file);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return null;
     }
@@ -616,7 +617,7 @@ public class FileUtil {
                 }
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
     }
 
@@ -1176,7 +1177,7 @@ public class FileUtil {
             // 处理目录复制
             copyDirectory(source, target);
         } else {
-            throw new IOException("不支持的文件类型: " + source.getAbsolutePath());
+            throw new IOException("Unsupported file type: " + source.getAbsolutePath());
         }
     }
 
@@ -1233,7 +1234,7 @@ public class FileUtil {
         // 获取源目录下的所有文件和子目录
         File[] files = sourceDir.listFiles();
         if (files == null) {
-            throw new IOException("无法读取目录内容: " + sourceDir.getAbsolutePath());
+            throw new IOException("Failed to read directory contents: " + sourceDir.getAbsolutePath());
         }
 
         // 递归复制每个子文件/子目录

@@ -1,6 +1,5 @@
 package cn.oyzh.common.util;
 
-
 import cn.oyzh.common.log.JulLog;
 
 import java.util.Map;

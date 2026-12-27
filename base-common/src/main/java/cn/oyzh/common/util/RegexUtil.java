@@ -121,7 +121,7 @@ public class RegexUtil {
             boolean useRegex) {
         if (StringUtil.isEmpty(searchText)) {
             // 空搜索文本时，可以返回一个永远不会匹配的 Pattern 或直接抛出异常
-            throw new IllegalArgumentException("搜索文本不能为空");
+            throw new IllegalArgumentException("Search text must not be empty");
         }
 
         int flags = 0;

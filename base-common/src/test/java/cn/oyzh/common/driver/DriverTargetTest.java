@@ -5,6 +5,9 @@ import org.junit.Test;
 
 /**
  * 驱动版本的服务端范围声明测试。
+ *
+ * @author oyzh
+ * @since 2026-12-08
  */
 public class DriverTargetTest {
 

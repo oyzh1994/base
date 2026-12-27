@@ -255,7 +255,7 @@ public class WinArmHandler {
          */
         String mvnExe = MvnUtil.mvnExec();
         if (StringUtil.isBlank(mvnExe)) {
-            throw new RuntimeException("maven程序未找到!");
+            throw new RuntimeException("Maven executable not found");
         }
         List<String> list = new ArrayList<>();
         list.add(mvnExe);

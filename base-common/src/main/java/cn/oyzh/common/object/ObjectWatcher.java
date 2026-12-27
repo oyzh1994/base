@@ -1,5 +1,6 @@
 package cn.oyzh.common.object;
 
+import cn.oyzh.common.log.JulLog;
 import cn.oyzh.common.util.StringUtil;
 
 import java.lang.ref.WeakReference;
@@ -49,7 +50,7 @@ public class ObjectWatcher {
      */
     protected boolean doClear() {
         if (this.isEmpty()) {
-            System.out.println(this.name + " is null ---------");
+            JulLog.trace("{} is null ---------", this.name);
             this.reference.clear();
             return true;
         }

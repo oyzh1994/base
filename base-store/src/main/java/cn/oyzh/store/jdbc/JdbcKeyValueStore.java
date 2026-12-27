@@ -1,5 +1,6 @@
 package cn.oyzh.store.jdbc;
 
+import cn.oyzh.common.log.JulLog;
 import cn.oyzh.store.jdbc.h2.H2KeyValueOperator;
 import cn.oyzh.store.jdbc.sqlite.SqliteKeyValueOperator;
 
@@ -33,7 +34,7 @@ public abstract class JdbcKeyValueStore<M extends Serializable> extends JdbcStor
             this.operator.initTable();
             this.init();
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
             throw new RuntimeException(ex);
         }
     }
@@ -58,7 +59,7 @@ public abstract class JdbcKeyValueStore<M extends Serializable> extends JdbcStor
                 Map<String, Object> record = this.toRecord(model);
                 return this.operator.update(record);
             } catch (Exception ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
         return false;
@@ -73,7 +74,7 @@ public abstract class JdbcKeyValueStore<M extends Serializable> extends JdbcStor
         try {
             return this.toModel(this.operator.select());
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return null;
     }
@@ -87,7 +88,7 @@ public abstract class JdbcKeyValueStore<M extends Serializable> extends JdbcStor
         try {
             return this.operator.clear();
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return false;
     }

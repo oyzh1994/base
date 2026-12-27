@@ -64,6 +64,6 @@ public class CompressNameHandler implements PostHandler {
 
     @Override
     public String name() {
-        return "压缩文件名处理";
+        return "Archive name handler";
     }
 }

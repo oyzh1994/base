@@ -104,7 +104,7 @@ public class SystemUtil {
             long currentLoaded = classLoadingMXBean.getLoadedClassCount();
             long totalLoaded = classLoadingMXBean.getTotalLoadedClassCount();
             long unloaded = classLoadingMXBean.getUnloadedClassCount();
-            JulLog.info("gc之前预估使用内存:{}Mb, 总加载/已加载/已卸载类:{}/{}/{}", m1, totalLoaded, currentLoaded, unloaded);
+            JulLog.info("Estimated memory usage before GC: {} MB, total/loaded/unloaded classes: {}/{}/{}", m1, totalLoaded, currentLoaded, unloaded);
             memoryMXBean.gc();
 
             // gc之后
@@ -117,9 +117,9 @@ public class SystemUtil {
             currentLoaded = classLoadingMXBean.getLoadedClassCount();
             totalLoaded = classLoadingMXBean.getTotalLoadedClassCount();
             unloaded = classLoadingMXBean.getUnloadedClassCount();
-            JulLog.info("gc之后预估使用内存:{}Mb, 总加载/已加载/已卸载类:{}/{}/{}", m1, totalLoaded, currentLoaded, unloaded);
+            JulLog.info("Estimated memory usage after GC: {} MB, total/loaded/unloaded classes: {}/{}/{}", m1, totalLoaded, currentLoaded, unloaded);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
     }
 
@@ -182,7 +182,7 @@ public class SystemUtil {
             try {
                 return new File(dir).getCanonicalPath();
             } catch (Exception ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
         return dir;
@@ -235,7 +235,7 @@ public class SystemUtil {
             }
             builder.start();
         } catch (IOException ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
     }
 

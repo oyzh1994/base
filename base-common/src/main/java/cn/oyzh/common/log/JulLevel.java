@@ -134,7 +134,6 @@ public enum JulLevel {
         return "UNKNOWN";
     }
 
-
     /**
      * 按名称解析JulLevel
      *

@@ -1,6 +1,5 @@
 package cn.oyzh.common.function;
 
-
 import java.lang.ref.WeakReference;
 
 /**
@@ -33,6 +32,5 @@ public class WeakFunction {
     public boolean hasReference() {
         return this.reference.get() != null;
     }
-
 
 }

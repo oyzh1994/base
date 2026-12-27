@@ -1,6 +1,5 @@
 package cn.oyzh.common.exception;
 
-
 /**
  * 属性未找到异常
  *

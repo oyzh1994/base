@@ -1,6 +1,5 @@
 package cn.oyzh.store.file;
 
-
 /**
  * 文件字段
  *

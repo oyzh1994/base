@@ -1,6 +1,6 @@
 package cn.oyzh.common.util;
 
-
+import cn.oyzh.common.log.JulLog;
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Constructor;
@@ -56,7 +56,7 @@ public class ClassUtil {
             } catch (NoSuchMethodException ignore) {
 
             } catch (Exception ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
         return null;
@@ -190,7 +190,7 @@ public class ClassUtil {
         try {
             return Class.forName(typeName);
         } catch (ClassNotFoundException ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return null;
     }

@@ -35,19 +35,19 @@ public class SSHTunnelingForwarder2 extends SSHForwarder2 {
                         SshdSocketAddress local = new SshdSocketAddress(tunneling.getLocalHost(), tunneling.getLocalPort());
                         SshdSocketAddress remote = new SshdSocketAddress(tunneling.getRemoteHost(), tunneling.getRemotePort());
                         SshdSocketAddress address = session.startLocalPortForwarding(local, remote);
-                        JulLog.info("本地端口转发成功 本地端口:{} 远程端口:{} tunneling:{}", address.getPort(), remotePort, tunneling);
+                        JulLog.info("Local port forwarding established, local port: {}, remote port: {}, tunneling: {}", address.getPort(), remotePort, tunneling);
                     } else if (tunneling.isRemoteType()) {
                         int localPort = tunneling.getLocalPort();
                         int remotePort = tunneling.getRemotePort();
                         SshdSocketAddress local = new SshdSocketAddress(tunneling.getLocalHost(), tunneling.getLocalPort());
                         SshdSocketAddress remote = new SshdSocketAddress(tunneling.getRemoteHost(), tunneling.getRemotePort());
                         session.startRemotePortForwarding(remote, local);
-                        JulLog.info("远程端口转发成功 本地端口:{} 远程端口:{} tunneling:{}", localPort, remotePort, tunneling);
+                        JulLog.info("Remote port forwarding established, local port: {}, remote port: {}, tunneling: {}", localPort, remotePort, tunneling);
                     } else if (tunneling.isDynamicType()) {
                         int localPort = tunneling.getLocalPort();
                         SshdSocketAddress local = new SshdSocketAddress(tunneling.getLocalHost(), tunneling.getLocalPort());
                         session.startDynamicPortForwarding(local);
-                        JulLog.info("动态端口转发成功 本地端口:{} tunneling:{}", localPort, tunneling);
+                        JulLog.info("Dynamic port forwarding established, local port: {}, tunneling: {}", localPort, tunneling);
                     }
                     this.sessions.add(session);
                 }

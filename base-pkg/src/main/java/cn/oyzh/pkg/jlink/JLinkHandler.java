@@ -59,12 +59,12 @@ public class JLinkHandler implements PreHandler, SingleHandler {
             return;
         }
         if (!jLinkConfig.isEnable()) {
-            JulLog.warn("jlink未启用，已跳过");
+            JulLog.warn("jlink is disabled; skipped");
             return;
         }
         String jdkPath = packConfig.getJdkPath();
         if (StringUtil.isBlank(jdkPath)) {
-            throw new Exception("jdkPath为空！");
+            throw new Exception("jdkPath must not be empty");
         }
         if (FileUtil.exists(jLinkConfig.getOutput())) {
             FileUtil.del(jLinkConfig.getOutput());
@@ -91,6 +91,6 @@ public class JLinkHandler implements PreHandler, SingleHandler {
 
     @Override
     public String name() {
-        return "jlink处理";
+        return "jlink handler";
     }
 }

@@ -1,6 +1,5 @@
 package cn.oyzh.store.jdbc.param;
 
-
 /**
  * orderBy参数
  *

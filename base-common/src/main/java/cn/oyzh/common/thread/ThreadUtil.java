@@ -1,5 +1,6 @@
 package cn.oyzh.common.thread;
 
+import cn.oyzh.common.log.JulLog;
 import cn.oyzh.common.system.RuntimeUtil;
 import cn.oyzh.common.util.CollectionUtil;
 
@@ -332,7 +333,6 @@ public class ThreadUtil {
         return null;
     }
 
-
     /**
      * 休眠
      *
@@ -342,7 +342,7 @@ public class ThreadUtil {
         try {
             Thread.sleep(millis);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            JulLog.error("Exception caught", e);
         }
     }
 
@@ -396,7 +396,7 @@ public class ThreadUtil {
             try {
                 thread.join();
             } catch (InterruptedException ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
     }

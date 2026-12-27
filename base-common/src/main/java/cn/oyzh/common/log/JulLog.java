@@ -1,6 +1,5 @@
 package cn.oyzh.common.log;
 
-
 import cn.oyzh.common.system.SystemUtil;
 import cn.oyzh.common.util.JarUtil;
 
@@ -35,7 +34,7 @@ public class JulLog {
             // 文件日志
             LOGGER.addHandler(new JulFileHandler(JulUtil.getLogFile()));
         } catch (Exception ex) {
-            ex.printStackTrace();
+            LOGGER.log(Level.SEVERE, "Failed to initialize logger", ex);
         }
     }
 

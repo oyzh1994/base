@@ -1,5 +1,6 @@
 package cn.oyzh.common.json;
 
+import cn.oyzh.common.log.JulLog;
 import cn.oyzh.common.util.StringUtil;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONArray;
@@ -138,7 +139,7 @@ public class JSONUtil {
         try {
             return JSON.toJSONString(obj);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return null;
     }
@@ -153,7 +154,7 @@ public class JSONUtil {
         try {
             return JSONObject.from(obj);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return null;
     }
@@ -169,7 +170,7 @@ public class JSONUtil {
             try {
                 return JSONValidator.from(json).validate();
             } catch (Exception ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
         return false;
@@ -226,7 +227,7 @@ public class JSONUtil {
             JSONObject object = JSONObject.parseObject(json);
             return object.toJavaObject(beanClass);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return null;
     }
@@ -244,7 +245,7 @@ public class JSONUtil {
             JSONObject object = JSONObject.parseObject(toJson(obj));
             return object.toJavaObject(beanClass);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return null;
     }
@@ -262,7 +263,7 @@ public class JSONUtil {
             JSONArray array = JSONArray.parseArray(json);
             return toList(array, beanClass);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return Collections.emptyList();
     }
@@ -280,7 +281,7 @@ public class JSONUtil {
             try {
                 return array.toJavaList(beanClass);
             } catch (Exception ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
         return Collections.emptyList();

@@ -159,6 +159,11 @@ public class DriverPackage implements DriverDefinition {
         return this.id;
     }
 
+    /**
+     * 设置标识。
+     *
+     * @param id 标识。
+     */
     public void setId(String id) {
         this.id = id;
     }
@@ -172,6 +177,11 @@ public class DriverPackage implements DriverDefinition {
         return this.name;
     }
 
+    /**
+     * 设置名称。
+     *
+     * @param name 名称。
+     */
     public void setName(String name) {
         this.name = name;
     }
@@ -188,6 +198,11 @@ public class DriverPackage implements DriverDefinition {
         return this.protocols;
     }
 
+    /**
+     * 设置Protocols。
+     *
+     * @param protocols 参数 protocols。
+     */
     public void setProtocols(List<String> protocols) {
         this.protocols = protocols == null ? new ArrayList<>() : new ArrayList<>(protocols);
     }
@@ -204,6 +219,11 @@ public class DriverPackage implements DriverDefinition {
         return this.tags;
     }
 
+    /**
+     * 设置标签列表。
+     *
+     * @param tags 标签列表。
+     */
     public void setTags(List<String> tags) {
         this.tags = tags == null ? new ArrayList<>() : new ArrayList<>(tags);
     }
@@ -238,6 +258,11 @@ public class DriverPackage implements DriverDefinition {
         return this.vendors;
     }
 
+    /**
+     * 设置Vendors。
+     *
+     * @param vendors 参数 vendors。
+     */
     public void setVendors(List<String> vendors) {
         this.vendors = vendors == null ? new ArrayList<>() : new ArrayList<>(vendors);
     }
@@ -254,6 +279,11 @@ public class DriverPackage implements DriverDefinition {
         return this.libraries;
     }
 
+    /**
+     * 设置Libraries。
+     *
+     * @param libraries 参数 libraries。
+     */
     public void setLibraries(List<String> libraries) {
         this.libraries = libraries == null ? new ArrayList<>() : new ArrayList<>(libraries);
     }
@@ -270,6 +300,11 @@ public class DriverPackage implements DriverDefinition {
         return this.versionLibraries;
     }
 
+    /**
+     * 设置版本Libraries。
+     *
+     * @param versionLibraries 版本Libraries。
+     */
     public void setVersionLibraries(Map<String, List<String>> versionLibraries) {
         this.versionLibraries = versionLibraries == null
                 ? new LinkedHashMap<>() : new LinkedHashMap<>(versionLibraries);
@@ -303,6 +338,11 @@ public class DriverPackage implements DriverDefinition {
         return this.version;
     }
 
+    /**
+     * 设置版本。
+     *
+     * @param version 版本。
+     */
     public void setVersion(String version) {
         this.version = version;
     }
@@ -319,6 +359,11 @@ public class DriverPackage implements DriverDefinition {
         return this.versions;
     }
 
+    /**
+     * 设置Versions。
+     *
+     * @param versions 参数 versions。
+     */
     public void setVersions(List<String> versions) {
         this.versions = versions == null ? new ArrayList<>() : new ArrayList<>(versions);
     }
@@ -335,6 +380,11 @@ public class DriverPackage implements DriverDefinition {
         return this.targets;
     }
 
+    /**
+     * 设置Targets。
+     *
+     * @param targets 参数 targets。
+     */
     public void setTargets(Map<String, DriverTarget> targets) {
         this.targets = targets == null ? new LinkedHashMap<>() : new LinkedHashMap<>(targets);
     }
@@ -409,6 +459,11 @@ public class DriverPackage implements DriverDefinition {
         return this.maven;
     }
 
+    /**
+     * 设置Maven。
+     *
+     * @param maven 参数 maven。
+     */
     public void setMaven(String maven) {
         this.maven = maven;
     }
@@ -418,6 +473,11 @@ public class DriverPackage implements DriverDefinition {
         return this.dependencyPom;
     }
 
+    /**
+     * 设置DependencyPom。
+     *
+     * @param dependencyPom 参数 dependencyPom。
+     */
     public void setDependencyPom(String dependencyPom) {
         this.dependencyPom = dependencyPom;
     }
@@ -427,6 +487,11 @@ public class DriverPackage implements DriverDefinition {
         return this.dependencyMode;
     }
 
+    /**
+     * 设置Dependency模式。
+     *
+     * @param dependencyMode dependency模式。
+     */
     public void setDependencyMode(String dependencyMode) {
         this.dependencyMode = dependencyMode;
     }
@@ -439,6 +504,11 @@ public class DriverPackage implements DriverDefinition {
         return this.artifacts;
     }
 
+    /**
+     * 设置Artifacts。
+     *
+     * @param artifacts 参数 artifacts。
+     */
     public void setArtifacts(List<DriverArtifact> artifacts) {
         this.artifacts = artifacts == null ? new ArrayList<>() : new ArrayList<>(artifacts);
     }
@@ -451,6 +521,11 @@ public class DriverPackage implements DriverDefinition {
         return this.exclusions;
     }
 
+    /**
+     * 设置Exclusions。
+     *
+     * @param exclusions 参数 exclusions。
+     */
     public void setExclusions(List<String> exclusions) {
         this.exclusions = exclusions == null ? new ArrayList<>() : new ArrayList<>(exclusions);
     }
@@ -464,6 +539,11 @@ public class DriverPackage implements DriverDefinition {
         return this.policy;
     }
 
+    /**
+     * 设置Policy。
+     *
+     * @param policy 参数 policy。
+     */
     public void setPolicy(String policy) {
         this.policy = policy;
     }
@@ -486,6 +566,11 @@ public class DriverPackage implements DriverDefinition {
         return this.strict;
     }
 
+    /**
+     * 设置Strict。
+     *
+     * @param strict 参数 strict。
+     */
     public void setStrict(boolean strict) {
         this.strict = strict;
     }
@@ -499,6 +584,11 @@ public class DriverPackage implements DriverDefinition {
         return this.anchorClass;
     }
 
+    /**
+     * 设置AnchorClass。
+     *
+     * @param anchorClass 参数 anchorClass。
+     */
     public void setAnchorClass(String anchorClass) {
         this.anchorClass = anchorClass;
     }
@@ -526,6 +616,11 @@ public class DriverPackage implements DriverDefinition {
         return this.jdkTarget;
     }
 
+    /**
+     * 设置Jdk目标。
+     *
+     * @param jdkTarget jdk目标。
+     */
     public void setJdkTarget(String jdkTarget) {
         this.jdkTarget = jdkTarget;
     }
@@ -539,6 +634,11 @@ public class DriverPackage implements DriverDefinition {
         return this.notes;
     }
 
+    /**
+     * 设置Notes。
+     *
+     * @param notes 参数 notes。
+     */
     public void setNotes(String notes) {
         this.notes = notes;
     }

@@ -161,7 +161,7 @@ public class CollectionUtil {
             return Collections.emptyList();
         }
         if (n <= 0) {
-            throw new IllegalArgumentException("子集合数量 n 必须为正整数");
+            throw new IllegalArgumentException("Sub-collection count n must be a positive integer");
         }
         if (n > originalList.size()) {
             n = originalList.size(); // 若 n 超过集合大小，调整为集合大小
@@ -194,7 +194,7 @@ public class CollectionUtil {
             return Collections.emptyList();
         }
         if (size <= 0) {
-            throw new IllegalArgumentException("子集合大小必须为正整数");
+            throw new IllegalArgumentException("Sub-collection size must be a positive integer");
         }
 
         return IntStream.range(0, (originalList.size() + size - 1) / size).mapToObj(i -> originalList.subList(i * size, Math.min((i + 1) * size, originalList.size()))).collect(Collectors.toList());

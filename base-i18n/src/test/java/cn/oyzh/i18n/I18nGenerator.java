@@ -109,7 +109,7 @@ public class I18nGenerator {
                     }
                 }
             } catch (Exception ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
         // 存储数据
@@ -226,7 +226,7 @@ public class I18nGenerator {
                     targetProp.setProperty((String) key, target);
                 }
             } catch (Exception ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
         // 存储数据

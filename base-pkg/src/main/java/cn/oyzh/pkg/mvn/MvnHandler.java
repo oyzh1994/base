@@ -12,7 +12,6 @@ import cn.oyzh.pkg.util.MvnUtil;
 import java.io.File;
 import java.util.List;
 
-
 /**
  * maven处理器，先安装依赖工程再打包当前工程
  *
@@ -68,7 +67,7 @@ public class MvnHandler implements PreHandler, SingleHandler {
 
     @Override
     public String name() {
-        return "maven处理";
+        return "Maven handler";
     }
 
     @Override
@@ -78,7 +77,7 @@ public class MvnHandler implements PreHandler, SingleHandler {
         }
         String mvnExe = MvnUtil.mvnExec();
         if (StringUtil.isBlank(mvnExe)) {
-            throw new RuntimeException("maven程序未找到!");
+            throw new RuntimeException("Maven executable not found");
         }
         // 安装依赖工程
         if (CollectionUtil.isNotEmpty(this.dependencies)) {

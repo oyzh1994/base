@@ -8,6 +8,9 @@ import java.nio.file.Path;
  * 应用退出后由启动器拉起，使用训练运行得到的类列表执行 {@code -Xshare:dump}，
  * 避免将归档创建时间计入应用退出流程。dump 进程只加载类列表中的类，
  * 不运行任何应用逻辑，通常数秒内完成。
+ *
+ * @author oyzh
+ * @since 2026-12-02
  */
 public final class CdsAssemblyMain {
 

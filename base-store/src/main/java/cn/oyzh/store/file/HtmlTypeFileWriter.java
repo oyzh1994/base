@@ -1,6 +1,7 @@
 package cn.oyzh.store.file;
 
 import cn.oyzh.common.file.LineFileWriter;
+import cn.oyzh.common.log.JulLog;
 import cn.oyzh.common.util.IOUtil;
 
 import java.io.FileNotFoundException;
@@ -116,7 +117,7 @@ public class HtmlTypeFileWriter extends TypeFileWriter<FileRecord> {
             this.columns.clear();
             this.columns = null;
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
     }
 }

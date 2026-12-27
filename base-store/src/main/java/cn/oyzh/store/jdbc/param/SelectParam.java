@@ -1,6 +1,5 @@
 package cn.oyzh.store.jdbc.param;
 
-
 import java.util.ArrayList;
 import java.util.List;
 

@@ -49,7 +49,7 @@ public class ResourceUtil {
                 u = ResourceUtil.class.getClassLoader().getResource(url.substring(1));
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return u;
     }
@@ -71,7 +71,7 @@ public class ResourceUtil {
                 stream = ResourceUtil.class.getClassLoader().getResourceAsStream(url.substring(1));
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return stream;
     }
@@ -176,7 +176,7 @@ public class ResourceUtil {
                 return path;
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return null;
     }
@@ -217,7 +217,7 @@ public class ResourceUtil {
                         .forEach(name -> result.add(name.substring(prefix.length())));
             }
         } else {
-            throw new IllegalStateException("不支持的协议: " + protocol);
+            throw new IllegalStateException("Unsupported protocol: " + protocol);
         }
         Collections.sort(result);
         return result;

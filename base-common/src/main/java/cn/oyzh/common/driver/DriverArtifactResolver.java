@@ -10,6 +10,9 @@ import java.util.Set;
 
 /**
  * 解析驱动安装需要下载的附加制品。
+ *
+ * @author oyzh
+ * @since 2026-12-08
  */
 public final class DriverArtifactResolver {
 

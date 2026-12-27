@@ -34,7 +34,7 @@ public class DestHandler implements PostHandler {
 
     @Override
     public String name() {
-        return "最终产物处理器";
+        return "Artifact handler";
     }
 
     @Override
@@ -117,7 +117,7 @@ public class DestHandler implements PostHandler {
         FileUtil.renameFile(file, finalFile, true);
         // // 以防万一
         // FileUtil.del(file);
-        JulLog.info("最终产物名称:{} 处理后名称:{}", file.getName(), fileName);
+        JulLog.info("Artifact name: {}, processed name: {}", file.getName(), fileName);
         return finalFile;
     }
 }

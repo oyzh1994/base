@@ -43,7 +43,7 @@ public class JDepsHandler implements PreHandler {
 
     @Override
     public String name() {
-        return "jdeps处理器";
+        return "jdeps handler";
     }
 
     @Override
@@ -62,7 +62,7 @@ public class JDepsHandler implements PreHandler {
             return;
         }
         if (!jDepsConfig.isEnable()) {
-            JulLog.warn("jdeps未启用，已跳过");
+            JulLog.warn("jdeps is disabled; skipped");
             return;
         }
         RegFilter fileFilter = new RegFilter();
@@ -72,11 +72,11 @@ public class JDepsHandler implements PreHandler {
 
         String jdkPath = packConfig.getJdkPath();
         if (StringUtil.isBlank(jdkPath)) {
-            throw new Exception("jdkPath为空！");
+            throw new Exception("jdkPath must not be empty");
         }
         String jarUnDir = packConfig.getJarUnDir();
         if (StringUtil.isBlank(jarUnDir)) {
-            throw new Exception("jarUnDir为空！");
+            throw new Exception("jarUnDir must not be empty");
         }
         // 列举系统模块
         Set<String> modules = new HashSet<>();

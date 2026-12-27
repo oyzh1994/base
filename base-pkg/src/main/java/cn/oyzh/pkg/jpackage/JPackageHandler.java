@@ -40,7 +40,7 @@ public class JPackageHandler implements PackHandler {
 
     @Override
     public String name() {
-        return "jpackage打包处理";
+        return "jpackage handler";
     }
 
     @Override
@@ -55,12 +55,12 @@ public class JPackageHandler implements PackHandler {
             return;
         }
         if (!jPackageConfig.isEnable()) {
-            JulLog.warn("jpackage未启用，已跳过");
+            JulLog.warn("jpackage is disabled; skipped");
             return;
         }
         String jdkPath = packConfig.getJdkPath();
         if (StringUtil.isBlank(jdkPath)) {
-            throw new Exception("jdkPath为空！");
+            throw new Exception("jdkPath must not be empty");
         }
         if (jPackageConfig.getInput() == null) {
             File dir = new File(FileUtil.tmpdir(), "_temp_jpackage_input_" + UUIDUtil.uuidSimple());

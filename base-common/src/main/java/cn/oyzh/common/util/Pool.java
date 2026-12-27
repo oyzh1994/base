@@ -188,7 +188,7 @@ public abstract class Pool<T> {
             try {
                 obj = this.newObject();
             } catch (Exception ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
             if (obj == null) {
                 JulLog.warn("newObject is null");
@@ -267,7 +267,7 @@ public abstract class Pool<T> {
                 }
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         } finally {
            JulLog.debug("object:{} is borrowed, size:{}",obj,  this.size());
         }

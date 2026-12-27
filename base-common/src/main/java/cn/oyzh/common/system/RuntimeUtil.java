@@ -1,6 +1,5 @@
 package cn.oyzh.common.system;
 
-
 import cn.oyzh.common.log.JulLog;
 import cn.oyzh.common.thread.ProcessExecResult;
 
@@ -345,7 +344,7 @@ public class RuntimeUtil {
                 result = getProcessResult(process);
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return result;
     }
@@ -367,7 +366,7 @@ public class RuntimeUtil {
                 result = getProcessResult(process);
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return result;
     }
@@ -463,7 +462,7 @@ public class RuntimeUtil {
             // }
             return process;
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return null;
     }
@@ -516,7 +515,7 @@ public class RuntimeUtil {
             // }
             return process;
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return null;
     }
@@ -533,7 +532,7 @@ public class RuntimeUtil {
             Process process = Runtime.getRuntime().exec(cmdArr, null);
             return process.waitFor();
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         }
         return -1;
     }

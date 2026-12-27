@@ -16,6 +16,7 @@ import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.nio.file.attribute.PosixFileAttributeView;
 import java.nio.file.attribute.PosixFilePermission;
+import java.security.CodeSource;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
@@ -25,6 +26,12 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
 
+/**
+ * AotCacheManager 类。
+ *
+ * @author oyzh
+ * @since 2026-11-13
+ */
 final class AotCacheManager {
 
     private static final String ENABLED_PROPERTY = "compact.jar.aot";
@@ -685,7 +692,7 @@ final class AotCacheManager {
      * @throws URISyntaxException 异常
      */
     private static String helperClassPath() throws URISyntaxException {
-        var source = AotAssemblyMain.class.getProtectionDomain().getCodeSource();
+        CodeSource source = AotAssemblyMain.class.getProtectionDomain().getCodeSource();
         if (source != null) {
             return Path.of(source.getLocation().toURI()).toString();
         }

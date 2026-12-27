@@ -163,7 +163,7 @@ public class SSHForwarder implements AutoCloseable {
         this.forwardings.clear();
         this.ownedSessions.clear();
         this.sessions.clear();
-        JulLog.info("ssh端口转发已清理");
+        JulLog.info("SSH port forwarding cleaned up");
     }
 
     @Override

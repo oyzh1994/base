@@ -73,7 +73,7 @@ public class AESUtil {
         // 1. 拆分IV和密文
         String[] parts = ciphertext.split(":", 2);
         if (parts.length != 2) {
-            throw new IllegalArgumentException("加密字符串格式错误");
+            throw new IllegalArgumentException("Invalid encrypted string format");
         }
         byte[] iv = Base64.getDecoder().decode(parts[0]);
         byte[] encrypted = Base64.getDecoder().decode(parts[1]);
@@ -112,15 +112,15 @@ public class AESUtil {
      * @throws Exception 加解密失败时抛出
      */
     public static void main(String[] args) throws Exception {
-        String plaintext = "这是一段需要加密的字符串";
+        String plaintext = "This is a sample string to encrypt";
         String key = "mySecretKey123"; // 密钥（任意字符串，内部会处理为16字节）
 
         // 加密
         String encrypted = encrypt(plaintext, key);
-        System.out.println("加密后：" + encrypted);
+        System.out.println("Encrypted: " + encrypted);
 
         // 解密
         String decrypted = decrypt(encrypted, key);
-        System.out.println("解密后：" + decrypted);
+        System.out.println("Decrypted: " + decrypted);
     }
 }

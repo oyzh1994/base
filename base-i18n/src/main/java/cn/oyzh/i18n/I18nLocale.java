@@ -1,6 +1,5 @@
 package cn.oyzh.i18n;
 
-
 import java.util.Locale;
 
 /**

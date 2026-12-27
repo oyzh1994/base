@@ -47,6 +47,9 @@ import static org.junit.Assert.fail;
  * <p>
  * 测试会创建带多个依赖、特殊 ZIP 条目名和资源的 Spring Boot 布局 JAR，
  * 再通过真实 {@code java -jar} 进程验证启动、缓存复用与三种缓存模式。
+ *
+ * @author oyzh
+ * @since 2026-11-13
  */
 public class CompactJarToolV2Test {
 

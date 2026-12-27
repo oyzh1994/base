@@ -1,6 +1,7 @@
 package cn.oyzh.common.dto;
 
 import cn.oyzh.common.file.PropertiesFile;
+import cn.oyzh.common.log.JulLog;
 import cn.oyzh.common.util.StringUtil;
 
 import java.io.IOException;
@@ -86,7 +87,7 @@ public class Project {
                     propFile.clear();
                     instance = project;
                 } catch (IOException ex) {
-                    ex.printStackTrace();
+                    JulLog.error("Exception caught", ex);
                 }
             }
         }

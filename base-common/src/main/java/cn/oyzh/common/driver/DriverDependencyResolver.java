@@ -23,6 +23,9 @@ import java.util.Set;
 
 /**
  * 根据驱动目标版本的 Maven POM 解析真实运行时依赖。
+ *
+ * @author oyzh
+ * @since 2026-12-08
  */
 public final class DriverDependencyResolver {
 

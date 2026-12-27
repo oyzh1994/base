@@ -22,6 +22,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * SOCKS4/SOCKS5 dynamic forwarding backed by JSch direct-tcpip channels.
+ *
+ * @author oyzh
+ * @since 2026-10-22
  */
 public class JSchDynamicForwarder implements AutoCloseable {
 

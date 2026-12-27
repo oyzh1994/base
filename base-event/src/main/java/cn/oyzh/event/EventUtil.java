@@ -1,6 +1,5 @@
 package cn.oyzh.event;
 
-
 import java.util.function.Consumer;
 
 /**
@@ -96,5 +95,3 @@ public class EventUtil {
         EVENT_BUS.post(event, config, delayMillis);
     }
 }
-
-

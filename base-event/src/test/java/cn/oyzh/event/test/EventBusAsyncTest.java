@@ -15,6 +15,9 @@ import static org.junit.Assert.assertTrue;
 
 /**
  * 事件总线异步路径回归测试
+ *
+ * @author oyzh
+ * @since 2026-12-07
  */
 public class EventBusAsyncTest {
 

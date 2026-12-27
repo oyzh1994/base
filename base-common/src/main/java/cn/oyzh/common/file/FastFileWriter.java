@@ -1,5 +1,6 @@
 package cn.oyzh.common.file;
 
+import cn.oyzh.common.log.JulLog;
 import java.io.Closeable;
 import java.io.File;
 import java.io.FileWriter;
@@ -149,7 +150,7 @@ public class FastFileWriter implements Closeable {
                 this.writer.close();
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         } finally {
             this.closed = true;
         }

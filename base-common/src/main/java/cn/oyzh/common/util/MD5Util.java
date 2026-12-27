@@ -1,9 +1,9 @@
 package cn.oyzh.common.util;
 
+import cn.oyzh.common.log.JulLog;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Locale;
-
 
 /**
  * md5工具类
@@ -41,7 +41,7 @@ public class MD5Util {
                 }
                 return sb.toString().toLowerCase(Locale.ROOT);
             } catch (NoSuchAlgorithmException ex) {
-                ex.printStackTrace();
+                JulLog.error("Exception caught", ex);
             }
         }
         return null;

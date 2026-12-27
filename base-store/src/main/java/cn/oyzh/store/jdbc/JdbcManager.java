@@ -1,5 +1,6 @@
 package cn.oyzh.store.jdbc;
 
+import cn.oyzh.common.log.JulLog;
 import cn.oyzh.common.util.CollectionUtil;
 import cn.oyzh.common.util.IOUtil;
 import cn.oyzh.common.util.StringUtil;
@@ -41,7 +42,7 @@ public class JdbcManager {
                 JdbcManager.dialect = JdbcDialect.valueOf(dialect.trim().toUpperCase(Locale.ROOT));
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
             JdbcManager.dialect = JdbcDialect.SQLITE;
         }
     }
@@ -176,7 +177,7 @@ public class JdbcManager {
                 }
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JulLog.error("Exception caught", ex);
         } finally {
             for (JdbcConn jdbcConn : CONNECTIONS) {
                 IOUtil.close(jdbcConn);

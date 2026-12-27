@@ -2,6 +2,7 @@ package cn.oyzh.common.network;
 
 import cn.oyzh.common.exception.InvalidParamException;
 import cn.oyzh.common.function.ExceptionBiConsumer;
+import cn.oyzh.common.log.JulLog;
 import cn.oyzh.common.thread.ThreadUtil;
 import cn.oyzh.common.util.CollectionUtil;
 
@@ -396,7 +397,7 @@ public class NetworkUtil {
                                 }
                             }
                         } catch (Exception ex) {
-                            ex.printStackTrace();
+                            JulLog.error("Exception caught", ex);
                         } finally {
                             latch.countDown();
                         }

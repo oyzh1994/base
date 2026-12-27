@@ -51,7 +51,7 @@ public class MvnUtil {
     public static String mvnExec() {
         String mvnHome = SystemUtil.mvnHomeEnv();
         if (StringUtil.isBlank(mvnHome)) {
-            throw new RuntimeException("maven主目录未找到!");
+            throw new RuntimeException("Maven home not found");
         }
         String mvnExe;
         if (OSUtil.isLinux()) {
