@@ -32,6 +32,7 @@
     <version>1.0.5</version>
     <modules>
         <module>base-common</module>
+        <module>base-etcd</module>
         <module>base-event</module>
         <module>base-i18n</module>
         <module>base-mongodb</module>
@@ -118,6 +119,12 @@
             <dependency>
                 <groupId>io.github.oyzh1994</groupId>
                 <artifactId>base-event</artifactId>
+                <version>${base.version}</version>
+            </dependency>
+            <!-- 自定义类库，etcd模块 -->
+            <dependency>
+                <groupId>io.github.oyzh1994</groupId>
+                <artifactId>base-etcd</artifactId>
                 <version>${base.version}</version>
             </dependency>
             <!-- 自定义类库，i18n模块 -->

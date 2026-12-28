@@ -2,7 +2,7 @@
 
 [English](README_EN.md) | 简体中文
 
-`base` 是一个 Java 基础集成库，提供通用工具、国际化、事件总线、存储、SSH、打包以及 MongoDB、Mosh、X11、ZooKeeper 等基础能力，减少业务项目对零散第三方组件的直接依赖。
+`base` 是一个 Java 基础集成库，提供通用工具、国际化、事件总线、存储、SSH、打包以及 etcd v2、MongoDB、Mosh、X11、ZooKeeper 等基础能力，减少业务项目对零散第三方组件的直接依赖。
 
 ## 环境要求
 
@@ -14,6 +14,7 @@
 | 模块 | 说明 |
 |---|---|
 | `base-common` | 核心工具模块，提供文件、日志、网络、安全、JSON、XML、Excel、线程和常用工具能力 |
+| `base-etcd` | etcd v2 客户端模块，基于 JDK 内置 `HttpClient` 实现 etcd v2 HTTP API 访问 |
 | `base-event` | 事件模块，提供通用事件总线实现 |
 | `base-i18n` | 国际化模块，提供 i18n 资源管理与翻译集成 |
 | `base-mongodb` | MongoDB 驱动适配模块，屏蔽驱动版本线差异（代理注入、老驱动建连接管） |

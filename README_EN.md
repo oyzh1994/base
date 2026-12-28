@@ -2,7 +2,7 @@
 
 English | [简体中文](README.md)
 
-`base` is a Java foundation library providing shared utilities, internationalization, eventing, storage, SSH, packaging, and integration foundations for MongoDB, Mosh, X11, and ZooKeeper. It reduces the need for business projects to depend directly on scattered third-party components.
+`base` is a Java foundation library providing shared utilities, internationalization, eventing, storage, SSH, packaging, and integration foundations for etcd v2, MongoDB, Mosh, X11, and ZooKeeper. It reduces the need for business projects to depend directly on scattered third-party components.
 
 ## Requirements
 
@@ -14,6 +14,7 @@ English | [简体中文](README.md)
 | Module | Description |
 |---|---|
 | `base-common` | Core utilities for files, logging, networking, security, JSON, XML, Excel, threading, and common operations |
+| `base-etcd` | etcd v2 client module implementing the etcd v2 HTTP API with the JDK built-in `HttpClient` |
 | `base-event` | Eventing module with a general-purpose event bus |
 | `base-i18n` | Internationalization resources, locale management, and translation integration |
 | `base-mongodb` | MongoDB driver adaptation module, smoothing over driver version lines (proxy injection, legacy stream factory) |
