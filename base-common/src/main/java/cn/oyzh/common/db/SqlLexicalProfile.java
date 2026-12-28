@@ -29,7 +29,9 @@ public enum SqlLexicalProfile {
     /** Microsoft Access（UCanAccess：反引号与方括号标识符） */
     ACCESS,
     /** DuckDB（PostgreSQL 风格双引号标识符，标准块注释） */
-    DUCKDB;
+    DUCKDB,
+    /** ClickHouse（支持反引号/双引号标识符、反斜杠转义、井号行注释） */
+    CLICKHOUSE;
 
     /**
      * 是否使用反斜杠转义
@@ -37,7 +39,7 @@ public enum SqlLexicalProfile {
      * @return 结果
      */
     public boolean isBackslashEscaped() {
-        return this == MYSQL || this == DM;
+        return this == MYSQL || this == DM || this == CLICKHOUSE;
     }
 
     /**
@@ -46,7 +48,7 @@ public enum SqlLexicalProfile {
      * @return 结果
      */
     public boolean isHashComment() {
-        return this == MYSQL;
+        return this == MYSQL || this == CLICKHOUSE;
     }
 
     /**
@@ -55,7 +57,7 @@ public enum SqlLexicalProfile {
      * @return 结果
      */
     public boolean isBacktickIdentifier() {
-        return this == MYSQL;
+        return this == MYSQL || this == CLICKHOUSE;
     }
 
     /**

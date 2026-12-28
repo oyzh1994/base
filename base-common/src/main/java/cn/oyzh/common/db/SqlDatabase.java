@@ -35,5 +35,7 @@ public enum SqlDatabase {
     /** Microsoft Access */
     ACCESS,
     /** DuckDB */
-    DUCKDB
+    DUCKDB,
+    /** ClickHouse */
+    CLICKHOUSE
 }

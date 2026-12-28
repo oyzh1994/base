@@ -30,6 +30,7 @@ public final class SqlDialects {
         DIALECTS.put(SqlDatabase.DB2, new Db2SqlDialect());
         DIALECTS.put(SqlDatabase.ACCESS, new AccessSqlDialect());
         DIALECTS.put(SqlDatabase.DUCKDB, new DuckDbSqlDialect());
+        DIALECTS.put(SqlDatabase.CLICKHOUSE, new ClickHouseSqlDialect());
     }
 
     /**
@@ -88,6 +89,7 @@ public final class SqlDialects {
             case "DB2", "DB2LUW", "IBMDB2" -> SqlDatabase.DB2;
             case "ACCESS", "MSACCESS", "MICROSOFTACCESS", "UCANACCESS" -> SqlDatabase.ACCESS;
             case "DUCKDB", "DUCK" -> SqlDatabase.DUCKDB;
+            case "CLICKHOUSE", "CH", "YANDEXCLICKHOUSE" -> SqlDatabase.CLICKHOUSE;
             default -> SqlDatabase.ANSI;
         };
     }
