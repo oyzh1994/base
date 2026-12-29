@@ -136,6 +136,37 @@ public class SystemUtil {
     }
 
     /**
+     * 裁剪当前进程工作集，把冷内存页换出到磁盘页文件，用 CPU 与磁盘空间换取物理驻留内存下降（仅 Windows 生效）。
+     *
+     * @return 是否成功触发裁剪
+     */
+    public static boolean trimWorkingSet() {
+        if (!OSUtil.isWindows()) {
+            return false;
+        }
+        try {
+            return WinMemoryNative.trimWorkingSet();
+        } catch (Throwable throwable) {
+            JulLog.debug("trim working set failed: {}", throwable.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * 定期裁剪工作集（仅 Windows 生效）
+     *
+     * @param interval 间隔，单位毫秒
+     * @param delay    首次延迟，单位毫秒
+     */
+    public static void trimWorkingSetInterval(int interval, int delay) {
+        if (!OSUtil.isWindows()) {
+            return;
+        }
+        JulLog.debug("trim working set interval in {}ms, delay {}ms", interval, delay);
+        TaskManager.startInterval(SystemUtil::trimWorkingSet, interval, delay);
+    }
+
+    /**
      * gc标志位
      */
     private static final AtomicBoolean GC_FLAG = new AtomicBoolean(false);
