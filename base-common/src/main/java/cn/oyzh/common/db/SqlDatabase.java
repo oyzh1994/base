@@ -32,6 +32,8 @@ public enum SqlDatabase {
     DM,
     /** IBM Db2 */
     DB2,
+    /** Firebird */
+    FIREBIRD,
     /** Microsoft Access */
     ACCESS,
     /** DuckDB */

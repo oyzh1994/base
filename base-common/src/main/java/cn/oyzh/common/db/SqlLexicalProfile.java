@@ -26,6 +26,8 @@ public enum SqlLexicalProfile {
     DM,
     /** IBM Db2 */
     DB2,
+    /** Firebird（标准双引号标识符与单引号字符串） */
+    FIREBIRD,
     /** Microsoft Access（UCanAccess：反引号与方括号标识符） */
     ACCESS,
     /** DuckDB（PostgreSQL 风格双引号标识符，标准块注释） */
