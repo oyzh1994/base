@@ -287,6 +287,42 @@ public class SqlSplitterTest {
     }
 
     /**
+     * Firebird isql 脚本可用 SET TERM 切换复合语句结束符，且指令本身不会作为 SQL 发送。
+     */
+    @Test
+    public void supportsFirebirdSetTermAndCompositeStatements() {
+        String sql = """
+                SET TERM ^ ;
+                EXECUTE BLOCK AS
+                BEGIN
+                    IF (EXISTS(SELECT 1 FROM RDB$RELATIONS WHERE RDB$RELATION_NAME = 'T' AND RDB$VIEW_BLR IS NULL)) THEN
+                        EXECUTE STATEMENT 'DROP TABLE T';
+                END^
+                SET TERM ; ^
+                CREATE TABLE T (ID INTEGER);
+                SET TERM ^ ;
+                CREATE OR ALTER TRIGGER TRG_T FOR T ACTIVE AFTER INSERT POSITION 0 AS
+                BEGIN
+                    INSERT INTO LOG (ID) VALUES (NEW.ID);
+                END^
+                SET TERM ; ^
+                INSERT INTO T (ID) VALUES (1);
+                """;
+
+        List<String> statements = SqlUtil.split(sql, SqlDatabase.FIREBIRD);
+
+        assertEquals(4, statements.size());
+        assertTrue(statements.get(0).startsWith("EXECUTE BLOCK"));
+        assertTrue(statements.get(0).endsWith("END"));
+        assertFalse(statements.get(0).contains("SET TERM"));
+        assertEquals("CREATE TABLE T (ID INTEGER)", statements.get(1));
+        assertTrue(statements.get(2).startsWith("CREATE OR ALTER TRIGGER"));
+        assertTrue(statements.get(2).contains("INSERT INTO LOG"));
+        assertTrue(statements.get(2).endsWith("END"));
+        assertEquals("INSERT INTO T (ID) VALUES (1)", statements.get(3));
+    }
+
+    /**
      * DB2 导出脚本用独占一行的 / 结束函数、过程、触发器，拆分器必须识别并重置复合语句状态。
      */
     @Test

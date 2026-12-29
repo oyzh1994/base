@@ -56,6 +56,20 @@ public class LexicalSqlSplitter implements SqlSplitter {
                     continue;
                 }
             }
+            if (firstTokenOnLine && profile.isSetTermDirective()
+                    && token.isWord("SET")
+                    && isSetTermDirective(sql, token.start())) {
+                DelimiterDirective directive = parseSetTermDirective(sql, lineStart);
+                if (directive != null) {
+                    addStatement(statements, sql, currentStart, lineStart);
+                    delimiter = directive.delimiter();
+                    blockTracker.reset();
+                    parenthesisDepth = 0;
+                    currentStart = directive.nextLineStart();
+                    index = skipLine(tokens, index, directive.nextLineStart());
+                    continue;
+                }
+            }
             if (firstTokenOnLine && profile.isDelimiterDirective()
                     && isDelimiterDirective(sql, lineStart)) {
                 DelimiterDirective directive = parseDelimiterDirective(sql, lineStart);
@@ -268,6 +282,63 @@ public class LexicalSqlSplitter implements SqlSplitter {
         return sql.regionMatches(true, position, prefix, 0, prefix.length())
                 && (position + prefix.length() == sql.length()
                 || Character.isWhitespace(sql.charAt(position + prefix.length())));
+    }
+
+    /**
+     * 判断某行是否为Firebird isql的SET TERM指令
+     *
+     * @param sql       SQL脚本
+     * @param lineStart 行起始位置
+     * @return 结果
+     */
+    private static boolean isSetTermDirective(String sql, int lineStart) {
+        String line = sql.substring(lineStart, lineEnd(sql, lineStart)).stripLeading();
+        if (!line.regionMatches(true, 0, "SET", 0, 3)
+                || (line.length() > 3 && !Character.isWhitespace(line.charAt(3)))) {
+            return false;
+        }
+        int position = 3;
+        while (position < line.length() && Character.isWhitespace(line.charAt(position))) {
+            position++;
+        }
+        return line.regionMatches(true, position, "TERM", 0, 4)
+                && (line.length() == position + 4 || Character.isWhitespace(line.charAt(position + 4)));
+    }
+
+    /**
+     * 解析Firebird isql的SET TERM指令，提取新的结束符及下一行的起始位置
+     *
+     * @param sql      SQL脚本
+     * @param lineStart 行起始位置
+     * @return SET TERM指令信息，解析失败返回null
+     */
+    private static DelimiterDirective parseSetTermDirective(String sql, int lineStart) {
+        int lineEnd = lineEnd(sql, lineStart);
+        String line = sql.substring(lineStart, lineEnd).strip();
+        int position = 3;
+        while (position < line.length() && Character.isWhitespace(line.charAt(position))) {
+            position++;
+        }
+        String value = line.substring(position + 4).strip();
+        int comment = value.indexOf("--");
+        if (comment >= 0) {
+            value = value.substring(0, comment).strip();
+        }
+        if (value.isEmpty()) {
+            return null;
+        }
+        int whitespace = -1;
+        for (int index = 0; index < value.length(); index++) {
+            if (Character.isWhitespace(value.charAt(index))) {
+                whitespace = index;
+                break;
+            }
+        }
+        String delimiter = whitespace >= 0 ? value.substring(0, whitespace) : value;
+        if (delimiter.length() > 1 && delimiter.endsWith(";")) {
+            delimiter = delimiter.substring(0, delimiter.length() - 1);
+        }
+        return delimiter.isEmpty() ? null : new DelimiterDirective(delimiter, nextLineStart(sql, lineEnd));
     }
 
     /**

@@ -24,7 +24,7 @@ String formatted = SqlUtil.format(sql, SqlDatabase.ORACLE);
 - 忽略单引号、双引号、反引号、方括号标识符中的分隔符。
 - 支持重复引号、MySQL/DM 反斜杠转义、行注释和块注释。
 - 支持 PostgreSQL/DM dollar quote、Oracle/DM `q'...'`。
-- 支持 MySQL/MariaDB/DM `DELIMITER`、Oracle/DM `/`、SQL Server `GO`。
+- 支持 MySQL/MariaDB/DM `DELIMITER`、Firebird `SET TERM`、Oracle/DM `/`、SQL Server `GO`。
 - 支持嵌套括号、子查询以及存储过程/PLSQL 块中的分号。
 
 ## 美化能力

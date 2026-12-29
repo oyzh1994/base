@@ -137,4 +137,13 @@ public enum SqlLexicalProfile {
     public boolean isClpTerminatorDirective() {
         return this == DB2;
     }
+
+    /**
+     * 是否支持Firebird isql的SET TERM指令
+     *
+     * @return 结果
+     */
+    public boolean isSetTermDirective() {
+        return this == FIREBIRD;
+    }
 }
