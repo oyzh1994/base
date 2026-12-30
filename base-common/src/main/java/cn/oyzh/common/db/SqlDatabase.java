@@ -41,5 +41,7 @@ public enum SqlDatabase {
     /** DuckDB */
     DUCKDB,
     /** ClickHouse */
-    CLICKHOUSE
+    CLICKHOUSE,
+    /** TDengine */
+    TDENGINE
 }

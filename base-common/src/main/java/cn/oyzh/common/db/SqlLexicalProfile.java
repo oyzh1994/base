@@ -35,7 +35,9 @@ public enum SqlLexicalProfile {
     /** DuckDB（PostgreSQL 风格双引号标识符，标准块注释） */
     DUCKDB,
     /** ClickHouse（支持反引号/双引号标识符、反斜杠转义、井号行注释） */
-    CLICKHOUSE;
+    CLICKHOUSE,
+    /** TDengine（反引号标识符、单引号字符串、反斜杠转义、不支持井号行注释） */
+    TDENGINE;
 
     /**
      * 是否使用反斜杠转义
@@ -43,7 +45,7 @@ public enum SqlLexicalProfile {
      * @return 结果
      */
     public boolean isBackslashEscaped() {
-        return this == MYSQL || this == DM || this == CLICKHOUSE;
+        return this == MYSQL || this == DM || this == CLICKHOUSE || this == TDENGINE;
     }
 
     /**
@@ -61,7 +63,7 @@ public enum SqlLexicalProfile {
      * @return 结果
      */
     public boolean isBacktickIdentifier() {
-        return this == MYSQL || this == CLICKHOUSE;
+        return this == MYSQL || this == CLICKHOUSE || this == TDENGINE;
     }
 
     /**
