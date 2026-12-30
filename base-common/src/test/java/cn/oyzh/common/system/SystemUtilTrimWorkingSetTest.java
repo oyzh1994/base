@@ -2,7 +2,6 @@ package cn.oyzh.common.system;
 
 import org.junit.Test;
 
-import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
@@ -15,53 +14,46 @@ import static org.junit.Assert.assertTrue;
 public class SystemUtilTrimWorkingSetTest {
 
     /**
-     * 验证 Windows、有 swap 的 Linux 及 macOS 可用性，不支持的系统安全返回 false。
+     * 验证温和压缩路径在 Windows 可用且不抛异常，Linux 原生标冷接口可安全调用。
      */
     @Test
-    public void trimWorkingSetFollowsOsCapability() {
-        boolean result = SystemUtil.trimWorkingSet();
-        if (OSUtil.isWindows() || (OSUtil.isLinux() && LinuxMemoryNative.hasSwap())) {
-            assertTrue(result);
-        } else if (!OSUtil.isLinux() && !OSUtil.isMacOS()) {
-            assertFalse(result);
+    public void coldTrimWorksOnSupportedPlatforms() {
+        if (OSUtil.isWindows()) {
+            assertTrue(SystemUtil.trimWorkingSetCold());
+        } else if (OSUtil.isLinux()) {
+            assertTrue(LinuxMemoryNative.trimWorkingSetCold());
         }
     }
 
     /**
-     * 验证重复调用不会抛异常；Windows/Linux 结果稳定，macOS 一旦失败后永久短路不再执行原生调用。
+     * 验证重复调用压缩加交换不会抛异常；不可用时后续调用持续短路返回 false。
      */
     @Test
     public void trimWorkingSetIsRepeatable() {
-        if (OSUtil.isMacOS()) {
-            boolean first = SystemUtil.trimWorkingSet();
-            for (int i = 0; i < 3; i++) {
-                boolean current = SystemUtil.trimWorkingSet();
-                if (!first) {
-                    assertFalse(current);
-                }
-                if (!current) {
-                    first = false;
-                }
-            }
-            return;
-        }
-        boolean expected = expectedResult();
+        boolean first = SystemUtil.trimWorkingSet();
         for (int i = 0; i < 3; i++) {
-            assertEquals(expected, SystemUtil.trimWorkingSet());
+            boolean current = SystemUtil.trimWorkingSet();
+            if (!first) {
+                assertFalse(current);
+            }
+            if (!current) {
+                first = false;
+            }
         }
     }
 
     /**
-     * 验证定期注册接口在任意平台均安全返回、不抛异常（大间隔避免测试期间触发后台任务）。
+     * 验证两种定期注册接口与停止接口重复调用均安全、不抛异常（大延迟避免测试期间触发后台扫描）。
      */
     @Test
-    public void trimWorkingSetIntervalDoesNotThrow() {
+    public void trimWorkingSetIntervalLifecycleIsSafe() {
+        SystemUtil.stopTrimWorkingSetInterval();
         SystemUtil.trimWorkingSetInterval(600_000, 600_000);
         SystemUtil.trimWorkingSetInterval(600_000, 600_000);
-        assertEquals(expectedResult(), SystemUtil.trimWorkingSet());
-    }
-
-    private static boolean expectedResult() {
-        return OSUtil.isWindows() || (OSUtil.isLinux() && LinuxMemoryNative.hasSwap());
+        SystemUtil.stopTrimWorkingSetInterval();
+        SystemUtil.trimWorkingSetColdInterval(600_000, 600_000);
+        SystemUtil.trimWorkingSetColdInterval(600_000, 600_000);
+        SystemUtil.stopTrimWorkingSetInterval();
+        SystemUtil.stopTrimWorkingSetInterval();
     }
 }

@@ -34,6 +34,11 @@ final class LinuxMemoryNative {
     private static final int MADV_PAGEOUT = 21;
 
     /**
+     * Linux 冷页失活建议值 MADV_COLD（内核 5.4+，只标冷不立即换出到 swap）
+     */
+    private static final int MADV_COLD = 20;
+
+    /**
      * 进程内存映射表路径
      */
     private static final Path MAPS_PATH = Path.of("/proc/self/maps");
@@ -62,6 +67,28 @@ final class LinuxMemoryNative {
         if (!supported || !hasSwap()) {
             return false;
         }
+        return madviseRegions(MADV_PAGEOUT);
+    }
+
+    /**
+     * 通过 madvise(MADV_COLD) 只把冷页标冷移入非活跃队列，不立即写 swap，尽量依靠内存回收与压缩处理。
+     *
+     * @return 是否有映射段成功执行标冷建议
+     */
+    static boolean trimWorkingSetCold() {
+        if (!supported) {
+            return false;
+        }
+        return madviseRegions(MADV_COLD);
+    }
+
+    /**
+     * 扫描 /proc/self/maps 中的可读映射并对每段执行指定 madvise 建议。
+     *
+     * @param advice madvise 建议值
+     * @return 是否至少有一个映射段执行成功
+     */
+    private static boolean madviseRegions(int advice) {
         long[] addresses = new long[1024];
         long[] lengths = new long[1024];
         int count = 0;
@@ -101,12 +128,12 @@ final class LinuxMemoryNative {
             long address = addresses[i];
             long length = lengths[i];
             try {
-                int result = (int) NativeHolder.MADVISE.invokeExact(MemorySegment.ofAddress(address), length, MADV_PAGEOUT);
+                int result = (int) NativeHolder.MADVISE.invokeExact(MemorySegment.ofAddress(address), length, advice);
                 if (result == 0) {
                     okCount++;
                 }
             } catch (Throwable throwable) {
-                throw new IllegalStateException("madvise pageout failed", throwable);
+                throw new IllegalStateException("madvise region failed", throwable);
             }
         }
         if (okCount == 0) {

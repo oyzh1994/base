@@ -153,29 +153,52 @@ public class SystemUtil {
     private static volatile Future<?> trimWorkingSetFuture;
 
     /**
-     * 裁剪当前进程驻留内存页，用 CPU 与换页空间换取物理驻留内存下降。
-     * Windows 裁剪进程工作集；Linux 有 swap 时通过 madvise(MADV_PAGEOUT) 换页回收；
-     * macOS 通过 mach_vm_region + madvise(MADV_DONTNEED) 将页面移出活跃工作集（XNU 仅失活不丢弃数据）。
-     * 方案不可用时打印警告日志并永久停用，不影响程序正常启动与处理。
+     * 压缩加交换模式裁剪：将冷页卸载到系统内存压缩池或交换区（Linux 用 MADV_PAGEOUT 主动换页）。
+     * 实际执行不可用时打印一次警告并永久停用后续定期任务（回退标准模式），不影响程序正常启动与处理。
      *
      * @return 是否成功触发裁剪
      */
     public static boolean trimWorkingSet() {
-        if (TRIM_WORKING_SET_DISABLED.get() || (!OSUtil.isWindows() && !OSUtil.isLinux() && !OSUtil.isMacOS())) {
+        return runTrimWorkingSet(false);
+    }
+
+    /**
+     * 压缩模式裁剪：尽量不走交换，只做温和冷页压缩/失活（Windows 工作集压缩回收、Linux MADV_COLD 标冷、macOS 失活页交压缩器）。
+     * 实际执行不可用时打印一次警告并永久停用后续定期任务（回退标准模式）。
+     *
+     * @return 是否成功触发裁剪
+     */
+    public static boolean trimWorkingSetCold() {
+        return runTrimWorkingSet(true);
+    }
+
+    /**
+     * 执行一次内存页卸载并按结果做不可用兜底。
+     *
+     * @param cold 是否使用温和压缩路径（true 尽量不走交换，false 压缩加交换）
+     * @return 是否成功触发裁剪
+     */
+    private static boolean runTrimWorkingSet(boolean cold) {
+        if (TRIM_WORKING_SET_DISABLED.get()) {
+            return false;
+        }
+        if (!OSUtil.isWindows() && !OSUtil.isLinux() && !OSUtil.isMacOS()) {
+            disableTrimWorkingSet("unsupported operating system");
             return false;
         }
         try {
+            boolean result;
             if (OSUtil.isLinux()) {
-                return LinuxMemoryNative.trimWorkingSet();
+                result = cold ? LinuxMemoryNative.trimWorkingSetCold() : LinuxMemoryNative.trimWorkingSet();
+            } else if (OSUtil.isMacOS()) {
+                result = MacMemoryNative.trimWorkingSet();
+            } else {
+                result = WinMemoryNative.trimWorkingSet();
             }
-            if (OSUtil.isMacOS()) {
-                boolean result = MacMemoryNative.trimWorkingSet();
-                if (!result) {
-                    disableTrimWorkingSet("macOS page deactivation reported failure or unsupported");
-                }
-                return result;
+            if (!result) {
+                disableTrimWorkingSet(cold ? "cold page compression offload is unavailable" : "page swap offload is unavailable");
             }
-            return WinMemoryNative.trimWorkingSet();
+            return result;
         } catch (Throwable throwable) {
             disableTrimWorkingSet(throwable.getClass().getSimpleName() + ": " + throwable.getMessage());
             return false;
@@ -183,26 +206,64 @@ public class SystemUtil {
     }
 
     /**
-     * 定期裁剪驻留内存页（Windows、Linux、macOS 生效，其余系统不注册任务；macOS 首次确认方案不可用后立即取消定时任务）
+     * 定期执行压缩加交换裁剪（运行期不可用时打印警告并取消定期任务，回退标准模式）。
      *
      * @param interval 间隔，单位毫秒
      * @param delay    首次延迟，单位毫秒
      */
     public static void trimWorkingSetInterval(int interval, int delay) {
-        if (TRIM_WORKING_SET_DISABLED.get() || (!OSUtil.isWindows() && !OSUtil.isLinux() && !OSUtil.isMacOS())) {
+        startTrimWorkingSetInterval(interval, delay, false);
+    }
+
+    /**
+     * 定期执行纯压缩裁剪（尽量不走交换；运行期不可用时打印警告并取消定期任务，回退标准模式）。
+     *
+     * @param interval 间隔，单位毫秒
+     * @param delay    首次延迟，单位毫秒
+     */
+    public static void trimWorkingSetColdInterval(int interval, int delay) {
+        startTrimWorkingSetInterval(interval, delay, true);
+    }
+
+    /**
+     * 注册定期页卸载任务（同一进程只运行一个定期任务；不可用时不注册或立即取消）。
+     *
+     * @param interval 间隔，单位毫秒
+     * @param delay    首次延迟，单位毫秒
+     * @param cold     是否使用温和压缩路径
+     */
+    private static void startTrimWorkingSetInterval(int interval, int delay, boolean cold) {
+        if (TRIM_WORKING_SET_DISABLED.get()) {
+            return;
+        }
+        if (!OSUtil.isWindows() && !OSUtil.isLinux() && !OSUtil.isMacOS()) {
+            disableTrimWorkingSet("unsupported operating system");
             return;
         }
         if (TRIM_WORKING_SET_STARTED.compareAndSet(false, true)) {
             try {
-                JulLog.debug("trim working set interval in {}ms, delay {}ms", interval, delay);
-                trimWorkingSetFuture = TaskManager.startInterval(SystemUtil::trimWorkingSet, interval, delay);
+                JulLog.debug("trim working set interval in {}ms, delay {}ms, cold {}", interval, delay, cold);
+                trimWorkingSetFuture = TaskManager.startInterval(() -> runTrimWorkingSet(cold), interval, delay);
                 if (TRIM_WORKING_SET_DISABLED.get() && trimWorkingSetFuture != null) {
                     ExecutorUtil.cancel(trimWorkingSetFuture);
                     trimWorkingSetFuture = null;
+                    TRIM_WORKING_SET_STARTED.set(false);
                 }
             } catch (Throwable throwable) {
                 disableTrimWorkingSet(throwable.getClass().getSimpleName() + ": " + throwable.getMessage());
             }
+        }
+    }
+
+    /**
+     * 停止定期内存页卸载任务（不置不可用闩锁，不影响手动调用）。
+     */
+    public static void stopTrimWorkingSetInterval() {
+        Future<?> future = trimWorkingSetFuture;
+        trimWorkingSetFuture = null;
+        TRIM_WORKING_SET_STARTED.set(false);
+        if (future != null) {
+            ExecutorUtil.cancel(future);
         }
     }
 
@@ -215,6 +276,7 @@ public class SystemUtil {
         if (TRIM_WORKING_SET_DISABLED.compareAndSet(false, true)) {
             JulLog.warn("Trim working set is unavailable, disabled and periodic task cancelled: {}", reason);
         }
+        TRIM_WORKING_SET_STARTED.set(false);
         Future<?> future = trimWorkingSetFuture;
         if (future != null) {
             ExecutorUtil.cancel(future);
