@@ -136,15 +136,18 @@ public class SystemUtil {
     }
 
     /**
-     * 裁剪当前进程工作集，把冷内存页换出到磁盘页文件，用 CPU 与磁盘空间换取物理驻留内存下降（仅 Windows 生效）。
+     * 裁剪当前进程驻留内存页，用 CPU 与换页空间换取物理驻留内存下降（Windows 裁剪进程工作集，Linux 有 swap 时通过 madvise(MADV_PAGEOUT) 换页回收，其余系统不生效）。
      *
      * @return 是否成功触发裁剪
      */
     public static boolean trimWorkingSet() {
-        if (!OSUtil.isWindows()) {
+        if (!OSUtil.isWindows() && !OSUtil.isLinux()) {
             return false;
         }
         try {
+            if (OSUtil.isLinux()) {
+                return LinuxMemoryNative.trimWorkingSet();
+            }
             return WinMemoryNative.trimWorkingSet();
         } catch (Throwable throwable) {
             JulLog.debug("trim working set failed: {}", throwable.getMessage());
@@ -153,13 +156,13 @@ public class SystemUtil {
     }
 
     /**
-     * 定期裁剪工作集（仅 Windows 生效）
+     * 定期裁剪驻留内存页（Windows、Linux 生效，其余系统不注册任务）
      *
      * @param interval 间隔，单位毫秒
      * @param delay    首次延迟，单位毫秒
      */
     public static void trimWorkingSetInterval(int interval, int delay) {
-        if (!OSUtil.isWindows()) {
+        if (!OSUtil.isWindows() && !OSUtil.isLinux()) {
             return;
         }
         JulLog.debug("trim working set interval in {}ms, delay {}ms", interval, delay);

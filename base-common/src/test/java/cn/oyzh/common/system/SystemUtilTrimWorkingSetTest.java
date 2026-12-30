@@ -14,12 +14,13 @@ import static org.junit.Assert.assertTrue;
 public class SystemUtilTrimWorkingSetTest {
 
     /**
-     * 验证 Windows 下原生裁剪返回成功，其他平台安全返回 false。
+     * 验证 Windows 及有 swap 的 Linux 下原生裁剪返回成功，无 swap 的 Linux 与其他平台安全返回 false。
      */
     @Test
     public void trimWorkingSetFollowsOsCapability() {
+        boolean expected = expectedResult();
         boolean result = SystemUtil.trimWorkingSet();
-        if (OSUtil.isWindows()) {
+        if (expected) {
             assertTrue(result);
         } else {
             assertFalse(result);
@@ -31,8 +32,13 @@ public class SystemUtilTrimWorkingSetTest {
      */
     @Test
     public void trimWorkingSetIsRepeatable() {
+        boolean expected = expectedResult();
         for (int i = 0; i < 3; i++) {
-            assertTrue(SystemUtil.trimWorkingSet() == OSUtil.isWindows());
+            assertTrue(SystemUtil.trimWorkingSet() == expected);
         }
+    }
+
+    private static boolean expectedResult() {
+        return OSUtil.isWindows() || (OSUtil.isLinux() && LinuxMemoryNative.hasSwap());
     }
 }
