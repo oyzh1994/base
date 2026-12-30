@@ -29,6 +29,7 @@ public final class SqlDialects {
         DIALECTS.put(SqlDatabase.DM, new DmSqlDialect());
         DIALECTS.put(SqlDatabase.DB2, new Db2SqlDialect());
         DIALECTS.put(SqlDatabase.FIREBIRD, new FirebirdSqlDialect());
+        DIALECTS.put(SqlDatabase.IRIS, new IrisSqlDialect());
         DIALECTS.put(SqlDatabase.ACCESS, new AccessSqlDialect());
         DIALECTS.put(SqlDatabase.DUCKDB, new DuckDbSqlDialect());
         DIALECTS.put(SqlDatabase.CLICKHOUSE, new ClickHouseSqlDialect());
@@ -89,6 +90,7 @@ public final class SqlDialects {
             case "DM", "DAMENG", "DM8" -> SqlDatabase.DM;
             case "DB2", "DB2LUW", "IBMDB2" -> SqlDatabase.DB2;
             case "FIREBIRD", "FB", "FIREBIRDSQL" -> SqlDatabase.FIREBIRD;
+            case "IRIS", "INTERSYSTEMS", "INTERSYSTEMSIRIS" -> SqlDatabase.IRIS;
             case "ACCESS", "MSACCESS", "MICROSOFTACCESS", "UCANACCESS" -> SqlDatabase.ACCESS;
             case "DUCKDB", "DUCK" -> SqlDatabase.DUCKDB;
             case "CLICKHOUSE", "CH", "YANDEXCLICKHOUSE" -> SqlDatabase.CLICKHOUSE;
