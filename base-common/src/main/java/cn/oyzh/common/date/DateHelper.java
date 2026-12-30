@@ -108,6 +108,16 @@ public class DateHelper {
      * @param date 日期
      * @return 日期时间字符串
      */
+    public static String formatDateTimeSimple(Instant date) {
+        return DATE_TIME_SIMPLE_FORMAT.format(date.toEpochMilli());
+    }
+
+    /**
+     * 格式化日期时间为字符串（不含毫秒）
+     *
+     * @param date 日期
+     * @return 日期时间字符串
+     */
     public static String formatDateTimeSimple(Date date) {
         return DATE_TIME_SIMPLE_FORMAT.format(date);
     }
