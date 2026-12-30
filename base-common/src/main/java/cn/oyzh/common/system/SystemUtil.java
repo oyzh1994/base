@@ -1,6 +1,7 @@
 package cn.oyzh.common.system;
 
 import cn.oyzh.common.log.JulLog;
+import cn.oyzh.common.thread.ExecutorUtil;
 import cn.oyzh.common.thread.TaskManager;
 import cn.oyzh.common.thread.ThreadUtil;
 import cn.oyzh.common.util.JarUtil;
@@ -14,6 +15,7 @@ import java.lang.management.ManagementFactory;
 import java.lang.management.MemoryMXBean;
 import java.lang.management.MemoryUsage;
 import java.util.Properties;
+import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
@@ -133,6 +135,153 @@ public class SystemUtil {
         // TaskManager.cancelInterval("gc:task");
         // TaskManager.startInterval("gc:task", SystemUtil::gc, interval);
         TaskManager.startInterval(SystemUtil::gc, interval);
+    }
+
+    /**
+     * 内存裁剪不可用闩锁（一旦判定不可用，后续所有手动/定时调用直接短路，绝不再触碰原生接口）
+     */
+    private static final AtomicBoolean TRIM_WORKING_SET_DISABLED = new AtomicBoolean(false);
+
+    /**
+     * 内存裁剪定期任务是否已注册
+     */
+    private static final AtomicBoolean TRIM_WORKING_SET_STARTED = new AtomicBoolean(false);
+
+    /**
+     * 内存裁剪定期任务句柄（不可用时主动取消，确保不再执行定期任务）
+     */
+    private static volatile Future<?> trimWorkingSetFuture;
+
+    /**
+     * 压缩加交换模式裁剪：将冷页卸载到系统内存压缩池或交换区（Linux 用 MADV_PAGEOUT 主动换页）。
+     * 实际执行不可用时打印一次警告并永久停用后续定期任务（回退标准模式），不影响程序正常启动与处理。
+     *
+     * @return 是否成功触发裁剪
+     */
+    public static boolean trimWorkingSet() {
+        return runTrimWorkingSet(false);
+    }
+
+    /**
+     * 压缩模式裁剪：尽量不走交换，只做温和冷页压缩/失活（Windows 工作集压缩回收、Linux MADV_COLD 标冷、macOS 失活页交压缩器）。
+     * 实际执行不可用时打印一次警告并永久停用后续定期任务（回退标准模式）。
+     *
+     * @return 是否成功触发裁剪
+     */
+    public static boolean trimWorkingSetCold() {
+        return runTrimWorkingSet(true);
+    }
+
+    /**
+     * 执行一次内存页卸载并按结果做不可用兜底。
+     *
+     * @param cold 是否使用温和压缩路径（true 尽量不走交换，false 压缩加交换）
+     * @return 是否成功触发裁剪
+     */
+    private static boolean runTrimWorkingSet(boolean cold) {
+        if (TRIM_WORKING_SET_DISABLED.get()) {
+            return false;
+        }
+        if (!OSUtil.isWindows() && !OSUtil.isLinux() && !OSUtil.isMacOS()) {
+            disableTrimWorkingSet("unsupported operating system");
+            return false;
+        }
+        try {
+            boolean result;
+            if (OSUtil.isLinux()) {
+                result = cold ? LinuxMemoryNative.trimWorkingSetCold() : LinuxMemoryNative.trimWorkingSet();
+            } else if (OSUtil.isMacOS()) {
+                result = MacMemoryNative.trimWorkingSet();
+            } else {
+                result = WinMemoryNative.trimWorkingSet();
+            }
+            if (!result) {
+                disableTrimWorkingSet(cold ? "cold page compression offload is unavailable" : "page swap offload is unavailable");
+            }
+            return result;
+        } catch (Throwable throwable) {
+            disableTrimWorkingSet(throwable.getClass().getSimpleName() + ": " + throwable.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * 定期执行压缩加交换裁剪（运行期不可用时打印警告并取消定期任务，回退标准模式）。
+     *
+     * @param interval 间隔，单位毫秒
+     * @param delay    首次延迟，单位毫秒
+     */
+    public static void trimWorkingSetInterval(int interval, int delay) {
+        startTrimWorkingSetInterval(interval, delay, false);
+    }
+
+    /**
+     * 定期执行纯压缩裁剪（尽量不走交换；运行期不可用时打印警告并取消定期任务，回退标准模式）。
+     *
+     * @param interval 间隔，单位毫秒
+     * @param delay    首次延迟，单位毫秒
+     */
+    public static void trimWorkingSetColdInterval(int interval, int delay) {
+        startTrimWorkingSetInterval(interval, delay, true);
+    }
+
+    /**
+     * 注册定期页卸载任务（同一进程只运行一个定期任务；不可用时不注册或立即取消）。
+     *
+     * @param interval 间隔，单位毫秒
+     * @param delay    首次延迟，单位毫秒
+     * @param cold     是否使用温和压缩路径
+     */
+    private static void startTrimWorkingSetInterval(int interval, int delay, boolean cold) {
+        if (TRIM_WORKING_SET_DISABLED.get()) {
+            return;
+        }
+        if (!OSUtil.isWindows() && !OSUtil.isLinux() && !OSUtil.isMacOS()) {
+            disableTrimWorkingSet("unsupported operating system");
+            return;
+        }
+        if (TRIM_WORKING_SET_STARTED.compareAndSet(false, true)) {
+            try {
+                JulLog.debug("trim working set interval in {}ms, delay {}ms, cold {}", interval, delay, cold);
+                trimWorkingSetFuture = TaskManager.startInterval(() -> runTrimWorkingSet(cold), interval, delay);
+                if (TRIM_WORKING_SET_DISABLED.get() && trimWorkingSetFuture != null) {
+                    ExecutorUtil.cancel(trimWorkingSetFuture);
+                    trimWorkingSetFuture = null;
+                    TRIM_WORKING_SET_STARTED.set(false);
+                }
+            } catch (Throwable throwable) {
+                disableTrimWorkingSet(throwable.getClass().getSimpleName() + ": " + throwable.getMessage());
+            }
+        }
+    }
+
+    /**
+     * 停止定期内存页卸载任务（不置不可用闩锁，不影响手动调用）。
+     */
+    public static void stopTrimWorkingSetInterval() {
+        Future<?> future = trimWorkingSetFuture;
+        trimWorkingSetFuture = null;
+        TRIM_WORKING_SET_STARTED.set(false);
+        if (future != null) {
+            ExecutorUtil.cancel(future);
+        }
+    }
+
+    /**
+     * 标记内存裁剪方案不可用：打印一次英文警告日志、取消定期任务 Future 并置永久停用闩锁。
+     *
+     * @param reason 不可用原因（英文）
+     */
+    private static void disableTrimWorkingSet(String reason) {
+        if (TRIM_WORKING_SET_DISABLED.compareAndSet(false, true)) {
+            JulLog.warn("Trim working set is unavailable, disabled and periodic task cancelled: {}", reason);
+        }
+        TRIM_WORKING_SET_STARTED.set(false);
+        Future<?> future = trimWorkingSetFuture;
+        if (future != null) {
+            ExecutorUtil.cancel(future);
+            trimWorkingSetFuture = null;
+        }
     }
 
     /**
