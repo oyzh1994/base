@@ -1,6 +1,7 @@
 package cn.oyzh.common.system;
 
 import cn.oyzh.common.log.JulLog;
+import cn.oyzh.common.thread.ExecutorUtil;
 import cn.oyzh.common.thread.TaskManager;
 import cn.oyzh.common.thread.ThreadUtil;
 import cn.oyzh.common.util.JarUtil;
@@ -14,6 +15,7 @@ import java.lang.management.ManagementFactory;
 import java.lang.management.MemoryMXBean;
 import java.lang.management.MemoryUsage;
 import java.util.Properties;
+import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
@@ -136,37 +138,88 @@ public class SystemUtil {
     }
 
     /**
-     * 裁剪当前进程驻留内存页，用 CPU 与换页空间换取物理驻留内存下降（Windows 裁剪进程工作集，Linux 有 swap 时通过 madvise(MADV_PAGEOUT) 换页回收，其余系统不生效）。
+     * 内存裁剪不可用闩锁（一旦判定不可用，后续所有手动/定时调用直接短路，绝不再触碰原生接口）
+     */
+    private static final AtomicBoolean TRIM_WORKING_SET_DISABLED = new AtomicBoolean(false);
+
+    /**
+     * 内存裁剪定期任务是否已注册
+     */
+    private static final AtomicBoolean TRIM_WORKING_SET_STARTED = new AtomicBoolean(false);
+
+    /**
+     * 内存裁剪定期任务句柄（不可用时主动取消，确保不再执行定期任务）
+     */
+    private static volatile Future<?> trimWorkingSetFuture;
+
+    /**
+     * 裁剪当前进程驻留内存页，用 CPU 与换页空间换取物理驻留内存下降。
+     * Windows 裁剪进程工作集；Linux 有 swap 时通过 madvise(MADV_PAGEOUT) 换页回收；
+     * macOS 通过 mach_vm_region + madvise(MADV_DONTNEED) 将页面移出活跃工作集（XNU 仅失活不丢弃数据）。
+     * 方案不可用时打印警告日志并永久停用，不影响程序正常启动与处理。
      *
      * @return 是否成功触发裁剪
      */
     public static boolean trimWorkingSet() {
-        if (!OSUtil.isWindows() && !OSUtil.isLinux()) {
+        if (TRIM_WORKING_SET_DISABLED.get() || (!OSUtil.isWindows() && !OSUtil.isLinux() && !OSUtil.isMacOS())) {
             return false;
         }
         try {
             if (OSUtil.isLinux()) {
                 return LinuxMemoryNative.trimWorkingSet();
             }
+            if (OSUtil.isMacOS()) {
+                boolean result = MacMemoryNative.trimWorkingSet();
+                if (!result) {
+                    disableTrimWorkingSet("macOS page deactivation reported failure or unsupported");
+                }
+                return result;
+            }
             return WinMemoryNative.trimWorkingSet();
         } catch (Throwable throwable) {
-            JulLog.debug("trim working set failed: {}", throwable.getMessage());
+            disableTrimWorkingSet(throwable.getClass().getSimpleName() + ": " + throwable.getMessage());
             return false;
         }
     }
 
     /**
-     * 定期裁剪驻留内存页（Windows、Linux 生效，其余系统不注册任务）
+     * 定期裁剪驻留内存页（Windows、Linux、macOS 生效，其余系统不注册任务；macOS 首次确认方案不可用后立即取消定时任务）
      *
      * @param interval 间隔，单位毫秒
      * @param delay    首次延迟，单位毫秒
      */
     public static void trimWorkingSetInterval(int interval, int delay) {
-        if (!OSUtil.isWindows() && !OSUtil.isLinux()) {
+        if (TRIM_WORKING_SET_DISABLED.get() || (!OSUtil.isWindows() && !OSUtil.isLinux() && !OSUtil.isMacOS())) {
             return;
         }
-        JulLog.debug("trim working set interval in {}ms, delay {}ms", interval, delay);
-        TaskManager.startInterval(SystemUtil::trimWorkingSet, interval, delay);
+        if (TRIM_WORKING_SET_STARTED.compareAndSet(false, true)) {
+            try {
+                JulLog.debug("trim working set interval in {}ms, delay {}ms", interval, delay);
+                trimWorkingSetFuture = TaskManager.startInterval(SystemUtil::trimWorkingSet, interval, delay);
+                if (TRIM_WORKING_SET_DISABLED.get() && trimWorkingSetFuture != null) {
+                    ExecutorUtil.cancel(trimWorkingSetFuture);
+                    trimWorkingSetFuture = null;
+                }
+            } catch (Throwable throwable) {
+                disableTrimWorkingSet(throwable.getClass().getSimpleName() + ": " + throwable.getMessage());
+            }
+        }
+    }
+
+    /**
+     * 标记内存裁剪方案不可用：打印一次英文警告日志、取消定期任务 Future 并置永久停用闩锁。
+     *
+     * @param reason 不可用原因（英文）
+     */
+    private static void disableTrimWorkingSet(String reason) {
+        if (TRIM_WORKING_SET_DISABLED.compareAndSet(false, true)) {
+            JulLog.warn("Trim working set is unavailable, disabled and periodic task cancelled: {}", reason);
+        }
+        Future<?> future = trimWorkingSetFuture;
+        if (future != null) {
+            ExecutorUtil.cancel(future);
+            trimWorkingSetFuture = null;
+        }
     }
 
     /**
