@@ -26,6 +26,7 @@ public final class SqlDialects {
         DIALECTS.put(SqlDatabase.SQL_SERVER, new SqlServerSqlDialect());
         DIALECTS.put(SqlDatabase.SQLITE, new SqliteSqlDialect());
         DIALECTS.put(SqlDatabase.H2, new H2SqlDialect());
+        DIALECTS.put(SqlDatabase.HSQLDB, new HsqldbSqlDialect());
         DIALECTS.put(SqlDatabase.DM, new DmSqlDialect());
         DIALECTS.put(SqlDatabase.DB2, new Db2SqlDialect());
         DIALECTS.put(SqlDatabase.FIREBIRD, new FirebirdSqlDialect());
@@ -87,6 +88,7 @@ public final class SqlDialects {
             case "SQLSERVER", "MSSQL" -> SqlDatabase.SQL_SERVER;
             case "SQLITE" -> SqlDatabase.SQLITE;
             case "H2" -> SqlDatabase.H2;
+            case "HSQLDB", "HSQL", "HYPERAPIDB" -> SqlDatabase.HSQLDB;
             case "DM", "DAMENG", "DM8" -> SqlDatabase.DM;
             case "DB2", "DB2LUW", "IBMDB2" -> SqlDatabase.DB2;
             case "FIREBIRD", "FB", "FIREBIRDSQL" -> SqlDatabase.FIREBIRD;

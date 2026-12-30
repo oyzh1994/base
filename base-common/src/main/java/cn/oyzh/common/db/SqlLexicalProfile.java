@@ -16,6 +16,8 @@ public enum SqlLexicalProfile {
     POSTGRESQL,
     /** H2 */
     H2,
+    /** HSQLDB（标准双引号标识符与单引号字符串） */
+    HSQLDB,
     /** Oracle */
     ORACLE,
     /** SQL Server */
