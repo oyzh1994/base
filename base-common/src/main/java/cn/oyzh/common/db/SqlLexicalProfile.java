@@ -16,6 +16,8 @@ public enum SqlLexicalProfile {
     POSTGRESQL,
     /** H2 */
     H2,
+    /** HSQLDB（标准双引号标识符与单引号字符串） */
+    HSQLDB,
     /** Oracle */
     ORACLE,
     /** SQL Server */
@@ -37,7 +39,11 @@ public enum SqlLexicalProfile {
     /** ClickHouse（支持反引号/双引号标识符、反斜杠转义、井号行注释） */
     CLICKHOUSE,
     /** TDengine（反引号标识符、单引号字符串、反斜杠转义、不支持井号行注释） */
-    TDENGINE;
+    TDENGINE,
+    /** CrateDB（标准双引号标识符与单引号字符串） */
+    CRATEDB,
+    /** QuestDB（PostgreSQL 风格双引号标识符与单引号字符串，标准块注释） */
+    QUESTDB;
 
     /**
      * 是否使用反斜杠转义
