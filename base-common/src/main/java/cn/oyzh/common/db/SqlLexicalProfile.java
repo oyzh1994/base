@@ -16,6 +16,8 @@ public enum SqlLexicalProfile {
     POSTGRESQL,
     /** H2 */
     H2,
+    /** Apache Derby（标准双引号标识符与单引号字符串，无嵌套块注释） */
+    DERBY,
     /** Oracle */
     ORACLE,
     /** SQL Server */
