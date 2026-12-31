@@ -35,7 +35,9 @@ public enum SqlLexicalProfile {
     /** DuckDB（PostgreSQL 风格双引号标识符，标准块注释） */
     DUCKDB,
     /** ClickHouse（支持反引号/双引号标识符、反斜杠转义、井号行注释） */
-    CLICKHOUSE;
+    CLICKHOUSE,
+    /** QuestDB（PostgreSQL 风格双引号标识符与单引号字符串，标准块注释） */
+    QUESTDB;
 
     /**
      * 是否使用反斜杠转义
