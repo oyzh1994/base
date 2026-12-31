@@ -28,6 +28,8 @@ public enum SqlDatabase {
     SQLITE,
     /** H2数据库 */
     H2,
+    /** Apache Derby数据库 */
+    DERBY,
     /** HSQLDB数据库 */
     HSQLDB,
     /** 达梦数据库 */
