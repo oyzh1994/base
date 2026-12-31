@@ -43,5 +43,7 @@ public enum SqlDatabase {
     /** DuckDB */
     DUCKDB,
     /** ClickHouse */
-    CLICKHOUSE
+    CLICKHOUSE,
+    /** QuestDB */
+    QUESTDB
 }
