@@ -192,6 +192,10 @@ public class SystemUtil {
                 result = cold ? LinuxMemoryNative.trimWorkingSetCold() : LinuxMemoryNative.trimWorkingSet();
             } else if (OSUtil.isMacOS()) {
                 result = MacMemoryNative.trimWorkingSet();
+                if (result) {
+                    // macOS 内存口径包含已压缩/已换出页，失活页不会降低该口径；额外触发空闲堆区归还内核才能真正降低
+                    HeapTrimmer.trim();
+                }
             } else {
                 result = WinMemoryNative.trimWorkingSet();
             }

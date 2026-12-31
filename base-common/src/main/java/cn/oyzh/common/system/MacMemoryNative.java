@@ -27,6 +27,11 @@ import java.util.Optional;
  *     <li>内存映射段通过公开 Mach 接口 {@code mach_vm_region}（VM_REGION_BASIC_INFO_64）遍历，
  *     返回的 object_name 端口权通过 mach_port_deallocate 归还，避免端口泄漏。</li>
  * </ul>
+ * <p>只针对可读写（RW）映射段执行失活，跳过代码段与只读共享段以减少重缺页抖动；失活后顺带调用
+ * {@code mach_vm_purgable_control(VM_PURGABLE_PURGE_ALL)} 清除已声明 volatile 的缓存对象、
+ * {@code malloc_zone_pressure_relief} 释放 libmalloc 已空闲的缓存块（均不触碰活跃堆数据）。
+ * 真机口径说明：XNU 的 phys_footprint（活动监视器“内存”列）按 Dirty 计账且包含已压缩页，冷页被压缩器回收后
+ * 常驻内存 RSS 会显著下降，而 Footprint 直接下降主要来自空闲块与 volatile 缓存释放。</p>
  *
  * @author oyzh
  * @since 2026-12-30
@@ -50,6 +55,21 @@ final class MacMemoryNative {
      * XNU osfmk/mach/vm_prot.h 中 VM_PROT_READ 保护位
      */
     private static final int VM_PROT_READ = 0x01;
+
+    /**
+     * XNU osfmk/mach/vm_prot.h 中 VM_PROT_WRITE 保护位（仅裁剪可读写私有数据页，跳过代码段减少重缺页抖动）
+     */
+    private static final int VM_PROT_WRITE = 0x02;
+
+    /**
+     * XNU osfmk/mach/vm_purgable.h 中 VM_PURGABLE_PURGE_ALL 控制码（仅清除应用已声明为 volatile 的可清除缓存对象）
+     */
+    private static final int VM_PURGABLE_PURGE_ALL = 2;
+
+    /**
+     * libmalloc pressure relief 目标释放量：size_t 最大值表示尽可能释放所有空闲缓存页
+     */
+    private static final long MALLOC_PRESSURE_GOAL_ALL = -1L;
 
     /**
      * Mach kern_return_t KERN_SUCCESS
@@ -121,7 +141,7 @@ final class MacMemoryNative {
                 }
                 long nextAddress = regionAddress + regionSize;
                 int protection = infoSeg.get(ValueLayout.JAVA_INT, 0);
-                if ((protection & VM_PROT_READ) != 0) {
+                if ((protection & VM_PROT_READ) != 0 && (protection & VM_PROT_WRITE) != 0) {
                     int result = (int) NativeHolder.MADVISE.invokeExact(
                             MemorySegment.ofAddress(regionAddress), regionSize, MADV_DONTNEED);
                     if (result == 0) {
@@ -134,9 +154,43 @@ final class MacMemoryNative {
                 supported = false;
                 return false;
             }
+            purgeVolatileMemory(taskPort);
+            relieveMallocPressure();
             return true;
         } catch (Throwable throwable) {
             throw new IllegalStateException("macOS madvise deactivation failed", throwable);
+        }
+    }
+
+    /**
+     * 清除当前任务内已声明为 volatile 的可清除缓存对象（由系统库主动声明可丢弃的缓存，不触碰普通堆数据）。
+     *
+     * @param taskPort 当前任务端口
+     */
+    private static void purgeVolatileMemory(int taskPort) {
+        try (Arena arena = Arena.ofConfined()) {
+            MemorySegment stateSeg = arena.allocate(ValueLayout.JAVA_INT);
+            stateSeg.set(ValueLayout.JAVA_INT, 0, 0);
+            int purgeResult = (int) NativeHolder.MACH_VM_PURGABLE_CONTROL.invokeExact(taskPort, 0L, VM_PURGABLE_PURGE_ALL, stateSeg);
+            if (purgeResult != 0) {
+                return;
+            }
+        } catch (Throwable ignoredThrowable) {
+            // 可清除缓存回收属于补充优化，单次失败不影响主裁剪路径
+        }
+    }
+
+    /**
+     * 触发 libmalloc 压力释放，让内存分配器把已 free 的空闲缓存块通过 munmap 归还内核（不释放任何活跃分配）。
+     */
+    private static void relieveMallocPressure() {
+        try {
+            long freed = (long) NativeHolder.MALLOC_ZONE_PRESSURE_RELIEF.invokeExact(MemorySegment.NULL, MALLOC_PRESSURE_GOAL_ALL);
+            if (freed < 0) {
+                return;
+            }
+        } catch (Throwable ignoredThrowable) {
+            // 分配器空闲页回收属于补充优化，单次失败不影响主裁剪路径
         }
     }
 
@@ -178,6 +232,8 @@ final class MacMemoryNative {
         private static final MethodHandle MADVISE;
         private static final MethodHandle MACH_VM_REGION;
         private static final MethodHandle MACH_PORT_DEALLOCATE;
+        private static final MethodHandle MACH_VM_PURGABLE_CONTROL;
+        private static final MethodHandle MALLOC_ZONE_PRESSURE_RELIEF;
         private static final MemorySegment MACH_TASK_SELF_SEGMENT;
         private static final MethodHandle MACH_TASK_SELF_METHOD;
 
@@ -193,6 +249,11 @@ final class MacMemoryNative {
                     ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS));
             MACH_PORT_DEALLOCATE = linker.downcallHandle(findSymbol(lookup, "mach_port_deallocate"),
                     FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_INT, ValueLayout.JAVA_INT));
+            MACH_VM_PURGABLE_CONTROL = linker.downcallHandle(findSymbol(lookup, "mach_vm_purgable_control"),
+                    FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG,
+                            ValueLayout.JAVA_INT, ValueLayout.ADDRESS));
+            MALLOC_ZONE_PRESSURE_RELIEF = linker.downcallHandle(findSymbol(lookup, "malloc_zone_pressure_relief"),
+                    FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.ADDRESS, ValueLayout.JAVA_LONG));
             Optional<MemorySegment> taskSelfVar = lookup.find("mach_task_self_");
             if (taskSelfVar.isPresent()) {
                 MACH_TASK_SELF_SEGMENT = taskSelfVar.get().reinterpret(Integer.BYTES);
