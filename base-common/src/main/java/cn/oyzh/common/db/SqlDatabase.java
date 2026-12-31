@@ -30,6 +30,8 @@ public enum SqlDatabase {
     H2,
     /** Apache Derby数据库 */
     DERBY,
+    /** HSQLDB数据库 */
+    HSQLDB,
     /** 达梦数据库 */
     DM,
     /** IBM Db2 */
@@ -43,5 +45,9 @@ public enum SqlDatabase {
     /** DuckDB */
     DUCKDB,
     /** ClickHouse */
-    CLICKHOUSE
+    CLICKHOUSE,
+    /** CrateDB */
+    CRATEDB,
+    /** QuestDB */
+    QUESTDB
 }

@@ -27,6 +27,7 @@ public final class SqlDialects {
         DIALECTS.put(SqlDatabase.SQLITE, new SqliteSqlDialect());
         DIALECTS.put(SqlDatabase.H2, new H2SqlDialect());
         DIALECTS.put(SqlDatabase.DERBY, new DerbySqlDialect());
+        DIALECTS.put(SqlDatabase.HSQLDB, new HsqldbSqlDialect());
         DIALECTS.put(SqlDatabase.DM, new DmSqlDialect());
         DIALECTS.put(SqlDatabase.DB2, new Db2SqlDialect());
         DIALECTS.put(SqlDatabase.FIREBIRD, new FirebirdSqlDialect());
@@ -34,6 +35,8 @@ public final class SqlDialects {
         DIALECTS.put(SqlDatabase.ACCESS, new AccessSqlDialect());
         DIALECTS.put(SqlDatabase.DUCKDB, new DuckDbSqlDialect());
         DIALECTS.put(SqlDatabase.CLICKHOUSE, new ClickHouseSqlDialect());
+        DIALECTS.put(SqlDatabase.CRATEDB, new CrateDbSqlDialect());
+        DIALECTS.put(SqlDatabase.QUESTDB, new QuestdbSqlDialect());
     }
 
     /**
@@ -89,6 +92,7 @@ public final class SqlDialects {
             case "SQLITE" -> SqlDatabase.SQLITE;
             case "H2" -> SqlDatabase.H2;
             case "DERBY", "APACHEDERBY", "DERBYDB" -> SqlDatabase.DERBY;
+            case "HSQLDB", "HSQL", "HYPERAPIDB" -> SqlDatabase.HSQLDB;
             case "DM", "DAMENG", "DM8" -> SqlDatabase.DM;
             case "DB2", "DB2LUW", "IBMDB2" -> SqlDatabase.DB2;
             case "FIREBIRD", "FB", "FIREBIRDSQL" -> SqlDatabase.FIREBIRD;
@@ -96,6 +100,8 @@ public final class SqlDialects {
             case "ACCESS", "MSACCESS", "MICROSOFTACCESS", "UCANACCESS" -> SqlDatabase.ACCESS;
             case "DUCKDB", "DUCK" -> SqlDatabase.DUCKDB;
             case "CLICKHOUSE", "CH", "YANDEXCLICKHOUSE" -> SqlDatabase.CLICKHOUSE;
+            case "CRATEDB", "CRATE" -> SqlDatabase.CRATEDB;
+            case "QUESTDB", "QDB" -> SqlDatabase.QUESTDB;
             default -> SqlDatabase.ANSI;
         };
     }
