@@ -41,6 +41,7 @@ public final class SqlDialects {
         DIALECTS.put(SqlDatabase.QUESTDB, new QuestdbSqlDialect());
         DIALECTS.put(SqlDatabase.HIVE, new HiveSqlDialect());
         DIALECTS.put(SqlDatabase.PHOENIX, new PhoenixSqlDialect());
+        DIALECTS.put(SqlDatabase.INFLUXDB, new InfluxdbSqlDialect());
     }
 
     /**
@@ -110,6 +111,7 @@ public final class SqlDialects {
             case "QUESTDB", "QDB" -> SqlDatabase.QUESTDB;
             case "HIVE", "HIVESERVER2", "HS2", "HIVEQL" -> SqlDatabase.HIVE;
             case "PHOENIX", "APACHEPHOENIX", "PHOENIXDB" -> SqlDatabase.PHOENIX;
+            case "INFLUXDB", "INFLUX", "INFLUXQL" -> SqlDatabase.INFLUXDB;
             default -> SqlDatabase.ANSI;
         };
     }

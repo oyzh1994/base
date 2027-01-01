@@ -51,7 +51,9 @@ public enum SqlLexicalProfile {
     /** Hive（反引号标识符、单引号字符串、反斜杠转义、不做井号行注释） */
     HIVE,
     /** Apache Phoenix（标准双引号标识符与单引号字符串） */
-    PHOENIX;
+    PHOENIX,
+    /** InfluxQL（标准双引号标识符与单引号字符串，反斜杠转义） */
+    INFLUXDB;
 
     /**
      * 是否使用反斜杠转义
@@ -59,7 +61,7 @@ public enum SqlLexicalProfile {
      * @return 结果
      */
     public boolean isBackslashEscaped() {
-        return this == MYSQL || this == DM || this == CLICKHOUSE || this == TDENGINE || this == HIVE;
+        return this == MYSQL || this == DM || this == CLICKHOUSE || this == TDENGINE || this == HIVE || this == INFLUXDB;
     }
 
     /**
