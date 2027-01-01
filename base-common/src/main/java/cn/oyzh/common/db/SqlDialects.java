@@ -22,6 +22,7 @@ public final class SqlDialects {
         DIALECTS.put(SqlDatabase.POLARDBX, new PolardbxSqlDialect());
         DIALECTS.put(SqlDatabase.OCEANBASE, new OceanBaseSqlDialect());
         DIALECTS.put(SqlDatabase.POSTGRESQL, new PostgreSqlSqlDialect());
+        DIALECTS.put(SqlDatabase.COCKROACHDB, new CockroachDbSqlDialect());
         DIALECTS.put(SqlDatabase.ORACLE, new OracleSqlDialect());
         DIALECTS.put(SqlDatabase.SQL_SERVER, new SqlServerSqlDialect());
         DIALECTS.put(SqlDatabase.SQLITE, new SqliteSqlDialect());
@@ -89,6 +90,7 @@ public final class SqlDialects {
             case "POLARDB", "POLARDBX", "POLARDBMYSQL", "ALIYUNPOLARDB" -> SqlDatabase.POLARDBX;
             case "OCEANBASE", "OB" -> SqlDatabase.OCEANBASE;
             case "POSTGRESQL", "POSTGRES", "PG" -> SqlDatabase.POSTGRESQL;
+            case "COCKROACHDB", "COCKROACH", "CRDB" -> SqlDatabase.COCKROACHDB;
             case "ORACLE" -> SqlDatabase.ORACLE;
             case "SQLSERVER", "MSSQL" -> SqlDatabase.SQL_SERVER;
             case "SQLITE" -> SqlDatabase.SQLITE;

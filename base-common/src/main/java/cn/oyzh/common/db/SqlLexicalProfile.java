@@ -14,6 +14,8 @@ public enum SqlLexicalProfile {
     MYSQL,
     /** PostgreSQL */
     POSTGRESQL,
+    /** CockroachDB（PostgreSQL 风格双引号标识符、单引号字符串、美元符引用与嵌套块注释） */
+    COCKROACHDB,
     /** H2 */
     H2,
     /** Apache Derby（标准双引号标识符与单引号字符串，无嵌套块注释） */
@@ -93,7 +95,7 @@ public enum SqlLexicalProfile {
     public boolean isDollarQuote() {
         // H2 的 CREATE ALIAS/TRIGGER 用 $$...$$ 包裹 Java 源码，需整体保留，
         // 否则 LexicalSqlSplitter 会把源码块内的分号当成语句结束符切断。
-        return this == POSTGRESQL || this == H2 || this == DM;
+        return this == POSTGRESQL || this == COCKROACHDB || this == H2 || this == DM;
     }
 
     /**
@@ -140,7 +142,7 @@ public enum SqlLexicalProfile {
      * @return 结果
      */
     public boolean isNestedBlockComment() {
-        return this == POSTGRESQL || this == ORACLE || this == DM;
+        return this == POSTGRESQL || this == COCKROACHDB || this == ORACLE || this == DM;
     }
 
     /**

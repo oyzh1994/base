@@ -20,6 +20,8 @@ public enum SqlDatabase {
     OCEANBASE,
     /** PostgreSQL数据库 */
     POSTGRESQL,
+    /** CockroachDB数据库 */
+    COCKROACHDB,
     /** Oracle数据库 */
     ORACLE,
     /** SQL Server数据库 */
