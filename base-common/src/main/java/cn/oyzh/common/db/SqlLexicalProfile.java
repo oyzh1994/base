@@ -45,7 +45,9 @@ public enum SqlLexicalProfile {
     /** CrateDB（标准双引号标识符与单引号字符串） */
     CRATEDB,
     /** QuestDB（PostgreSQL 风格双引号标识符与单引号字符串，标准块注释） */
-    QUESTDB;
+    QUESTDB,
+    /** Apache Phoenix（标准双引号标识符与单引号字符串） */
+    PHOENIX;
 
     /**
      * 是否使用反斜杠转义
