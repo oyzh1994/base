@@ -45,7 +45,9 @@ public enum SqlLexicalProfile {
     /** CrateDB（标准双引号标识符与单引号字符串） */
     CRATEDB,
     /** QuestDB（PostgreSQL 风格双引号标识符与单引号字符串，标准块注释） */
-    QUESTDB;
+    QUESTDB,
+    /** Hive（反引号标识符、单引号字符串、反斜杠转义、不做井号行注释） */
+    HIVE;
 
     /**
      * 是否使用反斜杠转义
@@ -53,7 +55,7 @@ public enum SqlLexicalProfile {
      * @return 结果
      */
     public boolean isBackslashEscaped() {
-        return this == MYSQL || this == DM || this == CLICKHOUSE || this == TDENGINE;
+        return this == MYSQL || this == DM || this == CLICKHOUSE || this == TDENGINE || this == HIVE;
     }
 
     /**
@@ -71,7 +73,7 @@ public enum SqlLexicalProfile {
      * @return 结果
      */
     public boolean isBacktickIdentifier() {
-        return this == MYSQL || this == CLICKHOUSE || this == TDENGINE;
+        return this == MYSQL || this == CLICKHOUSE || this == TDENGINE || this == HIVE;
     }
 
     /**

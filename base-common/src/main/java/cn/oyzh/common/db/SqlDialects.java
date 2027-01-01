@@ -38,6 +38,7 @@ public final class SqlDialects {
         DIALECTS.put(SqlDatabase.TDENGINE, new TdengineSqlDialect());
         DIALECTS.put(SqlDatabase.CRATEDB, new CrateDbSqlDialect());
         DIALECTS.put(SqlDatabase.QUESTDB, new QuestdbSqlDialect());
+        DIALECTS.put(SqlDatabase.HIVE, new HiveSqlDialect());
     }
 
     /**
@@ -104,6 +105,7 @@ public final class SqlDialects {
             case "TDENGINE", "TAOS", "TAOSDATA" -> SqlDatabase.TDENGINE;
             case "CRATEDB", "CRATE" -> SqlDatabase.CRATEDB;
             case "QUESTDB", "QDB" -> SqlDatabase.QUESTDB;
+            case "HIVE", "HIVESERVER2", "HS2", "HIVEQL" -> SqlDatabase.HIVE;
             default -> SqlDatabase.ANSI;
         };
     }

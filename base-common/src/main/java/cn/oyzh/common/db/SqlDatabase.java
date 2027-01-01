@@ -51,5 +51,7 @@ public enum SqlDatabase {
     /** CrateDB */
     CRATEDB,
     /** QuestDB */
-    QUESTDB
+    QUESTDB,
+    /** Apache Hive */
+    HIVE
 }
