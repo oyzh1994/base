@@ -40,6 +40,7 @@ public final class SqlDialects {
         DIALECTS.put(SqlDatabase.CRATEDB, new CrateDbSqlDialect());
         DIALECTS.put(SqlDatabase.QUESTDB, new QuestdbSqlDialect());
         DIALECTS.put(SqlDatabase.HIVE, new HiveSqlDialect());
+        DIALECTS.put(SqlDatabase.TRINO, new TrinoSqlDialect());
         DIALECTS.put(SqlDatabase.PHOENIX, new PhoenixSqlDialect());
     }
 
@@ -109,6 +110,7 @@ public final class SqlDialects {
             case "CRATEDB", "CRATE" -> SqlDatabase.CRATEDB;
             case "QUESTDB", "QDB" -> SqlDatabase.QUESTDB;
             case "HIVE", "HIVESERVER2", "HS2", "HIVEQL" -> SqlDatabase.HIVE;
+            case "TRINO", "PRESTO" -> SqlDatabase.TRINO;
             case "PHOENIX", "APACHEPHOENIX", "PHOENIXDB" -> SqlDatabase.PHOENIX;
             default -> SqlDatabase.ANSI;
         };

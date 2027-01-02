@@ -57,5 +57,7 @@ public enum SqlDatabase {
     /** Apache Hive */
     HIVE,
     /** Apache Phoenix */
-    PHOENIX
+    PHOENIX,
+    /** Trino */
+    TRINO
 }
