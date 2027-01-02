@@ -61,5 +61,7 @@ public enum SqlDatabase {
     /** InfluxDB */
     INFLUXDB,
     /** Trino */
-    TRINO
+    TRINO,
+    /** Presto */
+    PRESTO
 }

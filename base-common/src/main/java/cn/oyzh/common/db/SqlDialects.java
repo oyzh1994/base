@@ -41,6 +41,7 @@ public final class SqlDialects {
         DIALECTS.put(SqlDatabase.QUESTDB, new QuestdbSqlDialect());
         DIALECTS.put(SqlDatabase.HIVE, new HiveSqlDialect());
         DIALECTS.put(SqlDatabase.TRINO, new TrinoSqlDialect());
+        DIALECTS.put(SqlDatabase.PRESTO, new PrestoSqlDialect());
         DIALECTS.put(SqlDatabase.PHOENIX, new PhoenixSqlDialect());
         DIALECTS.put(SqlDatabase.INFLUXDB, new InfluxdbSqlDialect());
     }
@@ -111,7 +112,8 @@ public final class SqlDialects {
             case "CRATEDB", "CRATE" -> SqlDatabase.CRATEDB;
             case "QUESTDB", "QDB" -> SqlDatabase.QUESTDB;
             case "HIVE", "HIVESERVER2", "HS2", "HIVEQL" -> SqlDatabase.HIVE;
-            case "TRINO", "PRESTO" -> SqlDatabase.TRINO;
+            case "TRINO" -> SqlDatabase.TRINO;
+            case "PRESTO", "PRESTOB", "PRESTODB", "PRESTOSQL" -> SqlDatabase.PRESTO;
             case "PHOENIX", "APACHEPHOENIX", "PHOENIXDB" -> SqlDatabase.PHOENIX;
             case "INFLUXDB", "INFLUX", "INFLUXQL" -> SqlDatabase.INFLUXDB;
             default -> SqlDatabase.ANSI;
