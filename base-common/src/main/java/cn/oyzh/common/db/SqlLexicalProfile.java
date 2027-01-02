@@ -53,7 +53,9 @@ public enum SqlLexicalProfile {
     /** Apache Phoenix（标准双引号标识符与单引号字符串） */
     PHOENIX,
     /** InfluxQL（标准双引号标识符与单引号字符串，反斜杠转义） */
-    INFLUXDB;
+    INFLUXDB,
+    /** Trino（标准双引号标识符、单引号字符串双写转义、标准块注释） */
+    TRINO;
 
     /**
      * 是否使用反斜杠转义

@@ -59,5 +59,7 @@ public enum SqlDatabase {
     /** Apache Phoenix */
     PHOENIX,
     /** InfluxDB */
-    INFLUXDB
+    INFLUXDB,
+    /** Trino */
+    TRINO
 }
