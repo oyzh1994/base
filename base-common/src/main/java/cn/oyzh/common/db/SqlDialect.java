@@ -69,7 +69,7 @@ public interface SqlDialect {
         StringBuilder result = new StringBuilder();
         String previous = "";
         for (String statement : formattedStatements) {
-            if (result.length() > 0) {
+            if (!result.isEmpty()) {
                 result.append(previous.endsWith(";") && separator.startsWith(";")
                         ? separator.substring(1)
                         : separator);
