@@ -55,7 +55,9 @@ public enum SqlLexicalProfile {
     /** InfluxQL（标准双引号标识符与单引号字符串，反斜杠转义） */
     INFLUXDB,
     /** Trino（标准双引号标识符、单引号字符串双写转义、标准块注释） */
-    TRINO;
+    TRINO,
+    /** Presto（标准双引号标识符、单引号字符串双写转义、标准块注释） */
+    PRESTO;
 
     /**
      * 是否使用反斜杠转义
